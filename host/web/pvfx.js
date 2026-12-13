@@ -256,6 +256,180 @@ export class PerceptionFx {
     // Hide the v3 overlays that this module replaces
     sceneApp.plannedPathMesh.visible = false;
     sceneApp.blockedSprite.visible = false;
+
+    this._initTwinFx();
+  }
+
+  /* ------------------------------------------------------------------------------------------ */
+  /*  Twin impact (P5): flash, sparks, asphalt shockwave, wireframe glitch, IMPACT stamp          */
+  /*  Fires on the rising edge of twin.status 'crashed'. The twin's pose is never touched.        */
+  /* ------------------------------------------------------------------------------------------ */
+
+  _initTwinFx() {
+    const g = new THREE.Group();
+    g.name = 'twin_impact_fx';
+    this.app.scene.add(g); // not in overlayGroup: must render in the left (twin) half too
+    this.twinFx = g;
+    const flashTex = gradientTexture([[0, 'rgba(255,255,255,1)'], [1, 'rgba(255,255,255,0)']], 4, 64, true);
+    const c = document.createElement('canvas');
+    c.width = c.height = 128;
+    const ctx = c.getContext('2d');
+    const rg = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+    rg.addColorStop(0, 'rgba(255,235,235,1)');
+    rg.addColorStop(0.25, 'rgba(255,60,80,0.85)');
+    rg.addColorStop(1, 'rgba(120,0,20,0)');
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, 128, 128);
+    flashTex.dispose();
+    const ft = new THREE.CanvasTexture(c);
+    ft.colorSpace = THREE.SRGBColorSpace;
+    this.flash = new THREE.Sprite(new THREE.SpriteMaterial({ map: ft, color: new THREE.Color(2.2, 0.5, 0.6), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+    this.flash.visible = false;
+    g.add(this.flash);
+
+    const N = 140;
+    this.sparkN = N;
+    this.sparkPos = new Float32Array(N * 3);
+    this.sparkVel = new Float32Array(N * 3);
+    const sg = new THREE.BufferGeometry();
+    sg.setAttribute('position', new THREE.BufferAttribute(this.sparkPos, 3));
+    this.sparks = new THREE.Points(sg, new THREE.PointsMaterial({ color: new THREE.Color(2.0, 0.55, 0.45), size: 0.09, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+    this.sparks.frustumCulled = false;
+    this.sparks.visible = false;
+    g.add(this.sparks);
+
+    const ringGeom = new THREE.RingGeometry(0.9, 1.0, 72);
+    ringGeom.rotateX(-Math.PI / 2);
+    this.shock = new THREE.Mesh(ringGeom, new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 0.18, 0.26), transparent: true, opacity: 0, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
+    this.shock.visible = false;
+    g.add(this.shock);
+
+    this.stamp = document.createElement('div');
+    this.stamp.className = 'mw-impact-stamp';
+    this.stamp.hidden = true;
+    document.body.appendChild(this.stamp);
+
+    this._twinCrashed = null; // unknown until the first state
+    this._impactT = -1;
+  }
+
+  _contactPoint(state, kappa) {
+    const app = this.app;
+    const tw = state.twin;
+    const tp = app.worldFromTelemetry(tw.s_mm, tw.d_mm, state.ego.s_mm, kappa);
+    let best = null;
+    let bestD = Infinity;
+    for (const t of state.targets || []) {
+      const p = app.worldFromTelemetry(t.s_mm, t.d_mm, state.ego.s_mm, kappa);
+      const d = Math.hypot(p.x - tp.x, p.z - tp.z);
+      if (d < bestD) {
+        bestD = d;
+        best = { t, p };
+      }
+    }
+    const twinHalfL = 2.36;
+    if (!best || bestD > 14) {
+      // no nearby target in telemetry: the twin's front
+      const yaw = (tw.heading_urad || 0) * 1e-6;
+      return new THREE.Vector3(tp.x - Math.sin(-yaw) * twinHalfL, 0.7, tp.z - Math.cos(yaw) * twinHalfL);
+    }
+    const { t, p } = best;
+    const halfL = (t.length_mm || 4600) * 0.0005;
+    const halfW = (t.width_mm || 1850) * 0.0005;
+    // longitudinal overlap midpoint, lateral midpoint between facing sides
+    const z0 = Math.max(tp.z - twinHalfL, p.z - halfL);
+    const z1 = Math.min(tp.z + twinHalfL, p.z + halfL);
+    const z = z0 <= z1 ? (z0 + z1) * 0.5 : (tp.z + p.z) * 0.5;
+    const sx = Math.sign(p.x - tp.x) || 1;
+    const x = ((tp.x + sx * 0.99) + (p.x - sx * halfW)) * 0.5;
+    return new THREE.Vector3(x, 0.75, z);
+  }
+
+  _updateTwinFx(state, kappa) {
+    if (!state.twin) return;
+    const st = Array.isArray(state.twin.status) ? state.twin.status : [];
+    const crashed = st.includes('crashed');
+    if (this._twinCrashed === false && crashed) this._triggerImpact(state, kappa);
+    this._twinCrashed = crashed;
+  }
+
+  _triggerImpact(state, kappa) {
+    this.events.twinImpacts++;
+    const cp = this._contactPoint(state, kappa);
+    this._impactPos = cp;
+    this._impactT = 0;
+    this.flash.position.copy(cp);
+    this.flash.visible = true;
+    this.shock.position.set(cp.x, 0.04, cp.z);
+    this.shock.visible = true;
+    for (let i = 0; i < this.sparkN; i++) {
+      this.sparkPos[i * 3] = cp.x;
+      this.sparkPos[i * 3 + 1] = cp.y;
+      this.sparkPos[i * 3 + 2] = cp.z;
+      const a = Math.random() * Math.PI * 2;
+      const sp = 2 + Math.random() * 7;
+      this.sparkVel[i * 3] = Math.cos(a) * sp;
+      this.sparkVel[i * 3 + 1] = 1.5 + Math.random() * 4.5;
+      this.sparkVel[i * 3 + 2] = Math.sin(a) * sp + 4; // carried along the road
+    }
+    this.sparks.geometry.attributes.position.needsUpdate = true;
+    this.sparks.visible = true;
+    // Stamp: speed straight from the twin's telemetry at the crash edge
+    const kmh = Math.round(Math.max(0, state.twin.speed_mm_s || 0) * 0.0036);
+    this.stamp.textContent = `IMPACT · ${kmh} km/h`;
+    this.stamp.hidden = false;
+    this.stamp.classList.remove('mw-stamp-in');
+    void this.stamp.offsetWidth;
+    this.stamp.classList.add('mw-stamp-in');
+    // brief wireframe glitch on the twin's materials (pose untouched)
+    this._glitchMats = [];
+    const twin = this.app.models.twinMesh;
+    if (twin) {
+      twin.traverse((o) => {
+        const mats = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+        for (const m of mats) if ('wireframe' in m && !this._glitchMats.includes(m)) this._glitchMats.push(m);
+      });
+    }
+  }
+
+  _animateTwinFx(dt) {
+    if (this._impactT < 0) return;
+    this._impactT += dt;
+    const t = this._impactT;
+    // 0.45 s crimson flash
+    const f = t < 0.45 ? 1 - t / 0.45 : 0;
+    this.flash.material.opacity = f;
+    this.flash.scale.setScalar(2.5 + 5 * (1 - f));
+    this.flash.visible = f > 0;
+    // sparks
+    if (this.sparks.visible) {
+      for (let i = 0; i < this.sparkN; i++) {
+        this.sparkVel[i * 3 + 1] -= 9.8 * dt;
+        this.sparkPos[i * 3] += this.sparkVel[i * 3] * dt;
+        this.sparkPos[i * 3 + 1] = Math.max(0.02, this.sparkPos[i * 3 + 1] + this.sparkVel[i * 3 + 1] * dt);
+        this.sparkPos[i * 3 + 2] += this.sparkVel[i * 3 + 2] * dt;
+      }
+      this.sparks.geometry.attributes.position.needsUpdate = true;
+      this.sparks.material.opacity = clamp(1 - t / 0.8, 0, 1);
+      if (t > 0.8) this.sparks.visible = false;
+    }
+    // asphalt shockwave ring
+    const sp = clamp(t / 0.75, 0, 1);
+    this.shock.scale.set(0.5 + sp * 10, 1, 0.5 + sp * 10);
+    this.shock.material.opacity = (1 - sp) * 0.9;
+    this.shock.visible = sp < 1;
+    // wireframe glitch: three short pulses within 0.42 s
+    const on = t < 0.42 && Math.floor(t / 0.07) % 2 === 0;
+    for (const m of this._glitchMats || []) {
+      if (m.wireframe !== on) {
+        m.wireframe = on;
+      }
+    }
+    if (t > 3.6) this.stamp.hidden = true;
+    if (t > 3.7) {
+      this._impactT = -1;
+      for (const m of this._glitchMats || []) m.wireframe = false;
+    }
   }
 
   _scale(sprite, perM, minH, maxH) {
@@ -267,6 +441,7 @@ export class PerceptionFx {
   /** Called at the end of MindwireScene._updateOverlays with lane geometry already derived from telemetry. */
   update(state, dtSec, ctx) {
     const app = this.app;
+    this._updateTwinFx(state, ctx.kappa);
     const { egoX, egoZ, kappa, laneW, shoulderW, phase, currLaneCenterX, nextRightX, nextTargetWidth, hasRightTarget } = ctx;
     const mw = state.mw;
     const ego = state.ego;
@@ -387,6 +562,7 @@ export class PerceptionFx {
   /** Per-frame animation (render clock). */
   animate(dt) {
     this.t += dt;
+    this._animateTwinFx(dt);
     const t = this.t;
     if (this.carpet.visible) this.carpetTex.offset.y = (((this.carpetTex.offset.y - dt * 1.4) % 1) + 1) % 1;
     if (this.bracket.visible) this.bracketMat.opacity = 0.72 + 0.26 * (0.5 + 0.5 * Math.sin(t * Math.PI * 2.4));

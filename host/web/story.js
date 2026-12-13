@@ -45,14 +45,15 @@ export class MindwireStory {
     this.splitEl.hidden = !this.split;
     this.splitEl.innerHTML = `
       <div class="split-divider" aria-hidden="true"></div>
+      <div class="split-pill" id="split-pill">SAME ROAD · T+0.0 s</div>
       <div class="split-tag split-tag-left">
         <span class="split-tag-dot split-dot-red" aria-hidden="true"></span>
-        <span class="split-tag-title">TODAY'S CAR</span>
+        <span class="split-tag-title" id="split-twin-title">TODAY'S CAR</span>
         <span class="split-tag-sub" id="split-twin-sub">EYES ✓ HANDS ✓ ACTIVE ✓</span>
       </div>
       <div class="split-tag split-tag-right">
         <span class="split-tag-dot split-dot-cyan" aria-hidden="true"></span>
-        <span class="split-tag-title">MINDWIRE</span>
+        <span class="split-tag-title" id="split-ego-title">MINDWIRE</span>
         <span class="split-tag-sub" id="split-ego-sub">MONITORING STEERING</span>
       </div>
     `;
@@ -83,6 +84,9 @@ export class MindwireStory {
 
     this.els = {
       twinSub: this.splitEl.querySelector('#split-twin-sub'),
+      twinTitle: this.splitEl.querySelector('#split-twin-title'),
+      egoTitle: this.splitEl.querySelector('#split-ego-title'),
+      pill: this.splitEl.querySelector('#split-pill'),
       egoSub: this.splitEl.querySelector('#split-ego-sub'),
       captionBox: this.captionWrap.querySelector('#story-caption'),
       captionText: this.captionWrap.querySelector('#story-caption-text'),
@@ -152,6 +156,26 @@ export class MindwireStory {
 
   _updateSplitBadges(state, isBlocked, twinCrashed) {
     if (!this.split) return;
+    // Perception View headers (all from telemetry): twin_checks, twin.status, mw.phase, sim_ms
+    {
+      const checks = state.twin_checks || {};
+      const left = twinCrashed
+        ? "TODAY'S CAR · CRASHED"
+        : `TODAY'S CAR · EYES ${checks.eyes ? '✓' : '✕'} HANDS ${checks.hands ? '✓' : '✕'}`;
+      const ph = (state.mw && state.mw.phase) || '';
+      const plain =
+        ph === 'NORMAL' ? 'WATCHING'
+          : ph === 'ASK1' || ph === 'ASK2' ? 'ASKING'
+            : ph === 'RMF_HOLD' || ph === 'RMF_LANE_CHANGE' || ph === 'RMF_STOPPING' ? 'TAKING OVER'
+              : ph === 'RMF_STOPPED' ? 'SAFE STOP'
+                : ph.replace(/_/g, ' ');
+      const right = `MINDWIRE · ${plain}`;
+      const pill = typeof state.sim_ms === 'number' ? `SAME ROAD · T+${(state.sim_ms / 1000).toFixed(1)} s` : 'SAME ROAD';
+      if (this.els.twinTitle && this.els.twinTitle.textContent !== left) this.els.twinTitle.textContent = left;
+      if (this.els.egoTitle && this.els.egoTitle.textContent !== right) this.els.egoTitle.textContent = right;
+      if (this.els.pill && this.els.pill.textContent !== pill) this.els.pill.textContent = pill;
+      this.splitEl.dataset.twinCrashed = twinCrashed ? '1' : '0';
+    }
     const checks = state.twin_checks || {};
     const eMark = checks.eyes ? '✓' : '✕';
     const hMark = checks.hands ? '✓' : '✕';

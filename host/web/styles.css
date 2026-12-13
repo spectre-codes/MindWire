@@ -1653,3 +1653,51 @@ body.split-mode .hud-pulse-host { display: none; }
   backdrop-filter: blur(6px);
   pointer-events: none;
 }
+
+/* ============================================================================================ */
+/*  Perception View — split-screen hook (P5)                                                     */
+/* ============================================================================================ */
+.split-chrome .split-tag-sub { display: none; }
+.split-chrome .split-tag-left .split-tag-title { color: #ff5466; letter-spacing: 0.08em; }
+.split-chrome .split-tag-right .split-tag-title { color: #4fdcf5; letter-spacing: 0.08em; }
+.split-chrome[data-twin-crashed='1'] .split-tag-left { border-color: rgba(255, 52, 72, 0.7); box-shadow: 0 0 24px rgba(255, 40, 60, 0.25); }
+.split-pill {
+  position: fixed;
+  left: 50%;
+  top: 14px;
+  transform: translateX(-50%);
+  z-index: 41;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font: 700 11px/1.2 "Inter", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  color: #dbe7f2;
+  background: rgba(5, 10, 18, 0.86);
+  border: 1px solid rgba(148, 186, 224, 0.28);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.mw-impact-stamp {
+  position: fixed;
+  left: 50%;
+  top: 34%;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  z-index: 45;
+  padding: 8px 18px;
+  font: 800 30px/1 "Inter", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  color: #ff3448;
+  border: 3px solid #ff3448;
+  border-radius: 6px;
+  background: rgba(20, 2, 6, 0.55);
+  text-shadow: 0 0 18px rgba(255, 40, 60, 0.6);
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+body.split-mode .mw-impact-stamp { left: 25%; }
+.mw-impact-stamp.mw-stamp-in { animation: mw-stamp-in 260ms cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+@keyframes mw-stamp-in {
+  from { opacity: 0; transform: translate(-50%, -50%) rotate(-4deg) scale(1.6); }
+  to { opacity: 1; transform: translate(-50%, -50%) rotate(-4deg) scale(1); }
+}
