@@ -27,6 +27,9 @@ RAW_DIR = os.path.join(SCRIPT_DIR, "raw")
 ASSETS_DIR = os.path.join(WEB_DIR, "assets")
 
 MAX_TRIS = 49000
+# Hero sedan: no decimation below 150k tris; above it, never harsher than ratio 0.7
+SEDAN_MAX_TRIS = 150000
+SEDAN_MIN_RATIO = 0.7
 AUTO_SMOOTH_DEG = 30.0
 REMOVE_NAME_RE = re.compile(
     r"(ground|floor|plane|shadow|backdrop|pedestal|badge|logo|emblem|plate|license)",
@@ -233,12 +236,13 @@ def count_tris(objs):
     return total
 
 
-def enforce_tri_budget_light(objs, budget=MAX_TRIS):
+def enforce_tri_budget_light(objs, budget=MAX_TRIS, min_ratio=0.55):
     """Light decimate only if total tris exceed budget, then re-apply Weighted Normal + Triangulate."""
     total = count_tris(objs)
+    print(f"  [tri-budget] {total} tris (budget {budget})")
     if total <= budget:
         return total
-    ratio = max(0.55, (budget * 0.96) / total)
+    ratio = max(min_ratio, (budget * 0.96) / total)
     print(f"  [light-decimate] {total} tris > {budget}; applying gentle ratio={ratio:.3f}")
     for obj in objs:
         if obj.type != "MESH" or len(obj.data.polygons) < 400:
@@ -489,7 +493,7 @@ def prep_ego_sedan():
     if abs(mn3.z) > 1e-5:
         apply_transform_to_all(all_meshes, Matrix.Translation((0.0, 0.0, -mn3.z)))
 
-    enforce_tri_budget_light(all_meshes, MAX_TRIS)
+    enforce_tri_budget_light(all_meshes, SEDAN_MAX_TRIS, SEDAN_MIN_RATIO)
 
     for corner in ("fl", "fr", "rl", "rr"):
         children = wheel_groups[corner]["tire"] + wheel_groups[corner]["rim"]
@@ -691,8 +695,11 @@ def prep_truck_cab():
 
 def main():
     os.makedirs(ASSETS_DIR, exist_ok=True)
-    prep_ego_sedan()
-    prep_truck_cab()
+    only = os.environ.get("MW_PREP_ONLY", "")
+    if only in ("", "sedan"):
+        prep_ego_sedan()
+    if only in ("", "truck"):
+        prep_truck_cab()
     print("\n[prep_glb.py] Done.")
 
 

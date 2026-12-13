@@ -400,25 +400,29 @@ function buildEgoSedan(sedanProto, sedanMap) {
   // Exact Visual Pass 2 PBR paint & glass specs
   // Perception View hero paint: electric cyan #18c4e8 (?look=v3 keeps the v3 paint)
   const bodyMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(LOOK_V3 ? 0x0b7fa0 : 0x18c4e8),
-    metalness: LOOK_V3 ? 0.7 : 0.38,
-    roughness: LOOK_V3 ? 0.25 : 0.24,
+    color: new THREE.Color(LOOK_V3 ? 0x0b7fa0 : 0x0fb2d6),
+    metalness: LOOK_V3 ? 0.7 : 0.45,
+    roughness: LOOK_V3 ? 0.25 : 0.22,
     clearcoat: 1.0,
     clearcoatRoughness: LOOK_V3 ? 0.04 : 0.05,
     sheen: 0.0,
-    envMapIntensity: LOOK_V3 ? 0.8 : 1.0,
+    envMapIntensity: LOOK_V3 ? 0.8 : 0.9,
   });
   // Camera-tracked key + cyan-white rim + two sliding specular strips: the car never reads as black
-  const heroUniforms = LOOK_V3 ? null : applyHeroPaintShader(bodyMat);
 
   const glassMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(0x0a0f16),
+    color: new THREE.Color(LOOK_V3 ? 0x0a0f16 : 0x101a24),
     metalness: 0.16,
     roughness: 0.04,
     clearcoat: 1.0,
     clearcoatRoughness: 0.02,
-    envMapIntensity: 1.1,
+    envMapIntensity: LOOK_V3 ? 1.1 : 1.6,
   });
+  const heroUniforms = LOOK_V3 ? null : applyHeroPaintShader(bodyMat);
+  // Glass shows reflections (sliding strips + faint sky), never a flat black void
+  const glassUniforms = LOOK_V3
+    ? null
+    : applyHeroPaintShader(glassMat, { key: 0.0, rim: 0.12, strip: 1.0, sky: 1.0, cacheKey: 'mw_hero_glass_v1' });
 
   const tireMat = new THREE.MeshStandardMaterial({
     color: new THREE.Color(0x101419),
@@ -840,6 +844,7 @@ function buildEgoSedan(sedanProto, sedanMap) {
         ? (state.braking ? lerp(3.0, 4.6, state.brakeLevel) : 1.8)
         : (state.braking ? lerp(3.2, 5.2, state.brakeLevel) : 1.35);
       if (heroUniforms) heroUniforms.uMwTime.value = animTime;
+      if (glassUniforms) glassUniforms.uMwTime.value = animTime;
       tailLightMat.emissiveIntensity = targetTailEmissive;
       chmslMesh.visible = state.braking;
       chmslMat.emissiveIntensity = state.braking ? lerp(1.9, 4.2, state.brakeLevel) : 0.0;

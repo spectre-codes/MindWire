@@ -294,19 +294,21 @@ export function createPerceptionSky(starCount = 300) {
  * the car) and two slow "env card" specular strips into a MeshPhysicalMaterial. Returns the uniforms;
  * set uMwTime each frame. Scoped to the hero paint only, so the road is not flooded.
  */
-export function applyHeroPaintShader(material) {
+export function applyHeroPaintShader(material, { key = 0.204, rim = 0.385, strip = 0.85, sky = 0.0, cacheKey = 'mw_hero_paint_v2' } = {}) {
+  // key -40% (0.34 -> 0.204) and rim -30% (0.55 -> 0.385) vs the first pass: deep metallic, not pale
   const uniforms = {
     uMwTime: { value: 0 },
-    uMwKey: { value: 0.34 },
-    uMwRim: { value: 0.55 },
-    uMwStrip: { value: 0.85 },
+    uMwKey: { value: key },
+    uMwRim: { value: rim },
+    uMwStrip: { value: strip },
+    uMwSky: { value: sky },
   };
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.fragmentShader = shader.fragmentShader
       .replace(
         'void main() {',
-        'uniform float uMwTime;\nuniform float uMwKey;\nuniform float uMwRim;\nuniform float uMwStrip;\nvoid main() {'
+        'uniform float uMwTime;\nuniform float uMwKey;\nuniform float uMwRim;\nuniform float uMwStrip;\nuniform float uMwSky;\nvoid main() {'
       )
       .replace(
         '#include <tonemapping_fragment>',
@@ -328,11 +330,13 @@ export function applyHeroPaintShader(material) {
           float mwS1 = exp(-pow((mwRw.z - 0.75 * sin(uMwTime * 0.31)) / 0.045, 2.0));
           float mwS2 = exp(-pow((mwRw.z + 0.6 * sin(uMwTime * 0.23 + 1.7)) / 0.03, 2.0));
           gl_FragColor.rgb += vec3(0.82, 0.95, 1.0) * (mwS1 + 0.6 * mwS2) * mwUp * uMwStrip;
+          // glass: faint slate sky reflection so the cabin never reads as a flat black void
+          gl_FragColor.rgb += vec3(0.16, 0.26, 0.36) * smoothstep(-0.15, 0.85, mwRw.y) * (0.35 + 0.65 * mwF) * uMwSky;
         }
         #include <tonemapping_fragment>`
       );
   };
-  material.customProgramCacheKey = () => 'mw_hero_paint_v1';
+  material.customProgramCacheKey = () => cacheKey;
   material.needsUpdate = true;
   return uniforms;
 }
