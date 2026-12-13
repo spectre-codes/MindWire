@@ -37,6 +37,14 @@
 import * as THREE from 'three';
 import { VehicleAssetManager, createWetStreakTexture } from './vehicles.js';
 import { PostPipeline, parseQualityTier } from './post.js';
+import {
+  LOOK_V3,
+  PV,
+  createPointCloudGeometry,
+  createPointCloudMaterial,
+  createPerceptionSky,
+  createPortalGantryGeometries,
+} from './perception.js';
 
 const CHUNK_LEN_M = 200.0;
 const CHUNK_COUNT = 3; // covers [egoChunk-1 .. egoChunk+1] -> >= 200 m behind & >= 200 m ahead (no pop within 150 m!)
@@ -844,7 +852,7 @@ function createNightPMREMEnv(renderer) {
   );
   moonSprite.position.set(-14, 22, -26);
   moonSprite.scale.set(11, 11, 1);
-  envScene.add(moonSprite);
+  if (LOOK_V3) envScene.add(moonSprite);
 
   const lampTex = createRadialTexture(
     'rgba(255, 242, 218, 1.0)',
@@ -1609,14 +1617,21 @@ export class MindwireScene {
 
     // Deep navy FogExp2 (~70% fogged at 80 m)
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(0x060d1a);
-    this.scene.fog = new THREE.FogExp2(0x060d1a, 0.0128);
+    this.lookV3 = LOOK_V3;
+    this.scene.background = new THREE.Color(LOOK_V3 ? 0x060d1a : PV.navy);
+    this.scene.fog = new THREE.FogExp2(LOOK_V3 ? 0x060d1a : PV.fog, 0.0128);
 
-    this.skyGroup = createDitheredNightSkyGroup(this.renderer);
+    // Perception View: smooth dithered navy sky, a few hundred 1 px stars, no moon (?look=v3 keeps the old sky)
+    this.skyGroup = LOOK_V3 ? createDitheredNightSkyGroup(this.renderer) : createPerceptionSky(280);
     this.scene.add(this.skyGroup);
 
     this.distantHills = createDistantHillsGroup();
+    this.distantHills.visible = LOOK_V3;
     this.scene.add(this.distantHills);
+
+    // LiDAR-style point cloud material (shared by all chunks; static in world space)
+    this.pointCloudMat = null;
+    this._pointsPerChunk = 0;
 
     // Night PMREM environment (replaces RoomEnvironment)
     this.envRT = createNightPMREMEnv(this.renderer);
@@ -1669,6 +1684,12 @@ export class MindwireScene {
     this.post = new PostPipeline(this.renderer, this.scene, this.camera, w, h, this.qualityTier);
     this.composer = this.post.composer;
     this.bloomPass = this.post.bloomPass;
+    if (!LOOK_V3) {
+      const pxr = Math.min(window.devicePixelRatio || 1, this.post.config.maxDpr || 1);
+      this.pointCloudMat = createPointCloudMaterial(pxr);
+      const total = this.qualityTier === 'high' ? 250000 : this.qualityTier === 'low' ? 60000 : 120000;
+      this._pointsPerChunk = Math.floor(total / CHUNK_COUNT);
+    }
 
     // Low-res CubeCamera at ego (every 10 frames at q=med, every 3 at q=high)
     const qCfg = this.post.config;
@@ -1998,7 +2019,7 @@ export class MindwireScene {
     const bulbMat = new THREE.MeshStandardMaterial({
       color: new THREE.Color(0xfff1dc),
       emissive: new THREE.Color(0xffe2bd),
-      emissiveIntensity: 3.6,
+      emissiveIntensity: LOOK_V3 ? 3.6 : 1.25,
       roughness: 0.1,
     });
 
@@ -2009,10 +2030,18 @@ export class MindwireScene {
     });
 
     // Pre-lit vertex-colored foliage & grass tufts (skips 8-light fragment loop on 25–90 m trees & shrubs, fades cleanly into FogExp2!)
-    const terrainMat = new THREE.MeshLambertMaterial({
-      map: this.grassTex,
-      vertexColors: true,
-    });
+    const terrainMat = LOOK_V3
+      ? new THREE.MeshLambertMaterial({
+          map: this.grassTex,
+          vertexColors: true,
+        })
+      : new THREE.MeshBasicMaterial({
+          // Perception View: near-black navy ground under the point cloud (unlit: lamp pools stay on the road)
+          color: new THREE.Color(0x070d18),
+          polygonOffset: true,
+          polygonOffsetFactor: 3,
+          polygonOffsetUnits: 3,
+        });
 
     const grassTuftMat = new THREE.MeshBasicMaterial({
       vertexColors: true,
@@ -2182,6 +2211,16 @@ export class MindwireScene {
       im.frustumCulled = true;
       return im;
     };
+
+    // Perception View: slim light portals every 45 m (positioned per chunk index in _assignChunkIndex)
+    let portalGeoms = null;
+    let portalLedMat = null;
+    if (!LOOK_V3) {
+      portalGeoms = createPortalGantryGeometries(barrierCenterX - 0.9, railX + 1.1, 6.4);
+      portalLedMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.62, 0.78, 0.86), fog: true });
+      this.worldSharedGeoms.push(portalGeoms.steel, portalGeoms.led);
+      this.worldSharedMats.push(portalLedMat);
+    }
 
     // Build 4 complete static 200 m chunks with distinct deterministic vegetation seeds!
     for (let c = 0; c < CHUNK_COUNT; c++) {
@@ -2476,8 +2515,38 @@ export class MindwireScene {
         treeMeshes.push(im);
       }
 
+      // Perception View: vegetation code kept for ?look=v3; replaced by a static LiDAR point cloud
+      let pointCloud = null;
+      let portalSteel = null;
+      let portalLed = null;
+      if (!LOOK_V3) {
+        group.remove(grassTufts, shrubsInst, ...treeMeshes);
+        const pcGeom = createPointCloudGeometry({
+          seed: 7349 + c * 7919 + Math.round(laneW * 100),
+          count: this._pointsPerChunk,
+          leftEdgeX: leftTerrainEdgeX,
+          rightEdgeX: rightTerrainEdgeX,
+          chunkLen: CHUNK_LEN_M,
+          evalTerrainY,
+        });
+        this.worldSharedGeoms.push(pcGeom);
+        pointCloud = new THREE.Points(pcGeom, this.pointCloudMat);
+        pointCloud.name = `lidar_cloud_${c}`;
+        group.add(pointCloud);
+        portalSteel = new THREE.InstancedMesh(portalGeoms.steel, gantrySteelMat, 5);
+        portalLed = new THREE.InstancedMesh(portalGeoms.led, portalLedMat, 5);
+        portalSteel.count = 0;
+        portalLed.count = 0;
+        portalSteel.frustumCulled = false;
+        portalLed.frustumCulled = false;
+        group.add(portalSteel, portalLed);
+      }
+
       const chunk = {
         idx: -999999,
+        pointCloud,
+        portalSteel,
+        portalLed,
         group,
         roadMesh,
         leftEdgeMesh,
@@ -2546,6 +2615,25 @@ export class MindwireScene {
     const { dividerXs, leftTravelEdge, rightTravelEdge } = this.roadLayout;
     const firstS = Math.ceil(sStart / DASH_CYCLE_M) * DASH_CYCLE_M;
     const dummy = this._tmpDummy || new THREE.Object3D();
+
+    // Perception View: portal gantries at s = 45*n (skip where a sign gantry stands)
+    if (chunk.portalSteel) {
+      let pc = 0;
+      for (let s = Math.ceil(sStart / 45) * 45; s < sEnd && pc < 5; s += 45) {
+        if (this.gantries.some((g) => Math.abs(g.userData.s_m - s) < 10)) continue;
+        dummy.position.set(0, 0, -(s - sStart));
+        dummy.rotation.set(0, 0, 0);
+        dummy.scale.set(1, 1, 1);
+        dummy.updateMatrix();
+        chunk.portalSteel.setMatrixAt(pc, dummy.matrix);
+        chunk.portalLed.setMatrixAt(pc, dummy.matrix);
+        pc++;
+      }
+      chunk.portalSteel.count = pc;
+      chunk.portalLed.count = pc;
+      chunk.portalSteel.instanceMatrix.needsUpdate = true;
+      chunk.portalLed.instanceMatrix.needsUpdate = true;
+    }
 
     // Exact static 3 m dashes at s = 12*n (never cross chunk boundaries!)
     chunk.dashWorldS.length = 0;
@@ -3504,6 +3592,11 @@ export class MindwireScene {
   }
 
   render(dtSec = 1 / 60) {
+    if (this.pointCloudMat) {
+      const u = this.pointCloudMat.uniforms;
+      u.uTime.value += Math.min(Math.max(dtSec, 0), 0.1);
+      u.uEgo.value.copy(this.egoGroup.position);
+    }
     this._animateOverlays(dtSec);
     this._updateCubeEnv();
 
