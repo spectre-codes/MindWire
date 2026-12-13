@@ -1695,7 +1695,20 @@ body.split-mode .hud-pulse-host { display: none; }
   pointer-events: none;
   font-variant-numeric: tabular-nums;
 }
-body.split-mode .mw-impact-stamp { left: 25%; }
+body:not(.split-mode) .mw-impact-stamp { display: none !important; }
+.mw-crash-toast {
+  margin: 0 0 8px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font: 700 11.5px/1.25 "Inter", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.03em;
+  color: #ffd9de;
+  background: rgba(70, 6, 16, 0.85);
+  border: 1px solid rgba(255, 52, 72, 0.75);
+  box-shadow: 0 0 14px rgba(255, 40, 60, 0.28);
+  font-variant-numeric: tabular-nums;
+}
+.mw-crash-toast[hidden] { display: none; }
 .mw-impact-stamp.mw-stamp-in { animation: mw-stamp-in 260ms cubic-bezier(0.2, 1.6, 0.4, 1) both; }
 @keyframes mw-stamp-in {
   from { opacity: 0; transform: translate(-50%, -50%) rotate(-4deg) scale(1.6); }

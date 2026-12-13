@@ -376,13 +376,21 @@ export class PerceptionFx {
     }
     this.sparks.geometry.attributes.position.needsUpdate = true;
     this.sparks.visible = true;
-    // Stamp: speed straight from the twin's telemetry at the crash edge
+    // Speed straight from the twin's telemetry at the crash edge
     const kmh = Math.round(Math.max(0, state.twin.speed_mm_s || 0) * 0.0036);
-    this.stamp.textContent = `IMPACT · ${kmh} km/h`;
-    this.stamp.hidden = false;
-    this.stamp.classList.remove('mw-stamp-in');
-    void this.stamp.offsetWidth;
-    this.stamp.classList.add('mw-stamp-in');
+    if (this.app.splitMode) {
+      // ?split=1: stamp anchored to the contact point, inside the left (twin) half only
+      this.stamp.textContent = `IMPACT · ${kmh} km/h`;
+      this.stamp.hidden = false;
+      this.stamp.classList.remove('mw-stamp-in');
+      void this.stamp.offsetWidth;
+      this.stamp.classList.add('mw-stamp-in');
+      this._placeStamp();
+    } else {
+      // Normal view: small red HUD toast at the top-left for 3 s (never a floating sign)
+      this.stamp.hidden = true;
+      this._showToast(`Today's car crashed · ${kmh} km/h`);
+    }
     // brief wireframe glitch on the twin's materials (pose untouched)
     this._glitchMats = [];
     const twin = this.app.models.twinMesh;
@@ -392,6 +400,46 @@ export class PerceptionFx {
         for (const m of mats) if ('wireframe' in m && !this._glitchMats.includes(m)) this._glitchMats.push(m);
       });
     }
+  }
+
+  _showToast(text) {
+    if (!this.toast) {
+      this.toast = document.createElement('div');
+      this.toast.className = 'mw-crash-toast';
+      const host = document.querySelector('.hud-top-left');
+      if (host) host.prepend(this.toast);
+      else document.body.appendChild(this.toast);
+    }
+    this.toast.textContent = text;
+    this.toast.hidden = false;
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => {
+      this.toast.hidden = true;
+    }, 3000);
+  }
+
+  _placeStamp() {
+    if (this.stamp.hidden || !this._impactPos) return;
+    const app = this.app;
+    const cam = app._frozenTwinCam || app.twinCamera;
+    const w = app._viewW || window.innerWidth;
+    const h = app._viewH || window.innerHeight;
+    const halfW = Math.floor(w * 0.5);
+    cam.updateMatrixWorld();
+    const v = this._tmpV || (this._tmpV = new THREE.Vector3());
+    v.copy(this._impactPos).project(cam);
+    let x = halfW * 0.5;
+    let y = h * 0.36;
+    if (v.z > -1 && v.z < 1) {
+      x = (v.x * 0.5 + 0.5) * halfW;
+      y = (-v.y * 0.5 + 0.5) * h - 70;
+    }
+    const sw = this.stamp.offsetWidth || 240;
+    const sh = this.stamp.offsetHeight || 48;
+    x = clamp(x, 24 + sw * 0.5, halfW - 24 - sw * 0.5);
+    y = clamp(y, 90 + sh * 0.5, h - 120 - sh * 0.5);
+    this.stamp.style.left = `${Math.round(x)}px`;
+    this.stamp.style.top = `${Math.round(y)}px`;
   }
 
   _animateTwinFx(dt) {
@@ -428,6 +476,7 @@ export class PerceptionFx {
       }
     }
     if (t > 3.6) this.stamp.hidden = true;
+    else this._placeStamp();
     if (t > 3.7) {
       this._impactT = -1;
       for (const m of this._glitchMats || []) m.wireframe = false;
