@@ -44,6 +44,7 @@ import {
   createPointCloudMaterial,
   createPerceptionSky,
   createPortalGantryGeometries,
+  createPointCloudHills,
 } from './perception.js';
 import { PerceptionFx } from './pvfx.js';
 
@@ -1690,6 +1691,8 @@ export class MindwireScene {
       this.pointCloudMat = createPointCloudMaterial(pxr);
       const total = this.qualityTier === 'high' ? 250000 : this.qualityTier === 'low' ? 60000 : 120000;
       this._pointsPerChunk = Math.floor(total / CHUNK_COUNT);
+      this.farHills = createPointCloudHills(this.pointCloudMat, this.qualityTier === 'low' ? 4000 : 9000);
+      this.scene.add(this.farHills);
     }
 
     // Low-res CubeCamera at ego (every 10 frames at q=med, every 3 at q=high)
@@ -2543,6 +2546,7 @@ export class MindwireScene {
           rightEdgeX: rightTerrainEdgeX,
           chunkLen: CHUNK_LEN_M,
           evalTerrainY,
+          nearBoost: this.qualityTier !== 'low',
         });
         this.worldSharedGeoms.push(pcGeom);
         pointCloud = new THREE.Points(pcGeom, this.pointCloudMat);
@@ -3449,6 +3453,7 @@ export class MindwireScene {
     // Sky dome & far distant hills follow ego Z (infinitely far backdrop!)
     this.skyGroup.position.set(0, 0, egoZ);
     this.distantHills.position.set(0, 0, egoZ);
+    if (this.farHills) this.farHills.position.set(0, 0, egoZ);
 
     // 4. Camera follows ego in true world space (FOV 52° default, or director override)
     const lookCurveDx = kappa !== 0 ? -0.5 * kappa * (22.0 * 22.0) : 0;

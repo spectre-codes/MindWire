@@ -43,12 +43,16 @@ function mulberry32(seed) {
  * ~55% ground returns on the rolling terrain, ~45% on tree-shaped clusters (cones + ellipsoids)
  * 15–120 m from the road edge.
  */
-export function createPointCloudGeometry({ seed, count, leftEdgeX, rightEdgeX, chunkLen, evalTerrainY }) {
+export function createPointCloudGeometry({ seed, count, leftEdgeX, rightEdgeX, chunkLen, evalTerrainY, nearBoost = true }) {
   const rand = mulberry32(seed);
+  // x1.5 ground density within 40 m of the road (off at q=low): ~46% of ground returns fall there
+  const baseCount = count;
+  if (nearBoost) count = Math.floor(count + baseCount * 0.55 * 0.46 * 0.5);
   const pos = new Float32Array(count * 3);
   const attr = new Float32Array(count * 2); // x: intensity, y: height factor
   let n = 0;
-  const groundN = Math.floor(count * 0.55);
+  const groundN = Math.floor(baseCount * 0.55);
+  const nearExtra = count - baseCount;
 
   const push = (x, y, z, inten, hf) => {
     if (n >= count) return;
@@ -71,8 +75,16 @@ export function createPointCloudGeometry({ seed, count, leftEdgeX, rightEdgeX, c
     push(edge + side * dist, y, zl, 0.55 + rand() * 0.45, 0.0);
   }
 
+  for (let i = 0; i < nearExtra; i++) {
+    const side = rand() < 0.5 ? -1 : 1;
+    const edge = side < 0 ? leftEdgeX : rightEdgeX;
+    const dist = 1.2 + 38.8 * Math.pow(rand(), 1.15);
+    const zl = -(Math.floor(rand() * chunkLen * 4) / 4 + rand() * 0.05);
+    push(edge + side * dist, evalTerrainY(side, dist, zl) + 0.06, zl, 0.55 + rand() * 0.45, 0.0);
+  }
+
   // Trees: clustered stands with gaps
-  const treePts = count - groundN;
+  const treePts = baseCount - groundN;
   const treeList = [];
   let budget = treePts;
   while (budget > 0) {
@@ -196,6 +208,7 @@ export function createPointCloudMaterial(pixelRatio = 1) {
         vec2 c = gl_PointCoord - 0.5;
         if (dot(c, c) > 0.25) discard;
         vec3 col = mix(uBase, uTop, clamp(vHf * 1.15, 0.0, 1.0)) * vInten * 0.62;
+        col *= mix(1.25, 0.85, smoothstep(10.0, 120.0, vDist)); // near returns slightly brighter
         col += uSweep * vSweep * 0.42;
         col += uRingColor * vRing * uRingAmp * 1.1;
         float fogF = 1.0 - exp(-pow(uFogDensity * vDist, 2.0));
@@ -222,8 +235,9 @@ export function createPerceptionSky(starCount = 300) {
       depthWrite: false,
       fog: false,
       uniforms: {
-        uZenith: { value: new THREE.Color(0x03070f) },
-        uMid: { value: new THREE.Color(0x071022) },
+        // faint navy-to-black gradient above the horizon
+        uZenith: { value: new THREE.Color(0x010204) },
+        uMid: { value: new THREE.Color(0x060d1c) },
         uHorizon: { value: new THREE.Color(PV.fog) },
         uWarm: { value: new THREE.Color(0x2a1d1a) },
       },
@@ -379,4 +393,40 @@ export function createPortalGantryGeometries(leftX, rightX, height = 6.4) {
   // thin cool-white LED line under the beam (below bloom threshold: a crisp line, not a glow ball)
   const led = mergeBoxGeoms([[span - 0.6, 0.035, 0.06, cx, height - 0.16, 0.0]]);
   return { steel, led };
+}
+
+
+/* ---------------------------------------------------------------------------------------------- */
+/*  Sparse point-cloud hills 300 m+ out (follows the ego like the sky: a static far backdrop)      */
+/* ---------------------------------------------------------------------------------------------- */
+
+export function createPointCloudHills(baseMaterial, count = 9000) {
+  const rand = mulberry32(4242);
+  const pos = new Float32Array(count * 3);
+  const info = new Float32Array(count * 2);
+  const ridge = (a) =>
+    10 + 9 * Math.sin(a * 3.0 + 0.7) + 6 * Math.sin(a * 7.0 + 2.1) + 3.5 * Math.sin(a * 13.0 + 0.3);
+  for (let i = 0; i < count; i++) {
+    const a = rand() * Math.PI * 2;
+    const r = 300 + rand() * 120;
+    const top = Math.max(2, ridge(a) * (0.75 + 0.25 * Math.sin(r * 0.05)));
+    const u = Math.pow(rand(), 0.45); // concentrate near the ridge line
+    pos[i * 3] = Math.cos(a) * r;
+    pos[i * 3 + 1] = top * u - 1.5;
+    pos[i * 3 + 2] = Math.sin(a) * r;
+    info[i * 2] = 0.45 + rand() * 0.35;
+    info[i * 2 + 1] = u * 0.6;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('aInfo', new THREE.BufferAttribute(info, 2));
+  const mat = baseMaterial.clone();
+  mat.uniforms.uFogDensity.value = 0.0024;
+  mat.uniforms.uEgo = baseMaterial.uniforms.uEgo;
+  mat.uniforms.uTime = baseMaterial.uniforms.uTime;
+  mat.uniforms.uRingAmp = { value: 0 };
+  const pts = new THREE.Points(g, mat);
+  pts.name = 'lidar_far_hills';
+  pts.frustumCulled = false;
+  return pts;
 }
