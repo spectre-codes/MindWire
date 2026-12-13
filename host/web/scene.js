@@ -1872,7 +1872,7 @@ export class MindwireScene {
           this._cubeFrame = 0;
         }
 
-        const twinMesh = assets.createTwin();
+        const twinMesh = assets.createTwin(egoMesh);
         if (twinMesh) {
           this.models.twinMesh = twinMesh;
           this.twinGroup.add(twinMesh);

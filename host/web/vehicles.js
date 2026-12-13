@@ -740,6 +740,9 @@ function buildEgoSedan(sedanProto, sedanMap) {
     glassMat,
     rimMat,
     bodyPivot,
+    // The hero's own processed GLB subtree (body + grounded wheels): the twin is cloned from these
+    glbModel: model,
+    wheelsGroup,
     wheelPivots,
     state,
     setEnvMap(envTex) {
@@ -906,12 +909,26 @@ function createTwinFresnelMaterial() {
   });
 }
 
-function buildTwinGhost(sedanProto, sedanMap) {
+function buildTwinGhost(sedanProto, sedanMap, egoRoot = null) {
   const shared = getSharedAssets();
   const twinRoot = new THREE.Group();
   twinRoot.name = 'red_ghost_twin';
 
-  const bodyClone = sedanProto.clone(true);
+  // Same car as the hero: clone the CURRENT ego_sedan subtree (identical geometry, same suspension
+  // pivot and grounded wheels). Falls back to the raw prototype only if the hero is unavailable.
+  let bodyClone;
+  const egoUd = egoRoot && egoRoot.userData;
+  if (egoUd && egoUd.glbModel && egoUd.wheelsGroup && egoUd.bodyPivot) {
+    bodyClone = new THREE.Group();
+    bodyClone.name = 'twin_from_hero';
+    const pivot = new THREE.Group();
+    pivot.position.copy(egoUd.bodyPivot.position);
+    pivot.add(egoUd.glbModel.clone(true));
+    bodyClone.add(egoUd.wheelsGroup.clone(true));
+    bodyClone.add(pivot);
+  } else {
+    bodyClone = sedanProto.clone(true);
+  }
   const fresnelMat = createTwinFresnelMaterial();
 
   // EdgesGeometry threshold 30°: crisp automotive feature lines ONLY, no noisy triangle mesh!
@@ -1640,8 +1657,8 @@ export class VehicleAssetManager {
     return this.sedanProto ? buildEgoSedan(this.sedanProto, this.map?.ego_sedan) : null;
   }
 
-  createTwin() {
-    return this.sedanProto ? buildTwinGhost(this.sedanProto, this.map?.ego_sedan) : null;
+  createTwin(egoRoot = null) {
+    return this.sedanProto ? buildTwinGhost(this.sedanProto, this.map?.ego_sedan, egoRoot) : null;
   }
 
   createSemiTruck(totalLengthM, totalWidthM) {
