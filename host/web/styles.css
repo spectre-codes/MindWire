@@ -1727,3 +1727,11 @@ body.split-mode .story-caption-wrap {
 .mw-split-pulse { top: 44px; bottom: auto; }
 /* ?clean=1: no empty camera box when the camera is off, no input-source text */
 body.clean-mode.mw-cam-off .hud-check-col:has(#hud-camera-slot) { display: none !important; }
+/* split: frozen left half after the twin crash — big CRASHED · T+ header */
+.split-chrome[data-twin-crashed='1'] .split-tag-left .split-tag-title {
+  font-size: clamp(18px, 2.1vw, 28px);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #ff3448;
+  font-variant-numeric: tabular-nums;
+}

@@ -3386,6 +3386,7 @@ export class MindwireScene {
         this.originS_m = Math.floor(nextS_m / CHUNK_LEN_M) * CHUNK_LEN_M;
         const deltaZ = this.originS_m - prevOrigin;
         this.cameraInitialized = false;
+        this._shiftFx(deltaZ);
         if (this._onOriginShift) this._onOriginShift(deltaZ);
       } else if (Math.abs(this.egoS_m - this.originS_m) > FLOATING_ORIGIN_LIMIT_M) {
         const prevOrigin = this.originS_m;
@@ -3394,6 +3395,7 @@ export class MindwireScene {
         this.originS_m = nextOrigin;
         this.cameraPos.z += deltaZ;
         this.cameraLook.z += deltaZ;
+        this._shiftFx(deltaZ);
         if (this._onOriginShift) this._onOriginShift(deltaZ);
       }
     }
@@ -3628,11 +3630,61 @@ export class MindwireScene {
     }
   }
 
+  _shiftFx(deltaZ) {
+    if (this._frozenTwinCam) this._frozenTwinCam.position.z += deltaZ;
+    if (this.pvfx && this.pvfx.twinFx) this.pvfx.twinFx.position.z += deltaZ;
+  }
+
+  /** Split view: snapshot + 60% desaturate pass for the frozen left half (after the twin crash). */
+  _ensureFreezeAssets(pw, ph) {
+    if (!this._freezeRT) {
+      this._freezeRT = new THREE.WebGLRenderTarget(pw, ph, { type: THREE.HalfFloatType });
+      this._freezeMat = new THREE.ShaderMaterial({
+        uniforms: { tSnap: { value: this._freezeRT.texture }, uDesat: { value: 0.6 } },
+        vertexShader: /* glsl */ `
+          varying vec2 vUv;
+          void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
+        `,
+        fragmentShader: /* glsl */ `
+          uniform sampler2D tSnap;
+          uniform float uDesat;
+          varying vec2 vUv;
+          void main() {
+            vec4 c = texture2D(tSnap, vUv);
+            float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
+            gl_FragColor = vec4(mix(c.rgb, vec3(l), uDesat), 1.0);
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+          }
+        `,
+        depthTest: false,
+        depthWrite: false,
+      });
+      this._freezeQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this._freezeMat);
+      this._freezeQuad.frustumCulled = false;
+      this._freezeOrtho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    } else if (this._freezeRT.width !== pw || this._freezeRT.height !== ph) {
+      this._freezeRT.setSize(pw, ph);
+    }
+  }
+
   _renderSplit() {
     const w = this._viewW || window.innerWidth;
     const h = Math.max(1, this._viewH || window.innerHeight);
     const halfW = Math.floor(w * 0.5);
     const rightW = w - halfW;
+
+    // Freeze bookkeeping: request comes from the twin-crash rising edge; a replay restart unfreezes
+    const pv = this.pvfx;
+    if (pv && pv.freezeRequested) {
+      pv.freezeRequested = false;
+      this._leftFreezePending = true;
+    }
+    if (pv && pv._twinCrashed === false && (this._leftFrozen || this._leftFreezePending)) {
+      this._leftFrozen = false;
+      this._leftFreezePending = false;
+      this._frozenTwinCam = null;
+    }
 
     const tx = this.twinGroup.position.x;
     const tz = this.twinGroup.position.z;
@@ -3658,9 +3710,35 @@ export class MindwireScene {
     if (this.models.twinMesh?.userData?.setForceVisible) {
       this.models.twinMesh.userData.setForceVisible(true);
     }
+    if (this._leftFreezePending) {
+      // Crash frame: capture the left half once, then stop updating that camera
+      const pr = this.renderer.getPixelRatio();
+      this._ensureFreezeAssets(Math.max(1, Math.round(halfW * pr)), Math.max(1, Math.round(h * pr)));
+      this.renderer.setScissorTest(false);
+      this.renderer.setRenderTarget(this._freezeRT);
+      this.renderer.clear();
+      this.renderer.render(this.scene, this.twinCamera);
+      this.renderer.setRenderTarget(null);
+      this.renderer.setScissorTest(true);
+      this._frozenTwinCam = this.twinCamera.clone();
+      this._leftFrozen = true;
+      this._leftFreezePending = false;
+    }
     this.renderer.setViewport(0, 0, halfW, h);
     this.renderer.setScissor(0, 0, halfW, h);
-    this.renderer.render(this.scene, this.twinCamera);
+    if (this._leftFrozen && this._freezeQuad) {
+      this.renderer.render(this._freezeQuad, this._freezeOrtho);
+      // impact flash / sparks / shockwave play once on top of the frozen frame
+      if (pv && pv.twinFx) {
+        const prevAuto = this.renderer.autoClear;
+        this.renderer.autoClear = false;
+        this.renderer.clearDepth();
+        this.renderer.render(pv.twinFx, this._frozenTwinCam);
+        this.renderer.autoClear = prevAuto;
+      }
+    } else {
+      this.renderer.render(this.scene, this.twinCamera);
+    }
 
     // RIGHT: MINDWIRE
     this.egoGroup.visible = prevEgoVis;

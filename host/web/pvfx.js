@@ -355,6 +355,8 @@ export class PerceptionFx {
 
   _triggerImpact(state, kappa) {
     this.events.twinImpacts++;
+    this.freezeRequested = true; // split view: freeze the left half on this frame
+    this.twinFx.position.set(0, 0, 0);
     const cp = this._contactPoint(state, kappa);
     this._impactPos = cp;
     this._impactT = 0;

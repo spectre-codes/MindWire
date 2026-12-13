@@ -161,7 +161,9 @@ export class MindwireStory {
     {
       const checks = state.twin_checks || {};
       const left = twinCrashed
-        ? "TODAY'S CAR · CRASHED"
+        ? (typeof this._twinCrashSimMs === 'number'
+          ? `CRASHED · T+${(this._twinCrashSimMs / 1000).toFixed(1)} s`
+          : "TODAY'S CAR · CRASHED")
         : `TODAY'S CAR · EYES ${checks.eyes ? '✓' : '✕'} HANDS ${checks.hands ? '✓' : '✕'}`;
       const ph = (state.mw && state.mw.phase) || '';
       const plain =
@@ -285,6 +287,12 @@ export class MindwireStory {
     const twinCrashed = twinStatus.includes('crashed') || twinOffRoad;
 
     // Detect rising edge of twin crash / off-road
+    // Crash time straight from telemetry: the sim_ms of the first crashed frame after a non-crashed one
+    if (twinCrashed && this._prevTwinCrashed === false && typeof state.sim_ms === 'number') {
+      this._twinCrashSimMs = state.sim_ms;
+    }
+    if (!twinCrashed) this._twinCrashSimMs = null;
+    this._prevTwinCrashed = twinCrashed;
     if (twinCrashed && !this._twinCrashTriggered) {
       this._twinCrashTriggered = true;
       this._twinCrashUntilMs = now + 4200;
