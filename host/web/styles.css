@@ -1701,3 +1701,29 @@ body.split-mode .mw-impact-stamp { left: 25%; }
   from { opacity: 0; transform: translate(-50%, -50%) rotate(-4deg) scale(1.6); }
   to { opacity: 1; transform: translate(-50%, -50%) rotate(-4deg) scale(1); }
 }
+
+/* ============================================================================================ */
+/*  Perception View — captions & clean mode (P6)                                                 */
+/* ============================================================================================ */
+.story-caption-wrap,
+body.clean-mode .story-caption-wrap,
+body.split-mode .story-caption-wrap {
+  bottom: 56px !important;
+  max-width: 92vw;
+}
+.story-caption {
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: clamp(16px, 1.45vw, 21px);
+  letter-spacing: 0.005em;
+  transition: opacity 250ms ease, transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
+}
+.story-caption-text {
+  display: block;
+  -webkit-line-clamp: unset;
+  white-space: nowrap;
+}
+/* the split pulse sits under the divider pill */
+.mw-split-pulse { top: 44px; bottom: auto; }
+/* ?clean=1: no empty camera box when the camera is off, no input-source text */
+body.clean-mode.mw-cam-off .hud-check-col:has(#hud-camera-slot) { display: none !important; }

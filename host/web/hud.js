@@ -764,6 +764,7 @@ export class MindwireHud {
   setCameraState({ active = false, eyesOpen = null, face = null, label = null } = {}) {
     this.cameraActive = Boolean(active);
     setHidden(this.els.cameraPlaceholder, this.cameraActive);
+    document.body.classList.toggle('mw-cam-off', !this.cameraActive);
     this.els.cameraStatus.classList.remove('hud-ok', 'hud-warn', 'hud-muted');
 
     if (!this.cameraActive) {
@@ -1069,7 +1070,10 @@ export class MindwireHud {
       wheelTag = 'NO INPUT';
     } else {
       const srcLabel = (this.localWheelOverride?.src || input.src || '').toUpperCase();
-      wheelTag = srcLabel || 'LIVE';
+      // Fixture replay: the wheel is a recording, not a device
+      // ?clean=1 hides the device name
+      const clean = document.body.classList.contains('clean-mode');
+      wheelTag = this.mode === 'fixture' && !this.localWheelOverride ? 'REPLAY' : clean ? 'LIVE' : srcLabel || 'LIVE';
     }
     const signedMrad = wheelMrad > 0 ? `+${wheelMrad}` : String(wheelMrad);
     setText(this.els.wheelReadout, `${signedMrad} mrad · ${wheelTag}`);

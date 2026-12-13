@@ -9,6 +9,7 @@
  */
 
 import { SteeringPulse } from './pulse.js';
+import { LOOK_V3 } from './perception.js';
 
 const REAR_BLOCKED_SENTINEL = 2147483647;
 const REAR_DECEL_LIMIT_MM_S2 = 3700;
@@ -151,7 +152,7 @@ export class MindwireStory {
       this._measureCaptionDirty = true;
       box.dataset.visible = '1';
       this._swapTimer = null;
-    }, 180);
+    }, 250);
   }
 
   _updateSplitBadges(state, isBlocked, twinCrashed) {
@@ -207,6 +208,8 @@ export class MindwireStory {
    */
   updateEgoAvoidance(egoBox) {
     if (!this.enabled || !this.captionWrap || !this.els.captionBox) return;
+    // Perception View: one cinematic lower-third, fixed at bottom 56 px (CSS)
+    if (!LOOK_V3) return;
     if (this.split || !egoBox) {
       if (this._lastBottomPx !== null) {
         this.captionWrap.style.bottom = '';
@@ -300,48 +303,51 @@ export class MindwireStory {
 
     // Select plain-English story caption strictly from live phase & events
     if (now < this._handbackUntilMs || hmi.includes('handback_banner')) {
-      this._setCaption(
-        'HANDBACK',
-        'Purposeful steering detected. Control returned to the driver.',
-        'cyan'
-      );
+      this._setCaption('HANDBACK', 'Real steering detected. Control returned.', 'cyan');
       return;
     }
 
     if (phase === 'RMF_STOPPED' || egoStatus.includes('ecall_sent')) {
-      this._setCaption('STOPPED', 'Stopped on the shoulder. Emergency call sent.', 'cyan');
+      // Each clause is backed by ego.status
+      const parts = ['Safe stop.'];
+      if (egoStatus.includes('hazards')) parts.push('Hazards on.');
+      if (egoStatus.includes('ecall_sent')) parts.push('Help is called.');
+      this._setCaption(`STOPPED_${parts.length}`, parts.join(' '), 'cyan');
       return;
     }
 
     if (phase === 'RMF_LANE_CHANGE' || phase === 'RMF_STOPPING') {
-      this._setCaption('RMF_LANE_CHANGE', 'Gap is safe. Moving toward the shoulder.', 'cyan');
+      this._setCaption('RMF_LANE_CHANGE', 'Gap is safe. Heading for the shoulder.', 'cyan');
       return;
     }
 
     if (phase === 'RMF_HOLD' && isBlocked) {
-      this._setCaption('RMF_BLOCKED', 'A truck is in the blind spot. Lane change refused.', 'amber');
-      return;
-    }
-
-    if (phase === 'RMF_HOLD') {
+      // "Truck" only when telemetry reports a truck alongside (within 40 m)
+      const egoS = ego.s_mm;
+      const truckNear = (state.targets || []).some((t) => t.kind === 'truck' && Math.abs(t.s_mm - egoS) < 40000);
       this._setCaption(
-        'RMF_START',
-        'Driver confirmed unavailable. MINDWIRE takes over: hazards on, gentle braking (UN R79).',
-        'cyan'
+        truckNear ? 'RMF_BLOCKED_T' : 'RMF_BLOCKED_V',
+        `${truckNear ? 'Truck' : 'Vehicle'} in the blind spot. Lane change refused.`,
+        'amber'
       );
       return;
     }
 
+    if (phase === 'RMF_HOLD') {
+      this._setCaption('RMF_START', 'Driver unavailable. MINDWIRE takes over.', 'cyan');
+      return;
+    }
+
     if (phase === 'ASK2') {
-      this._setCaption('ASK2', 'No answer. Second question, and a spoken check-in.', 'amber');
+      this._setCaption('ASK2', 'Still nothing. Second question, spoken check-in.', 'amber');
       return;
     }
 
     if (phase === 'ASK1') {
-      const dir = mw.cue === 'LEFT' ? 'LEFT' : 'RIGHT';
+      const dir = mw.cue === 'LEFT' || mw.cue === 'RIGHT' ? mw.cue : null;
       this._setCaption(
-        `ASK1_${dir}`,
-        `Something's off. MINDWIRE asks a question you answer with the wheel: ease ${dir}.`,
+        `ASK1_${dir || 'NONE'}`,
+        dir ? `No steering. MINDWIRE asks: ease ${dir}.` : 'No steering. MINDWIRE asks a question.',
         'amber'
       );
       return;
@@ -352,14 +358,14 @@ export class MindwireStory {
     if (twinCrashed && (phase === 'NORMAL' || now < this._twinCrashUntilMs)) {
       this._setCaption(
         'TWIN_CRASH',
-        "Today's systems saw eyes open and hands on. That car just crashed.",
+        "Eyes open, hands on. Today's car crashed.",
         'red'
       );
       return;
     }
 
-    // Low score pre-ASK1 warning while still in NORMAL
-    if (phase === 'NORMAL' && typeof mw.score_pm === 'number' && mw.score_pm < LOW_SCORE_THRESHOLD_PM) {
+    // Low score pre-ASK1 warning while still in NORMAL (v3 only: no question is being asked yet)
+    if (LOOK_V3 && phase === 'NORMAL' && typeof mw.score_pm === 'number' && mw.score_pm < LOW_SCORE_THRESHOLD_PM) {
       const dir = mw.cue === 'LEFT' ? 'LEFT' : 'RIGHT';
       this._setCaption(
         `LOW_SCORE_${dir}`,
@@ -369,6 +375,6 @@ export class MindwireStory {
       return;
     }
 
-    this._setCaption('NORMAL', 'MINDWIRE watches how you steer, not just your face.', 'cyan');
+    this._setCaption('NORMAL', 'MINDWIRE reads how you steer.', 'cyan');
   }
 }

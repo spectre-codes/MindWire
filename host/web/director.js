@@ -257,6 +257,42 @@ class MindwireAudio {
     osc.stop(now + 0.032);
   }
 
+  // Perception View: dull thud on the twin impact, soft ping with each eCall ring
+  _playThud() {
+    if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
+    const ctx = this.ctx;
+    const now = ctx.currentTime + 0.005;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(92, now);
+    osc.frequency.exponentialRampToValueAtTime(38, now + 0.35);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.42, now + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.5);
+  }
+
+  _playPing() {
+    if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
+    const ctx = this.ctx;
+    const now = ctx.currentTime + 0.005;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(1568, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.05, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.65);
+  }
+
   _playChime() {
     if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
     const ctx = this.ctx;
@@ -350,6 +386,8 @@ export class MindwireDirector {
 
     this.streaks = new SpeedStreaksOverlay(hudRoot);
     this.audio = audioEnabled ? new MindwireAudio() : null;
+    if (this.audio && new URLSearchParams(window.location.search).get('audio') === '0') this.audio.setMuted(true);
+    this._fxSeen = { ecallPings: 0, twinImpacts: 0 };
 
     // Subtle ephemeral camera toast when user presses 'C'
     this.toastEl = document.createElement('div');
@@ -514,6 +552,13 @@ export class MindwireDirector {
     // 2. WebAudio (hazard relay tick, rising-edge chime, speed road hum)
     if (this.audio) {
       this.audio.update(state, this.sceneApp.getHazardsActive(), this.sceneApp.getHazardFlashOn());
+      const fx = this.sceneApp.pvfx && this.sceneApp.pvfx.events;
+      if (fx) {
+        if (fx.twinImpacts !== this._fxSeen.twinImpacts) this.audio._playThud();
+        if (fx.ecallPings !== this._fxSeen.ecallPings) this.audio._playPing();
+        this._fxSeen.twinImpacts = fx.twinImpacts;
+        this._fxSeen.ecallPings = fx.ecallPings;
+      }
     }
 
     // 3. Camera Director / Key 'C' override
