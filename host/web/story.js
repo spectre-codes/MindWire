@@ -8,6 +8,8 @@
  *   - On by default (?story=0 hides captions). ?split=1 enables split-screen labels & divider.
  */
 
+import { SteeringPulse } from './pulse.js';
+
 const REAR_BLOCKED_SENTINEL = 2147483647;
 const REAR_DECEL_LIMIT_MM_S2 = 3700;
 const LOW_SCORE_THRESHOLD_PM = 550;
@@ -68,6 +70,15 @@ export class MindwireStory {
     `;
     this.layer.appendChild(this.captionWrap);
 
+    // Split view: the DRIVER STEERING pulse, shown once, under the divider
+    this.splitPulse = null;
+    if (this.split) {
+      const pw = document.createElement('div');
+      pw.className = 'mw-split-pulse';
+      this.layer.appendChild(pw);
+      this.splitPulse = new SteeringPulse(pw, { compact: true });
+    }
+
     this.root.appendChild(this.layer);
 
     this.els = {
@@ -79,6 +90,7 @@ export class MindwireStory {
   }
 
   reset() {
+    if (this.splitPulse) this.splitPulse.reset();
     this._currentKey = '';
     this._currentText = '';
     this._twinCrashTriggered = false;
@@ -225,6 +237,7 @@ export class MindwireStory {
       this.reset();
     }
     this._lastSimMs = typeof state.sim_ms === 'number' ? state.sim_ms : this._lastSimMs;
+    if (this.splitPulse) this.splitPulse.update(state);
 
     const now = performance.now();
     const mw = state.mw;

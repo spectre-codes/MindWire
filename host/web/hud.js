@@ -3,6 +3,8 @@
  * Strictly binds to telemetry_v1.schema.json message fields — zero fake numbers.
  */
 
+import { SteeringPulse } from './pulse.js';
+
 const HOST_SIM_SUFFIX = '(MINDWIRE host sim, not QNX)';
 const REAR_BLOCKED_SENTINEL = 2147483647;
 const INPUT_STALE_MS = 200;
@@ -148,6 +150,18 @@ export class MindwireHud {
     this._audioCtx = null;
 
     this._buildDom();
+    // DRIVER STEERING pulse takes the ClockCycles slot; ClockCycles moves below it, smaller
+    {
+      const tl = this.root.querySelector('.hud-top-left');
+      const timing = this.root.querySelector('.hud-timing-block');
+      if (tl && timing) {
+        const host = document.createElement('div');
+        host.className = 'hud-pulse-host';
+        tl.insertBefore(host, timing);
+        timing.classList.add('hud-timing-compact');
+        this.pulse = new SteeringPulse(host);
+      }
+    }
     this._bindEvents();
     this._drawTimingCanvas();
     this._syncDrawerState();
@@ -841,6 +855,7 @@ export class MindwireHud {
   }
 
   resetTelemetry() {
+    if (this.pulse) this.pulse.reset();
     this.lastState = null;
     this.lastTiming = null;
     this.timingHistory = [];
@@ -922,6 +937,7 @@ export class MindwireHud {
   updateState(state) {
     if (!state || !state.ego || !state.mw) return;
     this.lastState = state;
+    if (this.pulse) this.pulse.update(state);
 
     const ego = state.ego;
     const mw = state.mw;

@@ -1584,3 +1584,72 @@ body.q-med .hud-steer-btn {
   -webkit-backdrop-filter: none !important;
   background: rgba(6, 11, 19, 0.88);
 }
+
+/* ============================================================================================ */
+/*  Perception View — DRIVER STEERING pulse (P3)                                                 */
+/* ============================================================================================ */
+.mw-pulse {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 2px 0 6px;
+  --pulse-col: #18c4e8;
+}
+.mw-pulse[data-level='amber'] { --pulse-col: #ffa31a; }
+.mw-pulse[data-level='red'] { --pulse-col: #ff3448; }
+.mw-pulse-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 16px;
+}
+.mw-pulse-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--pulse-col);
+  transition: color 250ms ease;
+}
+.mw-pulse-badge {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #0a0e14;
+  background: var(--pulse-col);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: background 250ms ease;
+}
+.mw-pulse-canvas {
+  display: block;
+  width: 260px;
+  max-width: 100%;
+  height: 40px;
+  border-radius: 6px;
+  background: rgba(3, 7, 13, 0.88);
+  border: 1px solid color-mix(in srgb, var(--pulse-col) 32%, transparent);
+  box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.62);
+  transition: border-color 250ms ease;
+}
+.hud-timing-block.hud-timing-compact { gap: 3px; opacity: 0.82; }
+.hud-timing-compact .hud-timing-label { font-size: 9px; }
+.hud-timing-compact .hud-timing-well { height: 24px; }
+.hud-timing-compact .hud-timing-meta { font-size: 9.5px; }
+/* split view: the pulse is shown once, under the divider */
+body.split-mode .hud-pulse-host { display: none; }
+.mw-split-pulse {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  transform: translateX(-50%);
+  z-index: 40;
+  padding: 8px 10px 6px;
+  border-radius: 10px;
+  background: rgba(5, 10, 18, 0.72);
+  border: 1px solid rgba(148, 186, 224, 0.16);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
