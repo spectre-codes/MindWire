@@ -89,15 +89,6 @@ function createPadTexture() {
   ctx.strokeRect(10, 10, W - 20, H - 20);
   ctx.lineWidth = 3;
   ctx.strokeRect(30, 30, W - 60, H - 60);
-  ctx.save();
-  ctx.translate(W / 2, H / 2);
-  ctx.rotate(-Math.PI / 2);
-  ctx.fillStyle = 'rgba(190,245,255,0.95)';
-  ctx.font = '700 46px "Inter", "Segoe UI", system-ui, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('SAFE STOP ZONE', 0, 0);
-  ctx.restore();
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
@@ -144,6 +135,80 @@ function chevronGeometry() {
   const g = new THREE.ShapeGeometry(s);
   g.rotateX(-Math.PI / 2);
   return g;
+}
+
+/**
+ * Screen-space labels projected from 3D anchors: no depth occlusion, clamped inside the view with a
+ * 24 px margin, never overlapping the ego's screen box or each other.
+ */
+class ScreenLabels {
+  constructor() {
+    this.root = document.createElement('div');
+    this.root.className = 'mw-labels';
+    document.body.appendChild(this.root);
+    this.items = [];
+    this._v = new THREE.Vector3();
+  }
+
+  add(text, cls, priority) {
+    const el = document.createElement('div');
+    el.className = `mw-label ${cls}`;
+    el.textContent = text;
+    el.hidden = true;
+    this.root.appendChild(el);
+    const item = { el, text, anchor: new THREE.Vector3(), active: false, priority, w: 0, h: 0 };
+    this.items.push(item);
+    this.items.sort((a, b) => a.priority - b.priority);
+    return item;
+  }
+
+  static overlaps(a, b) {
+    return a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+  }
+
+  layout(camera, region, egoRect) {
+    const M = 24;
+    const placed = egoRect ? [egoRect] : [];
+    camera.updateMatrixWorld();
+    for (const it of this.items) {
+      if (!it.active) {
+        if (!it.el.hidden) it.el.hidden = true;
+        continue;
+      }
+      if (it.el.hidden) it.el.hidden = false;
+      if (!it.w) {
+        it.w = it.el.offsetWidth || 160;
+        it.h = it.el.offsetHeight || 26;
+      }
+      const v = this._v.copy(it.anchor).project(camera);
+      if (v.z > 1) {
+        // behind the camera: mirror and pin to the bottom edge of the view
+        v.x = -v.x;
+        v.y = -1;
+      }
+      const cx = region.x0 + (v.x * 0.5 + 0.5) * region.w;
+      const cy = (-v.y * 0.5 + 0.5) * region.h;
+      const clampRect = (x, y) => {
+        const x0 = clamp(x - it.w * 0.5, region.x0 + M, region.x0 + region.w - M - it.w);
+        const y0 = clamp(y - it.h * 0.5, M, region.h - M - it.h);
+        return { x0, y0, x1: x0 + it.w, y1: y0 + it.h };
+      };
+      let best = null;
+      const step = it.h + 8;
+      outer: for (const dy of [0, -1, 1, -2, 2, -3, 3, -4, -5]) {
+        for (const dx of [0, -0.6, 0.6, -1.2, 1.2]) {
+          const r = clampRect(cx + dx * it.w, cy + dy * step);
+          if (!placed.some((p) => ScreenLabels.overlaps(r, p))) {
+            best = r;
+            break outer;
+          }
+        }
+      }
+      if (!best) best = clampRect(cx, cy);
+      placed.push({ x0: best.x0 - 4, y0: best.y0 - 4, x1: best.x1 + 4, y1: best.y1 + 4 });
+      it.el.style.transform = `translate3d(${Math.round(best.x0)}px, ${Math.round(best.y0)}px, 0)`;
+    }
+  }
 }
 
 export class PerceptionFx {
@@ -258,6 +323,50 @@ export class PerceptionFx {
     sceneApp.blockedSprite.visible = false;
 
     this._initTwinFx();
+
+    this.labels = new ScreenLabels();
+    this.lblBlocked = this.labels.add('LANE CHANGE BLOCKED · rear > 3.7 m/s²', 'mw-label-amber', 0);
+    this.lblEcall = this.labels.add('eCALL SENT', 'mw-label-cyan', 1);
+    this.lblPad = this.labels.add('SAFE STOP ZONE', 'mw-label-cyan', 2);
+    this.lblLcWait = this.labels.add('LC WAITING', 'mw-label-cyan mw-label-small', 3);
+    this._egoRectV = new THREE.Vector3();
+  }
+
+  /** Project label anchors after the frame is rendered (camera is final). */
+  layoutLabels() {
+    const app = this.app;
+    const w = app._viewW || window.innerWidth;
+    const h = app._viewH || window.innerHeight;
+    const halfW = Math.floor(w * 0.5);
+    const region = app.splitMode ? { x0: halfW, w: w - halfW, h } : { x0: 0, w, h };
+    // ego screen box in the same region
+    let egoRect = null;
+    if (app.models.egoLoaded) {
+      const cam = app.camera;
+      cam.updateMatrixWorld();
+      const sz = app.models.sedanSize;
+      const e = app.egoGroup.position;
+      let x0 = Infinity;
+      let x1 = -Infinity;
+      let y0 = Infinity;
+      let y1 = -Infinity;
+      for (const dx of [-sz.x * 0.5, sz.x * 0.5]) {
+        for (const dy of [0, sz.y]) {
+          for (const dz of [-sz.z * 0.5, sz.z * 0.5]) {
+            const v = this._egoRectV.set(e.x + dx, dy, e.z + dz).project(cam);
+            if (v.z < -1 || v.z > 1) continue;
+            const px = region.x0 + (v.x * 0.5 + 0.5) * region.w;
+            const py = (-v.y * 0.5 + 0.5) * region.h;
+            x0 = Math.min(x0, px);
+            x1 = Math.max(x1, px);
+            y0 = Math.min(y0, py);
+            y1 = Math.max(y1, py);
+          }
+        }
+      }
+      if (Number.isFinite(x0)) egoRect = { x0: x0 - 6, y0: y0 - 6, x1: x1 + 6, y1: y1 + 6 };
+    }
+    this.labels.layout(app.camera, region, egoRect);
   }
 
   /* ------------------------------------------------------------------------------------------ */
@@ -518,6 +627,8 @@ export class PerceptionFx {
       this.pad.rotation.y = kappa * padDs;
     }
     this.pad.visible = showPad;
+    this.lblPad.active = showPad;
+    if (showPad) this.lblPad.anchor.copy(this.pad.position);
 
     for (const m of [this.carpet, ...this.rails]) m.visible = showPath;
     if (showPath) {
@@ -538,10 +649,11 @@ export class PerceptionFx {
     }
 
     // ---------------- LC WAITING: small tag at the fork of the dashed branch
+    this.lblLcWait.active = app.lcWaitSprite.visible;
     if (app.lcWaitSprite.visible) {
-      const ds = 6.4;
-      app.lcWaitSprite.position.set(lerp(currLaneCenterX, nextRightX, 0.1) + curveDx(ds), 0.34, egoZ - ds);
-      this._scale(app.lcWaitSprite, 0.02, 0.26, 0.5);
+      const ds = 6.4; // fork of the dashed branch (branch starts 6 m ahead in the ego lane)
+      this.lblLcWait.anchor.set(lerp(currLaneCenterX, nextRightX, 0.1) + curveDx(ds), 0.05, egoZ - ds);
+      app.lcWaitSprite.visible = false;
     }
 
     // ---------------- Blocked: bracket on the blocking vehicle + hatched corridor label
@@ -574,13 +686,13 @@ export class PerceptionFx {
       this.bracket.position.set(p.x, H * 0.5 - 0.05, p.z);
       this.bracket.rotation.y = p.curveYaw || 0;
     }
-    this.blockedLabel.visible = blocked;
+    this.blockedLabel.visible = false;
+    this.lblBlocked.active = blocked;
     if (blocked) {
       // corridor near end, on the asphalt (shoulder side of the target lane): never on a vehicle
       const ds = 4.0;
       const lx = (hasRightTarget ? nextRightX + nextTargetWidth * 0.5 + 1.25 : shoulderCenterX) + curveDx(ds);
-      this.blockedLabel.position.set(lx, 0.42, egoZ - ds);
-      this._scale(this.blockedLabel, 0.028, 0.34, 0.62);
+      this.lblBlocked.anchor.set(lx, 0.05, egoZ - ds);
     }
 
     // ---------------- ASK1/ASK2 chevrons toward mw.cue + side pulse
@@ -603,11 +715,9 @@ export class PerceptionFx {
     const ecall = egoStatus.includes('ecall_sent');
     if (ecall && !this._ecallActive) this._ringClock = 0;
     this._ecallActive = ecall;
-    this.ecallLabel.visible = ecall;
-    if (ecall) {
-      this.ecallLabel.position.set(egoX, 2.55, egoZ);
-      this._scale(this.ecallLabel, 0.03, 0.4, 0.75);
-    }
+    this.ecallLabel.visible = false;
+    this.lblEcall.active = ecall;
+    if (ecall) this.lblEcall.anchor.set(egoX, 2.3, egoZ);
   }
 
   /** Per-frame animation (render clock). */

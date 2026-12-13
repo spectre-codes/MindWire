@@ -3628,6 +3628,7 @@ export class MindwireScene {
       this.post.render();
       this._updateTwinCalloutProjection();
     }
+    if (this.pvfx) this.pvfx.layoutLabels();
   }
 
   _shiftFx(deltaZ) {
