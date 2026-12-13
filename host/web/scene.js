@@ -1709,7 +1709,7 @@ export class MindwireScene {
     }
 
     // Strict 8-Light Rig (1 Hemi + 1 Moon + 4 recycled nearest Streetlamps + 1 Ego Headlight + 1 Target Headlight = 8!)
-    const hemi = new THREE.HemisphereLight(0x1b2a44, 0x07090d, 0.35);
+    const hemi = new THREE.HemisphereLight(0x1b2a44, 0x07090d, LOOK_V3 ? 0.35 : 0.38);
     this.scene.add(hemi);
 
     const moonDir = new THREE.DirectionalLight(0x8fa8d8, 0.25);
@@ -3455,7 +3455,7 @@ export class MindwireScene {
         this.camera.fov = 52;
         this.camera.updateProjectionMatrix();
       }
-      this.post.setExposure(0.85);
+      this.post.setExposure(LOOK_V3 ? 0.85 : this.post.baseExposure * 0.85);
       if (!this.cameraInitialized) {
         this.cameraPos.set(desiredPosX, desiredPosY, desiredPosZ);
         this.cameraLook.set(desiredLookX, desiredLookY, desiredLookZ);

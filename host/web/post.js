@@ -13,6 +13,13 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { LOOK_V3 } from './perception.js';
+
+// Perception View grade: 1.2% animated fine grain + 1/255 IGN dither (display-referred, after tone mapping)
+const GRAIN_GLSL = /* glsl */ `
+  float mwHash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+  float mwIgn(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
+`;
 
 /**
  * Single-pass fused ACESFilmic + Vignette + Linear-to-sRGB output shader for ?q=med.
@@ -22,7 +29,9 @@ const FusedOutputVignetteShader = {
   uniforms: {
     tDiffuse: { value: null },
     uOffset: { value: 1.04 },
-    uDarkness: { value: 1.12 },
+    uDarkness: { value: LOOK_V3 ? 1.12 : 0.82 },
+    uTime: { value: 0 },
+    uGrain: { value: LOOK_V3 ? 0.0 : 0.012 },
   },
   vertexShader: /* glsl */ `
     varying vec2 vUv;
@@ -35,8 +44,10 @@ const FusedOutputVignetteShader = {
     uniform sampler2D tDiffuse;
     uniform float uOffset;
     uniform float uDarkness;
+    uniform float uTime;
+    uniform float uGrain;
     varying vec2 vUv;
-
+    ${GRAIN_GLSL}
     void main() {
       vec4 texel = texture2D(tDiffuse, vUv);
       vec2 uv = (vUv - vec2(0.5)) * vec2(uOffset);
@@ -44,6 +55,37 @@ const FusedOutputVignetteShader = {
       gl_FragColor = vec4(texel.rgb * vig, texel.a);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
+      if (uGrain > 0.0) {
+        float n = mwHash(gl_FragCoord.xy + fract(uTime * 7.31) * 113.0) - 0.5;
+        gl_FragColor.rgb += n * uGrain + (mwIgn(gl_FragCoord.xy) - 0.5) / 255.0;
+      }
+    }
+  `,
+};
+
+const GrainShader = {
+  uniforms: {
+    tDiffuse: { value: null },
+    uTime: { value: 0 },
+    uGrain: { value: 0.012 },
+  },
+  vertexShader: /* glsl */ `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: /* glsl */ `
+    uniform sampler2D tDiffuse;
+    uniform float uTime;
+    uniform float uGrain;
+    varying vec2 vUv;
+    ${GRAIN_GLSL}
+    void main() {
+      vec4 texel = texture2D(tDiffuse, vUv);
+      float n = mwHash(gl_FragCoord.xy + fract(uTime * 7.31) * 113.0) - 0.5;
+      gl_FragColor = vec4(texel.rgb + n * uGrain + (mwIgn(gl_FragCoord.xy) - 0.5) / 255.0, texel.a);
     }
   `,
 };
@@ -52,7 +94,7 @@ const VignetteShader = {
   uniforms: {
     tDiffuse: { value: null },
     uOffset: { value: 1.04 },
-    uDarkness: { value: 1.12 },
+    uDarkness: { value: LOOK_V3 ? 1.12 : 0.82 },
   },
   vertexShader: /* glsl */ `
     varying vec2 vUv;
@@ -86,7 +128,7 @@ export function getQualityConfig(tier) {
   if (tier === 'high') {
     return {
       tier: 'high',
-      maxDpr: 1.75,
+      maxDpr: LOOK_V3 ? 1.75 : 2.0,
       cubeSize: 128,
       cubeInterval: 3,
       useSmaa: true,
@@ -134,7 +176,7 @@ export class PostPipeline {
     this.config = getQualityConfig(qualityTier);
 
     // sRGB + ACESFilmic @ base exposure 0.85
-    this.baseExposure = 0.85;
+    this.baseExposure = LOOK_V3 ? 0.85 : 1.0;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = this.baseExposure;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -185,6 +227,11 @@ export class PostPipeline {
       this.composer.addPass(this.vignettePass);
       this.outputPass = new OutputPass();
       this.composer.addPass(this.outputPass);
+      this.grainPass = null;
+      if (!LOOK_V3) {
+        this.grainPass = new ShaderPass(GrainShader);
+        this.composer.addPass(this.grainPass);
+      }
       if (this.config.useSmaa) {
         this._attachSmaa(width, height, dpr);
       }
@@ -210,7 +257,13 @@ export class PostPipeline {
   }
 
   setExposure(exposure) {
-    const clamped = Math.max(0.75, Math.min(0.95, Number.isFinite(exposure) ? exposure : this.baseExposure));
+    const e = Number.isFinite(exposure) ? exposure : this.baseExposure;
+    if (!LOOK_V3) {
+      // Perception View: base 1.0; shot exposures (tuned around 0.85) only nudge it
+      this.renderer.toneMappingExposure = this.baseExposure * Math.max(0.9, Math.min(1.08, e / 0.85));
+      return;
+    }
+    const clamped = Math.max(0.75, Math.min(0.95, e));
     this.renderer.toneMappingExposure = clamped;
   }
 
@@ -245,6 +298,9 @@ export class PostPipeline {
   }
 
   render() {
+    this._grainT = (this._grainT || 0) + 1 / 60;
+    if (this.fusedOutputPass) this.fusedOutputPass.uniforms.uTime.value = this._grainT;
+    if (this.grainPass) this.grainPass.uniforms.uTime.value = this._grainT;
     this.composer.render();
   }
 }
