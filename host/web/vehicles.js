@@ -10,6 +10,7 @@
 
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { LOOK_V3, applyHeroPaintShader } from './perception.js';
 
 const DEG2RAD = Math.PI / 180;
 const MAX_ROLL_RAD = 2.0 * DEG2RAD;
@@ -397,15 +398,18 @@ function buildEgoSedan(sedanProto, sedanMap) {
   model.updateMatrixWorld(true);
 
   // Exact Visual Pass 2 PBR paint & glass specs
+  // Perception View hero paint: electric cyan #18c4e8 (?look=v3 keeps the v3 paint)
   const bodyMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(0x0b7fa0),
-    metalness: 0.7,
-    roughness: 0.25,
+    color: new THREE.Color(LOOK_V3 ? 0x0b7fa0 : 0x18c4e8),
+    metalness: LOOK_V3 ? 0.7 : 0.38,
+    roughness: LOOK_V3 ? 0.25 : 0.24,
     clearcoat: 1.0,
-    clearcoatRoughness: 0.04,
+    clearcoatRoughness: LOOK_V3 ? 0.04 : 0.05,
     sheen: 0.0,
-    envMapIntensity: 0.8,
+    envMapIntensity: LOOK_V3 ? 0.8 : 1.0,
   });
+  // Camera-tracked key + cyan-white rim + two sliding specular strips: the car never reads as black
+  const heroUniforms = LOOK_V3 ? null : applyHeroPaintShader(bodyMat);
 
   const glassMat = new THREE.MeshPhysicalMaterial({
     color: new THREE.Color(0x0a0f16),
@@ -457,17 +461,18 @@ function buildEgoSedan(sedanProto, sedanMap) {
   });
 
   // Real ruby-red physical tail/brake lamps (deep automotive crimson -> zero orange shift under ACESFilmic!)
+  // Perception View: ego rear signature is a cool-white light bar (red is reserved for the twin)
   const tailLightMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color(0x280203),
-    emissive: new THREE.Color(0xdc0309),
+    color: new THREE.Color(LOOK_V3 ? 0x280203 : 0x1c2228),
+    emissive: new THREE.Color(LOOK_V3 ? 0xdc0309 : 0xd8ecff),
     emissiveIntensity: 1.8,
     roughness: 0.12,
     metalness: 0.08,
   });
 
   const chmslMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color(0x1e0203),
-    emissive: new THREE.Color(0xdc0309),
+    color: new THREE.Color(LOOK_V3 ? 0x1e0203 : 0x1c2228),
+    emissive: new THREE.Color(LOOK_V3 ? 0xdc0309 : 0xd8ecff),
     emissiveIntensity: 0.0,
     roughness: 0.16,
   });
@@ -567,7 +572,8 @@ function buildEgoSedan(sedanProto, sedanMap) {
   // 1b. Small crisp white LED projector lenses fitted inside each front headlamp housing (emissive 6.0 -> tight jewel bloom!)
   const headLensGroup = new THREE.Group();
   headLensGroup.name = 'ego_headlight_projectors';
-  const headProjGeom = new THREE.BoxGeometry(0.145, 0.044, 0.045);
+  // Perception View: crisp thin LED blades
+  const headProjGeom = LOOK_V3 ? new THREE.BoxGeometry(0.145, 0.044, 0.045) : new THREE.BoxGeometry(0.21, 0.016, 0.03);
   for (const sx of [-1, 1]) {
     const lens = new THREE.Mesh(headProjGeom, headLensMat);
     lens.position.set(sx * 0.62, 0.635 - pivotY, -2.135);
@@ -639,7 +645,7 @@ function buildEgoSedan(sedanProto, sedanMap) {
 
   // 4. Faint SDR lamp-coloured road light-pool decals & camera-angle-scaled wet streaks (never bloom!)
   const tailPoolMat = new THREE.MeshBasicMaterial({
-    map: shared.redPoolTex,
+    map: LOOK_V3 ? shared.redPoolTex : shared.whitePoolTex,
     transparent: true,
     opacity: 0.24,
     blending: THREE.AdditiveBlending,
@@ -655,6 +661,7 @@ function buildEgoSedan(sedanProto, sedanMap) {
 
   const tailStreakMat = new THREE.MeshBasicMaterial({
     map: shared.redWetStreakTex,
+    visible: LOOK_V3,
     transparent: true,
     opacity: 0.22,
     blending: THREE.AdditiveBlending,
@@ -826,12 +833,15 @@ function buildEgoSedan(sedanProto, sedanMap) {
       }
 
       // Physical ruby-red tail/brake lamps: 1.8 running (pure red, never orange!), 3.0..4.6 braking
-      const targetTailEmissive = state.braking ? lerp(3.0, 4.6, state.brakeLevel) : 1.8;
+      const targetTailEmissive = LOOK_V3
+        ? (state.braking ? lerp(3.0, 4.6, state.brakeLevel) : 1.8)
+        : (state.braking ? lerp(3.2, 5.2, state.brakeLevel) : 1.35);
+      if (heroUniforms) heroUniforms.uMwTime.value = animTime;
       tailLightMat.emissiveIntensity = targetTailEmissive;
       chmslMesh.visible = state.braking;
       chmslMat.emissiveIntensity = state.braking ? lerp(1.9, 4.2, state.brakeLevel) : 0.0;
 
-      tailPoolMat.opacity = lerp(0.18, 0.34, state.brakeLevel) * distAtten;
+      tailPoolMat.opacity = lerp(0.18, 0.34, state.brakeLevel) * distAtten * (LOOK_V3 ? 1 : 0.55);
       tailStreakMat.opacity = lerp(0.16, 0.32, state.brakeLevel) * distAtten;
       for (const st of tailStreaks) {
         st.scale.set(1, 1, streakLenScale);
@@ -1067,9 +1077,9 @@ function buildSemiTruck(cabProto, cabMap, totalLengthM = DEFAULT_TRUCK_LENGTH_M,
     roughness: 0.1,
   });
   const redTailLampMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color(0x2c0604),
-    emissive: new THREE.Color(0xff2a1a),
-    emissiveIntensity: 2.5,
+    color: new THREE.Color(LOOK_V3 ? 0x2c0604 : 0x2d1804),
+    emissive: new THREE.Color(LOOK_V3 ? 0xff2a1a : 0xffa31a),
+    emissiveIntensity: LOOK_V3 ? 2.5 : 1.05,
     roughness: 0.16,
   });
   const amberMarkerMat = new THREE.MeshStandardMaterial({
@@ -1375,7 +1385,7 @@ function buildSemiTruck(cabProto, cabMap, totalLengthM = DEFAULT_TRUCK_LENGTH_M,
 
   // Faint red road pool + camera-angle-scaled wet-patch streaks behind truck rear lamps
   const rearPoolMat = new THREE.MeshBasicMaterial({
-    map: shared.redPoolTex,
+    map: LOOK_V3 ? shared.redPoolTex : shared.amberPoolTex,
     transparent: true,
     opacity: 0.20,
     blending: THREE.AdditiveBlending,
@@ -1390,7 +1400,7 @@ function buildSemiTruck(cabProto, cabMap, totalLengthM = DEFAULT_TRUCK_LENGTH_M,
   rig.add(rearPool);
 
   const rearStreakMat = new THREE.MeshBasicMaterial({
-    map: shared.redWetStreakTex,
+    map: LOOK_V3 ? shared.redWetStreakTex : shared.amberWetStreakTex,
     transparent: true,
     opacity: 0.24,
     blending: THREE.AdditiveBlending,
@@ -1459,11 +1469,12 @@ function buildTrafficCar(sedanProto, sedanMap, lengthM = 4.6) {
 
   const model = sedanProto.clone(true);
 
+  // Perception View: other traffic is matte slate
   const bodyMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(0x25303d),
-    metalness: 0.65,
-    roughness: 0.26,
-    clearcoat: 0.7,
+    color: new THREE.Color(LOOK_V3 ? 0x25303d : 0x3c4855),
+    metalness: LOOK_V3 ? 0.65 : 0.18,
+    roughness: LOOK_V3 ? 0.26 : 0.62,
+    clearcoat: LOOK_V3 ? 0.7 : 0.12,
     clearcoatRoughness: 0.10,
     envMapIntensity: 0.55,
   });
@@ -1497,9 +1508,9 @@ function buildTrafficCar(sedanProto, sedanMap, lengthM = 4.6) {
     roughness: 0.1,
   });
   const tailMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color(0x2c0604),
-    emissive: new THREE.Color(0xff2a1a),
-    emissiveIntensity: 2.5,
+    color: new THREE.Color(LOOK_V3 ? 0x2c0604 : 0x2d1804),
+    emissive: new THREE.Color(LOOK_V3 ? 0xff2a1a : 0xffa31a),
+    emissiveIntensity: LOOK_V3 ? 2.5 : 1.05,
     roughness: 0.14,
   });
 
@@ -1522,9 +1533,9 @@ function buildTrafficCar(sedanProto, sedanMap, lengthM = 4.6) {
   const sz = box.getSize(new THREE.Vector3());
 
   const streakMat = new THREE.MeshBasicMaterial({
-    map: shared.redWetStreakTex,
+    map: LOOK_V3 ? shared.redWetStreakTex : shared.amberWetStreakTex,
     transparent: true,
-    opacity: 0.22,
+    opacity: LOOK_V3 ? 0.22 : 0.1,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     toneMapped: true,
