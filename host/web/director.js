@@ -652,6 +652,7 @@ export class MindwireDirector {
     }
 
     this.sceneApp.setCameraOverride({
+      shot: this._activeShot,
       pos: this._outPos,
       look: this._outLook,
       fov: this._curFov,

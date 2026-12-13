@@ -1998,6 +1998,16 @@ export class MindwireScene {
       toneMapped: true,
       fog: true,
     });
+    // Never render studs/reflectors within 6 m of the camera (no giant blobs in low/crane shots)
+    for (const m of [studHousingMat, whiteLensMat, amberLensMat]) {
+      m.onBeforeCompile = (shader) => {
+        shader.vertexShader = shader.vertexShader.replace(
+          '#include <project_vertex>',
+          '#include <project_vertex>\n  if (length(mvPosition.xyz) < 6.0) gl_Position = vec4(0.0, 0.0, 2.0, 1.0);'
+        );
+      };
+      m.customProgramCacheKey = () => 'mw_near_cull_6m';
+    }
 
     const barrierMat = new THREE.MeshLambertMaterial({
       map: this.concreteTex,
@@ -2100,7 +2110,8 @@ export class MindwireScene {
     const dashGeom = new THREE.PlaneGeometry(0.15, DASH_LEN_M);
     dashGeom.rotateX(-Math.PI / 2);
 
-    const studHousingGeom = new THREE.BoxGeometry(0.13, 0.024, 0.15);
+    // Studs & reflectors: max 0.12 m in any dimension
+    const studHousingGeom = new THREE.BoxGeometry(0.12, 0.022, 0.12);
     const studLensGeom = new THREE.BoxGeometry(0.10, 0.016, 0.03);
 
     // Low concrete Jersey barrier (0.86 m tall, static 200 m extrusion)
@@ -2177,7 +2188,7 @@ export class MindwireScene {
 
     // Distance marker post geometry (every 100 m along outer verge)
     const distPostGeom = new THREE.BoxGeometry(0.11, 1.05, 0.04);
-    const distReflectGeom = new THREE.BoxGeometry(0.115, 0.18, 0.045);
+    const distReflectGeom = new THREE.BoxGeometry(0.115, 0.12, 0.045);
 
     // Seamless periodic rolling terrain geometries (left & right, 115 m wide outward)
     const leftTerrainGeom = buildChunkTerrainGeometry(-1, leftTerrainEdgeX, 115, 12, 12);
@@ -2633,6 +2644,12 @@ export class MindwireScene {
         chunk.portalLed.setMatrixAt(pc, dummy.matrix);
         pc++;
       }
+      chunk.portalLocalZ = [];
+      for (let s = Math.ceil(sStart / 45) * 45; s < sEnd && chunk.portalLocalZ.length < 5; s += 45) {
+        if (this.gantries.some((g) => Math.abs(g.userData.s_m - s) < 10)) continue;
+        chunk.portalLocalZ.push(-(s - sStart));
+      }
+      chunk.portalKey = '';
       chunk.portalSteel.count = pc;
       chunk.portalLed.count = pc;
       chunk.portalSteel.instanceMatrix.needsUpdate = true;
@@ -3478,6 +3495,7 @@ export class MindwireScene {
 
     this.camera.position.copy(this.cameraPos);
     this.camera.lookAt(this.cameraLook);
+    this._applyNearHide();
 
     this._syncLampSpotLights();
     this._syncVehicles(state, dtSec);
@@ -3487,6 +3505,41 @@ export class MindwireScene {
 
     for (const hook of this._overlayHooks) {
       hook(state, dtSec, this);
+    }
+  }
+
+  /**
+   * Director crane/orbit: hide sign gantries and portal gantries within 18 m of the camera so no
+   * beam crosses the frame. Sign gantry visibility is re-derived every frame in _syncChunks.
+   */
+  _applyNearHide() {
+    const shot = this.cameraOverride && this.cameraOverride.shot;
+    const active = shot === 'crane' || shot === 'orbit';
+    const camZ = this.camera.position.z;
+    if (active) {
+      for (const g of this.gantries) {
+        if (Math.abs(g.position.z - camZ) < 18) g.visible = false;
+      }
+    }
+    const dummy = this._tmpDummy;
+    for (const ch of this.chunks) {
+      if (!ch.portalSteel || !ch.portalLocalZ) continue;
+      const keep = ch.portalLocalZ.filter((z) => !active || Math.abs(ch.group.position.z + z - camZ) >= 18);
+      const key = keep.join(',');
+      if (key === ch.portalKey) continue;
+      ch.portalKey = key;
+      for (let i = 0; i < keep.length; i++) {
+        dummy.position.set(0, 0, keep[i]);
+        dummy.rotation.set(0, 0, 0);
+        dummy.scale.set(1, 1, 1);
+        dummy.updateMatrix();
+        ch.portalSteel.setMatrixAt(i, dummy.matrix);
+        ch.portalLed.setMatrixAt(i, dummy.matrix);
+      }
+      ch.portalSteel.count = keep.length;
+      ch.portalLed.count = keep.length;
+      ch.portalSteel.instanceMatrix.needsUpdate = true;
+      ch.portalLed.instanceMatrix.needsUpdate = true;
     }
   }
 
