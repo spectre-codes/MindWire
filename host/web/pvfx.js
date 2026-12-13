@@ -1,0 +1,430 @@
+/**
+ * MINDWIRE Track C — Perception View spatial overlays (host/web/pvfx.js)
+ *
+ * Every anchor comes from telemetry: ego/target/twin poses, mw.phase, mw.cue, mw.rear_decel_req,
+ * ego.status (ecall_sent), twin.status (crashed), speeds. Only the animation is scripted.
+ * Labels are anchored in 3D on the asphalt, never on a vehicle.
+ */
+
+import * as THREE from 'three';
+import { PV } from './perception.js';
+
+const CYAN = new THREE.Color(PV.cyan);
+const AMBER = new THREE.Color(PV.amber);
+
+function clamp(v, lo, hi) {
+  return Math.max(lo, Math.min(hi, v));
+}
+function lerp(a, b, t) {
+  return a + (b - a) * t;
+}
+function smooth(u) {
+  return u * u * (3 - 2 * u);
+}
+
+export function makeLabelSprite(text, { color = '#7fe3f5', border = 'rgba(24,196,232,0.7)', bg = 'rgba(4,10,18,0.86)', fontSize = 30, depthTest = true } = {}) {
+  const c = document.createElement('canvas');
+  const ctx = c.getContext('2d');
+  const font = `700 ${fontSize}px "Inter", "Segoe UI", system-ui, sans-serif`;
+  ctx.font = font;
+  const padX = fontSize * 0.75;
+  const w = Math.ceil(ctx.measureText(text).width + padX * 2);
+  const h = Math.ceil(fontSize * 2.0);
+  c.width = w;
+  c.height = h;
+  ctx.font = font;
+  const r = h * 0.22;
+  ctx.beginPath();
+  ctx.moveTo(r, 1);
+  ctx.arcTo(w - 1, 1, w - 1, h - 1, r);
+  ctx.arcTo(w - 1, h - 1, 1, h - 1, r);
+  ctx.arcTo(1, h - 1, 1, 1, r);
+  ctx.arcTo(1, 1, w - 1, 1, r);
+  ctx.closePath();
+  ctx.fillStyle = bg;
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = border;
+  ctx.stroke();
+  ctx.fillStyle = color;
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, padX, h * 0.53);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, depthTest, toneMapped: false });
+  const sp = new THREE.Sprite(mat);
+  sp.userData.aspect = w / h;
+  sp.renderOrder = 12;
+  return sp;
+}
+
+function gradientTexture(stops, w = 4, h = 128, vertical = true) {
+  const c = document.createElement('canvas');
+  c.width = vertical ? w : h;
+  c.height = vertical ? h : w;
+  const ctx = c.getContext('2d');
+  const g = vertical ? ctx.createLinearGradient(0, 0, 0, h) : ctx.createLinearGradient(0, 0, h, 0);
+  for (const [o, col] of stops) g.addColorStop(o, col);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, c.width, c.height);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function createPadTexture() {
+  const W = 256;
+  const H = 768;
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = H;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, H * 0.55);
+  g.addColorStop(0, 'rgba(24,196,232,0.30)');
+  g.addColorStop(1, 'rgba(24,196,232,0.06)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(120,230,250,0.95)';
+  ctx.lineWidth = 10;
+  ctx.strokeRect(10, 10, W - 20, H - 20);
+  ctx.lineWidth = 3;
+  ctx.strokeRect(30, 30, W - 60, H - 60);
+  ctx.save();
+  ctx.translate(W / 2, H / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillStyle = 'rgba(190,245,255,0.95)';
+  ctx.font = '700 46px "Inter", "Segoe UI", system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('SAFE STOP ZONE', 0, 0);
+  ctx.restore();
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function bracketGeometry(sx, sy, sz, arm = 0.9) {
+  const hx = sx / 2;
+  const hy = sy / 2;
+  const hz = sz / 2;
+  const ax = Math.min(arm, sx * 0.3);
+  const ay = Math.min(arm, sy * 0.3);
+  const az = Math.min(arm * 1.6, sz * 0.25);
+  const v = [];
+  for (const x of [-1, 1]) {
+    for (const y of [-1, 1]) {
+      for (const z of [-1, 1]) {
+        const cx = x * hx;
+        const cy = y * hy;
+        const cz = z * hz;
+        v.push(cx, cy, cz, cx - x * ax, cy, cz);
+        v.push(cx, cy, cz, cx, cy - y * ay, cz);
+        v.push(cx, cy, cz, cx, cy, cz - z * az);
+      }
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+  return g;
+}
+
+function chevronGeometry() {
+  // Flat chevron pointing +X, lying on the road
+  const s = new THREE.Shape();
+  const L = 1.1;
+  const W = 1.5;
+  const T = 0.42;
+  s.moveTo(-L * 0.5, W * 0.5);
+  s.lineTo(L * 0.5, 0);
+  s.lineTo(-L * 0.5, -W * 0.5);
+  s.lineTo(-L * 0.5 + T, -W * 0.5);
+  s.lineTo(L * 0.5 - T * 0.9, 0);
+  s.lineTo(-L * 0.5 + T, W * 0.5);
+  s.closePath();
+  const g = new THREE.ShapeGeometry(s);
+  g.rotateX(-Math.PI / 2);
+  return g;
+}
+
+export class PerceptionFx {
+  constructor(sceneApp, { createDynamicRibbonGeometry, updateDynamicRibbonGeometry }) {
+    this.app = sceneApp;
+    this.updateRibbon = updateDynamicRibbonGeometry;
+    this.t = 0;
+    this.events = { ecallPings: 0, twinImpacts: 0 };
+    const og = sceneApp.overlayGroup;
+    const segs = 48;
+    this.segs = segs;
+
+    // --- Path carpet + side rails (cyan, flowing chevrons from the existing path texture)
+    this.carpetTex = sceneApp.plannedPathTex.clone();
+    this.carpetTex.needsUpdate = true;
+    this.carpetTex.repeat.set(1, 7.0);
+    this.carpetMat = new THREE.MeshBasicMaterial({
+      map: this.carpetTex,
+      color: new THREE.Color(0.32, 0.86, 1.0),
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.78,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    this.carpet = new THREE.Mesh(createDynamicRibbonGeometry(segs), this.carpetMat);
+    this.railMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(0.35, 1.05, 1.25),
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.9,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    this.rails = [0, 1].map(() => new THREE.Mesh(createDynamicRibbonGeometry(segs), this.railMat));
+    for (const m of [this.carpet, ...this.rails]) {
+      m.frustumCulled = false;
+      m.renderOrder = 5;
+      m.visible = false;
+      og.add(m);
+    }
+
+    // --- SAFE STOP ZONE pad
+    this.padMat = new THREE.MeshBasicMaterial({
+      map: createPadTexture(),
+      transparent: true,
+      opacity: 0.9,
+      depthWrite: false,
+      toneMapped: false,
+    });
+    const padGeom = new THREE.PlaneGeometry(2.5, 7.5);
+    padGeom.rotateX(-Math.PI / 2);
+    this.pad = new THREE.Mesh(padGeom, this.padMat);
+    this.pad.renderOrder = 6;
+    this.pad.visible = false;
+    og.add(this.pad);
+
+    // --- Blocked: bracket box on the blocking vehicle + label on the asphalt
+    this.bracketMat = new THREE.LineBasicMaterial({ color: AMBER.clone().multiplyScalar(1.1), transparent: true, opacity: 0.95, toneMapped: false });
+    this.bracket = new THREE.LineSegments(bracketGeometry(1, 1, 1), this.bracketMat);
+    this.bracket.visible = false;
+    this.bracket.renderOrder = 7;
+    this._bracketKey = '';
+    og.add(this.bracket);
+    this.blockedLabel = makeLabelSprite('LANE CHANGE BLOCKED · rear > 3.7 m/s²', {
+      color: '#ffc46b',
+      border: 'rgba(255,163,26,0.85)',
+      bg: 'rgba(16,10,4,0.88)',
+      fontSize: 28,
+    });
+    this.blockedLabel.visible = false;
+    og.add(this.blockedLabel);
+
+    // --- ASK cue: three chevrons on the road + soft side pulse along the car
+    const chevGeom = chevronGeometry();
+    this.chevrons = [0, 1, 2].map(() => {
+      const m = new THREE.Mesh(
+        chevGeom,
+        new THREE.MeshBasicMaterial({ color: CYAN.clone().multiplyScalar(1.25), transparent: true, opacity: 0.0, depthWrite: false, toneMapped: false })
+      );
+      m.renderOrder = 6;
+      m.visible = false;
+      og.add(m);
+      return m;
+    });
+    const sideTex = gradientTexture([[0, 'rgba(24,196,232,0.0)'], [0.5, 'rgba(24,196,232,0.85)'], [1, 'rgba(24,196,232,0.0)']], 4, 128, false);
+    this.sidePulseMat = new THREE.MeshBasicMaterial({ map: sideTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+    const sideGeom = new THREE.PlaneGeometry(0.9, 5.2);
+    sideGeom.rotateX(-Math.PI / 2);
+    this.sidePulse = new THREE.Mesh(sideGeom, this.sidePulseMat);
+    this.sidePulse.renderOrder = 4;
+    this.sidePulse.visible = false;
+    og.add(this.sidePulse);
+    this._cue = 'NONE';
+
+    // --- eCALL: expanding cyan ring from the roof + label
+    const ringGeom = new THREE.RingGeometry(0.94, 1.0, 96);
+    ringGeom.rotateX(-Math.PI / 2);
+    this.ringMat = new THREE.MeshBasicMaterial({ color: CYAN.clone().multiplyScalar(1.2), transparent: true, opacity: 0, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
+    this.ring = new THREE.Mesh(ringGeom, this.ringMat);
+    this.ring.renderOrder = 6;
+    this.ring.visible = false;
+    og.add(this.ring);
+    this.ecallLabel = makeLabelSprite('eCALL SENT', { fontSize: 30 });
+    this.ecallLabel.visible = false;
+    og.add(this.ecallLabel);
+    this._ecallActive = false;
+    this._ringClock = 0;
+
+    // Hide the v3 overlays that this module replaces
+    sceneApp.plannedPathMesh.visible = false;
+    sceneApp.blockedSprite.visible = false;
+  }
+
+  _scale(sprite, perM, minH, maxH) {
+    const cam = this.app.camera;
+    const h = clamp(cam.position.distanceTo(sprite.position) * perM, minH, maxH);
+    sprite.scale.set(h * sprite.userData.aspect, h, 1);
+  }
+
+  /** Called at the end of MindwireScene._updateOverlays with lane geometry already derived from telemetry. */
+  update(state, dtSec, ctx) {
+    const app = this.app;
+    const { egoX, egoZ, kappa, laneW, shoulderW, phase, currLaneCenterX, nextRightX, nextTargetWidth, hasRightTarget } = ctx;
+    const mw = state.mw;
+    const ego = state.ego;
+    const curveDx = (ds) => (kappa !== 0 ? -0.5 * kappa * ds * ds : 0);
+    const rightTravelEdge = 0.5 * laneW;
+    const shoulderCenterX = rightTravelEdge + 0.5 * shoulderW;
+
+    // v3 meshes this module replaces stay hidden
+    app.plannedPathMesh.visible = false;
+    app.blockedSprite.visible = false;
+
+    // ---------------- Path carpet + SAFE STOP ZONE pad
+    const showPath = phase === 'RMF_HOLD' || phase === 'RMF_LANE_CHANGE' || phase === 'RMF_STOPPING';
+    const showPad = phase === 'RMF_LANE_CHANGE' || phase === 'RMF_STOPPING';
+    let padDs = 32;
+    if (showPad) {
+      // Stopping distance from telemetry speed & decel when braking; else the shoulder ahead of the ego
+      const v = Math.max(0, (ego.speed_mm_s || 0) * 0.001);
+      const a = (ego.accel_mm_s2 || 0) * 0.001;
+      if (a < -0.3) padDs = clamp((v * v) / (2 * -a), 7, 45);
+      const padX = shoulderCenterX + curveDx(padDs);
+      this.pad.position.set(padX, 0.03, egoZ - padDs);
+      this.pad.rotation.y = kappa * padDs;
+    }
+    this.pad.visible = showPad;
+
+    for (const m of [this.carpet, ...this.rails]) m.visible = showPath;
+    if (showPath) {
+      const targetX = app._lcTargetX !== null && app._lcTargetX !== undefined ? app._lcTargetX : egoX;
+      const startDs = 2.6;
+      const endDs = showPad ? Math.max(padDs, 10) : 46;
+      const curveEnd = Math.min(30, endDs - 2);
+      const blend = app._pathCurveBlend;
+      const center = (t) => {
+        const ds = lerp(startDs, endDs, t);
+        let x = egoX;
+        if (blend > 0.005) x = lerp(egoX, targetX, smooth(clamp((ds - startDs) / Math.max(1, curveEnd - startDs), 0, 1)) * blend);
+        return { x: x + curveDx(ds), z: egoZ - ds };
+      };
+      this.updateRibbon(this.carpet.geometry, this.segs, 0.82, 0.024, center, true);
+      this.updateRibbon(this.rails[0].geometry, this.segs, 0.05, 0.03, (t) => { const p = center(t); p.x -= 0.86; return p; }, true);
+      this.updateRibbon(this.rails[1].geometry, this.segs, 0.05, 0.03, (t) => { const p = center(t); p.x += 0.86; return p; }, true);
+    }
+
+    // ---------------- LC WAITING: small tag at the fork of the dashed branch
+    if (app.lcWaitSprite.visible) {
+      const ds = 6.4;
+      app.lcWaitSprite.position.set(lerp(currLaneCenterX, nextRightX, 0.1) + curveDx(ds), 0.34, egoZ - ds);
+      this._scale(app.lcWaitSprite, 0.02, 0.26, 0.5);
+    }
+
+    // ---------------- Blocked: bracket on the blocking vehicle + hatched corridor label
+    const blocked = Boolean(app._blockedActive);
+    let blocker = null;
+    if (blocked && Array.isArray(state.targets)) {
+      let best = Infinity;
+      for (const t of state.targets) {
+        const p = app.worldFromTelemetry(t.s_mm, t.d_mm, ego.s_mm, kappa);
+        const ds = (t.s_mm - ego.s_mm) * 0.001;
+        if (Math.abs(p.x - nextRightX) > nextTargetWidth * 0.6 || ds < -60 || ds > 35) continue;
+        if (Math.abs(ds) < best) {
+          best = Math.abs(ds);
+          blocker = { t, p };
+        }
+      }
+    }
+    this.bracket.visible = Boolean(blocker);
+    if (blocker) {
+      const { t, p } = blocker;
+      const L = (t.length_mm > 0 ? t.length_mm : 4600) * 0.001 + 0.5;
+      const W = (t.width_mm > 0 ? t.width_mm : 1850) * 0.001 + 0.4;
+      const H = (t.kind === 'truck' ? app.models.truckSize.y : app.models.sedanSize.y) + 0.3;
+      const key = `${L.toFixed(2)}:${W.toFixed(2)}:${H.toFixed(2)}`;
+      if (key !== this._bracketKey) {
+        this._bracketKey = key;
+        this.bracket.geometry.dispose();
+        this.bracket.geometry = bracketGeometry(W, H, L);
+      }
+      this.bracket.position.set(p.x, H * 0.5 - 0.05, p.z);
+      this.bracket.rotation.y = p.curveYaw || 0;
+    }
+    this.blockedLabel.visible = blocked;
+    if (blocked) {
+      // corridor near end, on the asphalt (shoulder side of the target lane): never on a vehicle
+      const ds = 4.0;
+      const lx = (hasRightTarget ? nextRightX + nextTargetWidth * 0.5 + 1.25 : shoulderCenterX) + curveDx(ds);
+      this.blockedLabel.position.set(lx, 0.42, egoZ - ds);
+      this._scale(this.blockedLabel, 0.028, 0.34, 0.62);
+    }
+
+    // ---------------- ASK1/ASK2 chevrons toward mw.cue + side pulse
+    const asking = (phase === 'ASK1' || phase === 'ASK2') && (mw.cue === 'LEFT' || mw.cue === 'RIGHT');
+    this._cue = asking ? mw.cue : 'NONE';
+    const side = mw.cue === 'LEFT' ? -1 : 1;
+    for (let i = 0; i < 3; i++) {
+      const ch = this.chevrons[i];
+      ch.visible = asking;
+      if (!asking) continue;
+      const ds = 15 + i * 5;
+      ch.position.set(egoX + side * (0.25 + i * 0.45) + curveDx(ds), 0.035, egoZ - ds);
+      ch.rotation.y = side < 0 ? Math.PI : 0;
+    }
+    this.sidePulse.visible = asking;
+    if (asking) this.sidePulse.position.set(egoX + side * 1.45, 0.03, egoZ);
+
+    // ---------------- STOPPED: eCall ring while ego.status reports ecall_sent
+    const egoStatus = Array.isArray(ego.status) ? ego.status : [];
+    const ecall = egoStatus.includes('ecall_sent');
+    if (ecall && !this._ecallActive) this._ringClock = 0;
+    this._ecallActive = ecall;
+    this.ecallLabel.visible = ecall;
+    if (ecall) {
+      this.ecallLabel.position.set(egoX, 2.55, egoZ);
+      this._scale(this.ecallLabel, 0.03, 0.4, 0.75);
+    }
+  }
+
+  /** Per-frame animation (render clock). */
+  animate(dt) {
+    this.t += dt;
+    const t = this.t;
+    if (this.carpet.visible) this.carpetTex.offset.y = (((this.carpetTex.offset.y - dt * 1.4) % 1) + 1) % 1;
+    if (this.bracket.visible) this.bracketMat.opacity = 0.72 + 0.26 * (0.5 + 0.5 * Math.sin(t * Math.PI * 2.4));
+    const bz = this.app.blockedZoneTex;
+    if (this.app._blockedActive && bz) {
+      bz.wrapS = THREE.RepeatWrapping;
+      bz.wrapT = THREE.RepeatWrapping;
+      bz.offset.y = (((bz.offset.y - dt * 0.9) % 1) + 1) % 1;
+    }
+    if (this.pad.visible) this.padMat.opacity = 0.72 + 0.22 * (0.5 + 0.5 * Math.sin(t * 3.2));
+    if (this._cue !== 'NONE') {
+      for (let i = 0; i < 3; i++) {
+        const w = 0.5 + 0.5 * Math.sin(t * 6.0 - i * 1.1);
+        this.chevrons[i].material.opacity = 0.25 + 0.7 * w * w;
+      }
+      this.sidePulseMat.opacity = 0.18 + 0.32 * (0.5 + 0.5 * Math.sin(t * Math.PI * 2 * 1.1));
+    }
+
+    // eCall ring every 1.5 s (point cloud ring shares the phase)
+    const pcm = this.app.pointCloudMat;
+    if (this._ecallActive) {
+      const prev = this._ringClock;
+      this._ringClock += dt;
+      if (Math.floor(prev / 1.5) !== Math.floor(this._ringClock / 1.5) || prev === 0) this.events.ecallPings++;
+      const ph = (this._ringClock % 1.5) / 1.5;
+      const ego = this.app.egoGroup.position;
+      const r = 0.6 + ph * 110;
+      this.ring.visible = true;
+      this.ring.position.set(ego.x, lerp(1.5, 0.04, clamp(ph * 6, 0, 1)), ego.z);
+      this.ring.scale.set(r, 1, r);
+      this.ringMat.opacity = (1 - ph) * 0.85;
+      if (pcm) {
+        pcm.uniforms.uRingPhase.value = ph;
+        pcm.uniforms.uRingAmp.value = 1;
+      }
+    } else {
+      this.ring.visible = false;
+      if (pcm) pcm.uniforms.uRingAmp.value = 0;
+    }
+  }
+}

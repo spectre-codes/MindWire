@@ -17,6 +17,7 @@
  */
 
 import * as THREE from 'three';
+import { LOOK_V3 } from './perception.js';
 
 const TRANSITION_DUR_S = 1.2;
 const AEB_SHAKE_DUR_S = 0.3;
@@ -416,7 +417,7 @@ export class MindwireDirector {
     if (phase === 'RMF_STOPPED') return 'orbit';
     if (phase === 'RMF_LANE_CHANGE' || phase === 'RMF_STOPPING') return 'crane';
     if (isBlocked) return 'blind_spot';
-    if (phase === 'ASK1' || phase === 'ASK2') return 'front_left';
+    if (phase === 'ASK1' || phase === 'ASK2') return LOOK_V3 ? 'front_left' : 'ask_rear34';
     return 'low_chase';
   }
 
@@ -446,6 +447,17 @@ export class MindwireDirector {
           fov: 50,
           exposure: 0.76,
         };
+      case 'ask_rear34':
+        // Perception View: elevated rear 3/4 on the cue side, framing the road chevrons (never facing headlights)
+        {
+          const side = state.mw && state.mw.cue === 'RIGHT' ? 1 : -1;
+          return {
+            pos: new THREE.Vector3(clamp(egoX + side * 3.4, -5.6, 4.8), 4.4, egoZ + 8.6),
+            look: new THREE.Vector3(egoX + side * 0.6 + curveDx(18), 0.5, egoZ - 18.0),
+            fov: 52,
+            exposure: 1.0,
+          };
+        }
       case 'blind_spot':
         // High right-rear blind-spot crane framing ego + semi-truck + amber blocked zone (FOV 52°)
         return {

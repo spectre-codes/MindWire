@@ -45,6 +45,7 @@ import {
   createPerceptionSky,
   createPortalGantryGeometries,
 } from './perception.js';
+import { PerceptionFx } from './pvfx.js';
 
 const CHUNK_LEN_M = 200.0;
 const CHUNK_COUNT = 3; // covers [egoChunk-1 .. egoChunk+1] -> >= 200 m behind & >= 200 m ahead (no pop within 150 m!)
@@ -1795,6 +1796,9 @@ export class MindwireScene {
     this._blockedActive = false;
     this._plannedPathActive = false;
     this._initOverlays();
+    this.pvfx = LOOK_V3
+      ? null
+      : new PerceptionFx(this, { createDynamicRibbonGeometry, updateDynamicRibbonGeometry });
 
     this._cornerV = new THREE.Vector3();
     this._tmpProjA = new THREE.Vector3();
@@ -3124,6 +3128,21 @@ export class MindwireScene {
       this.blockedSprite.position.set(bLabelX, 2.65, egoZ - bLabelDs);
       this._scaleBillboard(this.blockedSprite, 0.042, 0.62, 1.25);
     }
+
+    if (this.pvfx) {
+      this.pvfx.update(state, dtSec, {
+        egoX,
+        egoZ,
+        kappa,
+        laneW,
+        shoulderW,
+        phase,
+        currLaneCenterX,
+        nextRightX,
+        nextTargetWidth,
+        hasRightTarget,
+      });
+    }
   }
 
   _animateOverlays(dtSec) {
@@ -3140,6 +3159,7 @@ export class MindwireScene {
     if (this._blockedActive && this.blockedZoneMat) {
       this.blockedZoneMat.opacity = 0.68 + 0.14 * (0.5 + 0.5 * Math.sin(this._animTime * Math.PI * 3.0));
     }
+    if (this.pvfx) this.pvfx.animate(dt);
     if (this.models.egoMesh && this.models.egoMesh.userData.animate) {
       const hazardClock =
         this.latestState && typeof this.latestState.sim_ms === 'number'
