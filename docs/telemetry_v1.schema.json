@@ -1,0 +1,275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mindwire/mindwire/docs/telemetry_v1.schema.json",
+  "title": "MINDWIRE host link, version 1",
+  "description": "Newline-delimited JSON. One object per line, integers only, units in field names (mm, mrad, urad, mm_s, mm_s2, upm, pm, ms, ns). QNX -> host on port 7002: hello, state, event, timing, proc, evidence. Host -> QNX: wheel on port 7001, ctl on port 7002. The bridge forwards QNX messages to browsers over WebSocket unchanged.",
+  "oneOf": [
+    { "$ref": "#/$defs/hello" },
+    { "$ref": "#/$defs/state" },
+    { "$ref": "#/$defs/event" },
+    { "$ref": "#/$defs/timing" },
+    { "$ref": "#/$defs/proc" },
+    { "$ref": "#/$defs/evidence" },
+    { "$ref": "#/$defs/wheel" },
+    { "$ref": "#/$defs/ctl" }
+  ],
+  "$defs": {
+    "int": { "type": "integer" },
+    "uint": { "type": "integer", "minimum": 0 },
+    "pm": { "type": "integer", "minimum": 0, "maximum": 1000 },
+    "version": { "const": 1 },
+
+    "phase": { "enum": ["NORMAL", "ASK1", "ASK2", "RMF_HOLD", "RMF_LANE_CHANGE", "RMF_STOPPING", "RMF_STOPPED"] },
+    "authority": { "enum": ["NONE", "DRIVER", "RESCUE", "FALLBACK"] },
+    "cue": { "enum": ["NONE", "LEFT", "RIGHT"] },
+    "hmi": { "enum": ["chime", "voice_checkin", "takeover_banner", "handback_banner"] },
+    "event_code": {
+      "enum": ["Q1_START", "Q1_PASS", "Q1_FAIL", "Q2_START", "Q2_PASS", "Q2_FAIL", "RMF_START",
+               "LC_ALLOWED", "LC_APPROVED", "LC_REJECT_REAR", "LC_REJECT_LAT", "LC_REJECT_EARLY",
+               "AI_DEMOTED", "AI_RESTORED", "AI_STALE", "AI_GONE", "DRIVER_STALE", "HANDBACK",
+               "STOPPED", "AEB", "PROP_REJECTED"]
+    },
+    "veh_status": { "enum": ["hazards", "stopped", "on_shoulder", "crashed", "unlocked", "ecall_sent", "parked"] },
+
+    "vehicle": {
+      "type": "object",
+      "required": ["s_mm", "d_mm", "heading_urad", "speed_mm_s", "accel_mm_s2", "lat_accel_mm_s2",
+                   "yaw_rate_urad_s", "road_wheel_urad", "hand_wheel_mrad", "status"],
+      "properties": {
+        "s_mm": { "$ref": "#/$defs/int" },
+        "d_mm": { "$ref": "#/$defs/int" },
+        "heading_urad": { "$ref": "#/$defs/int" },
+        "speed_mm_s": { "$ref": "#/$defs/int" },
+        "accel_mm_s2": { "$ref": "#/$defs/int" },
+        "lat_accel_mm_s2": { "$ref": "#/$defs/int" },
+        "yaw_rate_urad_s": { "$ref": "#/$defs/int" },
+        "road_wheel_urad": { "$ref": "#/$defs/int" },
+        "hand_wheel_mrad": { "$ref": "#/$defs/int" },
+        "status": { "type": "array", "items": { "$ref": "#/$defs/veh_status" }, "uniqueItems": true }
+      },
+      "additionalProperties": false
+    },
+
+    "twin_checks": {
+      "description": "The red car's checks, modelled on production methods: camera eyes-on-road, hands-on-wheel, inputs still arriving.",
+      "type": "object",
+      "required": ["eyes", "hands", "active"],
+      "properties": {
+        "eyes": { "type": "boolean" },
+        "hands": { "type": "boolean" },
+        "active": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+
+    "target": {
+      "type": "object",
+      "required": ["id", "kind", "s_mm", "d_mm", "speed_mm_s", "length_mm", "width_mm"],
+      "properties": {
+        "id": { "$ref": "#/$defs/uint" },
+        "kind": { "enum": ["car", "truck"] },
+        "s_mm": { "$ref": "#/$defs/int" },
+        "d_mm": { "$ref": "#/$defs/int" },
+        "speed_mm_s": { "$ref": "#/$defs/int" },
+        "length_mm": { "$ref": "#/$defs/uint" },
+        "width_mm": { "$ref": "#/$defs/uint" }
+      },
+      "additionalProperties": false
+    },
+
+    "hello": {
+      "type": "object",
+      "required": ["t", "v", "wire_version", "uname", "build"],
+      "properties": {
+        "t": { "const": "hello" },
+        "v": { "$ref": "#/$defs/version" },
+        "wire_version": { "$ref": "#/$defs/uint" },
+        "uname": { "type": "string", "maxLength": 256 },
+        "build": { "type": "string", "maxLength": 64 }
+      },
+      "additionalProperties": false
+    },
+
+    "state": {
+      "description": "60 Hz. The browser interpolates between messages.",
+      "type": "object",
+      "required": ["t", "v", "tick", "sim_ms", "scenario", "ego", "twin", "twin_checks", "road", "targets", "mw", "input"],
+      "properties": {
+        "t": { "const": "state" },
+        "v": { "$ref": "#/$defs/version" },
+        "tick": { "$ref": "#/$defs/uint" },
+        "sim_ms": { "$ref": "#/$defs/uint" },
+        "scenario": { "type": "string", "maxLength": 64 },
+        "ego": { "$ref": "#/$defs/vehicle" },
+        "twin": { "$ref": "#/$defs/vehicle" },
+        "twin_checks": { "$ref": "#/$defs/twin_checks" },
+        "road": {
+          "type": "object",
+          "required": ["lane_width_mm", "shoulder_width_mm", "n_lanes", "shoulder_ok_mm", "curv_upm", "speed_limit_mm_s"],
+          "properties": {
+            "lane_width_mm": { "$ref": "#/$defs/uint" },
+            "shoulder_width_mm": { "$ref": "#/$defs/uint" },
+            "n_lanes": { "type": "integer", "minimum": 1, "maximum": 6 },
+            "shoulder_ok_mm": { "$ref": "#/$defs/uint" },
+            "curv_upm": { "type": "array", "items": { "$ref": "#/$defs/int" }, "minItems": 6, "maxItems": 6 },
+            "speed_limit_mm_s": { "$ref": "#/$defs/uint" }
+          },
+          "additionalProperties": false
+        },
+        "targets": { "type": "array", "items": { "$ref": "#/$defs/target" }, "maxItems": 8 },
+        "mw": {
+          "type": "object",
+          "required": ["phase", "authority", "cue", "hmi", "score_pm", "ai_trust_pm", "lc_countdown_ms",
+                       "q_elapsed_ms", "cmd", "rear_decel_req_mm_s2", "lc_lat_accel_mm_s2"],
+          "properties": {
+            "phase": { "$ref": "#/$defs/phase" },
+            "authority": { "$ref": "#/$defs/authority" },
+            "cue": { "$ref": "#/$defs/cue" },
+            "hmi": { "type": "array", "items": { "$ref": "#/$defs/hmi" }, "uniqueItems": true },
+            "score_pm": { "$ref": "#/$defs/pm" },
+            "ai_trust_pm": { "$ref": "#/$defs/pm" },
+            "lc_countdown_ms": { "$ref": "#/$defs/uint" },
+            "q_elapsed_ms": { "$ref": "#/$defs/uint" },
+            "cmd": {
+              "type": "object",
+              "required": ["road_wheel_urad", "accel_mm_s2"],
+              "properties": {
+                "road_wheel_urad": { "$ref": "#/$defs/int" },
+                "accel_mm_s2": { "$ref": "#/$defs/int" }
+              },
+              "additionalProperties": false
+            },
+            "rear_decel_req_mm_s2": { "$ref": "#/$defs/int" },
+            "lc_lat_accel_mm_s2": { "$ref": "#/$defs/int" }
+          },
+          "additionalProperties": false
+        },
+        "input": {
+          "type": "object",
+          "required": ["src", "age_ms", "synthetic"],
+          "properties": {
+            "src": { "enum": ["phone", "mouse", "replay", "none"] },
+            "age_ms": { "$ref": "#/$defs/uint" },
+            "synthetic": { "type": "boolean", "description": "true while a scripted crisis pattern drives the wheel; the UI must label it" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "event": {
+      "type": "object",
+      "required": ["t", "v", "tick", "code", "values"],
+      "properties": {
+        "t": { "const": "event" },
+        "v": { "$ref": "#/$defs/version" },
+        "tick": { "$ref": "#/$defs/uint" },
+        "code": { "$ref": "#/$defs/event_code" },
+        "values": { "type": "array", "items": { "$ref": "#/$defs/int" }, "minItems": 8, "maxItems": 8 },
+        "evidence_index": { "$ref": "#/$defs/uint" }
+      },
+      "additionalProperties": false
+    },
+
+    "timing": {
+      "description": "1 Hz. Measured on QNX in QEMU with signed ClockCycles(); includes host jitter.",
+      "type": "object",
+      "required": ["t", "v", "ticks_total", "ticks_late", "gap_worst_ns", "gap_p99_ns"],
+      "properties": {
+        "t": { "const": "timing" },
+        "v": { "$ref": "#/$defs/version" },
+        "ticks_total": { "$ref": "#/$defs/uint" },
+        "ticks_late": { "$ref": "#/$defs/uint" },
+        "gap_worst_ns": { "$ref": "#/$defs/uint" },
+        "gap_p99_ns": { "$ref": "#/$defs/uint" }
+      },
+      "additionalProperties": false
+    },
+
+    "proc": {
+      "description": "Sent on any change: start, death, respawn, stop, continue.",
+      "type": "object",
+      "required": ["t", "v", "procs"],
+      "properties": {
+        "t": { "const": "proc" },
+        "v": { "$ref": "#/$defs/version" },
+        "procs": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "required": ["name", "pid", "state", "restarts"],
+            "properties": {
+              "name": { "enum": ["plantd", "arbiterd", "driver_detd", "rescue_aid", "supervisord", "telemetryd", "hogd"] },
+              "pid": { "$ref": "#/$defs/uint" },
+              "state": { "enum": ["running", "stopped", "dead", "respawning"] },
+              "restarts": { "$ref": "#/$defs/uint" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "evidence": {
+      "type": "object",
+      "required": ["t", "v", "index", "tick", "code", "values", "prev_hash", "hash", "sig"],
+      "properties": {
+        "t": { "const": "evidence" },
+        "v": { "$ref": "#/$defs/version" },
+        "index": { "$ref": "#/$defs/uint" },
+        "tick": { "$ref": "#/$defs/uint" },
+        "code": { "$ref": "#/$defs/event_code" },
+        "values": { "type": "array", "items": { "$ref": "#/$defs/int" }, "minItems": 8, "maxItems": 8 },
+        "prev_hash": { "type": "string", "pattern": "^[0-9a-f]{128}$" },
+        "hash": { "type": "string", "pattern": "^[0-9a-f]{128}$" },
+        "sig": { "type": "string", "pattern": "^[0-9a-f]{128}$" }
+      },
+      "additionalProperties": false
+    },
+
+    "wheel": {
+      "description": "Host -> QNX on port 7001, 30-60 Hz. The bridge stamps seq and t_host_ms.",
+      "type": "object",
+      "required": ["t", "v", "seq", "t_host_ms", "wheel_mrad", "src"],
+      "properties": {
+        "t": { "const": "wheel" },
+        "v": { "$ref": "#/$defs/version" },
+        "seq": { "$ref": "#/$defs/uint" },
+        "t_host_ms": { "$ref": "#/$defs/uint" },
+        "wheel_mrad": { "type": "integer", "minimum": -9000, "maximum": 9000 },
+        "src": { "enum": ["phone", "mouse", "replay"] },
+        "eyes_open": { "type": "boolean" },
+        "face": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+
+    "ctl": {
+      "description": "Host -> QNX on port 7002. telemetryd forwards it to /dev/mindwire/ctl.",
+      "type": "object",
+      "required": ["t", "v", "cmd", "arg"],
+      "properties": {
+        "t": { "const": "ctl" },
+        "v": { "$ref": "#/$defs/version" },
+        "cmd": { "enum": ["scenario", "chaos", "driver", "record"] },
+        "arg": { "type": "string", "maxLength": 64 }
+      },
+      "allOf": [
+        { "if": { "properties": { "cmd": { "const": "chaos" } } },
+          "then": { "properties": { "arg": { "enum": ["rescue_kill", "rescue_stop", "rescue_cont", "rescue_nan",
+                                                      "rescue_hallucinate_gap", "cpu_hog_on", "cpu_hog_off",
+                                                      "breakout_probe", "driver_kill", "link_drop"] } } } },
+        { "if": { "properties": { "cmd": { "const": "driver" } } },
+          "then": { "properties": { "arg": { "pattern": "^(live|freeze|automatism|clonic|slow_drift|stuck_throttle|replay:[A-Za-z0-9_.-]+)$" } } } },
+        { "if": { "properties": { "cmd": { "const": "scenario" } } },
+          "then": { "properties": { "arg": { "enum": ["straight", "curve", "highway_truck", "volunteer_protocol"] } } } },
+        { "if": { "properties": { "cmd": { "const": "record" } } },
+          "then": { "properties": { "arg": { "pattern": "^(start:[A-Za-z0-9_-]{1,32}|stop)$" } } } }
+      ],
+      "additionalProperties": false
+    }
+  }
+}

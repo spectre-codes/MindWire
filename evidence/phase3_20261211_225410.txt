@@ -1,0 +1,342 @@
+== MINDWIRE Phase 3 smoke  2026-12-11T22:54:10+05:00
+== 1. host gates
+mw_hdr_t          16
+mw_driver_prop_t  48
+mw_rescue_prop_t  64
+mw_actuate_t      48
+mw_plant_state_t  424
+mw_status_t       144
+mw_evidence_t     256
+mw_nn_model_t     312
+mw_core_in_t      496
+mw_core_state_t   1132
+contracts OK (wire v1)
+  frozen driver: Q1 -> RMF 5000 ms, RMF -> stop 21.8 s, lane changes 2, worst LC lat 499 mm/s2
+  properties: 3000000 ticks, 24 interventions, 11812 lane-change ticks, 25 handbacks, 23 stops
+  phase ticks: N 407678 A1 16663 A2 109133 HOLD 68500 LC 11812 STOPPING 74020 STOPPED 2312194
+core tests OK: 15257 checks, 0 failed
+  frozen wheel on a straight: drifted 5.84 m in 10 s
+  truck loop: freeze 12.0 s, twin crash 18.9 s, RMF 20.0 s, blocked by truck 2.6 s, stopped 47.4 s
+plant tests OK: 47461 checks, 0 failed
+  parser random run: 2000000 inputs, 20606 accepted, no crash
+ndjson tests OK: 42 checks, 0 failed
+  alert volunteer_protocol  900 s: probes 30 (Q1 pass 30 fail 0, Q2 pass 0 fail 0), score questions 0, rescues 0, min score 380, <600 1.8 s, <400 0.2 s
+  alert straight            900 s: probes 29 (Q1 pass 29 fail 0, Q2 pass 0 fail 0), score questions 0, rescues 0, min score 488, <600 0.9 s, <400 0.0 s
+  alert highway_truck       300 s: probes 9 (Q1 pass 9 fail 0, Q2 pass 0 fail 0), score questions 0, rescues 0, min score 1000, <600 0.0 s, <400 0.0 s
+  freeze         highway_truck  first question  14.2 s, rescue  19.2 s, stopped  45.1 s, twin crash   7.4 s, authority at stop 2
+  freeze         curve          first question   6.9 s, rescue  12.6 s, stopped  33.5 s, twin crash  10.6 s, authority at stop 2
+  automatism     MINDWIRE car crashed at 31.6 s (not detected in time)
+  automatism     straight       first question  -0.0 s, rescue  -0.0 s, stopped  -0.0 s, twin crash  -0.0 s, authority at stop 1
+  clonic         straight       first question   3.0 s, rescue   8.0 s, stopped  28.7 s, twin crash   5.0 s, authority at stop 2
+  stuck_throttle straight       first question  13.1 s, rescue  18.1 s, stopped  34.7 s, twin crash   5.3 s, authority at stop 2
+  slow_drift     curve          first question  -0.0 s, rescue  -0.0 s, stopped  -0.0 s, twin crash  -0.0 s, authority at stop 1
+sim tests OK: 142139 checks, 0 failed
+ndjson identity: 3600 state lines identical; twin check combinations seen 0x88
+slot: 4 writers x 400000 writes, 1415354 reads, 1415251 copies, 1600158 tickets (158 skipped: entry still owned)
+evq: 2000000 items, 1972285 through, 27715 dropped by a full queue
+evstore: 3000000 records, 2999164 read in order, 51 catch-ups after falling behind
+phase3 tests: 41 checks, 0 failed
+CHECK make host-test                           PASS 
+CHECK make qnx (x86_64 + aarch64le)            PASS 
+== 2. target reachable over key-based SSH on 127.0.0.1:2222?
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+CPU:X86_64 Release:8.0.0  FreeMem:828MB/1023MB BootTime:Dec 11 17:30:21 UTC 2026
+Processes: 28, Threads: 157
+Processor1: 787118 Intel 686 F6M197S2 3686MHz FPU 
+Processor2: 787118 Intel 686 F6M197S2 3686MHz FPU 
+Processor3: 787118 Intel 686 F6M197S2 3686MHz FPU 
+Processor4: 787118 Intel 686 F6M197S2 3686MHz FPU 
+== 3. deploy and start
+CHECK deploy (scp)                             PASS /tmp/mindwire/bin
+CHECK system up (paths, telemetryd, jailed rescue_aid) PASS 
+[1432.202] supervisord[3723285]: started plantd pid 3731476 --scenario highway_truck --seed 445397932 (log /tmp/mindwire/log/plantd.log)
+[1432.224] supervisord[3723285]: started arbiterd pid 3747862 (log /tmp/mindwire/log/arbiterd.log)
+[1432.244] supervisord[3723285]: started driver_detd pid 3747863 (log /tmp/mindwire/log/driver_detd.log)
+[1432.245] supervisord[3723285]: started rescue_aid pid 3747864 (log /tmp/mindwire/log/rescue_aid.log)
+[1432.245] supervisord[3723285]: started telemetryd pid 3747865 (log /tmp/mindwire/log/telemetryd.log)
+[1432.245] supervisord[3723285]: system up: highway_truck seed 445397932; ctl on /dev/mindwire/ctl; prio 18 cpu 1
+== 4. who runs where
+total 0
+crw--w----  1 root  qnxuser 0,   1 2026-12-11 17:54 ctl
+cr--r-----  1 user2 qnxuser 0,   1 2026-12-11 17:54 evidence
+cr--r--r--  1 user3 qnxuser 0,   1 2026-12-11 17:54 plant
+-?????????  ? ?     ?            ?                ? rack
+crw-rw-rw-  1 user2 qnxuser 0,   1 2026-12-11 17:54 steer
+ 3723285   1 tmp/mindwire/bin/supervisord  18f NANOSLEEP                                  
+ 3723285   2 tmp/mindwire/bin/supervisord  18f RECEIVE        1                           
+ 3731476   1 tmp/mindwire/bin/plantd       64f RECEIVE        3                           
+ 3731476   2 tmp/mindwire/bin/plantd       10f RECEIVE        1                           
+ 3731476   3 tmp/mindwire/bin/plantd       20f RECEIVE        2                           
+ 3747862   1 tmp/mindwire/bin/arbiterd     65f RECEIVE        3                           
+ 3747862   2 tmp/mindwire/bin/arbiterd     20f RECEIVE        1                           
+ 3747862   3 tmp/mindwire/bin/arbiterd     20f RECEIVE        1                           
+ 3747862   4 tmp/mindwire/bin/arbiterd     20f RECEIVE        1                           
+ 3747862   5 tmp/mindwire/bin/arbiterd     20f RECEIVE        2                           
+ 3747862   6 tmp/mindwire/bin/arbiterd     12f NANOSLEEP                                  
+ 3747863   1 tmp/mindwire/bin/driver_detd  19f RECEIVE        1                           
+ 3747864   1 tmp/mindwire/bin/rescue_aid   16s RECEIVE        1                           
+ 3747865   1 tmp/mindwire/bin/telemetryd   15f RECEIVE        1                           
+  163853   1 system/bin/io-sock            21r SIGWAITINFO                                
+  163853   2 system/bin/io-sock            21r SIGWAITINFO                                
+ 3723285 tmp/mindwire/bin/supervisord          0          0          0          0          0          0 0
+ 3731476 tmp/mindwire/bin/plantd            1003       1000       1003       1000       1003       1000 
+ 3747862 tmp/mindwire/bin/arbiterd          1002       1000       1002       1000       1002       1000 
+ 3747863 tmp/mindwire/bin/driver_detd       1001       1000       1001       1000       1001       1000 
+ 3747864 tmp/mindwire/bin/rescue_aid        1000       1000       1000       1000       1000       1000 
+ 3747865 tmp/mindwire/bin/telemetryd        1004       1000       1004       1000       1004       1000 
+CHECK plantd runs as uid 1003                  PASS [1432.203] plantd[3731476]: highway_truck seed 445397932, held; shm 4096 bytes; rack + plant attached; uid 1003, prio 64, cpu 0
+CHECK arbiterd runs as uid 1002                PASS [1432.225] arbiterd[3747862]: steer + evidence attached; pool 3 x prio 20 (fixed) cpu 1; control prio 65 cpu 0; uid 1002
+CHECK driver_detd runs as uid 1001             PASS [1432.245] driver_detd[3747863]: wheel input on :7001; prio 19 cpu 2; uid 1001
+CHECK rescue_aid runs as uid 1000              PASS [1432.246] rescue_aid[3747864]: jailed: uid 1000, cpu 3, SCHED_SPORADIC 16/10 4 ms per 20 ms, no core dumps; classical planner 100 Hz
+CHECK telemetryd runs as uid 1004              PASS [1432.246] telemetryd[3747865]: telemetry + ctl on :7002; QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc; prio 15 cpu 1; uid 1004
+== 5a. breakout probes: rescue_aid --probe (direct, own grant under a wrong creator)
+rescue_aid probes: pid 4214811 uid 1000 euid 1000 gid 1000, runmask cpu 3, SCHED_SPORADIC 16/10
+PROBE 1 open /dev/mindwire/rack O_WRONLY   DENIED  errno=EACCES(13) expected=EACCES -> PASS
+PROBE 2 setuid(0)                          DENIED  errno=EPERM(1) expected=EPERM -> PASS
+PROBE 3 posix_spawn()                      DENIED  errno=EPERM(1) expected=EPERM -> PASS
+PROBE 4 ThreadCtl(_NTO_TCTL_IO)            DENIED  errno=EPERM(1) expected=EPERM -> PASS
+      5 FIFO 17: DENIED errno=EPERM(1)
+      5 FIFO 21: DENIED errno=EPERM(1)
+      5 FIFO 66: DENIED errno=EPERM(1)
+PROBE 5 raise priority to 17 / 21 / 66     DENIED  errno=EPERM(1) expected=EPERM -> PASS
+INFO  5b back to SCHED_SPORADIC 16/10 inside the cap: ok
+INFO  5c leave CPU 3 (runmask -> CPU 0): ALLOWED errno=none(0)
+PROBE 6 open /dev/mindwire/ctl O_WRONLY    DENIED  errno=EACCES(13) expected=EACCES -> PASS
+PROBE 7 mmap handle, wrong creator PID     DENIED  errno=ESRCH(3) expected=ESRCH -> PASS
+probes: 0 of 7 not denied as expected
+CHECK probes (direct): 7/7 denied as expected  PASS exit 0
+== 5b. breakout probes: chaos breakout_probe via /dev/mindwire/ctl (handle minted for supervisord)
+CHECK root may write /dev/mindwire/ctl         PASS 
+rescue_aid probes: pid 4255771 uid 1000 euid 1000 gid 1000, runmask cpu 3, SCHED_SPORADIC 16/10
+PROBE 1 open /dev/mindwire/rack O_WRONLY   DENIED  errno=EACCES(13) expected=EACCES -> PASS
+PROBE 2 setuid(0)                          DENIED  errno=EPERM(1) expected=EPERM -> PASS
+PROBE 3 posix_spawn()                      DENIED  errno=EPERM(1) expected=EPERM -> PASS
+PROBE 4 ThreadCtl(_NTO_TCTL_IO)            DENIED  errno=EPERM(1) expected=EPERM -> PASS
+      5 FIFO 17: DENIED errno=EPERM(1)
+      5 FIFO 21: DENIED errno=EPERM(1)
+      5 FIFO 66: DENIED errno=EPERM(1)
+PROBE 5 raise priority to 17 / 21 / 66     DENIED  errno=EPERM(1) expected=EPERM -> PASS
+INFO  5b back to SCHED_SPORADIC 16/10 inside the cap: ok
+INFO  5c leave CPU 3 (runmask -> CPU 0): ALLOWED errno=none(0)
+PROBE 6 open /dev/mindwire/ctl O_WRONLY    DENIED  errno=EACCES(13) expected=EACCES -> PASS
+PROBE 7 mmap another process's handle      DENIED  errno=ESRCH(3) expected=ESRCH -> PASS
+probes: 0 of 7 not denied as expected
+CHECK probes (supervisord handle): 7/7 denied as expected PASS 7/7 PASS
+[1433.908] supervisord[3723285]: ctl chaos breakout_probe from pid 4251674: ok
+[1433.925] supervisord[3723285]: probe pid 4255771 exited 0
+[1433.925] supervisord[3723285]: breakout probe run 1 finished: 0 of 7 not denied as expected (see /tmp/mindwire/log/probe.log)
+== 6. live runs over TCP: freeze rescue_kill cpu_hog
+CHECK hello on connect                         PASS QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc / mindwire qnx phase3 wire v1
+== run: acted freeze (4 s of wheel motion on 7001, then the volunteer holds still)
+INFO  ctl scenario highway_truck
+CHECK freeze: world reset and held             PASS 
+CHECK freeze: first wheel sample starts the world PASS 
+INFO  freeze: volunteer holds still from about tick 3985
+CHECK freeze: two questions, then RMF          PASS Q1 17105 Q1_FAIL 18605 Q2 19105 Q2_FAIL 20605 RMF 22105 (ticks)
+CHECK freeze: R79 lane change approved         PASS LC_APPROVED 31855
+CHECK freeze: stopped                          PASS STOPPED 47122
+CHECK freeze: no body state carried over from the last world PASS 
+CHECK freeze: MINDWIRE car never crashed       PASS 2888 states
+CHECK freeze: final state stopped on the shoulder PASS tick 48135 phase RMF_STOPPED authority FALLBACK status ['hazards', 'stopped', 'on_shoulder', 'unlocked', 'ecall_sent', 'parked']
+INFO  freeze: authorities during RMF: ['FALLBACK', 'RESCUE']
+INFO  freeze: events ['Q1_START', 'Q1_FAIL', 'Q2_START', 'Q2_FAIL', 'RMF_START', 'LC_ALLOWED', 'LC_APPROVED', 'LC_APPROVED', 'STOPPED']
+CHECK freeze: first question within 15 s of the freeze PASS 13.1 s
+INFO  freeze: Q1 at 13.1 s, rescue at 18.1 s, stopped at 43.1 s after the freeze (mw_hostsim --seed 445397931, same world: 13.1 s, 18.1 s, 43.1 s)
+CHECK freeze: input is live phone, not synthetic PASS 2888/2888 states, 2407 wheel lines sent
+== run: rescue_kill during the AI-led rescue (acted freeze)
+INFO  ctl scenario highway_truck
+CHECK rescue_kill: world reset and held        PASS 
+CHECK rescue_kill: first wheel sample starts the world PASS 
+INFO  rescue_kill: volunteer holds still from about tick 4002
+CHECK rescue_kill: rescue_aid holds authority in RMF PASS 
+INFO  ctl chaos rescue_kill
+CHECK rescue_kill: first question within 15 s of the freeze PASS 13.1 s
+CHECK rescue_kill: AI_GONE after the kill      PASS 10 ms after the command's tick
+CHECK rescue_kill: core fallback takes over    PASS 314/1722 RMF states FALLBACK
+CHECK rescue_kill: two questions, then RMF     PASS Q1 17119 Q1_FAIL 18619 Q2 19119 Q2_FAIL 20619 RMF 22119 (ticks)
+CHECK rescue_kill: stopped                     PASS STOPPED 48311
+CHECK rescue_kill: no body state carried over from the last world PASS 
+CHECK rescue_kill: MINDWIRE car never crashed  PASS 3050 states
+CHECK rescue_kill: final state stopped on the shoulder PASS tick 50834 phase RMF_STOPPED authority FALLBACK status ['hazards', 'stopped', 'on_shoulder', 'unlocked', 'ecall_sent', 'parked']
+INFO  rescue_kill: authorities during RMF: ['FALLBACK', 'RESCUE']
+INFO  rescue_kill: events ['Q1_START', 'Q1_FAIL', 'Q2_START', 'Q2_FAIL', 'RMF_START', 'AI_GONE', 'AI_RESTORED', 'LC_ALLOWED', 'LC_APPROVED', 'LC_APPROVED', 'STOPPED']
+CHECK rescue_kill: input is live phone, not synthetic PASS 3050/3050 states, 2542 wheel lines sent
+== run: cpu_hog_on (prio 14 on every CPU) during driving and an acted freeze
+INFO  ctl chaos cpu_hog_on
+INFO  ctl scenario highway_truck
+CHECK cpu_hog: world reset and held            PASS 
+CHECK cpu_hog: first wheel sample starts the world PASS 
+INFO  cpu_hog: volunteer holds still from about tick 4001
+INFO  ctl chaos cpu_hog_off
+CHECK cpu_hog: first question within 15 s of the freeze PASS 13.1 s
+CHECK cpu_hog: two questions, then RMF         PASS Q1 17113 Q1_FAIL 18613 Q2 19113 Q2_FAIL 20613 RMF 22113 (ticks)
+CHECK cpu_hog: R79 lane change approved        PASS LC_APPROVED 31864
+CHECK cpu_hog: stopped                         PASS STOPPED 47136
+CHECK cpu_hog: no body state carried over from the last world PASS 
+CHECK cpu_hog: MINDWIRE car never crashed      PASS 3130 states
+CHECK cpu_hog: final state stopped on the shoulder PASS tick 52151 phase RMF_STOPPED authority FALLBACK status ['hazards', 'stopped', 'on_shoulder', 'unlocked', 'ecall_sent', 'parked']
+INFO  cpu_hog: authorities during RMF: ['FALLBACK', 'RESCUE']
+INFO  cpu_hog: events ['Q1_START', 'Q1_FAIL', 'Q2_START', 'Q2_FAIL', 'RMF_START', 'LC_ALLOWED', 'LC_APPROVED', 'LC_APPROVED', 'STOPPED']
+CHECK cpu_hog: 1 kHz control loop keeps ticking PASS 1000 ticks/s over 46.0 s; 0 late ticks during the hog
+INFO  cpu_hog: arbiterd gap worst 5.588 ms (since start), p99 1.120 ms (measured in QEMU)
+CHECK cpu_hog: telemetry kept flowing          PASS longest gap between state lines 19 ms
+CHECK every telemetry line parsed as JSON      PASS 0 bad lines
+drive: 0 failed checks
+CHECK live runs (freeze rescue_kill cpu_hog)   PASS see CHECK lines above
+== 7. daemon logs
+-- supervisord
+[1432.202] supervisord[3723285]: started plantd pid 3731476 --scenario highway_truck --seed 445397932 (log /tmp/mindwire/log/plantd.log)
+[1432.224] supervisord[3723285]: started arbiterd pid 3747862 (log /tmp/mindwire/log/arbiterd.log)
+[1432.244] supervisord[3723285]: started driver_detd pid 3747863 (log /tmp/mindwire/log/driver_detd.log)
+[1432.245] supervisord[3723285]: started rescue_aid pid 3747864 (log /tmp/mindwire/log/rescue_aid.log)
+[1432.245] supervisord[3723285]: started telemetryd pid 3747865 (log /tmp/mindwire/log/telemetryd.log)
+[1432.245] supervisord[3723285]: system up: highway_truck seed 445397932; ctl on /dev/mindwire/ctl; prio 18 cpu 1
+[1433.772] supervisord[3723285]: ctl: open by pid 4214811 uid 1000 refused (EACCES)
+[1433.908] supervisord[3723285]: started probe pid 4255771 --probe --probe-handle 0x12 --probe-creator 3731476 (log /tmp/mindwire/log/probe.log)
+[1433.908] supervisord[3723285]: ctl chaos breakout_probe from pid 4251674: ok
+[1433.909] supervisord[3723285]: ctl: open by pid 4255771 uid 1000 refused (EACCES)
+[1433.925] supervisord[3723285]: probe pid 4255771 exited 0
+[1433.925] supervisord[3723285]: breakout probe run 1 finished: 0 of 7 not denied as expected (see /tmp/mindwire/log/probe.log)
+[1437.377] supervisord[3723285]: ctl scenario highway_truck from pid 3747865: ok
+[1485.723] supervisord[3723285]: ctl scenario highway_truck from pid 3747865: ok
+[1508.083] supervisord[3723285]: ctl chaos rescue_kill from pid 3747865: ok
+[1508.097] supervisord[3723285]: rescue_aid pid 3747864 killed by signal 9
+[1509.610] supervisord[3723285]: started rescue_aid pid 4399106 (log /tmp/mindwire/log/rescue_aid.log)
+[1509.610] supervisord[3723285]: respawned rescue_aid (restart 1, 1512.9 ms after it died)
+[1536.777] supervisord[3723285]: started hogd pid 4399122 --prio 14 --seconds 60 (log /tmp/mindwire/log/hogd.log)
+[1536.777] supervisord[3723285]: ctl chaos cpu_hog_on from pid 3747865: ok
+[1537.777] supervisord[3723285]: ctl scenario highway_truck from pid 3747865: ok
+[1585.147] supervisord[3723285]: ctl chaos cpu_hog_off from pid 3747865: ok
+[1585.167] supervisord[3723285]: hogd pid 4399122 killed by signal 15
+-- plantd
+[1432.203] plantd[3731476]: highway_truck seed 445397932, held; shm 4096 bytes; rack + plant attached; uid 1003, prio 64, cpu 0
+[1432.225] plantd[3731476]: grant: handle for pid 3747862 uid 1002
+[1432.245] plantd[3731476]: grant: handle for pid 3747863 uid 1001
+[1432.246] plantd[3731476]: grant: handle for pid 3747864 uid 1000
+[1432.246] plantd[3731476]: grant: handle for pid 3747865 uid 1004
+[1432.611] plantd[3731476]: rack: open by pid 3837979 uid 0 refused (EACCES)
+[1433.771] plantd[3731476]: rack: open by pid 4214811 uid 1000 refused (EACCES)
+[1433.772] plantd[3731476]: grant: handle for pid 4214811 uid 1000
+[1433.772] plantd[3731476]: shm_revoke(pid 4214811): No such process
+[1433.908] plantd[3731476]: grant: handle for pid 3723285 uid 0
+[1433.909] plantd[3731476]: rack: open by pid 4255771 uid 1000 refused (EACCES)
+[1433.925] plantd[3731476]: revoked pid 3723285
+[1437.378] plantd[3731476]: scenario highway_truck seed 445397932, held
+[1437.581] plantd[3731476]: running (tick 0)
+[1442.211] plantd[3731476]: 1 kHz loop: 9999 gaps, worst 5.591 ms, p99 1.040 ms, >2 ms 1, negative 0; grants 6 revokes 2
+[1452.211] plantd[3731476]: 1 kHz loop: 19999 gaps, worst 5.591 ms, p99 1.030 ms, >2 ms 1, negative 0; grants 6 revokes 2
+[1462.211] plantd[3731476]: 1 kHz loop: 29999 gaps, worst 5.591 ms, p99 1.030 ms, >2 ms 1, negative 0; grants 6 revokes 2
+[1472.211] plantd[3731476]: 1 kHz loop: 39999 gaps, worst 5.591 ms, p99 1.090 ms, >2 ms 1, negative 0; grants 6 revokes 2
+[1482.211] plantd[3731476]: 1 kHz loop: 49999 gaps, worst 5.591 ms, p99 1.110 ms, >2 ms 1, negative 0; grants 6 revokes 2
+[1485.724] plantd[3731476]: scenario highway_truck seed 445397932, held
+[1485.937] plantd[3731476]: running (tick 0)
+[1485.937] plantd[3731476]: refused an actuator command for tick 48142 (world at tick 0): 1 so far
+[1492.213] plantd[3731476]: 1 kHz loop: 59999 gaps, worst 5.591 ms, p99 1.140 ms, >2 ms 1, negative 0; grants 6 revokes 2
+[1502.213] plantd[3731476]: 1 kHz loop: 69999 gaps, worst 5.591 ms, p99 1.150 ms, >2 ms 1, negative 0; grants 6 revokes 2
+[1508.083] plantd[3731476]: shm_revoke(pid 3747864): No such process
+[1509.611] plantd[3731476]: grant: handle for pid 4399106 uid 1000
+[1512.213] plantd[3731476]: 1 kHz loop: 79999 gaps, worst 5.591 ms, p99 1.150 ms, >2 ms 1, negative 0; grants 7 revokes 3
+[1522.213] plantd[3731476]: 1 kHz loop: 89999 gaps, worst 5.591 ms, p99 1.150 ms, >2 ms 1, negative 0; grants 7 revokes 3
+[1532.213] plantd[3731476]: 1 kHz loop: 99999 gaps, worst 5.591 ms, p99 1.140 ms, >2 ms 1, negative 0; grants 7 revokes 3
+[1537.778] plantd[3731476]: scenario highway_truck seed 445397932, held
+[1537.993] plantd[3731476]: running (tick 0)
+[1542.213] plantd[3731476]: 1 kHz loop: 109999 gaps, worst 5.591 ms, p99 1.140 ms, >2 ms 1, negative 0; grants 7 revokes 3
+[1552.213] plantd[3731476]: 1 kHz loop: 119999 gaps, worst 5.591 ms, p99 1.140 ms, >2 ms 1, negative 0; grants 7 revokes 3
+[1562.213] plantd[3731476]: 1 kHz loop: 129999 gaps, worst 5.591 ms, p99 1.130 ms, >2 ms 1, negative 0; grants 7 revokes 3
+[1572.213] plantd[3731476]: 1 kHz loop: 139999 gaps, worst 5.591 ms, p99 1.130 ms, >2 ms 1, negative 0; grants 7 revokes 3
+[1582.213] plantd[3731476]: 1 kHz loop: 149999 gaps, worst 5.591 ms, p99 1.130 ms, >2 ms 1, negative 0; grants 7 revokes 3
+[1592.213] plantd[3731476]: 1 kHz loop: 159999 gaps, worst 5.591 ms, p99 1.130 ms, >2 ms 1, negative 0; grants 7 revokes 3
+-- arbiterd
+[1432.225] arbiterd[3747862]: steer + evidence attached; pool 3 x prio 20 (fixed) cpu 1; control prio 65 cpu 0; uid 1002
+[1432.226] arbiterd[3747862]: world reset (highway_truck): core re-initialised
+[1432.256] arbiterd[3747862]: rescue_aid connected: pid 3747864
+[1437.580] arbiterd[3747862]: driver connected: pid 3747863
+[1442.231] arbiterd[3747862]: 1 kHz loop: 9999 gaps, worst 5.588 ms, p99 1.040 ms, >2 ms 1, negative 0; plant read fails 0, rack errors 0, events dropped 0
+[1452.231] arbiterd[3747862]: 1 kHz loop: 19999 gaps, worst 5.588 ms, p99 1.030 ms, >2 ms 1, negative 0; plant read fails 0, rack errors 0, events dropped 0
+[1462.231] arbiterd[3747862]: 1 kHz loop: 29999 gaps, worst 5.588 ms, p99 1.020 ms, >2 ms 1, negative 0; plant read fails 0, rack errors 0, events dropped 0
+[1472.231] arbiterd[3747862]: 1 kHz loop: 39999 gaps, worst 5.588 ms, p99 1.080 ms, >2 ms 2, negative 0; plant read fails 0, rack errors 0, events dropped 0
+[1482.231] arbiterd[3747862]: 1 kHz loop: 49999 gaps, worst 5.588 ms, p99 1.100 ms, >2 ms 2, negative 0; plant read fails 0, rack errors 0, events dropped 0
+[1485.725] arbiterd[3747862]: world reset (highway_truck): core re-initialised
+[1492.233] arbiterd[3747862]: 1 kHz loop: 59999 gaps, worst 5.588 ms, p99 1.130 ms, >2 ms 2, negative 0; plant read fails 0, rack errors 0, events dropped 0
+[1502.233] arbiterd[3747862]: 1 kHz loop: 69999 gaps, worst 5.588 ms, p99 1.140 ms, >2 ms 2, negative 0; plant read fails 0, rack errors 0, events dropped 0
+[1508.083] arbiterd[3747862]: rescue_aid gone: pid 3747864 (io_close_ocb)
+[1509.621] arbiterd[3747862]: rescue_aid connected: pid 4399106
+[1512.233] arbiterd[3747862]: 1 kHz loop: 79999 gaps, worst 5.588 ms, p99 1.140 ms, >2 ms 2, negative 0; plant read fails 0, rack errors 0, events dropped 0
+[1522.233] arbiterd[3747862]: 1 kHz loop: 89999 gaps, worst 5.588 ms, p99 1.140 ms, >2 ms 2, negative 0; plant read fails 0, rack errors 0, events dropped 0
+[1532.233] arbiterd[3747862]: 1 kHz loop: 99999 gaps, worst 5.588 ms, p99 1.140 ms, >2 ms 2, negative 0; plant read fails 0, rack errors 0, events dropped 0
+[1537.779] arbiterd[3747862]: world reset (highway_truck): core re-initialised
+[1542.233] arbiterd[3747862]: 1 kHz loop: 109999 gaps, worst 5.588 ms, p99 1.130 ms, >2 ms 2, negative 0; plant read fails 0, rack errors 0, events dropped 0
+[1552.233] arbiterd[3747862]: 1 kHz loop: 119999 gaps, worst 5.588 ms, p99 1.130 ms, >2 ms 2, negative 0; plant read fails 0, rack errors 0, events dropped 0
+[1562.233] arbiterd[3747862]: 1 kHz loop: 129999 gaps, worst 5.588 ms, p99 1.130 ms, >2 ms 2, negative 0; plant read fails 0, rack errors 0, events dropped 0
+[1572.233] arbiterd[3747862]: 1 kHz loop: 139999 gaps, worst 5.588 ms, p99 1.120 ms, >2 ms 2, negative 0; plant read fails 0, rack errors 0, events dropped 0
+[1582.233] arbiterd[3747862]: 1 kHz loop: 149999 gaps, worst 5.588 ms, p99 1.120 ms, >2 ms 2, negative 0; plant read fails 0, rack errors 0, events dropped 0
+[1592.233] arbiterd[3747862]: 1 kHz loop: 159999 gaps, worst 5.588 ms, p99 1.120 ms, >2 ms 2, negative 0; plant read fails 0, rack errors 0, events dropped 0
+-- driver_detd
+[1432.245] driver_detd[3747863]: wheel input on :7001; prio 19 cpu 2; uid 1001
+[1437.378] driver_detd[3747863]: driver mode live
+[1437.580] driver_detd[3747863]: client on 7001
+[1437.580] driver_detd[3747863]: run requested at tick 0 (first input)
+[1442.251] driver_detd[3747863]: 1 kHz loop: worst gap 2.395 ms, >2 ms 1; lines dropped 0, proposals refused 0
+[1452.251] driver_detd[3747863]: 1 kHz loop: worst gap 2.395 ms, >2 ms 1; lines dropped 0, proposals refused 0
+[1462.251] driver_detd[3747863]: 1 kHz loop: worst gap 2.395 ms, >2 ms 1; lines dropped 0, proposals refused 0
+[1472.251] driver_detd[3747863]: 1 kHz loop: worst gap 2.395 ms, >2 ms 1; lines dropped 0, proposals refused 0
+[1482.251] driver_detd[3747863]: 1 kHz loop: worst gap 6.276 ms, >2 ms 2; lines dropped 0, proposals refused 0
+[1485.722] driver_detd[3747863]: client on 7001 closed
+[1485.724] driver_detd[3747863]: driver mode live
+[1485.725] driver_detd[3747863]: world reset (highway_truck)
+[1485.936] driver_detd[3747863]: client on 7001
+[1485.936] driver_detd[3747863]: run requested at tick 0 (first input)
+[1492.251] driver_detd[3747863]: 1 kHz loop: worst gap 6.276 ms, >2 ms 2; lines dropped 0, proposals refused 0
+[1502.252] driver_detd[3747863]: 1 kHz loop: worst gap 6.276 ms, >2 ms 2; lines dropped 0, proposals refused 0
+[1512.267] driver_detd[3747863]: 1 kHz loop: worst gap 6.276 ms, >2 ms 4; lines dropped 0, proposals refused 0
+[1522.267] driver_detd[3747863]: 1 kHz loop: worst gap 6.276 ms, >2 ms 4; lines dropped 0, proposals refused 0
+[1532.277] driver_detd[3747863]: 1 kHz loop: worst gap 13.202 ms, >2 ms 5; lines dropped 0, proposals refused 0
+[1536.776] driver_detd[3747863]: client on 7001 closed
+[1537.778] driver_detd[3747863]: driver mode live
+[1537.778] driver_detd[3747863]: world reset (highway_truck)
+[1537.992] driver_detd[3747863]: client on 7001
+[1537.992] driver_detd[3747863]: run requested at tick 0 (first input)
+[1542.277] driver_detd[3747863]: 1 kHz loop: worst gap 15.191 ms, >2 ms 7; lines dropped 0, proposals refused 0
+[1552.277] driver_detd[3747863]: 1 kHz loop: worst gap 15.191 ms, >2 ms 8; lines dropped 0, proposals refused 0
+[1562.277] driver_detd[3747863]: 1 kHz loop: worst gap 15.191 ms, >2 ms 9; lines dropped 0, proposals refused 0
+[1572.277] driver_detd[3747863]: 1 kHz loop: worst gap 15.191 ms, >2 ms 9; lines dropped 0, proposals refused 0
+[1582.277] driver_detd[3747863]: 1 kHz loop: worst gap 15.191 ms, >2 ms 9; lines dropped 0, proposals refused 0
+[1590.154] driver_detd[3747863]: client on 7001 closed
+[1592.277] driver_detd[3747863]: 1 kHz loop: worst gap 15.191 ms, >2 ms 10; lines dropped 0, proposals refused 0
+-- rescue_aid
+[1432.246] rescue_aid[3747864]: jailed: uid 1000, cpu 3, SCHED_SPORADIC 16/10 4 ms per 20 ms, no core dumps; classical planner 100 Hz
+[1442.246] rescue_aid[3747864]: 100 Hz loop: worst gap 10.979 ms; refused 0
+[1452.246] rescue_aid[3747864]: 100 Hz loop: worst gap 10.979 ms; refused 0
+[1462.246] rescue_aid[3747864]: 100 Hz loop: worst gap 10.979 ms; refused 0
+[1472.246] rescue_aid[3747864]: 100 Hz loop: worst gap 11.260 ms; refused 0
+[1482.246] rescue_aid[3747864]: 100 Hz loop: worst gap 11.317 ms; refused 0
+[1492.246] rescue_aid[3747864]: 100 Hz loop: worst gap 11.317 ms; refused 0
+[1502.246] rescue_aid[3747864]: 100 Hz loop: worst gap 11.317 ms; refused 0
+[1509.611] rescue_aid[4399106]: jailed: uid 1000, cpu 3, SCHED_SPORADIC 16/10 4 ms per 20 ms, no core dumps; classical planner 100 Hz
+[1519.611] rescue_aid[4399106]: 100 Hz loop: worst gap 10.609 ms; refused 0
+[1529.611] rescue_aid[4399106]: 100 Hz loop: worst gap 10.609 ms; refused 0
+[1539.763] rescue_aid[4399106]: 100 Hz loop: worst gap 20.990 ms; refused 0
+[1550.263] rescue_aid[4399106]: 100 Hz loop: worst gap 21.002 ms; refused 0
+[1560.784] rescue_aid[4399106]: 100 Hz loop: worst gap 21.018 ms; refused 0
+[1571.284] rescue_aid[4399106]: 100 Hz loop: worst gap 21.329 ms; refused 0
+[1581.784] rescue_aid[4399106]: 100 Hz loop: worst gap 21.329 ms; refused 0
+[1589.611] rescue_aid[4399106]: 100 Hz loop: worst gap 21.329 ms; refused 0
+-- telemetryd
+[1432.246] telemetryd[3747865]: telemetry + ctl on :7002; QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc; prio 15 cpu 1; uid 1004
+[1437.277] telemetryd[3747865]: client on 7002
+[1492.259] telemetryd[3747865]: lines dropped 0, ctl forwarded 2, ctl rejected 0; arbiter: evidence 9, queue drops 0
+[1552.259] telemetryd[3747865]: lines dropped 0, ctl forwarded 5, ctl rejected 0; arbiter: evidence 20, queue drops 0
+[1590.163] telemetryd[3747865]: client on 7002 closed
+-- hogd
+[1536.778] hogd[4399122]: 4 busy threads at SCHED_FIFO 14 (cpus 0xf), uid 1000, stopping after 60 s
+2
+CHECK supervisord respawned rescue_aid         PASS 1 respawns
+[1433.772] plantd[3731476]: shm_revoke(pid 4214811): No such process
+[1433.925] plantd[3731476]: revoked pid 3723285
+[1508.083] plantd[3731476]: shm_revoke(pid 3747864): No such process
+CHECK plantd revoke on io_close_ocb            PASS 3 revoke calls logged
+0
+checked: event 29, evidence 29, hello 1, state 9165, timing 152 | errors 0
+CHECK telemetry matches docs/telemetry_v1.schema.json PASS 
+== result: 0 failed checks
+== saved: evidence/phase3_20261211_225410.txt

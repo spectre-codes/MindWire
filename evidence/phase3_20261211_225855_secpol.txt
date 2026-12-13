@@ -1,0 +1,20 @@
+== MINDWIRE Phase 3 smoke  2026-12-11T22:58:55+05:00
+== 2. target reachable over key-based SSH on 127.0.0.1:2222?
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+CPU:X86_64 Release:8.0.0  FreeMem:835MB/1023MB BootTime:Dec 11 17:30:21 UTC 2026
+Processes: 22, Threads: 143
+Processor1: 787118 Intel 686 F6M197S2 3686MHz FPU 
+Processor2: 787118 Intel 686 F6M197S2 3686MHz FPU 
+Processor3: 787118 Intel 686 F6M197S2 3686MHz FPU 
+Processor4: 787118 Intel 686 F6M197S2 3686MHz FPU 
+== 3. deploy and start
+CHECK deploy (scp)                             PASS /tmp/mindwire/bin
+== 3s. secpol: push the MINDWIRE policy (mutable; restart QEMU to remove it)
+CHECK deploy policy + secpolpush (scp)         PASS /tmp/mindwire/secpol/mindwire_policy.bin
+policy id before: policy id:0
+lrwxrwxrwx  1 root root 40 2026-12-11 17:58 /proc/boot/secpol.bin -> /tmp/mindwire/secpol/mindwire_policy.bin
+policy id now: policy id:e9df863
+CHECK secpolpush                               PASS 
+CHECK a NEW SSH login works under the policy   FAIL 
+lock-out: restart QEMU (the policy lives in RAM only)
+== saved: evidence/phase3_20261211_225855_secpol.txt

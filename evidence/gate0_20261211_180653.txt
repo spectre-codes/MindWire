@@ -1,0 +1,56 @@
+== MINDWIRE Gate 0  2026-12-11T18:06:53+05:00
+QNX_HOST=/home/war-daddy/qnx-hackathon/qnx800/host/linux/x86_64
+QNX_TARGET=/home/war-daddy/qnx-hackathon/qnx800/target/qnx
+== 1. host contract check (gcc -Werror -Wpadded)
+mw_hdr_t          16
+mw_driver_prop_t  48
+mw_rescue_prop_t  64
+mw_actuate_t      48
+mw_plant_state_t  424
+mw_status_t       144
+mw_evidence_t     256
+mw_nn_model_t     312
+mw_core_in_t      496
+mw_core_state_t   1132
+contracts OK (wire v1)
+== 2. QNX builds (qcc x86_64 + aarch64le, -Werror -Wpadded)
+build/x86_64/gate0_tick:    ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=dd45a28c1843dee885485df102789ef9, with debug_info, not stripped
+build/aarch64le/gate0_tick: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=50770fec6a334308961146c4e150cf5b, with debug_info, not stripped
+== 3. target reachable over key-based SSH on 127.0.0.1:2222?
+== 4. uname -a
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+== 5. contract check on the target
+mw_hdr_t          16
+mw_driver_prop_t  48
+mw_rescue_prop_t  64
+mw_actuate_t      48
+mw_plant_state_t  424
+mw_status_t       144
+mw_evidence_t     256
+mw_nn_model_t     312
+mw_core_in_t      496
+mw_core_state_t   1132
+contracts OK (wire v1)
+== 6. io-sock priority (expected 21; MW_PRIO_IOSOCK_EXPECTED in include/mw_qnx.h)
+  163853   1 system/bin/io-sock            21r SIGWAITINFO                                
+  163853   2 system/bin/io-sock            21r SIGWAITINFO                                
+  163853   3 system/bin/io-sock            21r SEM            29734121d8                  
+  163853   4 system/bin/io-sock            21r SEM            29734120d8                  
+  163853   5 system/bin/io-sock            21r SEM            2973411ed8                  
+  163853   6 system/bin/io-sock            21r SEM            2973411dd8                  
+  163853   7 system/bin/io-sock            21r SEM            2973411cd8                  
+  163853   8 system/bin/io-sock            21r SEM            2973411bd8                  
+== 7. 1 kHz baseline, idle, 10 s, SCHED_FIFO 65 on CPU 0
+gate0_tick: QNX 1 kHz pulse loop, 10 s, SCHED_FIFO 65, cpu mask 0x1
+clock period        1000000 ns
+cycles per second   3686288316
+gaps measured       10000
+p50 gap   <=    1.000 ms
+p99 gap   <=    1.020 ms
+p99.9 gap <=    1.110 ms
+worst gap       1.580 ms
+gaps > 1.5 ms       2
+gaps > 2.0 ms       0
+negative deltas     0
+note: QEMU/KVM timing includes host jitter; this is not bare-metal WCET.
+== saved: evidence/gate0_20261211_180653.txt

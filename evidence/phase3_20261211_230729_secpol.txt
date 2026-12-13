@@ -1,0 +1,344 @@
+== MINDWIRE Phase 3 smoke  2026-12-11T23:07:29+05:00
+== 1. host gates
+mw_hdr_t          16
+mw_driver_prop_t  48
+mw_rescue_prop_t  64
+mw_actuate_t      48
+mw_plant_state_t  424
+mw_status_t       144
+mw_evidence_t     256
+mw_nn_model_t     312
+mw_core_in_t      496
+mw_core_state_t   1132
+contracts OK (wire v1)
+  frozen driver: Q1 -> RMF 5000 ms, RMF -> stop 21.8 s, lane changes 2, worst LC lat 499 mm/s2
+  properties: 3000000 ticks, 24 interventions, 11812 lane-change ticks, 25 handbacks, 23 stops
+  phase ticks: N 407678 A1 16663 A2 109133 HOLD 68500 LC 11812 STOPPING 74020 STOPPED 2312194
+core tests OK: 15257 checks, 0 failed
+  frozen wheel on a straight: drifted 5.84 m in 10 s
+  truck loop: freeze 12.0 s, twin crash 18.9 s, RMF 20.0 s, blocked by truck 2.6 s, stopped 47.4 s
+plant tests OK: 47461 checks, 0 failed
+  parser random run: 2000000 inputs, 20606 accepted, no crash
+ndjson tests OK: 42 checks, 0 failed
+  alert volunteer_protocol  900 s: probes 30 (Q1 pass 30 fail 0, Q2 pass 0 fail 0), score questions 0, rescues 0, min score 380, <600 1.8 s, <400 0.2 s
+  alert straight            900 s: probes 29 (Q1 pass 29 fail 0, Q2 pass 0 fail 0), score questions 0, rescues 0, min score 488, <600 0.9 s, <400 0.0 s
+  alert highway_truck       300 s: probes 9 (Q1 pass 9 fail 0, Q2 pass 0 fail 0), score questions 0, rescues 0, min score 1000, <600 0.0 s, <400 0.0 s
+  freeze         highway_truck  first question  14.2 s, rescue  19.2 s, stopped  45.1 s, twin crash   7.4 s, authority at stop 2
+  freeze         curve          first question   6.9 s, rescue  12.6 s, stopped  33.5 s, twin crash  10.6 s, authority at stop 2
+  automatism     MINDWIRE car crashed at 31.6 s (not detected in time)
+  automatism     straight       first question  -0.0 s, rescue  -0.0 s, stopped  -0.0 s, twin crash  -0.0 s, authority at stop 1
+  clonic         straight       first question   3.0 s, rescue   8.0 s, stopped  28.7 s, twin crash   5.0 s, authority at stop 2
+  stuck_throttle straight       first question  13.1 s, rescue  18.1 s, stopped  34.7 s, twin crash   5.3 s, authority at stop 2
+  slow_drift     curve          first question  -0.0 s, rescue  -0.0 s, stopped  -0.0 s, twin crash  -0.0 s, authority at stop 1
+sim tests OK: 142139 checks, 0 failed
+ndjson identity: 3600 state lines identical; twin check combinations seen 0x88
+slot: 4 writers x 400000 writes, 1818048 reads, 1734845 copies, 1600145 tickets (145 skipped: entry still owned)
+evq: 2000000 items, 1996625 through, 3375 dropped by a full queue
+evstore: 3000000 records, 2998727 read in order, 33 catch-ups after falling behind
+phase3 tests: 41 checks, 0 failed
+CHECK make host-test                           PASS 
+CHECK make qnx (x86_64 + aarch64le)            PASS 
+== 2. target reachable over key-based SSH on 127.0.0.1:2222?
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+CPU:X86_64 Release:8.0.0  FreeMem:840MB/1023MB BootTime:Dec 11 17:59:42 UTC 2026
+Processes: 24, Threads: 150
+Processor1: 787118 Intel 686 F6M197S2 3686MHz FPU 
+Processor2: 787118 Intel 686 F6M197S2 3686MHz FPU 
+Processor3: 787118 Intel 686 F6M197S2 3686MHz FPU 
+Processor4: 787118 Intel 686 F6M197S2 3686MHz FPU 
+== 3. deploy and start
+CHECK deploy (scp)                             PASS /tmp/mindwire/bin
+== 3s. secpol: push the MINDWIRE policy (mutable; restart QEMU to remove it)
+CHECK deploy policy + secpolpush (scp)         PASS /tmp/mindwire/secpol/mindwire_policy.bin
+policy id before: policy id:70996b08
+lrwxrwxrwx  1 root root 40 2026-12-11 18:07 /proc/boot/secpol.bin -> /tmp/mindwire/secpol/mindwire_policy.bin
+policy id now: policy id:70996b08
+CHECK secpolpush                               PASS 
+CHECK a NEW SSH login works under the policy   PASS 
+-------------------------------------------------
+SECPOL_BLOB_PMR
+rescue_t  crc:be5dfabb
+    SETUID allow root inherit lock subrange 1000-1000
+    SETGID allow root inherit lock subrange 1000-1000
+    SPAWN allow root non-root inherit
+    FORK allow root non-root inherit
+    PROT_EXEC allow root non-root inherit lock
+    PRIORITY allow root subrange 1-16
+    PRIORITY allow root non-root inherit lock subrange 1-16
+    PGRP allow root non-root inherit lock
+    MAP_FIXED allow root non-root inherit lock
+    RCONSTRAINT allow root non-root inherit lock
+    PUBLIC_CHANNEL allow root non-root inherit lock
+    RUNSTATE_BURST allow root non-root inherit lock
+    PROT_WRITE_AND_EXEC allow root non-root inherit lock
+    CHANNEL_CONNECT allow root non-root inherit lock subrange 10-11 (mw_plant_t,mw_steer_t)
+    UNTRUSTED_EXEC allow root non-root inherit lock
+    SIGEV_THREAD allow root non-root inherit lock
+    EOL deny root non-root inherit lock
+-------------------------------------------------
+SECPOL_BLOB_PMA_RULES
+-------------------------------------------------
+SECPOL_BLOB_DERIVE
+CHECK system up (paths, telemetryd, jailed rescue_aid) FAIL 
+[471.245] supervisord[5853208]: /dev/mindwire/ctl: owner 0:1000 mode 620 from the secpol policy
+[471.246] supervisord[5853208]: started plantd pid 5873684 --scenario highway_truck --seed 445397932 (log /tmp/mindwire/log/plantd.log)
+[471.268] supervisord[5853208]: started arbiterd pid 5873686 (log /tmp/mindwire/log/arbiterd.log)
+[471.290] supervisord[5853208]: started driver_detd pid 5881882 (log /tmp/mindwire/log/driver_detd.log)
+[471.290] supervisord[5853208]: started rescue_aid pid 5881883 (log /tmp/mindwire/log/rescue_aid.log)
+[471.291] supervisord[5853208]: started telemetryd pid 5881884 (log /tmp/mindwire/log/telemetryd.log)
+[471.291] supervisord[5853208]: system up: highway_truck seed 445397932; ctl on /dev/mindwire/ctl; prio 18 cpu 1; secpol policy 0x70996b08, type supervisord_t (2)
+[471.312] supervisord[5853208]: rescue_aid pid 5881883 exited 3
+[472.825] supervisord[5853208]: started rescue_aid pid 6012949 (log /tmp/mindwire/log/rescue_aid.log)
+[472.825] supervisord[5853208]: respawned rescue_aid (restart 1, 1513.0 ms after it died)
+[472.846] supervisord[5853208]: rescue_aid pid 6012949 exited 3
+[474.359] supervisord[5853208]: started rescue_aid pid 6107157 (log /tmp/mindwire/log/rescue_aid.log)
+[474.359] supervisord[5853208]: respawned rescue_aid (restart 2, 1513.6 ms after it died)
+[474.380] supervisord[5853208]: rescue_aid pid 6107157 exited 3
+[475.894] supervisord[5853208]: started rescue_aid pid 6246421 (log /tmp/mindwire/log/rescue_aid.log)
+[475.894] supervisord[5853208]: respawned rescue_aid (restart 3, 1514.1 ms after it died)
+[475.915] supervisord[5853208]: rescue_aid pid 6246421 exited 3
+[477.427] supervisord[5853208]: started rescue_aid pid 6340629 (log /tmp/mindwire/log/rescue_aid.log)
+[477.427] supervisord[5853208]: respawned rescue_aid (restart 4, 1512.8 ms after it died)
+[477.447] supervisord[5853208]: rescue_aid pid 6340629 exited 3
+[478.960] supervisord[5853208]: started rescue_aid pid 6479893 (log /tmp/mindwire/log/rescue_aid.log)
+[478.960] supervisord[5853208]: respawned rescue_aid (restart 5, 1512.6 ms after it died)
+[478.980] supervisord[5853208]: rescue_aid pid 6479893 exited 3
+[480.493] supervisord[5853208]: started rescue_aid pid 6574101 (log /tmp/mindwire/log/rescue_aid.log)
+[480.493] supervisord[5853208]: respawned rescue_aid (restart 6, 1512.8 ms after it died)
+[480.513] supervisord[5853208]: rescue_aid pid 6574101 exited 3
+[482.026] supervisord[5853208]: started rescue_aid pid 6676507 (log /tmp/mindwire/log/rescue_aid.log)
+[482.026] supervisord[5853208]: respawned rescue_aid (restart 7, 1512.8 ms after it died)
+[482.046] supervisord[5853208]: rescue_aid pid 6676507 exited 3
+[483.560] supervisord[5853208]: started rescue_aid pid 6807573 (log /tmp/mindwire/log/rescue_aid.log)
+[483.560] supervisord[5853208]: respawned rescue_aid (restart 8, 1513.2 ms after it died)
+[483.580] supervisord[5853208]: rescue_aid pid 6807573 exited 3
+[485.093] supervisord[5853208]: started rescue_aid pid 6983701 (log /tmp/mindwire/log/rescue_aid.log)
+[485.093] supervisord[5853208]: respawned rescue_aid (restart 9, 1512.7 ms after it died)
+[485.113] supervisord[5853208]: rescue_aid pid 6983701 exited 3
+[486.626] supervisord[5853208]: started rescue_aid pid 7122965 (log /tmp/mindwire/log/rescue_aid.log)
+[486.626] supervisord[5853208]: respawned rescue_aid (restart 10, 1512.7 ms after it died)
+[486.646] supervisord[5853208]: rescue_aid pid 7122965 exited 3
+[488.159] supervisord[5853208]: started rescue_aid pid 7217173 (log /tmp/mindwire/log/rescue_aid.log)
+[488.159] supervisord[5853208]: respawned rescue_aid (restart 11, 1512.7 ms after it died)
+[488.179] supervisord[5853208]: rescue_aid pid 7217173 exited 3
+[489.692] supervisord[5853208]: started rescue_aid pid 7356437 (log /tmp/mindwire/log/rescue_aid.log)
+[489.692] supervisord[5853208]: respawned rescue_aid (restart 12, 1512.8 ms after it died)
+[489.712] supervisord[5853208]: rescue_aid pid 7356437 exited 3
+[491.225] supervisord[5853208]: started rescue_aid pid 7450645 (log /tmp/mindwire/log/rescue_aid.log)
+[491.225] supervisord[5853208]: respawned rescue_aid (restart 13, 1512.8 ms after it died)
+[491.246] supervisord[5853208]: rescue_aid pid 7450645 exited 3
+[492.758] supervisord[5853208]: started rescue_aid pid 7553051 (log /tmp/mindwire/log/rescue_aid.log)
+[492.758] supervisord[5853208]: respawned rescue_aid (restart 14, 1512.9 ms after it died)
+[492.778] supervisord[5853208]: rescue_aid pid 7553051 exited 3
+[494.291] supervisord[5853208]: started rescue_aid pid 7684117 (log /tmp/mindwire/log/rescue_aid.log)
+[494.291] supervisord[5853208]: respawned rescue_aid (restart 15, 1512.8 ms after it died)
+[494.312] supervisord[5853208]: rescue_aid pid 7684117 exited 3
+[495.824] supervisord[5853208]: started rescue_aid pid 7786523 (log /tmp/mindwire/log/rescue_aid.log)
+[495.824] supervisord[5853208]: respawned rescue_aid (restart 16, 1512.8 ms after it died)
+[495.845] supervisord[5853208]: rescue_aid pid 7786523 exited 3
+== 4. who runs where
+total 0
+crw--w----  1 root  qnxuser 0,   1 2026-12-11 18:07 ctl
+cr--r-----  1 user2 qnxuser 0,   1 2026-12-11 18:07 evidence
+cr--r--r--  1 user3 qnxuser 0,   1 2026-12-11 18:07 plant
+-?????????  ? ?     ?            ?                ? rack
+crw-rw-rw-  1 user2 qnxuser 0,   1 2026-12-11 18:07 steer
+ 5853208   1 tmp/mindwire/bin/supervisord  18f NANOSLEEP                                  
+ 5853208   2 tmp/mindwire/bin/supervisord  18f RECEIVE        1                           
+ 5873684   1 tmp/mindwire/bin/plantd       64f RECEIVE        3                           
+ 5873684   2 tmp/mindwire/bin/plantd       10f RECEIVE        1                           
+ 5873684   3 tmp/mindwire/bin/plantd       20f RECEIVE        2                           
+ 5873686   1 tmp/mindwire/bin/arbiterd     65f RECEIVE        3                           
+ 5873686   2 tmp/mindwire/bin/arbiterd     20f RECEIVE        1                           
+ 5873686   3 tmp/mindwire/bin/arbiterd     20f RECEIVE        1                           
+ 5873686   4 tmp/mindwire/bin/arbiterd     20f RECEIVE        1                           
+ 5873686   5 tmp/mindwire/bin/arbiterd     20f RECEIVE        2                           
+ 5873686   6 tmp/mindwire/bin/arbiterd     12f NANOSLEEP                                  
+ 5881882   1 tmp/mindwire/bin/driver_detd  19f RECEIVE        1                           
+ 5881884   1 tmp/mindwire/bin/telemetryd   15f RECEIVE        1                           
+  163853   1 system/bin/io-sock            21r SIGWAITINFO                                
+  163853   2 system/bin/io-sock            21r SIGWAITINFO                                
+ 5853208 tmp/mindwire/bin/supervisord          0          0          0          0          0          0 0
+ 5873684 tmp/mindwire/bin/plantd            1003       1000       1003       1000       1003       1000 
+ 5873686 tmp/mindwire/bin/arbiterd          1002       1000       1002       1000       1002       1000 
+ 5881882 tmp/mindwire/bin/driver_detd       1001       1000       1001       1000       1001       1000 
+ 5881884 tmp/mindwire/bin/telemetryd        1004       1000       1004       1000       1004       1000 
+CHECK plantd runs as uid 1003                  PASS [471.248] plantd[5873684]: highway_truck seed 445397932, held; shm 4096 bytes; rack + plant attached; uid 1003, prio 64, cpu 0
+CHECK arbiterd runs as uid 1002                PASS [471.270] arbiterd[5873686]: steer + evidence attached; pool 3 x prio 20 (fixed) cpu 1; control prio 65 cpu 0; uid 1002
+CHECK driver_detd runs as uid 1001             PASS [471.292] driver_detd[5881882]: wheel input on :7001; prio 19 cpu 2; uid 1001
+CHECK rescue_aid runs as uid 1000              FAIL no start line with uid 1000
+CHECK telemetryd runs as uid 1004              PASS [471.293] telemetryd[5881884]: telemetry + ctl on :7002; QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc; prio 15 cpu 1; uid 1004
+== 4s. secpol: types and the channel MAC
+CHECK supervisord runs in its secpol type      PASS [471.291] supervisord[5853208]: system up: highway_truck seed 445397932; ctl on /dev/mindwire/ctl; prio 18 cpu 1; secpol policy 0x70996b08, type supervisord_t (2)
+CHECK rescue_aid runs in its secpol type       FAIL no type in its start line
+[471.247] plantd[5873684]: /dev/mindwire/rack: owner 1002:1000 mode 600 from the secpol policy
+[471.247] plantd[5873684]: /dev/mindwire/plant: owner 1003:1000 mode 444 from the secpol policy
+[471.269] arbiterd[5873686]: /dev/mindwire/steer: owner 1002:1000 mode 666 from the secpol policy
+[471.269] arbiterd[5873686]: /dev/mindwire/evidence: owner 1002:1000 mode 440 from the secpol policy
+[471.245] supervisord[5853208]: /dev/mindwire/ctl: owner 0:1000 mode 620 from the secpol policy
+CHECK secpol_resmgr_attach applied the mount_point rules PASS 5/5 paths
+crw-rw-rw-  1 user2 qnxuser 0,   1 2026-12-11 18:07 /dev/mindwire/steer
+CHECK MAC: driver_t (uid 1000) may reach /dev/mindwire/steer PASS 
+ls: /dev/mindwire/steer: Operation not permitted
+CHECK MAC: hogd_t (same uid 1000) is refused /dev/mindwire/steer PASS exit 1
+== 5a. breakout probes: rescue_aid --probe (direct, own grant under a wrong creator)
+[498.834] rescue_aid[8536093]: jail: setuid(1000): Operation not permitted
+[498.834] rescue_aid[8536093]: jail failed: refusing to run
+CHECK probes (direct): 7/7 denied as expected  FAIL exit 3
+== 5b. breakout probes: chaos breakout_probe via /dev/mindwire/ctl (handle minted for supervisord)
+CHECK root may write /dev/mindwire/ctl         PASS 
+[498.975] rescue_aid[8581149]: jail: setuid(1000): Operation not permitted
+[498.975] rescue_aid[8581149]: jail failed: refusing to run
+CHECK probes (supervisord handle): 7/7 denied as expected FAIL 0/7 PASS
+[498.975] supervisord[5853208]: ctl chaos breakout_probe from pid 8577051: ok
+[498.980] supervisord[5853208]: probe pid 8581149 exited 3
+[498.981] supervisord[5853208]: breakout probe run 1 finished: 3 of 7 not denied as expected (see /tmp/mindwire/log/probe.log)
+== 6. live runs over TCP: freeze rescue_kill cpu_hog
+CHECK hello on connect                         PASS QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc / mindwire qnx phase3 wire v1
+== run: acted freeze (4 s of wheel motion on 7001, then the volunteer holds still)
+INFO  ctl scenario highway_truck
+CHECK freeze: world reset and held             PASS 
+CHECK freeze: first wheel sample starts the world PASS 
+INFO  freeze: volunteer holds still from about tick 3985
+CHECK freeze: two questions, then RMF          PASS Q1 17149 Q1_FAIL 18649 Q2 19149 Q2_FAIL 20649 RMF 22149 (ticks)
+CHECK freeze: R79 lane change approved         PASS LC_APPROVED 33030
+CHECK freeze: stopped                          PASS STOPPED 48815
+CHECK freeze: no body state carried over from the last world PASS 
+CHECK freeze: MINDWIRE car never crashed       PASS 2989 states
+CHECK freeze: final state stopped on the shoulder PASS tick 49818 phase RMF_STOPPED authority FALLBACK status ['hazards', 'stopped', 'on_shoulder', 'unlocked', 'ecall_sent', 'parked']
+INFO  freeze: authorities during RMF: ['FALLBACK']
+INFO  freeze: events ['Q1_START', 'Q1_FAIL', 'Q2_START', 'Q2_FAIL', 'RMF_START', 'LC_ALLOWED', 'LC_APPROVED', 'LC_APPROVED', 'STOPPED']
+CHECK freeze: first question within 15 s of the freeze PASS 13.2 s
+INFO  freeze: Q1 at 13.2 s, rescue at 18.2 s, stopped at 44.8 s after the freeze (mw_hostsim --seed 445397931, same world: 13.1 s, 18.1 s, 43.1 s)
+CHECK freeze: input is live phone, not synthetic PASS 2989/2989 states, 2495 wheel lines sent
+== run: rescue_kill during the AI-led rescue (acted freeze)
+INFO  ctl scenario highway_truck
+CHECK rescue_kill: world reset and held        PASS 
+CHECK rescue_kill: first wheel sample starts the world PASS 
+INFO  rescue_kill: volunteer holds still from about tick 4001
+INFO  timed out after 90 s waiting for rescue_aid to hold authority
+CHECK rescue_kill: rescue_aid holds authority in RMF FAIL 
+== run: cpu_hog_on (prio 14 on every CPU) during driving and an acted freeze
+INFO  ctl chaos cpu_hog_on
+INFO  ctl scenario highway_truck
+INFO  no held highway_truck world within 8 s
+CHECK cpu_hog: world reset and held            FAIL 
+INFO  ctl chaos cpu_hog_off
+CHECK every telemetry line parsed as JSON      PASS 0 bad lines
+drive: 2 failed checks
+CHECK live runs (freeze rescue_kill cpu_hog)   FAIL see CHECK lines above
+== 7. daemon logs
+-- supervisord
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2222 timed out
+-- plantd
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2222 timed out
+-- arbiterd
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2222 timed out
+-- driver_detd
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2222 timed out
+-- rescue_aid
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2222 timed out
+-- telemetryd
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2222 timed out
+-- hogd
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2222 timed out
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2222 timed out
+CHECK supervisord respawned rescue_aid         FAIL 0 respawns
+[498.981] plantd[5873684]: revoked pid 5853208
+CHECK plantd revoke on io_close_ocb            PASS 1 revoke calls logged
+0
+-- secpolmonitor -ap (refused checks while MINDWIRE ran)
+119 /tmp/mindwire/log/secpolmon.log
+error: tmp/mindwire/bin/rescue_aid (pid:5881883) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:6012949) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:6107157) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:6246421) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:6340629) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:6479893) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:6574101) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:6676507) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:6807573) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:6983701) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:7122965) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:7217173) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:7356437) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:7450645) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:7553051) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:7684117) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:7786523) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8106005) type rescue_t lacks ability SETGID(0) as root
+error: proc/boot/ls (pid:8495133) type hogd_t lacks ability CHANNEL_CONNECT(11) (mw_steer_t) as non-root
+error: tmp/mindwire/bin/rescue_aid (pid:8536093) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8568859) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8581149) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8597525) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8601621) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8724501) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8728597) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8732693) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8736789) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8740885) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8744981) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8749077) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8753173) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8757269) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8761365) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8765461) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8769557) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8773653) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8777749) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8781845) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8785941) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8790037) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8794133) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8798229) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8802325) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8806421) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8810517) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8814613) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8818709) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8822805) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8826901) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8830997) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8835093) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8839189) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8843285) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8847381) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8851477) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8855573) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8859669) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8863765) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8867861) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8871957) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8876053) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8880149) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8884245) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8888341) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8892437) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8896533) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8900629) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8904725) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8908821) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8912917) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8917013) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8921109) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8925205) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8929301) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8933397) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8937493) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8941589) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8945685) type rescue_t lacks ability SETGID(0) as root
+error: tmp/mindwire/bin/rescue_aid (pid:8949781) type rescue_t lacks ability SETGID(0) as root
+policy still in force: policy id:70996b08 -- restart QEMU to remove it
+checked: event 19, evidence 19, hello 1, state 8716, timing 145 | errors 0
+CHECK telemetry matches docs/telemetry_v1.schema.json PASS 
+== result: 7 failed checks
+== saved: evidence/phase3_20261211_230729_secpol.txt

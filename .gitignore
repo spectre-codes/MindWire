@@ -1,0 +1,9 @@
+# build output
+build/
+*.o
+
+# raw datasets: UAH-DriveSet's licence forbids redistribution; commit only scripts and metrics
+data/
+
+# session recordings: commit curated, anonymised files explicitly
+recordings/

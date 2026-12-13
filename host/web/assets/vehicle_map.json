@@ -1,0 +1,42 @@
+{
+  "ego_sedan": {
+    "asset": "./assets/ego_sedan.glb",
+    "length_m": 4.72,
+    "wheel_radius_m": 0.335,
+    "meshes": {
+      "body": ["body"],
+      "glass": ["glass"],
+      "trim": ["trim"],
+      "tire": ["tire_fl", "tire_fr", "tire_rl", "tire_rr"],
+      "rim": ["rim_fl", "rim_fr", "rim_rl", "rim_rr"],
+      "headlights": ["headlights"],
+      "taillights": ["taillights"]
+    },
+    "wheel_pivots": {
+      "fl": "wheel_fl",
+      "fr": "wheel_fr",
+      "rl": "wheel_rl",
+      "rr": "wheel_rr"
+    }
+  },
+  "truck_cab": {
+    "asset": "./assets/truck_cab.glb",
+    "width_m": 2.55,
+    "wheel_radius_m": 0.48,
+    "meshes": {
+      "body": ["cab_body"],
+      "glass": ["cab_glass"],
+      "trim": ["cab_trim"],
+      "metal": ["cab_metal"],
+      "tire": ["cab_tire_0", "cab_tire_1", "cab_tire_2"],
+      "rim": ["cab_rim_0", "cab_rim_1", "cab_rim_2"],
+      "headlights": ["cab_headlights"],
+      "taillights": ["cab_taillights"]
+    },
+    "wheel_pivots": {
+      "front": "axle_front",
+      "rear1": "axle_rear1",
+      "rear2": "axle_rear2"
+    }
+  }
+}

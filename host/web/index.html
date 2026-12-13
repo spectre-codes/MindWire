@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MINDWIRE · 3D Cockpit</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="viewport"></div>
+  <div id="hud-root"></div>
+
+  <script type="module">
+    import { MindwireScene, FixtureReplayer } from './scene.js';
+    import { MindwireHud, FixtureAuxReplayer } from './hud.js';
+    import { MouseSteeringInput } from './input.js';
+    import { MediaPipeEyeTracker } from './mediapipe.js';
+    import { MindwireStory } from './story.js';
+    import { MindwireDirector } from './director.js';
+
+    const params = new URLSearchParams(window.location.search);
+    // Optional benchmark console audit hook (active only when ?bench=1; forwards all calls unchanged)
+    let benchErrCount = 0;
+    let benchWarnCount = 0;
+    if (params.get('bench') === '1') {
+      const origErr = console.error.bind(console);
+      const origWarn = console.warn.bind(console);
+      console.error = (...args) => {
+        benchErrCount++;
+        origErr(...args);
+      };
+      console.warn = (...args) => {
+        benchWarnCount++;
+        origWarn(...args);
+      };
+    }
+    // Default to live /ws in Pass 5 (?fixture=1 replays offline fixture).
+    const useFixture = params.get('fixture') === '1';
+    const mouseMode = params.get('mouse') === 'lock' ? 'lock' : 'absolute';
+    const storyEnabled = params.get('story') !== '0';
+    const splitMode = params.get('split') === '1';
+    const directorMode = params.get('director') === '1';
+    const cleanMode = params.get('clean') === '1';
+    const fixtureUrl = './fixtures/freeze.ndjson';
+
+    if (cleanMode) document.body.classList.add('clean-mode');
+    if (splitMode) document.body.classList.add('split-mode');
+    const qTier = (params.get('q') || 'med').toLowerCase();
+    document.body.classList.add(qTier === 'high' ? 'q-high' : 'q-med');
+
+    const viewport = document.getElementById('viewport');
+    const hudRoot = document.getElementById('hud-root');
+    const sceneApp = new MindwireScene(viewport);
+    if (splitMode) sceneApp.setSplitMode(true);
+
+    let replayer = null;
+    let auxReplayer = null;
+    let lastState = null;
+    let lastPlayMs = -1;
+    let liveStateDirty = false;
+    let ws = null;
+    let wsReconnectTimer = null;
+    let mouseInput = null;
+    let story = null;
+    let director = null;
+
+    function sendCtlOverWs(cmd, arg) {
+      if (cmd === 'scenario' && mouseInput) {
+        mouseInput.resetFilter();
+      }
+      if (!ws || ws.readyState !== WebSocket.OPEN) return false;
+      if (hud.bridgeState.ctlAllowed === false) return false;
+      ws.send(JSON.stringify({ t: 'ctl', v: 1, cmd, arg }));
+      return true;
+    }
+
+    function sendWheelOverWs(wheelMsg) {
+      if (!ws || ws.readyState !== WebSocket.OPEN) return false;
+      if (!hud.bridgeState.wheelConnected) return false;
+      ws.send(JSON.stringify(wheelMsg));
+      return true;
+    }
+
+    const hud = new MindwireHud(hudRoot, {
+      mode: useFixture ? 'fixture' : 'live',
+      externalAudio: true,
+      onAudioMuteChange: (muted) => {
+        if (director) director.setMuted(muted);
+      },
+      onSendCtl: useFixture ? null : sendCtlOverWs,
+      onStartDrive: (ev) => {
+        if (mouseInput) {
+          mouseInput.activate(ev);
+        }
+      },
+      onTogglePause: () => {
+        if (!replayer) return false;
+        replayer.paused = !replayer.paused;
+        return replayer.paused;
+      },
+      onRestart: () => {
+        if (!replayer) return;
+        replayer.restart();
+        replayer.paused = false;
+        lastPlayMs = -1;
+        hud.resetTelemetry();
+        if (story) story.reset();
+        if (auxReplayer && auxReplayer.ready) {
+          auxReplayer.reset();
+          auxReplayer.drainUpTo(replayer.playMs, dispatchAuxMessage);
+        }
+      },
+    });
+
+    // Mount M4 story captions, split-screen labels, speed streaks & camera director AFTER hud builds its DOM
+    story = new MindwireStory(document.body, { enabled: storyEnabled, split: splitMode });
+    director = new MindwireDirector(sceneApp, document.body, { enabled: directorMode, audioEnabled: true });
+    sceneApp.setOriginShiftCallback((deltaZ) => director.shiftOriginZ(deltaZ));
+
+    function dispatchAuxMessage(msg) {
+      hud.handleMessage(msg);
+      if (msg && msg.t === 'event') {
+        story.handleEvent(msg);
+        director.handleEvent(msg);
+      }
+    }
+
+    // Pass 5: Offline MediaPipe eye tracker (starts OFF by default; omits eyes_open/face when OFF)
+    const eyeTracker = new MediaPipeEyeTracker({ hud });
+
+    // Mouse-X steering (60 Hz over /ws in live mode; absolute by default, ?mouse=lock for pointer-lock)
+    mouseInput = new MouseSteeringInput({
+      targetEl: viewport,
+      toggleBtn: hud.getSteerButton(),
+      mode: mouseMode,
+      enabled: !useFixture,
+      getCameraFlags: () => eyeTracker.getFlags(),
+      onWheelFrame: (wheelMsg) => {
+        hud.setLocalWheel(wheelMsg.wheel_mrad, 'mouse');
+        if (!useFixture) {
+          sendWheelOverWs(wheelMsg);
+        }
+      },
+      onStateChange: ({ active, wheelMrad, paused }) => {
+        hud.setSteeringPaused(Boolean(paused));
+        if (active) {
+          hud.setLocalWheel(wheelMrad ?? 0, 'mouse');
+        } else {
+          hud.setLocalWheel(null);
+        }
+      },
+    });
+    hud.setSteeringPaused(mouseInput.isPaused());
+
+    if (useFixture) {
+      replayer = new FixtureReplayer(fixtureUrl);
+      auxReplayer = new FixtureAuxReplayer(fixtureUrl);
+      Promise.all([replayer.load(), auxReplayer.load()])
+        .then(([info, auxCount]) => {
+          console.log('[MINDWIRE] Fixture loaded:', info, 'aux messages:', auxCount);
+          // Screenshot helper: ?seek=<sim_ms>&pause=1 jumps the replay (camera/view only; data untouched)
+          const seekMs = Number(params.get('seek'));
+          if (Number.isFinite(seekMs) && seekMs > 0) {
+            replayer.seek(seekMs);
+            if (params.get('pause') === '1') replayer.paused = true;
+          }
+          auxReplayer.drainUpTo(replayer.playMs, dispatchAuxMessage);
+        })
+        .catch((err) => {
+          console.error('[MINDWIRE] Failed to load fixture:', err);
+        });
+    } else {
+      const connectWs = () => {
+        if (wsReconnectTimer) {
+          clearTimeout(wsReconnectTimer);
+          wsReconnectTimer = null;
+        }
+        const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+        ws = new WebSocket(`${proto}//${window.location.host}/ws`);
+
+        ws.addEventListener('open', () => {
+          hud.setBridgeStatus({ wsConnected: true });
+        });
+
+        ws.addEventListener('message', (ev) => {
+          if (typeof ev.data !== 'string') return;
+          let msg;
+          try {
+            msg = JSON.parse(ev.data);
+          } catch {
+            return;
+          }
+          if (msg.t === 'state') {
+            lastState = msg;
+            liveStateDirty = true;
+          }
+          dispatchAuxMessage(msg);
+        });
+
+        ws.addEventListener('close', () => {
+          hud.setBridgeStatus({
+            wsConnected: false,
+            wheelConnected: false,
+            telemetryConnected: false,
+          });
+          wsReconnectTimer = setTimeout(connectWs, 1000);
+        });
+
+        ws.addEventListener('error', () => {
+          // close handler triggers 1 s reconnect
+        });
+      };
+      connectWs();
+    }
+
+    // Render loop + optional 20 s average FPS benchmark (?bench=1)
+    const benchMode = params.get('bench') === '1';
+    let lastNow = performance.now();
+    let fpsFrames = 0;
+    let fpsAccumMs = 0;
+    let benchFrames = 0;
+    let benchElapsedMs = 0;
+    let benchWarmupMs = 0;
+    let benchStarted = false;
+    let benchWorkMs = 0;
+    let benchGt40 = 0;
+    let benchMaxDt = 0;
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const tWorkStart = performance.now();
+      const dtMs = Math.min(Math.max(now - lastNow, 0), 100);
+      lastNow = now;
+      const dtSec = dtMs * 0.001;
+
+      if (replayer && replayer.ready) {
+        const st = replayer.sample(dtMs);
+        if (replayer.playMs < lastPlayMs) {
+          hud.resetTelemetry();
+          story.reset();
+          if (auxReplayer && auxReplayer.ready) {
+            auxReplayer.reset();
+          }
+        }
+        lastPlayMs = replayer.playMs;
+
+        if (auxReplayer && auxReplayer.ready) {
+          auxReplayer.drainUpTo(replayer.playMs, dispatchAuxMessage);
+        }
+
+        if (st) {
+          lastState = st;
+          sceneApp.advanceOrigin(st, dtSec);
+          director.update(st, dtSec);
+          sceneApp.updateState(st, dtSec);
+          hud.updateState(st);
+          story.updateState(st);
+        }
+      } else if (liveStateDirty && lastState) {
+        liveStateDirty = false;
+        sceneApp.advanceOrigin(lastState, dtSec);
+        director.update(lastState, dtSec);
+        sceneApp.updateState(lastState, dtSec);
+        story.updateState(lastState);
+      } else if (lastState) {
+        sceneApp.advanceOrigin(lastState, dtSec);
+        director.update(lastState, dtSec);
+        sceneApp.updateState(lastState, dtSec);
+      }
+
+      sceneApp.render(dtSec);
+      if (story) {
+        story.updateEgoAvoidance(sceneApp.getEgoScreenBox());
+      }
+
+      fpsFrames++;
+      fpsAccumMs += dtMs;
+      if (fpsAccumMs >= 400) {
+        hud.setFps((fpsFrames * 1000) / fpsAccumMs);
+        fpsFrames = 0;
+        fpsAccumMs = 0;
+      }
+
+      if (benchMode && sceneApp.models.egoLoaded && sceneApp.models.truckLoaded && (!replayer || replayer.ready)) {
+        if (!benchStarted) {
+          benchWarmupMs += dtMs;
+          if (benchWarmupMs >= 1200) {
+            benchStarted = true;
+          }
+        } else if (benchElapsedMs < 20000) {
+          benchFrames++;
+          benchElapsedMs += dtMs;
+          benchWorkMs += performance.now() - tWorkStart;
+          if (dtMs > 40) benchGt40++;
+          if (dtMs > benchMaxDt) benchMaxDt = dtMs;
+          if (benchFrames % 30 === 0 || benchElapsedMs >= 20000) {
+            const avg = (benchFrames * 1000) / Math.max(1, benchElapsedMs);
+            const sec = (benchElapsedMs / 1000).toFixed(1);
+            const lights = sceneApp.countRealLights();
+            const avgWork = (benchWorkMs / Math.max(1, benchFrames)).toFixed(2);
+            const mot = sceneApp.getMotionMetrics();
+            const motStr = mot
+              ? ` | DASH ${mot.measuredDashRate.toFixed(3)}/${mot.expectedDashRate.toFixed(3)}s (${mot.dashErrPct.toFixed(2)}% err, n=${mot.dashCrossings}, v=${mot.avgSpeedMps.toFixed(2)}m/s) LAMP ${mot.measuredLampRate.toFixed(3)}/${mot.expectedLampRate.toFixed(3)}s (${mot.lampErrPct.toFixed(2)}% err)`
+              : '';
+            document.title = `BENCH ${avg.toFixed(1)} FPS (${sec}s, work=${avgWork}ms, gt40=${benchGt40}, maxDt=${benchMaxDt.toFixed(0)}ms, lights=${lights}, err=${benchErrCount}, warn=${benchWarnCount})${motStr}`;
+            if (hud.els && hud.els.fps) {
+              hud.els.fps.textContent = `${avg.toFixed(1)} AVG (${sec}s)`;
+            }
+          }
+        }
+      }
+    }
+
+    // Expose handles for debugging and integration
+    window.__mindwire = {
+      scene: sceneApp,
+      hud,
+      story,
+      director,
+      input: mouseInput,
+      mediapipe: eyeTracker,
+      get replayer() { return replayer; },
+      get state() { return lastState; },
+      pushState(st) {
+        lastState = st;
+        director.update(st, 1 / 60);
+        sceneApp.updateState(st, 1 / 60);
+        hud.updateState(st);
+        story.updateState(st);
+      },
+      pushMessage(msg) {
+        if (msg && msg.t === 'state') {
+          lastState = msg;
+          director.update(msg, 1 / 60);
+          sceneApp.updateState(msg, 1 / 60);
+          story.updateState(msg);
+        }
+        dispatchAuxMessage(msg);
+      },
+    };
+
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>

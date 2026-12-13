@@ -1,0 +1,181 @@
+# SPDX-License-Identifier: MIT
+# MINDWIRE build (Phase 1 contracts + Phase 2 core, libraries, host runner).
+#   make host-test        host gcc: contracts, core, plant, ndjson/sha512, whole-system tests,
+#                         evidence signing + mw-verify, neural forward pass, surgical-profile reuse
+#   make verify           build/host/mw-verify (offline evidence chain + Ed25519 check)
+#   make hostsim          build/host/mw_hostsim (Linux runner on 127.0.0.1:7001/7002)
+#   make ubsan-test       core + parser under UBSan (trap mode; Fedora lacks the runtimes)
+#   make gonogo REC=recordings/NAME.jsonl     Phase 2 gate on a recording
+#   make qnx              qcc x86_64 + aarch64le (source qnxsdp-env.sh first):
+#                         Gate 0 tools, library objects, and the Phase 3 daemons
+#                         (plantd arbiterd driver_detd rescue_aid supervisord telemetryd hogd)
+#   make clean
+# Paths are relative on purpose: the checkout may live in a directory with spaces.
+
+CC_HOST  ?= gcc
+QCC      ?= qcc
+PY       ?= python3
+STD_PURE := -std=c11 -pedantic
+STD_QNX  := -std=c11 -D_QNX_SOURCE
+WARN     := -Wall -Wextra -Werror -Wpadded -Wshadow -Wcast-align
+TWARN    := -Wall -Wextra -Werror -Wshadow
+DWARN    := -Wall -Wextra -Werror -Wshadow -Wcast-align -Wformat=2 -Wstrict-prototypes
+# Vendored Monocypher 4.0.3 (third_party/monocypher/, verbatim): its own rule, C99, warnings as errors,
+# but without the -Wpadded/-Wconversion/-Wcast-align layout checks that apply to MINDWIRE's own code.
+MONO_INC := -Ithird_party/monocypher
+MWARN    := -Wall -Wextra -Werror
+STD_MONO := -std=c99 -pedantic
+# Phase 4: Track B models switch on by themselves when their generated headers exist; absent, every
+# object is the classical build, byte for byte. The defines change mw_drv_t/mw_planner_t/mw_sim_t, so
+# they go to every MINDWIRE translation unit through INC (never to the core, which uses -Iinclude only).
+NN_DEFS  := $(if $(wildcard include/generated/mw_model_mind.h),-DMW_HAS_MIND_NET=1) \
+            $(if $(wildcard include/generated/mw_model_rescue.h),-DMW_HAS_RESCUE_NET=1)
+INC      := -Iinclude -Ilib $(MONO_INC) $(NN_DEFS)
+OPT      := -O2
+B        := build
+HDRS     := $(wildcard include/*.h) $(wildcard lib/*.h) $(wildcard third_party/monocypher/*.h) \
+            $(wildcard include/generated/*.h)
+CORE     := core/mw_core.c
+LIBS     := lib/mw_plant.c lib/mw_arbiter.c lib/mw_score.c lib/mw_synth.c lib/mw_driver.c \
+            lib/mw_planner.c lib/mw_sim.c lib/mw_ndjson.c lib/mw_sha512.c lib/mw_evverify.c \
+            lib/mw_nn.c
+MONO     := third_party/monocypher/monocypher.c third_party/monocypher/monocypher-ed25519.c
+MONO_OBJ  = $(patsubst third_party/monocypher/%.c,$(B)/$(1)/obj/mono_%.o,$(MONO))
+OBJS     := $(patsubst lib/%.c,$(B)/host/obj/%.o,$(LIBS)) $(B)/host/obj/mw_core.o $(call MONO_OBJ,host)
+
+.PHONY: all host-test ubsan-test hostsim verify gonogo qnx qnx-x86_64 qnx-aarch64le clean
+
+# Phase 3 QNX daemons (qnx/<name>/<name>.c) and their shared helpers.
+QNXD     := plantd arbiterd driver_detd rescue_aid supervisord telemetryd hogd
+QNXD_NET := driver_detd telemetryd
+QNXD_INC := $(INC) -Iqnx/common
+QNXD_HDRS:= $(HDRS) $(wildcard qnx/common/*.h)
+
+all: host-test hostsim
+
+$(B)/host/test_contracts: tests/test_contracts.c $(HDRS)
+	@mkdir -p $(@D)
+	$(CC_HOST) $(STD_PURE) $(WARN) $(OPT) $(INC) $< -o $@
+
+# The core: strict, conversion-clean, and built without FP registers (proves no floating point).
+$(B)/host/obj/mw_core.o: $(CORE) $(HDRS)
+	@mkdir -p $(@D)
+	$(CC_HOST) $(STD_PURE) $(WARN) -Wconversion -Wsign-conversion $(OPT) -Iinclude -mgeneral-regs-only -c $< -o $@
+
+$(B)/host/obj/%.o: lib/%.c $(HDRS)
+	@mkdir -p $(@D)
+	$(CC_HOST) $(STD_PURE) $(WARN) $(OPT) $(INC) -c $< -o $@
+
+$(B)/host/obj/mono_%.o: third_party/monocypher/%.c $(wildcard third_party/monocypher/*.h)
+	@mkdir -p $(@D)
+	$(CC_HOST) $(STD_MONO) $(MWARN) $(OPT) $(MONO_INC) -c $< -o $@
+
+$(B)/host/test_%: tests/test_%.c $(OBJS)
+	$(CC_HOST) $(STD_PURE) $(TWARN) $(OPT) $(INC) $^ -lm -o $@
+
+$(B)/host/mw_hostsim: host/sim/mw_hostsim.c $(OBJS)
+	$(CC_HOST) -std=c11 $(TWARN) $(OPT) $(INC) $^ -lm -o $@
+
+hostsim: $(B)/host/mw_hostsim
+
+# Phase 4: offline verifier for signed evidence captures (NDJSON).
+$(B)/host/mw-verify: tools/mw-verify/mw_verify.c $(OBJS)
+	$(CC_HOST) $(STD_PURE) $(TWARN) $(OPT) $(INC) $^ -lm -o $@
+
+verify: $(B)/host/mw-verify
+
+# Phase 3: lock-free hand-off structures and the private QNX wire extensions
+# (qnx/common/mw_slot.h, mw_qxwire.h) checked on the host, -Wpadded included.
+$(B)/host/test_phase3: tests/test_phase3.c $(OBJS) $(wildcard qnx/common/*.h)
+	$(CC_HOST) $(STD_PURE) $(TWARN) -Wpadded $(OPT) $(INC) -Iqnx/common tests/test_phase3.c $(OBJS) \
+	    -lm -pthread -o $@
+
+host-test: $(B)/host/test_contracts $(B)/host/test_core $(B)/host/test_plant $(B)/host/test_ndjson \
+           $(B)/host/test_sim $(B)/host/test_phase3 $(B)/host/mw_hostsim \
+           $(B)/host/test_verify $(B)/host/mw-verify $(B)/host/test_nn $(B)/host/test_surgical_profile
+	./$(B)/host/test_contracts
+	./$(B)/host/test_core 3000000
+	./$(B)/host/test_plant
+	./$(B)/host/test_ndjson 2000000
+	./$(B)/host/test_sim 15
+	./$(B)/host/test_phase3
+	./$(B)/host/test_verify
+	./$(B)/host/test_nn
+	./$(B)/host/test_surgical_profile
+
+ubsan-test:
+	@mkdir -p $(B)/host
+	$(CC_HOST) -std=c11 -O1 -g $(INC) -fsanitize=undefined,bounds-strict -fsanitize-trap=all \
+	    tests/test_core.c $(CORE) -lm -o $(B)/host/test_core_ubsan
+	$(CC_HOST) -std=c11 -O1 -g $(INC) -fsanitize=undefined,bounds-strict -fsanitize-trap=all \
+	    tests/test_ndjson.c lib/mw_ndjson.c lib/mw_sha512.c $(MONO) -o $(B)/host/test_ndjson_ubsan
+	./$(B)/host/test_core_ubsan 3000000
+	./$(B)/host/test_ndjson_ubsan 1000000
+
+gonogo: $(B)/host/mw_hostsim
+	$(PY) scripts/gonogo.py $(REC)
+
+# $(1) = output arch directory, $(2) = qcc target
+define QNX_ARCH
+$(B)/$(1)/test_contracts: tests/test_contracts.c $(HDRS)
+	@mkdir -p $$(@D)
+	$(QCC) -V$(2) $(STD_QNX) $(WARN) $(OPT) $(INC) $$< -o $$@
+
+$(B)/$(1)/gate0_tick: qnx/tools/gate0_tick.c
+	@mkdir -p $$(@D)
+	$(QCC) -V$(2) $(STD_QNX) $(WARN) $(OPT) $(INC) $$< -o $$@
+
+$(B)/$(1)/test_core: tests/test_core.c $(CORE) $(HDRS)
+	@mkdir -p $$(@D)
+	$(QCC) -V$(2) $(STD_QNX) $(TWARN) $(OPT) $(INC) tests/test_core.c $(CORE) -lm -o $$@
+
+$(B)/$(1)/libcheck.stamp: $(CORE) $(LIBS) $(MONO) $(HDRS)
+	@mkdir -p $(B)/$(1)/obj
+	for f in $(CORE) $(LIBS); do $(QCC) -V$(2) $(STD_QNX) $(WARN) $(OPT) $(INC) -c $$$$f \
+	    -o $(B)/$(1)/obj/$$$$(basename $$$$f .c).o || exit 1; done
+	for f in $(MONO); do $(QCC) -V$(2) $(STD_MONO) $(MWARN) $(OPT) $(MONO_INC) -c $$$$f \
+	    -o $(B)/$(1)/obj/mono_$$$$(basename $$$$f .c).o || exit 1; done
+	touch $$@
+
+# The objects above, reused as-is by the Phase 3 daemons and mw-verify.
+$(B)/$(1)/libmw.a: $(B)/$(1)/libcheck.stamp
+	rm -f $$@
+	$(3)-ar rcs $$@ $(B)/$(1)/obj/mw_*.o $(B)/$(1)/obj/mono_*.o
+
+$(B)/$(1)/mw-verify: tools/mw-verify/mw_verify.c $(B)/$(1)/libmw.a $(HDRS)
+	$(QCC) -V$(2) $(STD_QNX) $(DWARN) $(OPT) $(INC) tools/mw-verify/mw_verify.c $(B)/$(1)/libmw.a -lm -o $$@
+
+# Neural forward pass on the target arch (Track B vectors: test_nn --vectors ml/vectors_<name>.json).
+$(B)/$(1)/test_nn: tests/test_nn.c lib/mw_nn.c $(HDRS)
+	@mkdir -p $$(@D)
+	$(QCC) -V$(2) $(STD_QNX) $(TWARN) $(OPT) $(INC) tests/test_nn.c lib/mw_nn.c -lm -o $$@
+
+$(B)/$(1)/obj/qx_mw_qnxd.o: qnx/common/mw_qnxd.c $(QNXD_HDRS)
+	@mkdir -p $$(@D)
+	$(QCC) -V$(2) $(STD_QNX) $(DWARN) $(OPT) $(QNXD_INC) -c $$< -o $$@
+
+$(foreach d,$(QNXD),$(eval $(call QNXD_BIN,$(1),$(2),$(d))))
+
+qnx-$(1): $(B)/$(1)/test_contracts $(B)/$(1)/gate0_tick $(B)/$(1)/test_core $(B)/$(1)/libcheck.stamp \
+          $(addprefix $(B)/$(1)/,$(QNXD)) $(B)/$(1)/mw-verify $(B)/$(1)/test_nn
+endef
+
+# $(1) = arch directory, $(2) = qcc target, $(3) = daemon name
+define QNXD_BIN
+$(B)/$(1)/$(3): qnx/$(3)/$(3).c $(B)/$(1)/obj/qx_mw_qnxd.o $(B)/$(1)/libmw.a $(QNXD_HDRS)
+	$(QCC) -V$(2) $(STD_QNX) $(DWARN) $(OPT) $(QNXD_INC) qnx/$(3)/$(3).c $(B)/$(1)/obj/qx_mw_qnxd.o \
+	    $(B)/$(1)/libmw.a -lm -lsecpol $(if $(filter $(3),$(QNXD_NET)),-lsocket) -o $$@
+endef
+
+$(eval $(call QNX_ARCH,x86_64,gcc_ntox86_64,ntox86_64))
+$(eval $(call QNX_ARCH,aarch64le,gcc_ntoaarch64le,ntoaarch64))
+
+# Step 7: the secpol policy (target-independent binary; mutable, see the file).
+$(B)/secpol/mindwire_policy.bin: qnx/secpol/mindwire_policy.txt
+	@mkdir -p $(dir $@)
+	secpolcompile -m -o $@ $<
+
+qnx: qnx-x86_64 qnx-aarch64le $(B)/secpol/mindwire_policy.bin
+
+clean:
+	rm -rf $(B)

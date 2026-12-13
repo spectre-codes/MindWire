@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>MINDWIRE · Phone Wheel</title>
+  <style>
+    :root {
+      --bg-void: #050911;
+      --glass-bg: rgba(11, 19, 30, 0.82);
+      --glass-border: rgba(164, 198, 232, 0.24);
+      --text-primary: #e8f2fc;
+      --text-muted: #8aa2bb;
+      --accent-cyan: #2de2f7;
+      --accent-amber: #f5a623;
+      --accent-green: #3ddc84;
+      --font-mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #0c1727 0%, #050911 72%);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    .phone-shell {
+      width: 100%;
+      height: 100%;
+      padding: max(12px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
+        max(12px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+      display: grid;
+      grid-template-columns: 1fr minmax(210px, 44vh) 1fr;
+      grid-template-rows: auto 1fr auto;
+      align-items: center;
+      gap: 10px 16px;
+    }
+
+    @media (orientation: portrait) {
+      .phone-shell {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr auto;
+        justify-items: center;
+      }
+      .side-panel-left,
+      .side-panel-right {
+        width: 100%;
+        max-width: 380px;
+      }
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .top-bar {
+      grid-column: 1 / -1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-amber);
+      box-shadow: 0 0 8px rgba(245, 166, 35, 0.7);
+      flex-shrink: 0;
+    }
+
+    .status-dot[data-state="ok"] {
+      background: var(--accent-green);
+      box-shadow: 0 0 8px rgba(61, 220, 132, 0.75);
+    }
+
+    .status-dot[data-state="down"] {
+      background: var(--accent-amber);
+      opacity: 0.55;
+      box-shadow: none;
+    }
+
+    .cue-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(6, 28, 38, 0.9);
+      border: 1px solid rgba(45, 226, 247, 0.85);
+      color: #9bf5ff;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      font-size: 11.5px;
+    }
+
+    .cue-pill[hidden] {
+      display: none;
+    }
+
+    .side-panel {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .metric-label {
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .metric-big {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #f3f9ff;
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      color: #a9c0d6;
+    }
+
+    .wheel-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .wheel-btn {
+      position: relative;
+      width: min(260px, 56vh, 66vw);
+      height: min(260px, 56vh, 66vw);
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      outline: none;
+    }
+
+    .wheel-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 0 18px rgba(45, 226, 247, 0.16));
+    }
+
+    .wheel-tap-hint {
+      margin-top: 6px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .wheel-tap-hint.flash {
+      color: var(--accent-cyan);
+    }
+
+    .controls-row {
+      grid-column: 1 / -1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-group {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: rgba(18, 30, 46, 0.88);
+      border: 1px solid rgba(164, 198, 232, 0.3);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      border-color: rgba(45, 226, 247, 0.78);
+      background: rgba(12, 46, 62, 0.85);
+      color: #a8f6ff;
+    }
+
+    .btn.active {
+      border-color: var(--accent-cyan);
+      background: rgba(45, 226, 247, 0.22);
+      color: #c2f9ff;
+    }
+
+    .btn[hidden] {
+      display: none;
+    }
+
+    .sensor-tag {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+  <main class="phone-shell">
+    <header class="glass top-bar">
+      <div class="brand">
+        <span class="status-dot" id="link-dot" data-state="down"></span>
+        <span>MINDWIRE · PHONE WHEEL</span>
+      </div>
+      <div class="cue-pill" id="cue-pill" hidden>◀ EASE LEFT</div>
+      <div id="link-text" style="color: var(--text-muted);">CONNECTING /ws</div>
+    </header>
+
+    <section class="glass side-panel side-panel-left">
+      <div class="metric-label">WHEEL COMMAND</div>
+      <div class="metric-big" id="mrad-val">0 mrad</div>
+      <div class="metric-sub" id="deg-val">0.0° · 60 Hz</div>
+      <div class="metric-sub" id="dir-val" style="color: var(--accent-cyan);">CENTERED</div>
+    </section>
+
+    <section class="wheel-stage">
+      <button type="button" class="wheel-btn" id="wheel-tap" aria-label="Tap to re-centre steering wheel">
+        <svg class="wheel-svg" viewBox="0 0 220 220">
+          <circle cx="110" cy="110" r="102" fill="rgba(8, 15, 25, 0.72)" stroke="rgba(164, 198, 232, 0.24)" stroke-width="1.5" />
+          <line x1="110" y1="6" x2="110" y2="22" stroke="#2de2f7" stroke-width="3" stroke-linecap="round" />
+          <line x1="10" y1="110" x2="22" y2="110" stroke="rgba(164, 198, 232, 0.35)" stroke-width="2" />
+          <line x1="198" y1="110" x2="210" y2="110" stroke="rgba(164, 198, 232, 0.35)" stroke-width="2" />
+
+          <g id="wheel-rotor" transform="rotate(0 110 110)">
+            <circle cx="110" cy="110" r="76" fill="none" stroke="#c8ddf2" stroke-width="12" />
+            <circle cx="110" cy="110" r="76" fill="none" stroke="rgba(45, 226, 247, 0.35)" stroke-width="2" />
+            <!-- Top center cyan stripe -->
+            <line x1="110" y1="28" x2="110" y2="42" stroke="#2de2f7" stroke-width="6" stroke-linecap="round" />
+            <!-- Spokes -->
+            <line x1="110" y1="42" x2="110" y2="88" stroke="#9ab5cf" stroke-width="6" stroke-linecap="round" />
+            <line x1="38" y1="114" x2="88" y2="114" stroke="#85a0bc" stroke-width="7" stroke-linecap="round" />
+            <line x1="132" y1="114" x2="182" y2="114" stroke="#85a0bc" stroke-width="7" stroke-linecap="round" />
+            <line x1="110" y1="132" x2="110" y2="180" stroke="#708ba8" stroke-width="7" stroke-linecap="round" />
+            <!-- Hub -->
+            <circle cx="110" cy="110" r="24" fill="#0b1523" stroke="#2de2f7" stroke-width="2.5" />
+            <text x="110" y="114" text-anchor="middle" fill="#b7f5ff" font-size="10" font-weight="700" letter-spacing="1.2">ZERO</text>
+          </g>
+        </svg>
+      </button>
+      <div class="wheel-tap-hint" id="tap-hint">TAP WHEEL TO RE-CENTRE · TILT LEFT = +mrad</div>
+    </section>
+
+    <section class="glass side-panel side-panel-right">
+      <div class="metric-label">VEHICLE STATE</div>
+      <div class="metric-big" id="speed-val">-- km/h</div>
+      <div class="metric-sub" id="phase-val">PHASE: --</div>
+      <div class="metric-sub" id="auth-val">AUTH: --</div>
+    </section>
+
+    <footer class="controls-row">
+      <div class="btn-group">
+        <button type="button" class="btn btn-primary" id="btn-enable" hidden>ENABLE SENSORS</button>
+        <button type="button" class="btn btn-primary" id="btn-recenter">RE-CENTRE</button>
+        <button type="button" class="btn" id="btn-invert">INVERT: OFF</button>
+      </div>
+      <div class="sensor-tag" id="sensor-tag">SENSOR: WAITING (TILT OR DRAG WHEEL)</div>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const WHEEL_MIN_MRAD = -9000;
+      const WHEEL_MAX_MRAD = 9000;
+      const SEND_INTERVAL_MS = 1000 / 60;
+      const MRAD_PER_DEG = 25.0; // Comfortable highway gain (~1.43x physical angle)
+      const SMOOTH_ALPHA = 0.35;
+
+      const linkDot = document.getElementById('link-dot');
+      const linkText = document.getElementById('link-text');
+      const cuePill = document.getElementById('cue-pill');
+      const mradVal = document.getElementById('mrad-val');
+      const degVal = document.getElementById('deg-val');
+      const dirVal = document.getElementById('dir-val');
+      const speedVal = document.getElementById('speed-val');
+      const phaseVal = document.getElementById('phase-val');
+      const authVal = document.getElementById('auth-val');
+      const wheelRotor = document.getElementById('wheel-rotor');
+      const wheelTap = document.getElementById('wheel-tap');
+      const tapHint = document.getElementById('tap-hint');
+      const btnEnable = document.getElementById('btn-enable');
+      const btnRecenter = document.getElementById('btn-recenter');
+      const btnInvert = document.getElementById('btn-invert');
+      const sensorTag = document.getElementById('sensor-tag');
+
+      let ws = null;
+      let wsReconnectTimer = null;
+      let wsOpen = false;
+      let bridgeWheelConnected = false;
+
+      let seq = 0;
+      let sensorSource = 'none'; // 'orientation' | 'motion' | 'drag' | 'none'
+      let rawTiltDeg = 0;
+      let zeroTiltDeg = 0;
+      let hasBaseline = false;
+      let smoothedTiltDeg = 0;
+      let wheelMrad = 0;
+      let invertSign = 1;
+      let lastOrientationMs = 0;
+      let flashTimer = null;
+
+      // Touch-drag fallback state (useful if device lacks motion sensors)
+      let dragging = false;
+      let dragStartX = 0;
+      let dragStartMrad = 0;
+      let dragMoved = false;
+
+      function clampInt(val, lo, hi) {
+        const r = Math.round(val);
+        const c = r < lo ? lo : r > hi ? hi : r;
+        return c === 0 ? 0 : c;
+      }
+
+      function wrapAngle180(deg) {
+        let a = ((deg + 180) % 360 + 360) % 360 - 180;
+        return a;
+      }
+
+      function getScreenAngle() {
+        if (window.screen && window.screen.orientation && typeof window.screen.orientation.angle === 'number') {
+          return ((window.screen.orientation.angle % 360) + 360) % 360;
+        }
+        if (typeof window.orientation === 'number') {
+          return ((window.orientation % 360) + 360) % 360;
+        }
+        return window.innerWidth >= window.innerHeight ? 90 : 0;
+      }
+
+      function setHintFlash(msg) {
+        tapHint.textContent = msg;
+        tapHint.classList.add('flash');
+        if (flashTimer) clearTimeout(flashTimer);
+        flashTimer = setTimeout(() => {
+          tapHint.textContent = 'TAP WHEEL TO RE-CENTRE · TILT LEFT = +mrad';
+          tapHint.classList.remove('flash');
+        }, 900);
+      }
+
+      function recenter() {
+        zeroTiltDeg = rawTiltDeg;
+        hasBaseline = true;
+        smoothedTiltDeg = 0;
+        wheelMrad = 0;
+        updateWheelUi();
+        setHintFlash('RE-CENTERED (0 mrad)');
+      }
+
+      function applyTiltSample(deg, sourceLabel) {
+        if (!Number.isFinite(deg)) return;
+        rawTiltDeg = deg;
+        if (!hasBaseline) {
+          zeroTiltDeg = deg;
+          hasBaseline = true;
+        }
+        const deltaDeg = wrapAngle180(rawTiltDeg - zeroTiltDeg) * invertSign;
+        smoothedTiltDeg = smoothedTiltDeg + (deltaDeg - smoothedTiltDeg) * SMOOTH_ALPHA;
+        wheelMrad = clampInt(smoothedTiltDeg * MRAD_PER_DEG, WHEEL_MIN_MRAD, WHEEL_MAX_MRAD);
+        if (sensorSource !== sourceLabel) {
+          sensorSource = sourceLabel;
+          sensorTag.textContent = `SENSOR: ${sourceLabel.toUpperCase()} (${getScreenAngle()}°)`;
+        }
+        updateWheelUi();
+      }
+
+      function updateWheelUi() {
+        const signed = wheelMrad > 0 ? `+${wheelMrad}` : String(wheelMrad);
+        mradVal.textContent = `${signed} mrad`;
+        // ISO 8855: positive wheel_mrad = LEFT = counter-clockwise -> negative SVG rotation degrees
+        const visualDeg = -(wheelMrad * 180) / (1000 * Math.PI);
+        const dispDeg = ((wheelMrad * 180) / (1000 * Math.PI)).toFixed(1);
+        degVal.textContent = `${wheelMrad > 0 ? '+' : ''}${dispDeg}° · 60 Hz`;
+        wheelRotor.setAttribute('transform', `rotate(${visualDeg.toFixed(2)} 110 110)`);
+
+        if (wheelMrad > 20) {
+          dirVal.textContent = '◀ STEERING LEFT';
+        } else if (wheelMrad < -20) {
+          dirVal.textContent = 'STEERING RIGHT ▶';
+        } else {
+          dirVal.textContent = 'CENTERED';
+        }
+      }
+
+      function updateLinkUi() {
+        if (!wsOpen) {
+          linkDot.dataset.state = 'down';
+          linkText.textContent = 'RECONNECTING /ws';
+        } else if (!bridgeWheelConnected) {
+          linkDot.dataset.state = 'warn';
+          linkText.textContent = 'WS UP · 7001 DOWN';
+        } else {
+          linkDot.dataset.state = 'ok';
+          linkText.textContent = 'LIVE · 60 Hz';
+        }
+      }
+
+      // DeviceOrientation: tilting top of phone left = positive wheel_mrad
+      function onDeviceOrientation(ev) {
+        if (ev.beta === null && ev.gamma === null) return;
+        const angle = getScreenAngle();
+        let tilt;
+        if (angle === 90) {
+          // Landscape-primary (top of phone on left): tilting left lowers +Y -> beta < 0 -> -beta > 0
+          tilt = typeof ev.beta === 'number' ? -ev.beta : 0;
+        } else if (angle === 270) {
+          // Landscape-secondary (top of phone on right): tilting left lifts +Y -> beta > 0 -> +beta > 0
+          tilt = typeof ev.beta === 'number' ? ev.beta : 0;
+        } else if (angle === 180) {
+          tilt = typeof ev.gamma === 'number' ? ev.gamma : 0;
+        } else {
+          // Portrait (top of phone up): tilting top left -> gamma < 0 -> -gamma > 0
+          tilt = typeof ev.gamma === 'number' ? -ev.gamma : 0;
+        }
+        lastOrientationMs = performance.now();
+        applyTiltSample(tilt, 'orientation');
+      }
+
+      // DeviceMotion fallback (when DeviceOrientation is unavailable or silent > 400 ms)
+      function onDeviceMotion(ev) {
+        if (performance.now() - lastOrientationMs < 400) return;
+        const acc = ev.accelerationIncludingGravity;
+        if (!acc || typeof acc.x !== 'number' || typeof acc.y !== 'number') return;
+        const ax = acc.x;
+        const ay = acc.y;
+        if (Math.hypot(ax, ay) < 2.0) return;
+
+        const angle = getScreenAngle();
+        let rad;
+        if (angle === 90) {
+          rad = -Math.atan2(ay, ax);
+        } else if (angle === 270) {
+          rad = Math.atan2(ay, -ax);
+        } else if (angle === 180) {
+          rad = -Math.atan2(ax, -ay);
+        } else {
+          rad = Math.atan2(ax, ay);
+        }
+        applyTiltSample((rad * 180) / Math.PI, 'motion');
+      }
+
+      function attachSensors() {
+        window.addEventListener('deviceorientation', onDeviceOrientation);
+        window.addEventListener('devicemotion', onDeviceMotion);
+      }
+
+      const needsIosPerm =
+        (typeof DeviceOrientationEvent !== 'undefined' &&
+          typeof DeviceOrientationEvent.requestPermission === 'function') ||
+        (typeof DeviceMotionEvent !== 'undefined' &&
+          typeof DeviceMotionEvent.requestPermission === 'function');
+
+      if (needsIosPerm) {
+        btnEnable.hidden = false;
+        btnEnable.addEventListener('click', async () => {
+          try {
+            if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+              await DeviceOrientationEvent.requestPermission();
+            }
+            if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+              await DeviceMotionEvent.requestPermission();
+            }
+            btnEnable.hidden = true;
+            attachSensors();
+            setHintFlash('SENSORS ENABLED');
+          } catch {
+            sensorTag.textContent = 'SENSOR PERMISSION DENIED (USE DRAG)';
+          }
+        });
+      } else {
+        attachSensors();
+      }
+
+      // Tap wheel to re-centre; horizontal drag fallback when testing without motion sensors
+      wheelTap.addEventListener('pointerdown', (ev) => {
+        dragging = true;
+        dragMoved = false;
+        dragStartX = ev.clientX;
+        dragStartMrad = wheelMrad;
+        wheelTap.setPointerCapture(ev.pointerId);
+      });
+
+      wheelTap.addEventListener('pointermove', (ev) => {
+        if (!dragging) return;
+        const dx = ev.clientX - dragStartX;
+        if (Math.abs(dx) > 10) {
+          dragMoved = true;
+          // Dragging right => negative, dragging left => positive
+          wheelMrad = clampInt(dragStartMrad - dx * 6.0, WHEEL_MIN_MRAD, WHEEL_MAX_MRAD);
+          sensorSource = 'drag';
+          sensorTag.textContent = 'SENSOR: TOUCH DRAG';
+          updateWheelUi();
+        }
+      });
+
+      wheelTap.addEventListener('pointerup', () => {
+        if (dragging && !dragMoved) {
+          recenter();
+        }
+        dragging = false;
+      });
+
+      wheelTap.addEventListener('pointercancel', () => {
+        dragging = false;
+      });
+
+      btnRecenter.addEventListener('click', () => recenter());
+
+      btnInvert.addEventListener('click', () => {
+        invertSign *= -1;
+        btnInvert.textContent = invertSign < 0 ? 'INVERT: ON' : 'INVERT: OFF';
+        btnInvert.classList.toggle('active', invertSign < 0);
+        recenter();
+      });
+
+      window.addEventListener('orientationchange', () => {
+        hasBaseline = false;
+      });
+
+      // Dynamic WebSocket connection to ws://${location.host}/ws (or wss: under HTTPS)
+      function connectWs() {
+        if (wsReconnectTimer) {
+          clearTimeout(wsReconnectTimer);
+          wsReconnectTimer = null;
+        }
+        const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+        ws = new WebSocket(`${proto}//${window.location.host}/ws`);
+
+        ws.addEventListener('open', () => {
+          wsOpen = true;
+          updateLinkUi();
+        });
+
+        ws.addEventListener('message', (ev) => {
+          if (typeof ev.data !== 'string') return;
+          let msg;
+          try {
+            msg = JSON.parse(ev.data);
+          } catch {
+            return;
+          }
+          if (msg.t === 'bridge_status') {
+            bridgeWheelConnected = Boolean(msg.wheel_connected);
+            updateLinkUi();
+          } else if (msg.t === 'state' && msg.ego && msg.mw) {
+            const kmh = Math.max(0, Math.round(msg.ego.speed_mm_s * 0.0036));
+            speedVal.textContent = `${kmh} km/h`;
+            phaseVal.textContent = `PHASE: ${msg.mw.phase}`;
+            authVal.textContent = `AUTH: ${msg.mw.authority}`;
+            if (msg.mw.cue === 'LEFT') {
+              cuePill.textContent = '◀ EASE LEFT';
+              cuePill.hidden = false;
+            } else if (msg.mw.cue === 'RIGHT') {
+              cuePill.textContent = 'EASE RIGHT ▶';
+              cuePill.hidden = false;
+            } else {
+              cuePill.hidden = true;
+            }
+          }
+        });
+
+        ws.addEventListener('close', () => {
+          wsOpen = false;
+          bridgeWheelConnected = false;
+          updateLinkUi();
+          wsReconnectTimer = setTimeout(connectWs, 1000);
+        });
+
+        ws.addEventListener('error', () => {
+          // close event triggers 1 s reconnect
+        });
+      }
+
+      // 60 Hz drift-corrected wheel transmission (integers only, no eyes_open/face)
+      let nextSendAtMs = performance.now();
+      function sendLoop() {
+        if (ws && ws.readyState === WebSocket.OPEN && bridgeWheelConnected) {
+          seq += 1;
+          const payload = {
+            t: 'wheel',
+            v: 1,
+            seq: Math.round(seq),
+            t_host_ms: Math.max(0, Math.round(Date.now())),
+            wheel_mrad: clampInt(wheelMrad, WHEEL_MIN_MRAD, WHEEL_MAX_MRAD),
+            src: 'phone',
+          };
+          ws.send(JSON.stringify(payload));
+        }
+        const now = performance.now();
+        nextSendAtMs += SEND_INTERVAL_MS;
+        if (nextSendAtMs < now - SEND_INTERVAL_MS * 2) {
+          nextSendAtMs = now + SEND_INTERVAL_MS;
+        }
+        const delay = Math.max(1, Math.round(nextSendAtMs - now));
+        setTimeout(sendLoop, delay);
+      }
+
+      updateWheelUi();
+      updateLinkUi();
+      connectWs();
+      sendLoop();
+    })();
+  </script>
+</body>
+</html>

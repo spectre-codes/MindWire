@@ -1,0 +1,21 @@
+== MINDWIRE Gate 0  2026-12-11T17:56:24+05:00
+QNX_HOST=/home/war-daddy/qnx-hackathon/qnx800/host/linux/x86_64
+QNX_TARGET=/home/war-daddy/qnx-hackathon/qnx800/target/qnx
+== 1. host contract check (gcc -Werror -Wpadded)
+mw_hdr_t          16
+mw_driver_prop_t  48
+mw_rescue_prop_t  64
+mw_actuate_t      48
+mw_plant_state_t  424
+mw_status_t       144
+mw_evidence_t     256
+mw_nn_model_t     312
+mw_core_in_t      496
+mw_core_state_t   1132
+contracts OK (wire v1)
+== 2. QNX builds (qcc x86_64 + aarch64le, -Werror -Wpadded)
+build/x86_64/gate0_tick:    ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=dd45a28c1843dee885485df102789ef9, with debug_info, not stripped
+build/aarch64le/gate0_tick: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=50770fec6a334308961146c4e150cf5b, with debug_info, not stripped
+== 3. target reachable over key-based SSH on 127.0.0.1:22?
+not reachable: boot QEMU (with hostfwd 2222->22) and rerun; steps 4-7 skipped
+== saved: evidence/gate0_20261211_175624.txt

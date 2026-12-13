@@ -1,0 +1,93 @@
+# MINDWIRE secpol policy (Phase 3, Step 7 fast path). Built by "make qnx" into
+# build/secpol/mindwire_policy.bin with "secpolcompile -m" (MUTABLE: it can be
+# re-pushed or replaced; a reboot of the target drops it, as it lives in RAM).
+# Once pushed (secpolpush) and with supervisord started as supervisord_t, it enforces:
+#  * mandatory access control on the five /dev/mindwire channels (allow_attach /
+#    channel connect below), on top of the uid/mode checks the daemons already do;
+#  * mount_point ownership/modes, applied by secpol_resmgr_attach();
+#  * rescue_aid (rescue_t) is confined BY POLICY, not only by its own procmgr
+#    calls: uid/gid 1000 only, priorities 1..16, no io/mem_phys/interrupt/
+#    pathspace/setuid/... (everything not listed is denied and locked).
+# The trusted daemons keep root's default abilities (default_priv) and drop them
+# themselves in code, as without a policy; narrowing them per daemon with
+# secpolmonitor is follow-up work.
+# Everything that ran before the push is type 0 "default" and is unchanged.
+
+type default;
+allow_attach default /...;
+allow_link default /...;
+# Without this, giving "default" any rule compiles type 0 to "only the listed
+# abilities, everything else denied and locked" (EOL deny lock): a lock-out risk
+# for anything of type 0 that gets its abilities from the policy (sshd, ksh, ...).
+allow default self:ability { default_priv };
+# sshd is secpol-aware: under a policy it drops privilege for its pre-auth child
+# by switching that child's TYPE (not its uid) to the type derived here. Without
+# this rule every new login fails ("unable to resolve privilege separation type:
+# Security type invalid [preauth]" in slog2info): measured on the target, Dec 11.
+# The child still drops to the sshd user (uid/gid 15, /etc/passwd) after the
+# switch ("fatal: setgroups: Operation not permitted [preauth]" without these),
+# so it may set exactly that uid/gid while root, and nothing else.
+type sshd_privsep_t;
+derive_type default privsep sshd_privsep_t;
+allow sshd_privsep_t self:ability {
+    setuid:15
+    setgid:15
+};
+
+type supervisord_t;
+type plantd_t;
+type arbiterd_t;
+type driver_t;
+type rescue_t;
+type telemetry_t;
+type hogd_t;
+
+type mw_rack_t;
+type mw_plant_t;
+type mw_steer_t;
+type mw_evid_t;
+type mw_ctl_t;
+
+allow_attach plantd_t      /dev/mindwire/rack     mw_rack_t;
+allow_attach plantd_t      /dev/mindwire/plant    mw_plant_t;
+allow_attach arbiterd_t    /dev/mindwire/steer    mw_steer_t;
+allow_attach arbiterd_t    /dev/mindwire/evidence mw_evid_t;
+allow_attach supervisord_t /dev/mindwire/ctl      mw_ctl_t;
+
+allow arbiterd_t mw_rack_t:channel connect;
+allow { arbiterd_t driver_t rescue_t telemetry_t supervisord_t } mw_plant_t:channel connect;
+allow { driver_t rescue_t telemetry_t supervisord_t } mw_steer_t:channel connect;
+allow telemetry_t mw_evid_t:channel connect;
+allow telemetry_t mw_ctl_t:channel connect;
+
+mount_point 1002:1000 rw------- /dev/mindwire/rack;
+mount_point 1003:1000 r--r--r-- /dev/mindwire/plant;
+mount_point 1002:1000 rw-rw-rw- /dev/mindwire/steer;
+mount_point 1002:1000 r--r----- /dev/mindwire/evidence;
+mount_point 0:1000    rw-rw---- /dev/mindwire/ctl;
+
+allow { supervisord_t plantd_t arbiterd_t driver_t telemetry_t hogd_t } self:ability {
+    default_priv
+};
+allow supervisord_t self:ability {
+    settypeid:plantd_t,arbiterd_t,driver_t,rescue_t,telemetry_t,hogd_t
+};
+
+# root domain (rescue_aid's jail runs as root until its own setuid):
+#   setgid:0 is setgroups(0, NULL), clearing the supplementary groups (measured:
+#   "rescue_t lacks ability SETGID(0) as root" without it); then gid/uid 1000.
+allow rescue_t self:ability {
+    setuid:1000
+    setgid:0,1000
+    priority:1-16
+};
+allow rescue_t self:ability {
+    nonroot
+    priority:1-16
+};
+allow rescue_t self:ability {
+    nonroot
+    unlock
+    spawn
+    fork
+};

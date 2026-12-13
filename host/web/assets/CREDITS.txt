@@ -1,0 +1,25 @@
+MINDWIRE Track C — 3D Vehicle Asset Credits
+===========================================
+
+1. Ego / Traffic Sedan (host/web/assets/ego_sedan.glb)
+   Title:   Sports Car
+   Author:  Quaternius
+   URL:     https://poly.pizza/m/1mkmFkAz5v
+   License: CC0 1.0 Universal (Public Domain)
+   Notes:   Prepared via host/web/tools/prep_glb.py (rear plate removed, crease-preserving
+            Catmull-Clark smoothing, semantic mesh separation, axle-centered wheel pivots,
+            oriented facing -Z, grounded at y = 0).
+
+2. Semi-Truck Tractor Cab (host/web/assets/truck_cab.glb)
+   Title:   Cargo Truck
+   Author:  J-Toastie
+   URL:     https://poly.pizza/m/Fy3WI3uXNQ
+   License: CC-BY 3.0 (Creative Commons Attribution 3.0 Unported)
+   Notes:   Prepared via host/web/tools/prep_glb.py (cargo trailer and front grille emblem
+            removed to isolate the 3-axle tractor cab, watertight subdivision smoothing,
+            semantic mesh separation, oriented facing -Z, grounded at y = 0).
+
+Evaluated Sedan Candidates (not shipped, shown in M1 comparison):
+- Candidate 1: "Car" by Quaternius — https://poly.pizza/m/unqqkULtRU — CC0 1.0
+- Candidate 2 (SELECTED): "Sports Car" by Quaternius — https://poly.pizza/m/1mkmFkAz5v — CC0 1.0
+- Candidate 3: "Sports Car" by Quaternius — https://poly.pizza/m/Gzj704DXdr — CC0 1.0

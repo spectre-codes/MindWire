@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MINDWIRE Bridge Debug Console</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1018;
+      --panel: #121a26;
+      --border: #253449;
+      --text: #dce6f2;
+      --muted: #8295ad;
+      --ok: #2bd576;
+      --warn: #f5b041;
+      --err: #ff5c6c;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 10px;
+      height: 100vh;
+    }
+    .bar, .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .title {
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #0d1420;
+      font-variant-numeric: tabular-nums;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--err);
+    }
+    .dot.ok { background: var(--ok); }
+    .dot.warn { background: var(--warn); }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .group h3 {
+      margin: 0 0 6px 0;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    button {
+      background: #192436;
+      color: var(--text);
+      border: 1px solid #304561;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); background: #1e2d44; }
+    button:active { transform: translateY(1px); }
+    button.danger { border-color: #6b2b34; }
+    button.danger:hover { border-color: var(--err); }
+    button.active { border-color: var(--ok); color: var(--ok); }
+    input[type="text"], select {
+      background: #0d1420;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3px 6px;
+      font-family: inherit;
+      font-size: 11px;
+    }
+    input[type="range"] { width: 150px; vertical-align: middle; }
+    .log-panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      gap: 6px;
+    }
+    .log-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .log-toolbar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .latest-state {
+      background: #0a0f17;
+      border: 1px solid #1e2c40;
+      border-radius: 4px;
+      padding: 5px 8px;
+      color: #a9c7e8;
+      white-space: nowrap;
+      overflow-x: auto;
+      font-size: 11px;
+    }
+    #log {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      background: #070b11;
+      border: 1px solid #1c2839;
+      border-radius: 4px;
+      padding: 6px 8px;
+      font-size: 11px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .line-state { color: #8ea9c4; }
+    .line-hello { color: #6ee7b7; }
+    .line-event { color: #fbbf24; }
+    .line-evidence { color: #c084fc; }
+    .line-timing { color: #38bdf8; }
+    .line-proc { color: #67e8f9; }
+    .line-tx { color: #4ade80; }
+    .line-bridge { color: #94a3b8; }
+    .line-error { color: #ff5c6c; }
+    .meta { color: var(--muted); font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <span class="title">MINDWIRE DEBUG</span>
+    <span class="pill"><span id="dot-ws" class="dot"></span>WS: <span id="st-ws">DISCONNECTED</span></span>
+    <span class="pill"><span id="dot-7001" class="dot"></span>7001 wheel: <span id="st-7001">DISCONNECTED</span></span>
+    <span class="pill"><span id="dot-7002" class="dot"></span>7002 tel/ctl: <span id="st-7002">DISCONNECTED</span></span>
+    <span class="pill">ctl: <span id="st-ctl">?</span></span>
+    <span class="meta" id="st-hello">hello: waiting...</span>
+    <span class="meta" id="st-counts">rx: 0 (0/s)</span>
+  </div>
+
+  <div class="controls">
+    <div class="panel group">
+      <h3>ctl: scenario</h3>
+      <div class="btn-row" id="btns-scenario"></div>
+      <h3 style="margin-top:8px">ctl: record</h3>
+      <div class="btn-row">
+        <input id="rec-name" type="text" value="debug_rec" size="16" maxlength="32" pattern="[A-Za-z0-9_-]{1,32}" title="1-32 chars: A-Z a-z 0-9 _ -">
+        <button id="btn-rec-start" type="button">start:&lt;name&gt;</button>
+        <button id="btn-rec-stop" type="button">stop</button>
+      </div>
+    </div>
+
+    <div class="panel group">
+      <h3>ctl: driver</h3>
+      <div class="btn-row" id="btns-driver"></div>
+      <div class="btn-row" style="margin-top:6px">
+        <input id="replay-name" type="text" value="freeze.jsonl" size="18" maxlength="57" title="replay filename [A-Za-z0-9_.-]+">
+        <button id="btn-driver-replay" type="button">replay:&lt;name&gt;</button>
+      </div>
+    </div>
+
+    <div class="panel group">
+      <h3>ctl: chaos</h3>
+      <div class="btn-row" id="btns-chaos"></div>
+    </div>
+
+    <div class="panel group">
+      <h3>wheel (port 7001 test — no keyboard steering)</h3>
+      <div class="btn-row">
+        <label>mrad: <input id="wheel-slider" type="range" min="-9000" max="9000" step="50" value="0"></label>
+        <span id="wheel-val" style="min-width:52px;text-align:right;font-variant-numeric:tabular-nums">0</span>
+        <select id="wheel-src">
+          <option value="mouse">mouse</option>
+          <option value="phone">phone</option>
+          <option value="replay">replay</option>
+        </select>
+      </div>
+      <div class="btn-row" style="margin-top:6px">
+        <button id="btn-wheel-center" type="button">Center (0)</button>
+        <button id="btn-wheel-once" type="button">Send 1</button>
+        <button id="btn-wheel-stream" type="button">Stream 50 Hz: OFF</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel log-panel">
+    <div class="log-toolbar">
+      <strong>Raw NDJSON</strong>
+      <label><input type="checkbox" class="flt" value="hello" checked>hello</label>
+      <label><input type="checkbox" class="flt" value="state" checked>state</label>
+      <label><input type="checkbox" class="flt" value="event" checked>event</label>
+      <label><input type="checkbox" class="flt" value="timing" checked>timing</label>
+      <label><input type="checkbox" class="flt" value="proc" checked>proc</label>
+      <label><input type="checkbox" class="flt" value="evidence" checked>evidence</label>
+      <label><input type="checkbox" class="flt" value="tx" checked>tx</label>
+      <label><input type="checkbox" class="flt" value="bridge" checked>bridge</label>
+      <label><input type="checkbox" id="chk-autoscroll" checked>auto-scroll</label>
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-clear" type="button">Clear</button>
+    </div>
+    <div class="latest-state" id="latest-state">Latest state: (none yet)</div>
+    <div id="log"></div>
+  </div>
+
+  <script>
+    'use strict';
+
+    // Exact enums from docs/telemetry_v1.schema.json
+    const SCENARIO_ARGS = ['straight', 'curve', 'highway_truck', 'volunteer_protocol'];
+    const DRIVER_ARGS = ['live', 'freeze', 'automatism', 'clonic', 'slow_drift', 'stuck_throttle'];
+    const CHAOS_ARGS = [
+      'rescue_kill', 'rescue_stop', 'rescue_cont', 'rescue_nan',
+      'rescue_hallucinate_gap', 'cpu_hog_on', 'cpu_hog_off',
+      'breakout_probe', 'driver_kill', 'link_drop',
+    ];
+
+    const MAX_LOG_NODES = 500;
+    const logEl = document.getElementById('log');
+    const latestStateEl = document.getElementById('latest-state');
+    const countsEl = document.getElementById('st-counts');
+    const helloEl = document.getElementById('st-hello');
+
+    const filters = new Set(['hello', 'state', 'event', 'timing', 'proc', 'evidence', 'tx', 'bridge']);
+    const typeCounts = Object.create(null);
+    let totalRx = 0;
+    let rxThisSec = 0;
+    let paused = false;
+    let ws = null;
+    let reconnectTimer = null;
+    let wheelTimer = null;
+
+    function setDot(id, ok, textId, label) {
+      const dot = document.getElementById(id);
+      dot.classList.toggle('ok', ok);
+      document.getElementById(textId).textContent = label;
+    }
+
+    function appendLog(kind, rawText, cssClass) {
+      if (paused) return;
+      if (!filters.has(kind) && cssClass !== 'line-error') return;
+      const div = document.createElement('div');
+      div.className = cssClass || '';
+      div.textContent = rawText;
+      logEl.appendChild(div);
+      while (logEl.childNodes.length > MAX_LOG_NODES) {
+        logEl.removeChild(logEl.firstChild);
+      }
+      if (document.getElementById('chk-autoscroll').checked) {
+        logEl.scrollTop = logEl.scrollHeight;
+      }
+    }
+
+    function sendJson(obj) {
+      if (!ws || ws.readyState !== WebSocket.OPEN) {
+        appendLog('bridge', '[ERR] WebSocket not connected', 'line-error');
+        return;
+      }
+      const raw = JSON.stringify(obj);
+      ws.send(raw);
+      appendLog('tx', '[TX] ' + raw, 'line-tx');
+    }
+
+    function sendCtl(cmd, arg) {
+      sendJson({ t: 'ctl', v: 1, cmd, arg });
+    }
+
+    function sendWheelOnce() {
+      const slider = document.getElementById('wheel-slider');
+      const src = document.getElementById('wheel-src').value;
+      const mrad = Math.round(Number(slider.value));
+      // Omit eyes_open and face (camera inactive; never default false)
+      sendJson({ t: 'wheel', v: 1, wheel_mrad: mrad, src });
+    }
+
+    function buildButtons(containerId, cmd, args, danger) {
+      const el = document.getElementById(containerId);
+      for (const arg of args) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = arg;
+        if (danger) btn.className = 'danger';
+        btn.addEventListener('click', () => sendCtl(cmd, arg));
+        el.appendChild(btn);
+      }
+    }
+
+    buildButtons('btns-scenario', 'scenario', SCENARIO_ARGS, false);
+    buildButtons('btns-driver', 'driver', DRIVER_ARGS, false);
+    buildButtons('btns-chaos', 'chaos', CHAOS_ARGS, true);
+
+    document.getElementById('btn-driver-replay').addEventListener('click', () => {
+      const name = document.getElementById('replay-name').value.trim();
+      sendCtl('driver', 'replay:' + name);
+    });
+
+    document.getElementById('btn-rec-start').addEventListener('click', () => {
+      const name = document.getElementById('rec-name').value.trim();
+      sendCtl('record', 'start:' + name);
+    });
+
+    document.getElementById('btn-rec-stop').addEventListener('click', () => {
+      sendCtl('record', 'stop');
+    });
+
+    const wheelSlider = document.getElementById('wheel-slider');
+    const wheelVal = document.getElementById('wheel-val');
+    wheelSlider.addEventListener('input', () => {
+      wheelVal.textContent = wheelSlider.value;
+    });
+
+    document.getElementById('btn-wheel-center').addEventListener('click', () => {
+      wheelSlider.value = '0';
+      wheelVal.textContent = '0';
+    });
+
+    document.getElementById('btn-wheel-once').addEventListener('click', sendWheelOnce);
+
+    const streamBtn = document.getElementById('btn-wheel-stream');
+    streamBtn.addEventListener('click', () => {
+      if (wheelTimer) {
+        clearInterval(wheelTimer);
+        wheelTimer = null;
+        streamBtn.textContent = 'Stream 50 Hz: OFF';
+        streamBtn.classList.remove('active');
+      } else {
+        sendWheelOnce();
+        wheelTimer = setInterval(sendWheelOnce, 20);
+        streamBtn.textContent = 'Stream 50 Hz: ON';
+        streamBtn.classList.add('active');
+      }
+    });
+
+    for (const cb of document.querySelectorAll('.flt')) {
+      cb.addEventListener('change', () => {
+        if (cb.checked) filters.add(cb.value);
+        else filters.delete(cb.value);
+      });
+    }
+
+    const pauseBtn = document.getElementById('btn-pause');
+    pauseBtn.addEventListener('click', () => {
+      paused = !paused;
+      pauseBtn.textContent = paused ? 'Resume' : 'Pause';
+      pauseBtn.classList.toggle('active', paused);
+    });
+
+    document.getElementById('btn-clear').addEventListener('click', () => {
+      logEl.textContent = '';
+    });
+
+    setInterval(() => {
+      const parts = Object.keys(typeCounts).sort().map((k) => `${k}:${typeCounts[k]}`);
+      countsEl.textContent = `rx: ${totalRx} (${rxThisSec}/s)${parts.length ? ' | ' + parts.join(' ') : ''}`;
+      rxThisSec = 0;
+    }, 1000);
+
+    function connectWs() {
+      if (reconnectTimer) {
+        clearTimeout(reconnectTimer);
+        reconnectTimer = null;
+      }
+      const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+      const url = `${proto}//${location.host}/ws`;
+      ws = new WebSocket(url);
+
+      ws.addEventListener('open', () => {
+        setDot('dot-ws', true, 'st-ws', 'CONNECTED');
+        appendLog('bridge', `[BRIDGE] WS connected (${url})`, 'line-bridge');
+      });
+
+      ws.addEventListener('message', (ev) => {
+        const raw = typeof ev.data === 'string' ? ev.data : '';
+        let msg = null;
+        try {
+          msg = JSON.parse(raw);
+        } catch (_) {
+          appendLog('bridge', raw, 'line-error');
+          return;
+        }
+        const t = msg && typeof msg.t === 'string' ? msg.t : 'unknown';
+
+        if (t === 'bridge_status') {
+          setDot('dot-7001', Boolean(msg.wheel_connected), 'st-7001', msg.wheel_connected ? 'CONNECTED' : 'DISCONNECTED');
+          setDot('dot-7002', Boolean(msg.telemetry_connected), 'st-7002', msg.telemetry_connected ? 'CONNECTED' : 'DISCONNECTED');
+          document.getElementById('st-ctl').textContent = msg.ctl_allowed ? 'ALLOWED' : 'DENIED (non-loopback)';
+          appendLog('bridge', '[BRIDGE] ' + raw, 'line-bridge');
+          return;
+        }
+
+        if (t === 'bridge_error') {
+          appendLog('bridge', '[BRIDGE ERR] ' + raw, 'line-error');
+          return;
+        }
+
+        totalRx += 1;
+        rxThisSec += 1;
+        typeCounts[t] = (typeCounts[t] || 0) + 1;
+
+        if (t === 'hello') {
+          helloEl.textContent = `hello: ${msg.uname} (${msg.build})`;
+        } else if (t === 'state') {
+          latestStateEl.textContent = raw;
+        }
+
+        appendLog(t, raw, 'line-' + t);
+      });
+
+      ws.addEventListener('close', () => {
+        setDot('dot-ws', false, 'st-ws', 'DISCONNECTED');
+        setDot('dot-7001', false, 'st-7001', 'DISCONNECTED');
+        setDot('dot-7002', false, 'st-7002', 'DISCONNECTED');
+        appendLog('bridge', '[BRIDGE] WS disconnected — retrying in 1s', 'line-bridge');
+        reconnectTimer = setTimeout(connectWs, 1000);
+      });
+
+      ws.addEventListener('error', () => {
+        // close event triggers reconnect
+      });
+    }
+
+    connectWs();
+  </script>
+</body>
+</html>
