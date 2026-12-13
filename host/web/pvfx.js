@@ -94,6 +94,28 @@ function createPadTexture() {
   return t;
 }
 
+/** Write 8 corner brackets (arms `arm` m long) of an axis-aligned box into a 48-vertex position array. */
+function writeBrackets(arr, min, max, arm = 0.6) {
+  let i = 0;
+  for (const x of [0, 1]) {
+    for (const y of [0, 1]) {
+      for (const z of [0, 1]) {
+        const cx = x ? max.x : min.x;
+        const cy = y ? max.y : min.y;
+        const cz = z ? max.z : min.z;
+        const sx = x ? -1 : 1;
+        const sy = y ? -1 : 1;
+        const sz = z ? -1 : 1;
+        const ax = Math.min(arm, (max.x - min.x) * 0.45);
+        const ay = Math.min(arm, (max.y - min.y) * 0.45);
+        const az = Math.min(arm, (max.z - min.z) * 0.45);
+        arr.set([cx, cy, cz, cx + sx * ax, cy, cz, cx, cy, cz, cx, cy + sy * ay, cz, cx, cy, cz, cx, cy, cz + sz * az], i);
+        i += 18;
+      }
+    }
+  }
+}
+
 function bracketGeometry(sx, sy, sz, arm = 0.9) {
   const hx = sx / 2;
   const hy = sy / 2;
@@ -268,8 +290,14 @@ export class PerceptionFx {
 
     // --- Blocked: bracket box on the blocking vehicle + label on the asphalt
     this.bracketMat = new THREE.LineBasicMaterial({ color: AMBER.clone().multiplyScalar(1.1), transparent: true, opacity: 0.95, toneMapped: false });
-    this.bracket = new THREE.LineSegments(bracketGeometry(1, 1, 1), this.bracketMat);
+    // World-space brackets rebuilt each frame from the blocking vehicle's actual Box3
+    const bg = new THREE.BufferGeometry();
+    bg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(48 * 3), 3));
+    this.bracket = new THREE.LineSegments(bg, this.bracketMat);
+    this.bracket.frustumCulled = false;
     this.bracket.visible = false;
+    this._box = new THREE.Box3();
+    this._meshBox = new THREE.Box3();
     this.bracket.renderOrder = 7;
     this._bracketKey = '';
     og.add(this.bracket);
@@ -671,21 +699,27 @@ export class PerceptionFx {
         }
       }
     }
-    this.bracket.visible = Boolean(blocker);
-    if (blocker) {
-      const { t, p } = blocker;
-      const L = (t.length_mm > 0 ? t.length_mm : 4600) * 0.001 + 0.5;
-      const W = (t.width_mm > 0 ? t.width_mm : 1850) * 0.001 + 0.4;
-      const H = (t.kind === 'truck' ? app.models.truckSize.y : app.models.sedanSize.y) + 0.3;
-      const key = `${L.toFixed(2)}:${W.toFixed(2)}:${H.toFixed(2)}`;
-      if (key !== this._bracketKey) {
-        this._bracketKey = key;
-        this.bracket.geometry.dispose();
-        this.bracket.geometry = bracketGeometry(W, H, L);
+    // Box3 of the blocking vehicle's rendered body (opaque meshes only: no decals/pools/streaks)
+    let haveBox = false;
+    const entry = blocker && app.targetEntries ? app.targetEntries.get(blocker.t.id) : null;
+    if (entry && entry.group && entry.group.visible) {
+      entry.group.updateMatrixWorld(true);
+      const box = this._box.makeEmpty();
+      entry.group.traverse((o) => {
+        if (!o.isMesh || !o.visible || !o.geometry) return;
+        const m = Array.isArray(o.material) ? o.material[0] : o.material;
+        if (m && (m.transparent || m.blending === THREE.AdditiveBlending)) return;
+        if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+        box.union(this._meshBox.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld));
+      });
+      if (!box.isEmpty()) {
+        box.expandByScalar(0.15);
+        writeBrackets(this.bracket.geometry.attributes.position.array, box.min, box.max, 0.6);
+        this.bracket.geometry.attributes.position.needsUpdate = true;
+        haveBox = true;
       }
-      this.bracket.position.set(p.x, H * 0.5 - 0.05, p.z);
-      this.bracket.rotation.y = p.curveYaw || 0;
     }
+    this.bracket.visible = haveBox;
     this.blockedLabel.visible = false;
     this.lblBlocked.active = blocked;
     if (blocked) {
