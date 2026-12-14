@@ -1,0 +1,15 @@
+part 1: lib/mw_driver alone
+  step(2760) builds a proposal                                       yes
+    proposal: flags 268 (INPUT_VALID clear), sample_age_ms 1000000
+  a 1-tick-old sample is reported NOT valid                          yes
+  sample_age_ms saturated at 1,000,000 (2760 - 2761 wrapped)         yes
+  flags = 268 (the live value: PHONE|FACE|EYES, no INPUT_VALID)      yes
+part 2: lib/mw_sim (host reference), highway_truck seed 445397931, wheel moving the whole time
+    arm A (untouched):   DRIVER_STALE x0 (first tick 0), first Q1_START 0
+    arm B (one sample stamped 2761 at tick 2760): DRIVER_STALE x1 (first tick 2760), first Q1_START 2760
+    arm B DRIVER_STALE values [0,1000000,1,268,...]
+  arm A: no DRIVER_STALE, no question to T_END                       yes
+  arm B: DRIVER_STALE at exactly the injected proposal tick          yes
+  arm B: Q1_START in the same tick (a question while steering)       yes
+  arm B values = [0,1000000,1,268], the live signature               yes
+REPRODUCED: 0 expectation(s) not met

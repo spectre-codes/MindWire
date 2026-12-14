@@ -9,6 +9,8 @@
 #   make qnx              qcc x86_64 + aarch64le (source qnxsdp-env.sh first):
 #                         Gate 0 tools, library objects, and the Phase 3 daemons
 #                         (plantd arbiterd driver_detd rescue_aid supervisord telemetryd hogd)
+#   make repro-drv-stale  Phase 5: reproducer for finding F1 (docs/PHASE5_NOTES.md)
+#   make qnx-tools        Phase 5: QNX-only live-smoke tools (mw-pubkey: evidence key over devctl 0x45)
 #   make clean
 # Paths are relative on purpose: the checkout may live in a directory with spaces.
 
@@ -83,6 +85,15 @@ $(B)/host/mw-verify: tools/mw-verify/mw_verify.c $(OBJS)
 	$(CC_HOST) $(STD_PURE) $(TWARN) $(OPT) $(INC) $^ -lm -o $@
 
 verify: $(B)/host/mw-verify
+
+# Phase 5 (new target): reproducer for finding F1 in docs/PHASE5_NOTES.md (a wheel sample stamped ahead
+# of the stepped tick -> DRIVER_STALE + Q1_START while steering). Uses the unmodified lib/ + core objects.
+.PHONY: repro-drv-stale
+$(B)/host/repro_drv_future_sample: tools/repro/drv_future_sample.c $(OBJS)
+	$(CC_HOST) $(STD_PURE) $(TWARN) $(OPT) $(INC) $^ -lm -o $@
+
+repro-drv-stale: $(B)/host/repro_drv_future_sample
+	./$(B)/host/repro_drv_future_sample
 
 # Phase 3: lock-free hand-off structures and the private QNX wire extensions
 # (qnx/common/mw_slot.h, mw_qxwire.h) checked on the host, -Wpadded included.
@@ -176,6 +187,19 @@ $(B)/secpol/mindwire_policy.bin: qnx/secpol/mindwire_policy.txt
 	secpolcompile -m -o $@ $<
 
 qnx: qnx-x86_64 qnx-aarch64le $(B)/secpol/mindwire_policy.bin
+
+# Phase 5 (new target): QNX-only tools used by scripts/qnx_phase3_smoke.sh. mw-pubkey reads arbiterd's
+# evidence public key over the read-only devctl MW_QDCMD_EVID_PUBKEY (0x45): a second channel for the
+# key besides /tmp/mindwire/evidence.pub. Headers only, no libmw.a.
+.PHONY: qnx-tools
+define QNX_TOOLS
+$(B)/$(1)/mw-pubkey: tools/mw-pubkey/mw_pubkey.c $(QNXD_HDRS)
+	@mkdir -p $$(@D)
+	$(QCC) -V$(2) $(STD_QNX) $(DWARN) $(OPT) $(QNXD_INC) tools/mw-pubkey/mw_pubkey.c -o $$@
+endef
+$(eval $(call QNX_TOOLS,x86_64,gcc_ntox86_64))
+$(eval $(call QNX_TOOLS,aarch64le,gcc_ntoaarch64le))
+qnx-tools: $(B)/x86_64/mw-pubkey $(B)/aarch64le/mw-pubkey
 
 clean:
 	rm -rf $(B)
