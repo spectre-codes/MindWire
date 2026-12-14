@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# MINDWIRE Phase 5 verification toolchain (Track A).
+#   podman build -t mw-verify-tools -f tools/Containerfile .
+#   podman run --rm -v "$PWD":/w:Z -w /w mw-verify-tools <cmd>
+# Fedora 45 lacks cbmc, clang + compiler-rt (libFuzzer, ASan/UBSan runtimes), cppcheck and emscripten
+# (HANDOFF B.2), so every Phase 5 proof / fuzz / MISRA / WASM job runs in this one Ubuntu 24.04 image.
+FROM docker.io/library/ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+        cbmc clang llvm libclang-rt-18-dev cppcheck emscripten python3 make \
+        gcc libc6-dev ca-certificates time \
+ && rm -rf /var/lib/apt/lists/*
+
+# Record the tool versions in the image so every evidence file can quote them.
+RUN { cbmc --version; clang --version | head -1; cppcheck --version; \
+      (emcc --version 2>/dev/null | head -1 || echo "emcc: see first run"); python3 --version; } \
+      > /etc/mw-verify-tools.versions 2>&1 || true
+
+WORKDIR /w

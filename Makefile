@@ -11,6 +11,9 @@
 #                         (plantd arbiterd driver_detd rescue_aid supervisord telemetryd hogd)
 #   make repro-drv-stale  Phase 5: reproducer for finding F1 (docs/PHASE5_NOTES.md)
 #   make qnx-tools        Phase 5: QNX-only live-smoke tools (mw-pubkey: evidence key over devctl 0x45)
+#   make proofs           Phase 5: CBMC proofs of core/mw_core.c in the mw-verify-tools container
+#                         (docs/PROOFS.md; evidence/phase5/cbmc_*.txt); proofs-trace K=n, proofs-mutants,
+#                         proofs-selftest (host gcc, no container), repro-handback-slow (finding F2)
 #   make clean
 # Paths are relative on purpose: the checkout may live in a directory with spaces.
 
@@ -200,6 +203,36 @@ endef
 $(eval $(call QNX_TOOLS,x86_64,gcc_ntox86_64))
 $(eval $(call QNX_TOOLS,aarch64le,gcc_ntoaarch64le))
 qnx-tools: $(B)/x86_64/mw-pubkey $(B)/aarch64le/mw-pubkey
+
+# Phase 5 item 2 (new targets): CBMC proofs of the unmodified core (proofs/, docs/PROOFS.md). Every CBMC run
+# happens inside the mw-verify-tools image (tools/Containerfile, built once if missing); when make itself
+# already runs inside that image (cbmc on PATH) the runner is called directly.
+PODMAN    ?= podman
+PROOF_IMG ?= mw-verify-tools
+PROOF_MEM ?= 4500m
+K         ?= 2
+ifeq ($(shell command -v cbmc 2>/dev/null),)
+PROOF_RUN  = $(PODMAN) run --rm --memory=$(PROOF_MEM) -v "$(CURDIR)":/w:Z -w /w $(PROOF_IMG)
+PROOF_DEP  = proofs-image
+else
+PROOF_RUN  =
+PROOF_DEP  =
+endif
+.PHONY: proofs proofs-image proofs-trace proofs-mutants proofs-selftest
+proofs-image:
+	$(PODMAN) image exists $(PROOF_IMG) || $(PODMAN) build -t $(PROOF_IMG) -f tools/Containerfile .
+proofs: $(PROOF_DEP)
+	$(PROOF_RUN) proofs/run.sh all
+proofs-trace: $(PROOF_DEP)
+	$(PROOF_RUN) proofs/run.sh trace $(K) $(TRACE_OPTS)
+proofs-mutants: $(PROOF_DEP)
+	$(PROOF_RUN) proofs/run.sh mutants
+proofs-selftest:
+	@mkdir -p $(B)/proofs
+	$(CC_HOST) $(STD_PURE) $(TWARN) $(OPT) -Iinclude -Iproofs proofs/selftest.c proofs/mw_proof.c $(CORE) \
+	    -o $(B)/proofs/selftest
+	python3 proofs/check_constants.py
+	for s in 1 2 3 4; do ./$(B)/proofs/selftest 3000000 $$s || exit 1; done
 
 clean:
 	rm -rf $(B)
