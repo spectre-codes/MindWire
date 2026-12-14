@@ -1,0 +1,13 @@
+gcc -std=c11 -pedantic -Wall -Wextra -Werror -Wshadow -O2 -Iinclude -Iproofs proofs/selftest.c proofs/mw_proof.c core/mw_core.c \
+    -o build/proofs/selftest
+python3 proofs/check_constants.py
+check_constants: 18 mirrored core constants, 0 mismatches
+for s in 1 2 3 4; do ./build/proofs/selftest 3000000 $s || exit 1; done
+selftest: 3000000 ticks, 0 failed checks; RMF 66, LC approvals 7065, handbacks 69
+  phase ticks: N 1166315 A1 88735 A2 272723 HOLD 127622 LC 145394 STOPPING 148661 STOPPED 1050550
+selftest: 3000000 ticks, 0 failed checks; RMF 69, LC approvals 5934, handbacks 70
+  phase ticks: N 1102301 A1 88714 A2 265084 HOLD 145596 LC 115714 STOPPING 112627 STOPPED 1169964
+selftest: 3000000 ticks, 0 failed checks; RMF 69, LC approvals 4101, handbacks 74
+  phase ticks: N 1284274 A1 89381 A2 282385 HOLD 93247 LC 110217 STOPPING 176633 STOPPED 963863
+selftest: 3000000 ticks, 0 failed checks; RMF 66, LC approvals 18809, handbacks 72
+  phase ticks: N 1211875 A1 91901 A2 277125 HOLD 140864 LC 141595 STOPPING 196305 STOPPED 940335

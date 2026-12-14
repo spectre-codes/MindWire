@@ -109,7 +109,7 @@ $(B)/host/test_phase3: tests/test_phase3.c $(OBJS) $(wildcard qnx/common/*.h)
 host-test: $(B)/host/test_contracts $(B)/host/test_core $(B)/host/test_plant $(B)/host/test_ndjson \
            $(B)/host/test_sim $(B)/host/test_phase3 $(B)/host/mw_hostsim \
            $(B)/host/test_verify $(B)/host/mw-verify $(B)/host/test_nn $(B)/host/test_surgical_profile \
-           $(B)/host/test_f1_sample_ahead
+           $(B)/host/test_f1_sample_ahead $(B)/host/test_f2_handback
 	./$(B)/host/test_contracts
 	./$(B)/host/test_core 3000000
 	./$(B)/host/test_plant
@@ -120,6 +120,7 @@ host-test: $(B)/host/test_contracts $(B)/host/test_core $(B)/host/test_plant $(B
 	./$(B)/host/test_nn
 	./$(B)/host/test_surgical_profile
 	./$(B)/host/test_f1_sample_ahead
+	./$(B)/host/test_f2_handback
 
 ubsan-test:
 	@mkdir -p $(B)/host
@@ -232,7 +233,9 @@ proofs-trace: $(PROOF_DEP)
 proofs-mutants: $(PROOF_DEP)
 	$(PROOF_RUN) proofs/run.sh mutants
 # Phase 5 item 2 finding F2 (docs/PHASE5_NOTES.md): a slow handback gesture is absorbed by a stale gesture
-# timer. Unmodified core only.
+# timer. Exit 0 = the defect reproduced. F2 is fixed (fix pass, core/mw_core.c purposeful_step()), so on
+# today's core it prints NOT reproduced and exits 1; kept for the record. Regression test:
+# tests/test_f2_handback.c, in host-test.
 .PHONY: repro-handback-slow
 $(B)/host/repro_handback_slow: tools/repro/handback_slow_gesture.c $(CORE) $(HDRS)
 	@mkdir -p $(@D)

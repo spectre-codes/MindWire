@@ -1,0 +1,27 @@
+15c15
+<   phase ticks: N 407678 A1 16663 A2 109133 HOLD 68500 LC 11812 STOPPING 74020 STOPPED 2312194
+---
+>   phase ticks: N 407674 A1 16664 A2 109145 HOLD 68484 LC 11812 STOPPING 74049 STOPPED 2312172
+35,37c35,37
+< slot: 4 writers x 400000 writes, 1495822 reads, 1495657 copies, 1600198 tickets (198 skipped: entry still owned)
+< evq: 2000000 items, 1842561 through, 157439 dropped by a full queue
+< evstore: 3000000 records, 2998246 read in order, 45 catch-ups after falling behind
+---
+> slot: 4 writers x 400000 writes, 1352000 reads, 1351998 copies, 1600356 tickets (356 skipped: entry still owned)
+> evq: 2000000 items, 1990827 through, 9173 dropped by a full queue
+> evstore: 3000000 records, 3000000 read in order, 0 catch-ups after falling behind
+39c39
+< test_verify: 29 checks, 12338 single-bit tampers all rejected (54 event-id flips have no NDJSON form), 1.28 s: PASS
+---
+> test_verify: 29 checks, 12338 single-bit tampers all rejected (54 event-id flips have no NDJSON form), 1.30 s: PASS
+47a48,57
+>   part 1: catch-up patterns gave 209 proposals, 0 invalid
+>   part 2: arm A (untouched) DRIVER_STALE x0, Q1 0; arm B (stamp 2761 at tick 2760) DRIVER_STALE x0, Q1 0
+>           run hash A 0a7da10e4c39c987, B 0a7da10e4c39c987
+>           sample_age_ms differs on 10 ticks (2770..2779), always by exactly 1 ms: yes
+> f1 sample-ahead tests: 17 checks, 0 failed
+>   1 reproducer cases: A 600, B 600, C 300, D 600 ms after the gesture started
+>   2 slow gestures after a twitch the other way: 720/720 hand back; the worst is 334 ms later than from rest
+>   3 never hand back (8 s each, in RMF): 142/142 (tremor/oscillation < 60 mrad peak to peak at 0.25-12 Hz, +-40..150 mrad at 2-12 Hz, jerks, single and double twitches)
+>   4 a 100 mrad step at 1000 mrad/s, held: handback 299 ms after it began; a 100 mrad/s gesture 600 ms, with 9 Hz +-3 mrad tremor on top 607 ms
+> f2 handback tests: 26 checks, 0 failed

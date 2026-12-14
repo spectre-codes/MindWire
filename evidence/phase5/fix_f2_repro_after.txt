@@ -1,0 +1,8 @@
+# make repro-handback-slow with the F2 fix (branch fix-f1-f2, core/mw_core.c md5 7b78cd18fb85b5f827970d12370f9f9f), 2026-12-14T20:36:38Z
+A no twitch,   slow gesture right (control)                RMF at 5000 ms; gesture  -100 mrad/s,  -200 mrad after 2000 ms: handback 600 ms after the gesture started
+B twitch +80,  slow gesture right (F2)                     RMF at 5000 ms; gesture  -100 mrad/s,  -200 mrad after 2000 ms: handback 600 ms after the gesture started
+C twitch +80,  fast gesture right (control)                RMF at 5000 ms; gesture  -200 mrad/s,  -400 mrad after 2000 ms: handback 300 ms after the gesture started
+D twitch +80,  slow gesture left (control)                 RMF at 5000 ms; gesture  +100 mrad/s,  +200 mrad after 2000 ms: handback 600 ms after the gesture started
+F2 NOT reproduced: the same slow 200 mrad gesture that hands back from rest (A) never hands back after a 1 ms twitch the other way (B)
+make: *** [Makefile:244: repro-handback-slow] Error 1
+exit 2

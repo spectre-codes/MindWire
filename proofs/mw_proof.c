@@ -257,7 +257,7 @@ void mwp_check_step(const mw_core_state_t *pre, const mw_core_in_t *in,
                ((pre->phase == MW_PH_ASK2) && ((pre->q_started & MWP_CORE_QS_DONE) == 0u)),
                "P3j Q2 results only while Q2 runs");
 
-    /* ---- P4: handback (soundness + the three lemmas of the liveness argument) ---- */
+    /* ---- P4: handback (soundness + the lemmas of the liveness argument; P4f added with the F2 fix) ---- */
     MWP_ASSERT(!(pre_rmf && (out->authority == MW_AUTH_DRIVER)) ||
                (((ev & MW_EV_HANDBACK) != 0u) && drv && jerkfree && (dir != 0) && (ms >= (MW_HANDBACK_HOLD_MS - 1u)) &&
                 (dev >= MWP_CORE_PURP_DEFLECT_MRAD) && ((rate * dir) >= -MWP_CORE_RATE_DEADBAND_MRAD_S) &&
@@ -268,11 +268,13 @@ void mwp_check_step(const mw_core_state_t *pre, const mw_core_in_t *in,
                ((out->authority == MW_AUTH_DRIVER) && ((ev & MW_EV_HANDBACK) != 0u) && (out->phase == MW_PH_NORMAL)),
                "P4b lemma fire: a held gesture (timer >= 299 before the tick, deflection >= 60) hands back this tick");
     MWP_ASSERT(!(pre_rmf && drv && jerkfree && (dir != 0) && (ms >= 1u) && (ms < 0x7FFFFFFFu) &&
-                 ((rate * dir) >= -MWP_CORE_RATE_DEADBAND_MRAD_S)) ||
+                 ((rate * dir) >= -MWP_CORE_RATE_DEADBAND_MRAD_S) &&
+                 !(((rate * dir) <= -MWP_CORE_PURP_RATE_MIN_MRAD_S) && (dev <= 0))) ||
                (out->authority == MW_AUTH_DRIVER) ||
                (post_rmf && (post->purposeful_ms == (ms + 1u)) && (post->q_last_sign == pre->q_last_sign) &&
                 (post->q_hw0_mrad == pre->q_hw0_mrad)),
-               "P4c lemma continue: a gesture that does not reverse keeps its anchor and its timer counts +1 ms");
+               "P4c lemma continue: a gesture that does not reverse (and is not restarted, P4f) keeps its anchor and "
+               "its timer counts +1 ms");
     MWP_ASSERT(!(pre_rmf && drv && (((rate >= MWP_CORE_PURP_RATE_MIN_MRAD_S) && (rate <= MWP_CORE_JERK_MRAD_S)) ||
                                     ((rate <= -MWP_CORE_PURP_RATE_MIN_MRAD_S) && (rate >= -MWP_CORE_JERK_MRAD_S))) &&
                  ((ms == 0u) || (dir == 0))) ||
@@ -282,6 +284,13 @@ void mwp_check_step(const mw_core_state_t *pre, const mw_core_in_t *in,
     MWP_ASSERT(!(pre_rmf && drv && jerkfree && (dir != 0) && (ms >= 1u) && ((rate * dir) < -MWP_CORE_RATE_DEADBAND_MRAD_S)) ||
                (post_rmf && (post->purposeful_ms == 0u)),
                "P4e lemma reset: a reversal faster than 120 mrad/s resets the gesture (the next tick starts a new one)");
+    MWP_ASSERT(!(pre_rmf && drv && jerkfree && (dir != 0) && (ms >= 1u) &&
+                 ((rate * dir) >= -MWP_CORE_RATE_DEADBAND_MRAD_S) && ((rate * dir) <= -MWP_CORE_PURP_RATE_MIN_MRAD_S) &&
+                 (dev <= 0)) ||
+               (post_rmf && (out->authority != MW_AUTH_DRIVER) && (post->purposeful_ms == 1u) &&
+                (post->q_last_sign == -dir) && (post->q_hw0_mrad == hw)),
+               "P4f lemma restart (F2 fix): motion of 60..120 mrad/s against a gesture with no progress (deflection <= 0) "
+               "starts a new gesture that way (timer 1, anchor = this position, no handback)");
 
     /* ---- P5: longitudinal limits ---- */
     MWP_ASSERT((out->aeb_active != 0u) || (a >= -MW_R79_RMF_DECEL_MAX_MM_S2),

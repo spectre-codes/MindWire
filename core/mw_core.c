@@ -614,7 +614,10 @@ static uint32_t q_step(mw_core_state_t *st, const mw_view_t *w, uint32_t q_e)
  * Used only while no question runs: q_hw0_mrad holds the gesture's start
  * position, q_last_sign its direction, purposeful_ms its duration.
  * Returns 1 once a smooth one-direction gesture of >= PURP_DEFLECT has
- * lasted MW_HANDBACK_HOLD_MS. A reversal, a jerk or lost input resets it. */
+ * lasted MW_HANDBACK_HOLD_MS. A reversal, a jerk or lost input resets it.
+ * Motion of >= PURP_RATE_MIN against a gesture that has made no progress
+ * (the wheel at or behind its start) starts a new gesture that way: a slow
+ * gesture is not absorbed by an earlier twitch's timer (finding F2). */
 static uint32_t purposeful_step(mw_core_state_t *st, const mw_view_t *w)
 {
     const int32_t rate = w->hw_rate;
@@ -627,7 +630,9 @@ static uint32_t purposeful_step(mw_core_state_t *st, const mw_view_t *w)
         st->q_hw0_mrad = w->hw;
         return 0u;
     }
-    if ((st->purposeful_ms == 0u) || (dir == 0)) {
+    dev = (w->hw - clamp_i32(st->q_hw0_mrad, -MW_HAND_WHEEL_MAX_MRAD, MW_HAND_WHEEL_MAX_MRAD)) * dir;
+    if ((st->purposeful_ms == 0u) || (dir == 0) ||
+        (((rate * dir) <= -MW_CORE_PURP_RATE_MIN_MRAD_S) && (dev <= 0))) {
         st->q_hw0_mrad = w->hw;
         st->q_last_sign = 0;
         st->purposeful_ms = 0u;
@@ -640,7 +645,6 @@ static uint32_t purposeful_step(mw_core_state_t *st, const mw_view_t *w)
     if (st->purposeful_ms < 0x7FFFFFFFu) {
         st->purposeful_ms++;
     }
-    dev = (w->hw - clamp_i32(st->q_hw0_mrad, -MW_HAND_WHEEL_MAX_MRAD, MW_HAND_WHEEL_MAX_MRAD)) * dir;
     return ((st->purposeful_ms >= MW_HANDBACK_HOLD_MS) && (dev >= MW_CORE_PURP_DEFLECT_MRAD)) ? 1u : 0u;
 }
 

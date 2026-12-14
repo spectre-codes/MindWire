@@ -1,0 +1,80 @@
+gcc -std=c11 -pedantic -Wall -Wextra -Werror -Wpadded -Wshadow -Wcast-align -O2 -Iinclude -Ilib -Ithird_party/monocypher   tests/test_contracts.c -o build/host/test_contracts
+gcc -std=c11 -pedantic -Wall -Wextra -Werror -Wshadow -O2 -Iinclude -Ilib -Ithird_party/monocypher   tests/test_core.c build/host/obj/mw_plant.o build/host/obj/mw_arbiter.o build/host/obj/mw_score.o build/host/obj/mw_synth.o build/host/obj/mw_driver.o build/host/obj/mw_planner.o build/host/obj/mw_sim.o build/host/obj/mw_ndjson.o build/host/obj/mw_sha512.o build/host/obj/mw_evverify.o build/host/obj/mw_nn.o build/host/obj/mw_core.o build/host/obj/mono_monocypher.o build/host/obj/mono_monocypher-ed25519.o -lm -o build/host/test_core
+gcc -std=c11 -pedantic -Wall -Wextra -Werror -Wshadow -O2 -Iinclude -Ilib -Ithird_party/monocypher   tests/test_plant.c build/host/obj/mw_plant.o build/host/obj/mw_arbiter.o build/host/obj/mw_score.o build/host/obj/mw_synth.o build/host/obj/mw_driver.o build/host/obj/mw_planner.o build/host/obj/mw_sim.o build/host/obj/mw_ndjson.o build/host/obj/mw_sha512.o build/host/obj/mw_evverify.o build/host/obj/mw_nn.o build/host/obj/mw_core.o build/host/obj/mono_monocypher.o build/host/obj/mono_monocypher-ed25519.o -lm -o build/host/test_plant
+gcc -std=c11 -pedantic -Wall -Wextra -Werror -Wshadow -O2 -Iinclude -Ilib -Ithird_party/monocypher   tests/test_ndjson.c build/host/obj/mw_plant.o build/host/obj/mw_arbiter.o build/host/obj/mw_score.o build/host/obj/mw_synth.o build/host/obj/mw_driver.o build/host/obj/mw_planner.o build/host/obj/mw_sim.o build/host/obj/mw_ndjson.o build/host/obj/mw_sha512.o build/host/obj/mw_evverify.o build/host/obj/mw_nn.o build/host/obj/mw_core.o build/host/obj/mono_monocypher.o build/host/obj/mono_monocypher-ed25519.o -lm -o build/host/test_ndjson
+gcc -std=c11 -pedantic -Wall -Wextra -Werror -Wshadow -O2 -Iinclude -Ilib -Ithird_party/monocypher   tests/test_sim.c build/host/obj/mw_plant.o build/host/obj/mw_arbiter.o build/host/obj/mw_score.o build/host/obj/mw_synth.o build/host/obj/mw_driver.o build/host/obj/mw_planner.o build/host/obj/mw_sim.o build/host/obj/mw_ndjson.o build/host/obj/mw_sha512.o build/host/obj/mw_evverify.o build/host/obj/mw_nn.o build/host/obj/mw_core.o build/host/obj/mono_monocypher.o build/host/obj/mono_monocypher-ed25519.o -lm -o build/host/test_sim
+gcc -std=c11 -pedantic -Wall -Wextra -Werror -Wshadow -Wpadded -O2 -Iinclude -Ilib -Ithird_party/monocypher   -Iqnx/common tests/test_phase3.c build/host/obj/mw_plant.o build/host/obj/mw_arbiter.o build/host/obj/mw_score.o build/host/obj/mw_synth.o build/host/obj/mw_driver.o build/host/obj/mw_planner.o build/host/obj/mw_sim.o build/host/obj/mw_ndjson.o build/host/obj/mw_sha512.o build/host/obj/mw_evverify.o build/host/obj/mw_nn.o build/host/obj/mw_core.o build/host/obj/mono_monocypher.o build/host/obj/mono_monocypher-ed25519.o \
+    -lm -pthread -o build/host/test_phase3
+gcc -std=c11 -Wall -Wextra -Werror -Wshadow -O2 -Iinclude -Ilib -Ithird_party/monocypher   host/sim/mw_hostsim.c build/host/obj/mw_plant.o build/host/obj/mw_arbiter.o build/host/obj/mw_score.o build/host/obj/mw_synth.o build/host/obj/mw_driver.o build/host/obj/mw_planner.o build/host/obj/mw_sim.o build/host/obj/mw_ndjson.o build/host/obj/mw_sha512.o build/host/obj/mw_evverify.o build/host/obj/mw_nn.o build/host/obj/mw_core.o build/host/obj/mono_monocypher.o build/host/obj/mono_monocypher-ed25519.o -lm -o build/host/mw_hostsim
+gcc -std=c11 -pedantic -Wall -Wextra -Werror -Wshadow -O2 -Iinclude -Ilib -Ithird_party/monocypher   tests/test_verify.c build/host/obj/mw_plant.o build/host/obj/mw_arbiter.o build/host/obj/mw_score.o build/host/obj/mw_synth.o build/host/obj/mw_driver.o build/host/obj/mw_planner.o build/host/obj/mw_sim.o build/host/obj/mw_ndjson.o build/host/obj/mw_sha512.o build/host/obj/mw_evverify.o build/host/obj/mw_nn.o build/host/obj/mw_core.o build/host/obj/mono_monocypher.o build/host/obj/mono_monocypher-ed25519.o -lm -o build/host/test_verify
+gcc -std=c11 -pedantic -Wall -Wextra -Werror -Wshadow -O2 -Iinclude -Ilib -Ithird_party/monocypher   tools/mw-verify/mw_verify.c build/host/obj/mw_plant.o build/host/obj/mw_arbiter.o build/host/obj/mw_score.o build/host/obj/mw_synth.o build/host/obj/mw_driver.o build/host/obj/mw_planner.o build/host/obj/mw_sim.o build/host/obj/mw_ndjson.o build/host/obj/mw_sha512.o build/host/obj/mw_evverify.o build/host/obj/mw_nn.o build/host/obj/mw_core.o build/host/obj/mono_monocypher.o build/host/obj/mono_monocypher-ed25519.o -lm -o build/host/mw-verify
+gcc -std=c11 -pedantic -Wall -Wextra -Werror -Wshadow -O2 -Iinclude -Ilib -Ithird_party/monocypher   tests/test_nn.c build/host/obj/mw_plant.o build/host/obj/mw_arbiter.o build/host/obj/mw_score.o build/host/obj/mw_synth.o build/host/obj/mw_driver.o build/host/obj/mw_planner.o build/host/obj/mw_sim.o build/host/obj/mw_ndjson.o build/host/obj/mw_sha512.o build/host/obj/mw_evverify.o build/host/obj/mw_nn.o build/host/obj/mw_core.o build/host/obj/mono_monocypher.o build/host/obj/mono_monocypher-ed25519.o -lm -o build/host/test_nn
+gcc -std=c11 -pedantic -Wall -Wextra -Werror -Wshadow -O2 -Iinclude -Ilib -Ithird_party/monocypher   tests/test_surgical_profile.c build/host/obj/mw_plant.o build/host/obj/mw_arbiter.o build/host/obj/mw_score.o build/host/obj/mw_synth.o build/host/obj/mw_driver.o build/host/obj/mw_planner.o build/host/obj/mw_sim.o build/host/obj/mw_ndjson.o build/host/obj/mw_sha512.o build/host/obj/mw_evverify.o build/host/obj/mw_nn.o build/host/obj/mw_core.o build/host/obj/mono_monocypher.o build/host/obj/mono_monocypher-ed25519.o -lm -o build/host/test_surgical_profile
+gcc -std=c11 -pedantic -Wall -Wextra -Werror -Wshadow -O2 -Iinclude -Ilib -Ithird_party/monocypher   tests/test_f1_sample_ahead.c build/host/obj/mw_plant.o build/host/obj/mw_arbiter.o build/host/obj/mw_score.o build/host/obj/mw_synth.o build/host/obj/mw_driver.o build/host/obj/mw_planner.o build/host/obj/mw_sim.o build/host/obj/mw_ndjson.o build/host/obj/mw_sha512.o build/host/obj/mw_evverify.o build/host/obj/mw_nn.o build/host/obj/mw_core.o build/host/obj/mono_monocypher.o build/host/obj/mono_monocypher-ed25519.o -lm -o build/host/test_f1_sample_ahead
+./build/host/test_contracts
+mw_hdr_t          16
+mw_driver_prop_t  48
+mw_rescue_prop_t  64
+mw_actuate_t      48
+mw_plant_state_t  424
+mw_status_t       144
+mw_evidence_t     256
+mw_nn_model_t     312
+mw_core_in_t      496
+mw_core_state_t   1132
+contracts OK (wire v1)
+./build/host/test_core 3000000
+  frozen driver: Q1 -> RMF 5000 ms, RMF -> stop 21.8 s, lane changes 2, worst LC lat 499 mm/s2
+  properties: 3000000 ticks, 24 interventions, 11812 lane-change ticks, 25 handbacks, 23 stops
+  phase ticks: N 407674 A1 16664 A2 109145 HOLD 68484 LC 11812 STOPPING 74049 STOPPED 2312172
+core tests OK: 15257 checks, 0 failed
+./build/host/test_plant
+  frozen wheel on a straight: drifted 5.84 m in 10 s
+  truck loop: freeze 12.0 s, twin crash 18.9 s, RMF 20.0 s, blocked by truck 2.6 s, stopped 47.4 s
+plant tests OK: 47461 checks, 0 failed
+./build/host/test_ndjson 2000000
+  evidence reader random run: 300000 mutated lines, 4255 still parsed, no crash
+  parser random run: 2000000 inputs, 20606 accepted, no crash
+ndjson tests OK: 62 checks, 0 failed
+./build/host/test_sim 15
+  alert volunteer_protocol  900 s: probes 30 (Q1 pass 30 fail 0, Q2 pass 0 fail 0), score questions 0, rescues 0, min score 380, <600 1.8 s, <400 0.2 s
+  alert straight            900 s: probes 29 (Q1 pass 29 fail 0, Q2 pass 0 fail 0), score questions 0, rescues 0, min score 488, <600 0.9 s, <400 0.0 s
+  alert highway_truck       300 s: probes 9 (Q1 pass 9 fail 0, Q2 pass 0 fail 0), score questions 0, rescues 0, min score 1000, <600 0.0 s, <400 0.0 s
+  freeze         highway_truck  first question  14.2 s, rescue  19.2 s, stopped  45.1 s, twin crash   7.4 s, authority at stop 2
+  freeze         curve          first question   6.9 s, rescue  12.6 s, stopped  33.5 s, twin crash  10.6 s, authority at stop 2
+  automatism     MINDWIRE car crashed at 31.6 s (not detected in time)
+  automatism     straight       first question  -0.0 s, rescue  -0.0 s, stopped  -0.0 s, twin crash  -0.0 s, authority at stop 1
+  clonic         straight       first question   3.0 s, rescue   8.0 s, stopped  28.7 s, twin crash   5.0 s, authority at stop 2
+  stuck_throttle straight       first question  13.1 s, rescue  18.1 s, stopped  34.7 s, twin crash   5.3 s, authority at stop 2
+  slow_drift     curve          first question  -0.0 s, rescue  -0.0 s, stopped  -0.0 s, twin crash  -0.0 s, authority at stop 1
+sim tests OK: 142139 checks, 0 failed
+./build/host/test_phase3
+ndjson identity: 3600 state lines identical; twin check combinations seen 0x88
+slot: 4 writers x 400000 writes, 1352000 reads, 1351998 copies, 1600356 tickets (356 skipped: entry still owned)
+evq: 2000000 items, 1990827 through, 9173 dropped by a full queue
+evstore: 3000000 records, 3000000 read in order, 0 catch-ups after falling behind
+phase3 tests: 41 checks, 0 failed
+./build/host/test_verify
+test_verify: 29 checks, 12338 single-bit tampers all rejected (54 event-id flips have no NDJSON form), 1.30 s: PASS
+./build/host/test_nn
+SKIP generated models: none compiled in (no include/generated/mw_model_*.h)
+test_nn: 42 checks, 0 failed
+./build/host/test_surgical_profile
+surgical console profile on the unmodified core (demonstration, not a medical device)
+  (1) alert: 30 s tracking, worst path error 1 um, Q asked 1 (false alarm, passed)
+  (2) freeze: Q1 -> park 5000 ms, LC allowed -> first move 4638 ms (vessel beside), park -> stop 26.4 s, authority SAFE_HOLD
+  (3) assist drift: trust 918 -> demoted 649 ms after the drift began, SAFE_HOLD parked
+  (4) reclaim: none in 5 s of tremor/jerks; gesture -> SURGEON 307 ms after its start (window 299 ms)
+test_surgical_profile: 45 checks, 0 failed
+./build/host/test_f1_sample_ahead
+  part 1: catch-up patterns gave 209 proposals, 0 invalid
+  part 2: arm A (untouched) DRIVER_STALE x0, Q1 0; arm B (stamp 2761 at tick 2760) DRIVER_STALE x0, Q1 0
+          run hash A 0a7da10e4c39c987, B 0a7da10e4c39c987
+          sample_age_ms differs on 10 ticks (2770..2779), always by exactly 1 ms: yes
+f1 sample-ahead tests: 17 checks, 0 failed
+./build/host/test_f2_handback
+  1 reproducer cases: A 600, B 600, C 300, D 600 ms after the gesture started
+  2 slow gestures after a twitch the other way: 720/720 hand back; the worst is 334 ms later than from rest
+  3 never hand back (8 s each, in RMF): 142/142 (tremor/oscillation < 60 mrad peak to peak at 0.25-12 Hz, +-40..150 mrad at 2-12 Hz, jerks, single and double twitches)
+  4 a 100 mrad step at 1000 mrad/s, held: handback 299 ms after it began; a 100 mrad/s gesture 600 ms, with 9 Hz +-3 mrad tremor on top 607 ms
+f2 handback tests: 26 checks, 0 failed
