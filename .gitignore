@@ -7,3 +7,4 @@ data/
 
 # session recordings: commit curated, anonymised files explicitly
 recordings/
+host/bridge_capture.ndjson
