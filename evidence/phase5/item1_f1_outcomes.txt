@@ -1,0 +1,14 @@
+# F1 (DRIVER_STALE with [0,1000000,1,flags w/o INPUT_VALID]) per world, today's live runs (QEMU)
+# freeze tick = the drive script's 'volunteer holds still from about tick N'; ticks are ms of plant time
+phase3_20261214_212803           freeze       freeze  3984  F1 at  2761  -> Q1_PASS at 3871 (open-loop motion happened to answer)
+phase3_20261214_212803           freeze       freeze  3984  F1 at  4901  -> after the freeze (driver already still)
+phase3_20261214_212803           rescue_kill  freeze  4000  F1 at  2821  -> Q1_PASS at 3881 (open-loop motion happened to answer)
+phase3_20261214_212803           rescue_kill  freeze  4000  F1 at  4261  -> after the freeze (driver already still)
+phase3_20261214_214000           rescue_kill  freeze  3985  F1 at    21  -> Q1_PASS at 1017 (open-loop motion happened to answer)
+phase3_20261214_214000           rescue_kill  freeze  3985  F1 at  1301  -> Q1_PASS at 2483 (open-loop motion happened to answer)
+phase3_20261214_214000           rescue_kill  freeze  3985  F1 at  2721  -> Q1_PASS at 3890 (open-loop motion happened to answer)
+phase3_20261214_214000           rescue_kill  freeze  3985  F1 at  3921  -> still open at the freeze; Q1_FAIL at 5421
+phase3_20261214_214334_secpol    freeze       freeze  4001  F1 at  2221  -> Q1_FAIL at 3721, BEFORE the freeze (wheel still moving, not answering)
+phase3_20261214_214334_secpol    rescue_kill  freeze  3985  F1 at  1241  -> Q1_PASS at 2392 (open-loop motion happened to answer)
+phase3_20261214_214334_secpol    rescue_kill  freeze  3985  F1 at  8569  -> after the freeze (driver already still)
+# totals: {'f1': 11, 'before': 8, 'pass': 6, 'fail_moving': 1, 'open_at_freeze': 1, 'after': 3}
