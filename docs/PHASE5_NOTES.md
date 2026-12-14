@@ -381,3 +381,41 @@ Done, inside its 45 min box. Commit `6f0b5f4`; this is the only `qnx/` change in
 | `6f0b5f4` | E: slog2 chain head, `scripts/check_evhead.py`, live freeze check |
 | `ac3fd0f` | PHASE5_NOTES fix-pass section; `main` fast-forwarded here |
 | (next) | after the merge: fixture re-capture, replay comparison |
+
+## Item 4: fault matrix, adversarial table, kernel trace (IN PROGRESS, paused Dec 15)
+Branch `item4-fault-matrix` (from `1f9e8fa` = `main`). No numbers yet: nothing below has run.
+
+**Done so far**
+- Read HANDOFF §B, PHASE3/4/5 notes, PROOFS.md; checked QEMU: up, `policy id:0`, no MINDWIRE process running (Dec 15).
+- `tools/fault_matrix.c` written (parts A and B in one tool). It compiles clean with
+  `-std=c11 -pedantic -Wall -Wextra -Werror -Wshadow` against the unmodified `build/host/obj/*.o`. **It has not been run yet**, and there is
+  no Makefile target yet.
+
+**Design (stated before running)**
+- Envelope E1-E9, re-implemented in the tool from mw_units.h / mw_core.h P1-P7 / ARCHITECTURE §4; never calls core
+  code to decide a breach (list in the file header). Lateral checks: 2 mm/s^2 rounding band counted separately.
+- A: 84 seeded worlds x 12 faults = 1,008 runs (scenario cycles straight/curve/highway_truck/volunteer_protocol;
+  alert warm-up 20-40 s, then the pattern or fault). Rescue faults: freeze, then the fault 0.1-12 s after RMF_START
+  (hallucinate_gap 0-4.9 s; rescue_stop held 1-6 s, then rescue_cont). link_drop uses a host-fed alert model via
+  `mw_sim_wheel` at 50 Hz, because link_drop only blocks host samples. All other runs use the in-driver synth
+  (as test_sim does). Healthy = test-only alert model (label SYNTHETIC).
+- B: per world, a dry run finds the RMF; snapshots (4 random RMF ticks, 1 in the first 5 s, up to 2 "next-right lane
+  blocked", 1 "free") are replayed. Each class is injected from a copy of `mw_sim_t`, through `mw_validate_rescue_prop`,
+  into the slot the wrapper/core read, for 1-10 slots, then 3 s are observed. Classes: control, legal_resend,
+  legal_lc_free, brake_9ms2, accel_positive, lat_over_1ms2, lc_first_5s, lc_blocked_lane, lc_wrong_lane,
+  nan_inf_encoding, out_of_range, stale_state_stamp, stale_rx_age.
+- Code reading noted for B (to confirm by the run): state_tick / t_send_ns are not checked by the validator or the
+  core; freshness is the receive age only (<= 50 ms).
+
+**Next steps**
+1. Add Makefile target `fault-matrix` (link `tools/fault_matrix.c` with `$(OBJS)`, as repro-drv-stale does); smoke with
+   `--worlds 2`, check runtime, then full runs in the background:
+   `build/host/fault_matrix matrix --jobs 8 --csv evidence/phase5/fault_matrix.csv --summary evidence/phase5/fault_matrix_summary.txt`
+   and `... adversarial --csv evidence/phase5/adversarial.csv --summary evidence/phase5/adversarial_summary.txt`.
+2. C: new `scripts/live_fault_matrix.py` (import Telemetry/Wheel/acted_freeze from `qnx_phase3_drive.py`, do not
+   edit it): 50 runs mixing rescue_kill/stop/nan/hallucinate_gap/cpu_hog/freeze, then 10 with `MW_SECPOL=1` (the
+   policy stays loaded until QEMU restarts) -> `evidence/phase5/live_matrix.txt`.
+3. D: tracelogger -w, idle vs cpu_hog, started before supervisord pins threads -> `evidence/phase5/trace/` (.kev +
+   SHA-256, traceprinter header lines, uname -a, pidin, ClockPeriod); per-thread run/ready time; worst-gap READY vs
+   no-events (steal) classification.
+4. E: summary table + final section here.
