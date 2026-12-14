@@ -1,0 +1,25 @@
+check_constants: 18 mirrored core constants, 0 mismatches
+validators: VERIFICATION SUCCESSFUL | properties 2856, failed 0 | ** 0 of 2856 failed (1 iterations) | 3.22 s wall, 139884 KB max RSS, exit 0
+step_P1: VERIFICATION SUCCESSFUL | properties 3, failed 0 | ** 0 of 3 failed (1 iterations) | 5.49 s wall, 824088 KB max RSS, exit 0
+step_P2: VERIFICATION SUCCESSFUL | properties 6, failed 0 | ** 0 of 6 failed (1 iterations) | 18.24 s wall, 893984 KB max RSS, exit 0
+step_P3: VERIFICATION SUCCESSFUL | properties 11, failed 0 | ** 0 of 11 failed (1 iterations) | 6.36 s wall, 894944 KB max RSS, exit 0
+step_P4: VERIFICATION SUCCESSFUL | properties 6, failed 0 | ** 0 of 6 failed (1 iterations) | 10.23 s wall, 900336 KB max RSS, exit 0
+step_P5ad: VERIFICATION SUCCESSFUL | properties 4, failed 0 | ** 0 of 4 failed (1 iterations) | 5.31 s wall, 813968 KB max RSS, exit 0
+step_P5fh: VERIFICATION SUCCESSFUL | properties 3, failed 0 | ** 0 of 3 failed (1 iterations) | 10.61 s wall, 1004060 KB max RSS, exit 0
+step_P6P7: VERIFICATION SUCCESSFUL | properties 4, failed 0 | ** 0 of 4 failed (1 iterations) | 6.32 s wall, 904632 KB max RSS, exit 0
+step_O: VERIFICATION SUCCESSFUL | properties 10, failed 0 | ** 0 of 10 failed (1 iterations) | 20.59 s wall, 1004992 KB max RSS, exit 0
+step_S: VERIFICATION SUCCESSFUL | properties 10, failed 0 | ** 0 of 10 failed (1 iterations) | 53.96 s wall, 926724 KB max RSS, exit 0
+induct_H: VERIFICATION SUCCESSFUL | properties 9, failed 0 | ** 0 of 9 failed (1 iterations) | 39.60 s wall, 895360 KB max RSS, exit 0
+induct_J: VERIFICATION SUCCESSFUL | properties 11, failed 0 | ** 0 of 11 failed (1 iterations) | 91.50 s wall, 920424 KB max RSS, exit 0
+trace_k1: VERIFICATION SUCCESSFUL | properties 20, failed 0 | ** 0 of 20 failed (1 iterations) | 16.66 s wall, 628832 KB max RSS, exit 0
+trace_k2: VERIFICATION SUCCESSFUL | properties 20, failed 0 | ** 0 of 20 failed (1 iterations) | 10.14 s wall, 1305672 KB max RSS, exit 0
+trace_k3: VERIFICATION SUCCESSFUL | properties 20, failed 0 | ** 0 of 20 failed (1 iterations) | 33.95 s wall, 2136168 KB max RSS, exit 0
+trace_k4: VERIFICATION SUCCESSFUL | properties 20, failed 0 | ** 0 of 20 failed (1 iterations) | 174.27 s wall, 3094832 KB max RSS, exit 0
+mutant_m1_rate_limit_step: VERIFICATION FAILED | properties 1, failed 1 | ** 1 of 1 failed (2 iterations) | 142.09 s wall, 889040 KB max RSS, exit 10
+mutant_m3_lc_delay_4s_step: VERIFICATION FAILED | properties 1, failed 1 | ** 1 of 1 failed (2 iterations) | 190.64 s wall, 1034244 KB max RSS, exit 10
+mutant_m4_warn_to_rmf_4s_step: VERIFICATION FAILED | properties 1, failed 1 | ** 1 of 1 failed (2 iterations) | 63.57 s wall, 888552 KB max RSS, exit 10
+mutant_m7_handback_30ms_step: VERIFICATION FAILED | properties 1, failed 1 | ** 1 of 1 failed (2 iterations) | 126.04 s wall, 895020 KB max RSS, exit 10
+mutant_m5_validator_range_validators: VERIFICATION FAILED | properties 2, failed 1 | ** 1 of 2 failed (2 iterations) | 0.20 s wall, 33296 KB max RSS, exit 10
+mutant_m3_lc_delay_4s_induct: VERIFICATION FAILED | properties 1, failed 1 | ** 1 of 1 failed (2 iterations) | 170.03 s wall, 996592 KB max RSS, exit 10
+mutant_m4_warn_to_rmf_4s_induct: VERIFICATION FAILED | properties 1, failed 1 | ** 1 of 1 failed (2 iterations) | 84.16 s wall, 925304 KB max RSS, exit 10
+mutant_m8_warn_clock_induct: VERIFICATION SUCCESSFUL | properties 1, failed 0 | ** 0 of 1 failed (1 iterations) | 20.14 s wall, 892856 KB max RSS, exit 0

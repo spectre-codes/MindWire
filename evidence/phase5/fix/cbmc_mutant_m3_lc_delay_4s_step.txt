@@ -1,0 +1,1443 @@
+# MINDWIRE Phase 5 item 2: CBMC run 'mutant_m3_lc_delay_4s_step'
+# date: 2026-12-14T20:48:47Z; container mw-verify-tools; cbmc 5.95.1 (cbmc-5.95.1)
+# core/mw_core.c md5: 7b78cd18fb85b5f827970d12370f9f9f
+# cmd: cbmc proofs/harness_step.c proofs/mw_proof.c proofs/mutants/gen/mw_core_m3_lc_delay_4s.c -Iinclude -Iproofs -DMWP_CBMC -DMWP_NO_P2G --bounds-check --pointer-check --signed-overflow-check --undefined-shift-check --conversion-check --div-by-zero-check --unwind 66 --unwinding-assertions --slice-formula --property mwp_check_step.assertion.35 --trace --compact-trace
+CBMC version 5.95.1 (cbmc-5.95.1) 64-bit x86_64 linux
+Parsing proofs/harness_step.c
+Parsing proofs/mw_proof.c
+Parsing proofs/mutants/gen/mw_core_m3_lc_delay_4s.c
+Converting
+Type-checking harness_step
+Type-checking mw_core_m3_lc_delay_4s
+Type-checking mw_proof
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 8 object bits, 56 offset bits (default)
+Starting Bounded Model Checking
+Unwinding loop mw_core_init.0 iteration 1 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1069 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 2 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1069 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 3 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1069 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 4 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1069 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 5 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1069 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 6 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1069 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 7 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1069 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 8 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1069 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 1 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 2 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 3 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 4 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 5 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 6 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 7 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 8 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 9 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 10 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 11 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 12 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 13 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 14 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 15 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 16 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 17 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 18 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 19 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 20 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 21 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 22 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 23 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 24 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 25 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 26 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 27 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 28 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 29 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 30 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 31 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 32 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 33 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 34 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 35 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 36 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 37 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 38 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 39 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 40 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 41 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 42 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 43 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 44 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 45 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 46 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 47 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 48 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 49 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 50 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 51 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 52 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 53 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 54 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 55 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 56 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 57 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 58 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 59 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 60 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 61 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 62 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 63 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 64 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 1072 function mw_core_init thread 0
+Unwinding loop pred_clear.0 iteration 1 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 2 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 3 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 4 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 5 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 6 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 7 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 8 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 9 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 10 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 11 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 12 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 13 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 14 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 15 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 16 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 17 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 18 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 19 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 20 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 21 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 22 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 23 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 24 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 25 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 26 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 27 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 28 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 29 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 30 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 31 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 32 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 33 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 34 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 35 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 36 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 37 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 38 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 39 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 40 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 41 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 42 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 43 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 44 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 45 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 46 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 47 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 48 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 49 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 50 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 51 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 52 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 53 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 54 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 55 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 56 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 57 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 58 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 59 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 60 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 61 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 62 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 63 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 64 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 1 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 270 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 2 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 270 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 3 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 270 function mw_validate_rescue_prop thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 390 function lane_busy_alongside thread 0
+Unwinding loop pred_clear.0 iteration 1 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 2 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 3 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 4 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 5 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 6 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 7 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 8 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 9 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 10 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 11 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 12 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 13 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 14 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 15 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 16 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 17 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 18 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 19 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 20 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 21 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 22 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 23 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 24 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 25 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 26 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 27 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 28 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 29 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 30 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 31 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 32 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 33 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 34 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 35 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 36 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 37 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 38 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 39 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 40 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 41 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 42 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 43 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 44 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 45 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 46 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 47 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 48 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 49 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 50 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 51 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 52 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 53 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 54 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 55 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 56 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 57 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 58 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 59 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 60 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 61 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 62 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 63 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 64 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_check.0 iteration 1 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 2 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 3 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 4 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 5 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 6 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 7 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 8 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 9 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 10 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 11 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 12 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 13 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 14 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 15 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 16 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 17 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 18 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 19 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 20 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 21 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 22 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 23 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 24 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 25 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 26 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 27 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 28 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 29 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 30 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 31 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 32 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 33 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 34 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 35 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 36 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 37 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 38 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 39 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 40 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 41 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 42 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 43 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 44 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 45 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 46 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 47 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 48 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 49 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 50 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 51 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 52 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 53 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 54 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 55 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 56 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 57 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 58 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 59 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 60 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 61 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 62 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 63 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 64 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 687 function pred_check thread 0
+Unwinding loop pred_store.0 iteration 1 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 714 function pred_store thread 0
+Unwinding loop pred_store.0 iteration 2 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 714 function pred_store thread 0
+Unwinding loop pred_store.0 iteration 3 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 714 function pred_store thread 0
+Unwinding loop pred_clear.0 iteration 1 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 2 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 3 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 4 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 5 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 6 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 7 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 8 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 9 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 10 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 11 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 12 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 13 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 14 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 15 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 16 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 17 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 18 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 19 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 20 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 21 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 22 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 23 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 24 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 25 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 26 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 27 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 28 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 29 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 30 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 31 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 32 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 33 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 34 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 35 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 36 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 37 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 38 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 39 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 40 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 41 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 42 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 43 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 44 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 45 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 46 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 47 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 48 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 49 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 50 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 51 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 52 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 53 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 54 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 55 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 56 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 57 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 58 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 59 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 60 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 61 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 62 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 63 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 64 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 666 function pred_clear thread 0
+Unwinding loop lane_check.0 iteration 1 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 2 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 3 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 4 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 5 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 6 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 7 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 8 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 1 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 2 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 3 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 4 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 5 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 6 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 7 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 8 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop aeb_decel.0 iteration 1 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 450 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 2 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 450 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 3 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 450 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 4 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 450 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 5 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 450 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 6 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 450 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 7 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 450 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 8 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 450 function aeb_decel thread 0
+Unwinding loop lane_check.0 iteration 1 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 2 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 3 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 4 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 5 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 6 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 7 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 8 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 416 function lane_check thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 1 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 270 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 2 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 270 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 3 file proofs/mutants/gen/mw_core_m3_lc_delay_4s.c line 270 function mw_validate_rescue_prop thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 1 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 2 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 3 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 4 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 5 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 6 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 7 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 8 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Runtime Symex: 1.8622s
+size of program expression: 53254 steps
+slicing removed 16712 assignments
+Generated 1 VCC(s), 1 remaining after simplification
+Runtime Postprocess Equation: 0.023273s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.96585s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 2.363e-06s
+Solving with MiniSAT 2.2.1 with simplifier
+1460285 variables, 6240015 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 187.226s
+Runtime decision procedure: 188.193s
+Building error trace
+
+** Results:
+proofs/mw_proof.c function mwp_check_step
+[mwp_check_step.assertion.35] line 311 P6a no lane change during the first MW_R79_RMF_LC_DELAY_MS (5 s) of the intervention clock: FAILURE
+
+Trace for mwp_check_step.assertion.35:
+
+↳ proofs/harness_step.c:18 main()
+
+↳ mw_core_init(&s0!0@1, 0u)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1068 lfsr_step(2181173264u)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1077 pred_clear(&s0!0@1)
+↵
+↵
+
+↳ mwp_state_sane(&s0!0@1)
+↵
+
+↳ mwp_state_sane(&st!0@1)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  163: goto_symex$$return_value$$mwp_state_sane=1 (00000000 00000000 00000000 00000001)
+↵
+  return_value_mwp_state_sane$0=1 (00000000 00000000 00000000 00000001)
+  33: pre.phase=4u (00000000 00000000 00000000 00000100)
+
+↳ mw_core_step(&in!0@1, &st!0@1, &out!0@1)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1102 make_view(&in!0@1, &w!0@1)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:332 clamp_i64(844424930131968l, -1125899906842624l, 1125899906842624l)
+  122: goto_symex$$return_value$$clamp_i64=844424930131968l (00000000 00000011 00000000 00000000 00000000 00000000 00000000 00000000)
+↵
+  332: return_value_clamp_i64=844424930131968l (00000000 00000011 00000000 00000000 00000000 00000000 00000000 00000000)
+  332: w.s=844424930131968l (00000000 00000011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:333 clamp_i32(12780, -20000, 20000)
+  117: goto_symex$$return_value$$clamp_i32=12780 (00000000 00000000 00110001 11101100)
+↵
+  333: return_value_clamp_i32=12780 (00000000 00000000 00110001 11101100)
+  333: w.d=12780 (00000000 00000000 00110001 11101100)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:334 clamp_i32(-30240, -500000, 500000)
+  117: goto_symex$$return_value$$clamp_i32=-30240 (11111111 11111111 10001001 11100000)
+↵
+  334: return_value_clamp_i32$0=-30240 (11111111 11111111 10001001 11100000)
+  334: w.psi=-30240 (11111111 11111111 10001001 11100000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:335 clamp_i32(51990, 0, 60000)
+  117: goto_symex$$return_value$$clamp_i32=51990 (00000000 00000000 11001011 00010110)
+↵
+  335: return_value_clamp_i32$1=51990 (00000000 00000000 11001011 00010110)
+  335: w.v=51990 (00000000 00000000 11001011 00010110)
+  336: vl=-1572l (11111111 11111111 11111111 11111111 11111111 11111111 11111001 11011100)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:337 sat_i32(-1572l)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:127 clamp_i64(-1572l, -2147483648l, 2147483647l)
+  122: goto_symex$$return_value$$clamp_i64=-1572l (11111111 11111111 11111111 11111111 11111111 11111111 11111001 11011100)
+↵
+  127: return_value_clamp_i64=-1572l (11111111 11111111 11111111 11111111 11111111 11111111 11111001 11011100)
+  127: goto_symex$$return_value$$sat_i32=-1572 (11111111 11111111 11111001 11011100)
+↵
+  337: return_value_sat_i32=-1572 (11111111 11111111 11111001 11011100)
+  337: w.v_lat=-1572 (11111111 11111111 11111001 11011100)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:338 clamp_i32(334, -20000, 20000)
+  117: goto_symex$$return_value$$clamp_i32=334 (00000000 00000000 00000001 01001110)
+↵
+  338: return_value_clamp_i32$2=334 (00000000 00000000 00000001 01001110)
+  338: w.kappa=334 (00000000 00000000 00000001 01001110)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:339 clamp_i32(4507, 2500, 6000)
+  117: goto_symex$$return_value$$clamp_i32=4507 (00000000 00000000 00010001 10011011)
+↵
+  339: return_value_clamp_i32$3=4507 (00000000 00000000 00010001 10011011)
+  339: w.lane_w=4507 (00000000 00000000 00010001 10011011)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:340 clamp_i32(4033, 0, 6000)
+  117: goto_symex$$return_value$$clamp_i32=4033 (00000000 00000000 00001111 11000001)
+↵
+  340: return_value_clamp_i32$4=4033 (00000000 00000000 00001111 11000001)
+  340: w.sh_w=4033 (00000000 00000000 00001111 11000001)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:341 clamp_i32(1, 1, 6)
+  117: goto_symex$$return_value$$clamp_i32=1 (00000000 00000000 00000000 00000001)
+↵
+  341: return_value_clamp_i32$5=1 (00000000 00000000 00000000 00000001)
+  341: w.n_lanes=1 (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:342 clamp_i32(256, 0, 100000000)
+  117: goto_symex$$return_value$$clamp_i32=256 (00000000 00000000 00000001 00000000)
+↵
+  342: return_value_clamp_i32$6=256 (00000000 00000000 00000001 00000000)
+  342: w.sh_ok=256 (00000000 00000000 00000001 00000000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:343 lane_of(12780, 4507, 1)
+  187: half=2253 (00000000 00000000 00001000 11001101)
+  192: idx=3 (00000000 00000000 00000000 00000011)
+  193: goto_symex$$return_value$$lane_of=0 (00000000 00000000 00000000 00000000)
+↵
+  343: return_value_lane_of=0 (00000000 00000000 00000000 00000000)
+  343: w.lane=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:344 lane_centre(0, 4507, 4033)
+  198: goto_symex$$return_value$$lane_centre=0 (00000000 00000000 00000000 00000000)
+↵
+  344: return_value_lane_centre=0 (00000000 00000000 00000000 00000000)
+  344: w.e=12780 (00000000 00000000 00110001 11101100)
+  345: w.n_t=1u (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:347 mw_validate_driver_prop(&in!0@1.driver)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:231 in_range(0, -9000, 9000)
+  214: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  231: return_value_in_range=1 (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:232 in_range(0, -20000, 20000)
+  214: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  232: return_value_in_range$0=1 (00000000 00000000 00000000 00000001)
+  231: tmp_if_expr=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:233 in_range(448, 0, 1000)
+  214: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  233: return_value_in_range$1=1 (00000000 00000000 00000000 00000001)
+  233: tmp_if_expr$0=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:234 in_range(320, 0, 1000)
+  214: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  234: return_value_in_range$2=1 (00000000 00000000 00000000 00000001)
+  234: tmp_if_expr$1=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:235 in_range(300, 0, 1000)
+  214: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  235: return_value_in_range$3=1 (00000000 00000000 00000000 00000001)
+  235: tmp_if_expr$2=FALSE (0)
+  241: s=256u (00000000 00000000 00000001 00000000)
+↵
+  347: return_value_mw_validate_driver_prop=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:349 age_add(0u, 0u)
+  325: goto_symex$$return_value$$age_add=0u (00000000 00000000 00000000 00000000)
+↵
+  349: return_value_age_add=0u (00000000 00000000 00000000 00000000)
+  347: tmp_if_expr=TRUE (1)
+  347: w.drv_ok=1u (00000000 00000000 00000000 00000001)
+  350: w.hw=0 (00000000 00000000 00000000 00000000)
+  351: w.hw_rate=0 (00000000 00000000 00000000 00000000)
+  352: w.score_ok=1u (00000000 00000000 00000000 00000001)
+  353: w.score=300 (00000000 00000000 00000001 00101100)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:354 mw_validate_rescue_prop(&in!0@1.rescue, 1)
+↵
+  354: return_value_mw_validate_rescue_prop=-2 (11111111 11111111 11111111 11111110)
+  354: w.rsc_ok=0u (00000000 00000000 00000000 00000000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1103 lfsr_step(2147483648u)
+  154: y=1073741824u (01000000 00000000 00000000 00000000)
+  158: goto_symex$$return_value$$lfsr_step=1073741824u (01000000 00000000 00000000 00000000)
+↵
+  1103: return_value_lfsr_step=1073741824u (01000000 00000000 00000000 00000000)
+  1103: st.lfsr=1073741824u (01000000 00000000 00000000 00000000)
+  1108: st.low_score_t0=2717912320u (10100010 00000000 00001101 00000000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1114 is_rmf(4u)
+  1082: goto_symex$$return_value$$is_rmf=1u (00000000 00000000 00000000 00000001)
+↵
+  1114: return_value_is_rmf=1u (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1118 is_rmf(4u)
+  1082: goto_symex$$return_value$$is_rmf=1u (00000000 00000000 00000000 00000001)
+↵
+  1118: return_value_is_rmf$0=1u (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1119 rmf_logic(&in!0@1, &w!0@1, &st!0@1, 0u, &ev!0@1)
+  925: tick=1528825185u (01011011 00100000 00000101 01100001)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:926 elapsed_ms(1528825185u, 1528820200u)
+  143: d=4985u (00000000 00000000 00010011 01111001)
+  144: goto_symex$$return_value$$elapsed_ms=4985u (00000000 00000000 00010011 01111001)
+↵
+  926: return_value_elapsed_ms=4985u (00000000 00000000 00010011 01111001)
+  926: el=4985u (00000000 00000000 00010011 01111001)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:930 purposeful_step(&st!0@1, &w!0@1)
+  626: rate=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:627 sign_i32(16)
+  137: goto_symex$$return_value$$sign_i32=1 (00000000 00000000 00000000 00000001)
+↵
+  627: return_value_sign_i32=1 (00000000 00000000 00000000 00000001)
+  627: dir=1 (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:629 abs_sat(0)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:132 sat_i32(0l)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:127 clamp_i64(0l, -2147483648l, 2147483647l)
+  122: goto_symex$$return_value$$clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+↵
+  127: return_value_clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  127: goto_symex$$return_value$$sat_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  132: return_value_sat_i32=0 (00000000 00000000 00000000 00000000)
+  132: goto_symex$$return_value$$abs_sat=0 (00000000 00000000 00000000 00000000)
+↵
+  629: return_value_abs_sat=0 (00000000 00000000 00000000 00000000)
+  629: tmp_if_expr=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:636 clamp_i32(1048584, -9000, 9000)
+  117: goto_symex$$return_value$$clamp_i32=9000 (00000000 00000000 00100011 00101000)
+↵
+  636: return_value_clamp_i32=9000 (00000000 00000000 00100011 00101000)
+  636: dev=-9000 (11111111 11111111 11011100 11011000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:642 abs_sat(0)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:132 sat_i32(36307968l)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:127 clamp_i64(0l, -2147483648l, 2147483647l)
+↵
+↵
+↵
+↵
+  930: return_value_purposeful_step=0u (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:937 ai_authority(&st!0@1, &in!0@1, &w!0@1, 0u, &ev!0@1)
+  763: goto_symex$$return_value$$ai_authority=3u (00000000 00000000 00000000 00000011)
+↵
+  937: auth=3u (00000000 00000000 00000000 00000011)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:974 lane_centre(1, 4507, 4033)
+  198: goto_symex$$return_value$$lane_centre=4507 (00000000 00000000 00010001 10011011)
+↵
+  974: return_value_lane_centre=4507 (00000000 00000000 00010001 10011011)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:974 abs_sat(8273)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:132 sat_i32(8273l)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:127 clamp_i64(8273l, -2147483648l, 2147483647l)
+  122: goto_symex$$return_value$$clamp_i64=8273l (00000000 00000000 00000000 00000000 00000000 00000000 00100000 01010001)
+↵
+  127: return_value_clamp_i64=8273l (00000000 00000000 00000000 00000000 00000000 00000000 00100000 01010001)
+  127: goto_symex$$return_value$$sat_i32=8273 (00000000 00000000 00100000 01010001)
+↵
+  132: return_value_sat_i32=8273 (00000000 00000000 00100000 01010001)
+  132: goto_symex$$return_value$$abs_sat=8273 (00000000 00000000 00100000 01010001)
+↵
+  974: return_value_abs_sat$0=8273 (00000000 00000000 00100000 01010001)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:979 elapsed_ms(1528825185u, 1631575360u)
+  143: d=4192217121u (11111001 11100000 00101000 00100001)
+  144: goto_symex$$return_value$$elapsed_ms=0u (00000000 00000000 00000000 00000000)
+↵
+  979: return_value_elapsed_ms$0=0u (00000000 00000000 00000000 00000000)
+  991: goto_symex$$return_value$$rmf_logic=3u (00000000 00000000 00000000 00000011)
+↵
+  1119: auth=3u (00000000 00000000 00000000 00000011)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1128 fallback_cmd_rw(&w!0@1, &st!0@1)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1024 lane_centre(1, 4507, 4033)
+  198: goto_symex$$return_value$$lane_centre=4507 (00000000 00000000 00010001 10011011)
+↵
+  1024: return_value_lane_centre=4507 (00000000 00000000 00010001 10011011)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1024 fallback_rw(&w!0@1, 4507, 500)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:498 pd_accel(8273, -1572, 640, 1440, 500)
+  490: a=-3031l (11111111 11111111 11111111 11111111 11111111 11111111 11110100 00101001)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:491 clamp_i64(-3031l, -500l, 500l)
+  122: goto_symex$$return_value$$clamp_i64=-500l (11111111 11111111 11111111 11111111 11111111 11111111 11111110 00001100)
+↵
+  491: return_value_clamp_i64=-500l (11111111 11111111 11111111 11111111 11111111 11111111 11111110 00001100)
+  491: goto_symex$$return_value$$pd_accel=-500 (11111111 11111111 11111110 00001100)
+↵
+  498: return_value_pd_accel=-500 (11111111 11111111 11111110 00001100)
+  498: a=-500 (11111111 11111111 11111110 00001100)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:499 rw_for_curve(334)
+  484: goto_symex$$return_value$$rw_for_curve=951 (00000000 00000000 00000011 10110111)
+↵
+  499: return_value_rw_for_curve=951 (00000000 00000000 00000011 10110111)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:499 rw_for_accel(-500, 51990)
+  477: v=51990l (00000000 00000000 00000000 00000000 00000000 00000000 11001011 00010110)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:478 sat_i32(-527l)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:127 clamp_i64(-527l, -2147483648l, 2147483647l)
+  122: goto_symex$$return_value$$clamp_i64=-527l (11111111 11111111 11111111 11111111 11111111 11111111 11111101 11110001)
+↵
+  127: return_value_clamp_i64=-527l (11111111 11111111 11111111 11111111 11111111 11111111 11111101 11110001)
+  127: goto_symex$$return_value$$sat_i32=-527 (11111111 11111111 11111101 11110001)
+↵
+  478: return_value_sat_i32=-527 (11111111 11111111 11111101 11110001)
+  478: goto_symex$$return_value$$rw_for_accel=-527 (11111111 11111111 11111101 11110001)
+↵
+  499: return_value_rw_for_accel=-527 (11111111 11111111 11111101 11110001)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:499 sat_i32(424l)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:127 clamp_i64(424l, -2147483648l, 2147483647l)
+  122: goto_symex$$return_value$$clamp_i64=424l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 10101000)
+↵
+  127: return_value_clamp_i64=424l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 10101000)
+  127: goto_symex$$return_value$$sat_i32=424 (00000000 00000000 00000001 10101000)
+↵
+  499: return_value_sat_i32=424 (00000000 00000000 00000001 10101000)
+  499: goto_symex$$return_value$$fallback_rw=424 (00000000 00000000 00000001 10101000)
+↵
+  1024: return_value_fallback_rw=424 (00000000 00000000 00000001 10101000)
+  1024: goto_symex$$return_value$$fallback_cmd_rw=424 (00000000 00000000 00000001 10101000)
+↵
+  1128: rw=424 (00000000 00000000 00000001 10101000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1129 rmf_accel(&in!0@1, &w!0@1, &st!0@1, 3u)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1031 clamp_i32(12009, -4000, 0)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1136 aeb_decel(&in!0@1, &w!0@1)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:451 tgt_view(in!0@1.targets, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:370 clamp_i64(844424930203304l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:372 clamp_i32(11392, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:373 clamp_i32(14450, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:374 clamp_i32(294309, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:452 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:451 tgt_view(in!0@1.targets + 1l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:370 clamp_i64(845239725519148l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:372 clamp_i32(-4284, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:373 clamp_i32(53131, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:374 clamp_i32(14253, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:452 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:451 tgt_view(in!0@1.targets + 2l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:370 clamp_i64(843706811926560l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:372 clamp_i32(19228, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:373 clamp_i32(52502, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:374 clamp_i32(13357, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:452 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:451 tgt_view(in!0@1.targets + 3l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:370 clamp_i64(845077817571328l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:372 clamp_i32(-18273, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:373 clamp_i32(41503, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:374 clamp_i32(19489, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:452 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:451 tgt_view(in!0@1.targets + 4l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:370 clamp_i64(281474976710656l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:372 clamp_i32(-20255, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:373 clamp_i32(53822, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:374 clamp_i32(29066, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:452 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:451 tgt_view(in!0@1.targets + 5l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:370 clamp_i64(843325416454690l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:372 clamp_i32(-14170, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:373 clamp_i32(44140, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:374 clamp_i32(136481, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:452 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:451 tgt_view(in!0@1.targets + 6l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:370 clamp_i64(-844424930131968l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:372 clamp_i32(-7342, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:373 clamp_i32(51991, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:374 clamp_i32(28581, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:452 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:451 tgt_view(in!0@1.targets + 7l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:370 clamp_i64(863086679665664l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:372 clamp_i32(-4208, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:373 clamp_i32(55335, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:374 clamp_i32(30001, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:452 clamp_i32(0, 0, 4000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1143 clamp_i32(0, -9000, 3000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1145 clamp_i32(-700, -600000, 600000)
+  117: goto_symex$$return_value$$clamp_i32=-700 (11111111 11111111 11111101 01000100)
+↵
+  1145: last=-700 (11111111 11111111 11111101 01000100)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1146 clamp_i32(424, -1400, 0)
+  117: goto_symex$$return_value$$clamp_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  1146: rw=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1147 clamp_i32(0, -600000, 600000)
+  117: goto_symex$$return_value$$clamp_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  1147: rw=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1148 mw_lat_accel_mm_s2(51990, 0, 334)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:314 clamp_i64(51990l, -60000l, 60000l)
+  122: goto_symex$$return_value$$clamp_i64=51990l (00000000 00000000 00000000 00000000 00000000 00000000 11001011 00010110)
+↵
+  314: return_value_clamp_i64=51990l (00000000 00000000 00000000 00000000 00000000 00000000 11001011 00010110)
+  314: v=51990l (00000000 00000000 00000000 00000000 00000000 00000000 11001011 00010110)
+  315: v2=2702960100l (00000000 00000000 00000000 00000000 10100001 00011011 11100101 11100100)
+  316: steer=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  317: road=902l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 10000110)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:318 sat_i32(-902l)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:127 clamp_i64(-902l, -2147483648l, 2147483647l)
+  122: goto_symex$$return_value$$clamp_i64=-902l (11111111 11111111 11111111 11111111 11111111 11111111 11111100 01111010)
+↵
+  127: return_value_clamp_i64=-902l (11111111 11111111 11111111 11111111 11111111 11111111 11111100 01111010)
+  127: goto_symex$$return_value$$sat_i32=-902 (11111111 11111111 11111100 01111010)
+↵
+  318: return_value_sat_i32=-902 (11111111 11111111 11111100 01111010)
+  318: goto_symex$$return_value$$mw_lat_accel_mm_s2=-902 (11111111 11111111 11111100 01111010)
+↵
+  1148: lat=-902 (11111111 11111111 11111100 01111010)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1149 elapsed_ms(1528825185u, 1528820200u)
+  143: d=4985u (00000000 00000000 00010011 01111001)
+  144: goto_symex$$return_value$$elapsed_ms=4985u (00000000 00000000 00010011 01111001)
+↵
+  1149: el=4985u (00000000 00000000 00010011 01111001)
+  1151: lc_lane=1 (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1157 lane_check(&in!0@1, &w!0@1, 1, &front!0@1)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:417 tgt_view(in!0@1.targets, &w!0@1, &t!0@3)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:370 clamp_i64(844424930203304l, -1125899906842624l, 1125899906842624l)
+  122: goto_symex$$return_value$$clamp_i64=844424930203304l (00000000 00000011 00000000 00000000 00000000 00000001 00010110 10101000)
+↵
+  370: return_value_clamp_i64=844424930203304l (00000000 00000011 00000000 00000000 00000000 00000001 00010110 10101000)
+  370: ts=844424930203304l (00000000 00000011 00000000 00000000 00000000 00000001 00010110 10101000)
+  371: t.ds=71336l (00000000 00000000 00000000 00000000 00000000 00000001 00010110 10101000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:372 clamp_i32(11392, -20000, 20000)
+  117: goto_symex$$return_value$$clamp_i32=11392 (00000000 00000000 00101100 10000000)
+↵
+  372: return_value_clamp_i32=11392 (00000000 00000000 00101100 10000000)
+  372: t.d=11392 (00000000 00000000 00101100 10000000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:373 clamp_i32(14450, 0, 60000)
+  117: goto_symex$$return_value$$clamp_i32=14450 (00000000 00000000 00111000 01110010)
+↵
+  373: return_value_clamp_i32$0=14450 (00000000 00000000 00111000 01110010)
+  373: t.v=14450 (00000000 00000000 00111000 01110010)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:374 clamp_i32(294309, 0, 30000)
+  117: goto_symex$$return_value$$clamp_i32=30000 (00000000 00000000 01110101 00110000)
+↵
+  374: return_value_clamp_i32$1=30000 (00000000 00000000 01110101 00110000)
+  374: t.half_len=17350 (00000000 00000000 01000011 11000110)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:418 in_lane(11392, 1, &w!0@1)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:379 lane_centre(1, 4507, 4033)
+  198: goto_symex$$return_value$$lane_centre=4507 (00000000 00000000 00010001 10011011)
+↵
+  379: return_value_lane_centre=4507 (00000000 00000000 00010001 10011011)
+  379: c=4507 (00000000 00000000 00010001 10011011)
+  380: half=2253 (00000000 00000000 00001000 11001101)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:381 abs_sat(6885)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:132 sat_i32(6885l)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:127 clamp_i64(6885l, -2147483648l, 2147483647l)
+  122: goto_symex$$return_value$$clamp_i64=6885l (00000000 00000000 00000000 00000000 00000000 00000000 00011010 11100101)
+↵
+  127: return_value_clamp_i64=6885l (00000000 00000000 00000000 00000000 00000000 00000000 00011010 11100101)
+  127: goto_symex$$return_value$$sat_i32=6885 (00000000 00000000 00011010 11100101)
+↵
+  132: return_value_sat_i32=6885 (00000000 00000000 00011010 11100101)
+  132: goto_symex$$return_value$$abs_sat=6885 (00000000 00000000 00011010 11100101)
+↵
+  381: return_value_abs_sat=6885 (00000000 00000000 00011010 11100101)
+  381: goto_symex$$return_value$$in_lane=0u (00000000 00000000 00000000 00000000)
+↵
+  418: return_value_in_lane=0u (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:417 tgt_view(in!0@1.targets + 1l, &w!0@1, &t!0@3)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:370 clamp_i64(845239725519148l, -1125899906842624l, 1125899906842624l)
+  122: goto_symex$$return_value$$clamp_i64=845239725519148l (00000000 00000011 00000000 10111101 10110101 10010110 11110001 00101100)
+↵
+  370: return_value_clamp_i64=845239725519148l (00000000 00000011 00000000 10111101 10110101 10010110 11110001 00101100)
+  370: ts=845239725519148l (00000000 00000011 00000000 10111101 10110101 10010110 11110001 00101100)
+  371: t.ds=814795387180l (00000000 00000000 00000000 10111101 10110101 10010110 11110001 00101100)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:372 clamp_i32(-4284, -20000, 20000)
+  117: goto_symex$$return_value$$clamp_i32=-4284 (11111111 11111111 11101111 01000100)
+↵
+  372: return_value_clamp_i32=-4284 (11111111 11111111 11101111 01000100)
+  372: t.d=-4284 (11111111 11111111 11101111 01000100)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:373 clamp_i32(53131, 0, 60000)
+  117: goto_symex$$return_value$$clamp_i32=53131 (00000000 00000000 11001111 10001011)
+↵
+  373: return_value_clamp_i32$0=53131 (00000000 00000000 11001111 10001011)
+  373: t.v=53131 (00000000 00000000 11001111 10001011)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:374 clamp_i32(14253, 0, 30000)
+  117: goto_symex$$return_value$$clamp_i32=14253 (00000000 00000000 00110111 10101101)
+↵
+  374: return_value_clamp_i32$1=14253 (00000000 00000000 00110111 10101101)
+  374: t.half_len=9476 (00000000 00000000 00100101 00000100)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:417 tgt_view(in!0@1.targets + 2l, &w!0@1, &t!0@3)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:370 clamp_i64(843706811926560l, -1125899906842624l, 1125899906842624l)
+  122: goto_symex$$return_value$$clamp_i64=843706811926560l (00000000 00000010 11111111 01011000 11001100 11010001 11001000 00100000)
+↵
+  370: return_value_clamp_i64=843706811926560l (00000000 00000010 11111111 01011000 11001100 11010001 11001000 00100000)
+  370: ts=843706811926560l (00000000 00000010 11111111 01011000 11001100 11010001 11001000 00100000)
+  371: t.ds=-718118205408l (11111111 11111111 11111111 01011000 11001100 11010001 11001000 00100000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:372 clamp_i32(19228, -20000, 20000)
+  117: goto_symex$$return_value$$clamp_i32=19228 (00000000 00000000 01001011 00011100)
+↵
+  372: return_value_clamp_i32=19228 (00000000 00000000 01001011 00011100)
+  372: t.d=19228 (00000000 00000000 01001011 00011100)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:373 clamp_i32(52502, 0, 60000)
+  117: goto_symex$$return_value$$clamp_i32=52502 (00000000 00000000 11001101 00010110)
+↵
+  373: return_value_clamp_i32$0=52502 (00000000 00000000 11001101 00010110)
+  373: t.v=52502 (00000000 00000000 11001101 00010110)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:374 clamp_i32(13357, 0, 30000)
+  117: goto_symex$$return_value$$clamp_i32=13357 (00000000 00000000 00110100 00101101)
+↵
+  374: return_value_clamp_i32$1=13357 (00000000 00000000 00110100 00101101)
+  374: t.half_len=9028 (00000000 00000000 00100011 01000100)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:417 tgt_view(in!0@1.targets + 3l, &w!0@1, &t!0@3)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:370 clamp_i64(845077817571328l, -1125899906842624l, 1125899906842624l)
+  122: goto_symex$$return_value$$clamp_i64=845077817571328l (00000000 00000011 00000000 10011000 00000011 00011111 10111000 00000000)
+↵
+  370: return_value_clamp_i64=845077817571328l (00000000 00000011 00000000 10011000 00000011 00011111 10111000 00000000)
+  370: ts=845077817571328l (00000000 00000011 00000000 10011000 00000011 00011111 10111000 00000000)
+  371: t.ds=652887439360l (00000000 00000000 00000000 10011000 00000011 00011111 10111000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:372 clamp_i32(-18273, -20000, 20000)
+  117: goto_symex$$return_value$$clamp_i32=-18273 (11111111 11111111 10111000 10011111)
+↵
+  372: return_value_clamp_i32=-18273 (11111111 11111111 10111000 10011111)
+  372: t.d=-18273 (11111111 11111111 10111000 10011111)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:373 clamp_i32(41503, 0, 60000)
+  117: goto_symex$$return_value$$clamp_i32=41503 (00000000 00000000 10100010 00011111)
+↵
+  373: return_value_clamp_i32$0=41503 (00000000 00000000 10100010 00011111)
+  373: t.v=41503 (00000000 00000000 10100010 00011111)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:374 clamp_i32(19489, 0, 30000)
+  117: goto_symex$$return_value$$clamp_i32=19489 (00000000 00000000 01001100 00100001)
+↵
+  374: return_value_clamp_i32$1=19489 (00000000 00000000 01001100 00100001)
+  374: t.half_len=12094 (00000000 00000000 00101111 00111110)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:417 tgt_view(in!0@1.targets + 4l, &w!0@1, &t!0@3)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:370 clamp_i64(281474976710656l, -1125899906842624l, 1125899906842624l)
+  122: goto_symex$$return_value$$clamp_i64=281474976710656l (00000000 00000001 00000000 00000000 00000000 00000000 00000000 00000000)
+↵
+  370: return_value_clamp_i64=281474976710656l (00000000 00000001 00000000 00000000 00000000 00000000 00000000 00000000)
+  370: ts=281474976710656l (00000000 00000001 00000000 00000000 00000000 00000000 00000000 00000000)
+  371: t.ds=-562949953421312l (11111111 11111110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:372 clamp_i32(-20255, -20000, 20000)
+  117: goto_symex$$return_value$$clamp_i32=-20000 (11111111 11111111 10110001 11100000)
+↵
+  372: return_value_clamp_i32=-20000 (11111111 11111111 10110001 11100000)
+  372: t.d=-20000 (11111111 11111111 10110001 11100000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:373 clamp_i32(53822, 0, 60000)
+  117: goto_symex$$return_value$$clamp_i32=53822 (00000000 00000000 11010010 00111110)
+↵
+  373: return_value_clamp_i32$0=53822 (00000000 00000000 11010010 00111110)
+  373: t.v=53822 (00000000 00000000 11010010 00111110)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:374 clamp_i32(29066, 0, 30000)
+  117: goto_symex$$return_value$$clamp_i32=29066 (00000000 00000000 01110001 10001010)
+↵
+  374: return_value_clamp_i32$1=29066 (00000000 00000000 01110001 10001010)
+  374: t.half_len=16883 (00000000 00000000 01000001 11110011)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:417 tgt_view(in!0@1.targets + 5l, &w!0@1, &t!0@3)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:370 clamp_i64(843325416454690l, -1125899906842624l, 1125899906842624l)
+  122: goto_symex$$return_value$$clamp_i64=843325416454690l (00000000 00000010 11111110 11111111 11111111 11100000 10111010 00100010)
+↵
+  370: return_value_clamp_i64=843325416454690l (00000000 00000010 11111110 11111111 11111111 11100000 10111010 00100010)
+  370: ts=843325416454690l (00000000 00000010 11111110 11111111 11111111 11100000 10111010 00100010)
+  371: t.ds=-1099513677278l (11111111 11111111 11111110 11111111 11111111 11100000 10111010 00100010)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:372 clamp_i32(-14170, -20000, 20000)
+  117: goto_symex$$return_value$$clamp_i32=-14170 (11111111 11111111 11001000 10100110)
+↵
+  372: return_value_clamp_i32=-14170 (11111111 11111111 11001000 10100110)
+  372: t.d=-14170 (11111111 11111111 11001000 10100110)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:373 clamp_i32(44140, 0, 60000)
+  117: goto_symex$$return_value$$clamp_i32=44140 (00000000 00000000 10101100 01101100)
+↵
+  373: return_value_clamp_i32$0=44140 (00000000 00000000 10101100 01101100)
+  373: t.v=44140 (00000000 00000000 10101100 01101100)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:374 clamp_i32(136481, 0, 30000)
+  117: goto_symex$$return_value$$clamp_i32=30000 (00000000 00000000 01110101 00110000)
+↵
+  374: return_value_clamp_i32$1=30000 (00000000 00000000 01110101 00110000)
+  374: t.half_len=17350 (00000000 00000000 01000011 11000110)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:417 tgt_view(in!0@1.targets + 6l, &w!0@1, &t!0@3)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:370 clamp_i64(-844424930131968l, -1125899906842624l, 1125899906842624l)
+  122: goto_symex$$return_value$$clamp_i64=-844424930131968l (11111111 11111101 00000000 00000000 00000000 00000000 00000000 00000000)
+↵
+  370: return_value_clamp_i64=-844424930131968l (11111111 11111101 00000000 00000000 00000000 00000000 00000000 00000000)
+  370: ts=-844424930131968l (11111111 11111101 00000000 00000000 00000000 00000000 00000000 00000000)
+  371: t.ds=-1688849860263936l (11111111 11111010 00000000 00000000 00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:372 clamp_i32(-7342, -20000, 20000)
+  117: goto_symex$$return_value$$clamp_i32=-7342 (11111111 11111111 11100011 01010010)
+↵
+  372: return_value_clamp_i32=-7342 (11111111 11111111 11100011 01010010)
+  372: t.d=-7342 (11111111 11111111 11100011 01010010)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:373 clamp_i32(51991, 0, 60000)
+  117: goto_symex$$return_value$$clamp_i32=51991 (00000000 00000000 11001011 00010111)
+↵
+  373: return_value_clamp_i32$0=51991 (00000000 00000000 11001011 00010111)
+  373: t.v=51991 (00000000 00000000 11001011 00010111)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:374 clamp_i32(28581, 0, 30000)
+  117: goto_symex$$return_value$$clamp_i32=28581 (00000000 00000000 01101111 10100101)
+↵
+  374: return_value_clamp_i32$1=28581 (00000000 00000000 01101111 10100101)
+  374: t.half_len=16640 (00000000 00000000 01000001 00000000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:417 tgt_view(in!0@1.targets + 7l, &w!0@1, &t!0@3)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:370 clamp_i64(863086679665664l, -1125899906842624l, 1125899906842624l)
+  122: goto_symex$$return_value$$clamp_i64=863086679665664l (00000000 00000011 00010000 11111001 00000110 11110011 10101100 00000000)
+↵
+  370: return_value_clamp_i64=863086679665664l (00000000 00000011 00010000 11111001 00000110 11110011 10101100 00000000)
+  370: ts=863086679665664l (00000000 00000011 00010000 11111001 00000110 11110011 10101100 00000000)
+  371: t.ds=18661749533696l (00000000 00000000 00010000 11111001 00000110 11110011 10101100 00000000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:372 clamp_i32(-4208, -20000, 20000)
+  117: goto_symex$$return_value$$clamp_i32=-4208 (11111111 11111111 11101111 10010000)
+↵
+  372: return_value_clamp_i32=-4208 (11111111 11111111 11101111 10010000)
+  372: t.d=-4208 (11111111 11111111 11101111 10010000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:373 clamp_i32(55335, 0, 60000)
+  117: goto_symex$$return_value$$clamp_i32=55335 (00000000 00000000 11011000 00100111)
+↵
+  373: return_value_clamp_i32$0=55335 (00000000 00000000 11011000 00100111)
+  373: t.v=55335 (00000000 00000000 11011000 00100111)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:374 clamp_i32(30001, 0, 30000)
+  117: goto_symex$$return_value$$clamp_i32=30000 (00000000 00000000 01110101 00110000)
+↵
+  374: return_value_clamp_i32$1=30000 (00000000 00000000 01110101 00110000)
+  374: t.half_len=17350 (00000000 00000000 01000011 11000110)
+↵
+  435: goto_symex$$return_value$$lane_check=0 (00000000 00000000 00000000 00000000)
+↵
+  1157: return_value_lane_check=0 (00000000 00000000 00000000 00000000)
+  1157: tmp_if_expr=0 (00000000 00000000 00000000 00000000)
+  1157: rear=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1161 abs_sat(-902)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:132 sat_i32(902l)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:127 clamp_i64(902l, -2147483648l, 2147483647l)
+  122: goto_symex$$return_value$$clamp_i64=902l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 10000110)
+↵
+  127: return_value_clamp_i64=902l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 10000110)
+  127: goto_symex$$return_value$$sat_i32=902 (00000000 00000000 00000011 10000110)
+↵
+  132: return_value_sat_i32=902 (00000000 00000000 00000011 10000110)
+  132: goto_symex$$return_value$$abs_sat=902 (00000000 00000000 00000011 10000110)
+↵
+  1161: return_value_abs_sat=902 (00000000 00000000 00000011 10000110)
+  1173: out.phase=4u (00000000 00000000 00000000 00000100)
+
+↳ proofs/mutants/gen/mw_core_m3_lc_delay_4s.c:1200 is_rmf(4u)
+↵
+↵
+
+↳ mwp_check_step(&pre!0@1, &in!0@1, &st!0@1, &out!0@1)
+
+↳ proofs/mw_proof.c:179 mwp_driver_ok(&in!0@1)
+
+↳ proofs/mw_proof.c:80 mw_validate_driver_prop(&in!0@1.driver)
+↵
+↵
+
+↳ proofs/mw_proof.c:184 mwp_clamp_i32(0, -9000, 9000)
+↵
+
+↳ proofs/mw_proof.c:186 mwp_is_rmf(4u)
+↵
+
+↳ proofs/mw_proof.c:187 mwp_is_rmf(4u)
+↵
+
+↳ proofs/mw_proof.c:189 mwp_elapsed(1528825185u, 0u)
+↵
+
+↳ proofs/mw_proof.c:190 mwp_elapsed(1528825185u, 1528820200u)
+  33: d=4985u (00000000 00000000 00010011 01111001)
+  34: goto_symex$$return_value$$mwp_elapsed=4985u (00000000 00000000 00010011 01111001)
+↵
+  190: return_value_mwp_elapsed$0=4985u (00000000 00000000 00010011 01111001)
+  190: el_post=4985u (00000000 00000000 00010011 01111001)
+
+↳ proofs/mw_proof.c:210 mwp_rate_limit(0, 0)
+
+↳ proofs/mw_proof.c:93 mwp_clamp_i32(0, -600000, 600000)
+↵
+
+↳ proofs/mw_proof.c:94 mwp_clamp_i32(0, -1604321628, -1604320228)
+↵
+
+↳ proofs/mw_proof.c:95 mwp_clamp_i32(0, -600000, 600000)
+↵
+↵
+
+↳ proofs/mw_proof.c:232 mwp_phase_edge_ok(4u, 4u)
+↵
+
+↳ proofs/mw_proof.c:301 mwp_aeb_threat(&in!0@1)
+
+↳ proofs/mw_proof.c:105 mwp_clamp_i64(844424930131968l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mw_proof.c:106 mwp_clamp_i32(12780, -20000, 20000)
+↵
+
+↳ proofs/mw_proof.c:107 mwp_clamp_i32(51990, 0, 60000)
+↵
+
+↳ proofs/mw_proof.c:112 mwp_clamp_i64(844424930203304l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mw_proof.c:113 mwp_clamp_i32(11392, -20000, 20000)
+↵
+
+↳ proofs/mw_proof.c:114 mwp_clamp_i32(14450, 0, 60000)
+↵
+
+↳ proofs/mw_proof.c:115 mwp_clamp_i32(294309, 0, 30000)
+↵
+
+↳ proofs/mw_proof.c:117 mwp_clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mw_proof.c:112 mwp_clamp_i64(845239725519148l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mw_proof.c:113 mwp_clamp_i32(-4284, -20000, 20000)
+↵
+
+↳ proofs/mw_proof.c:114 mwp_clamp_i32(53131, 0, 60000)
+↵
+
+↳ proofs/mw_proof.c:115 mwp_clamp_i32(14253, 0, 30000)
+↵
+
+↳ proofs/mw_proof.c:117 mwp_clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mw_proof.c:112 mwp_clamp_i64(843706811926560l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mw_proof.c:113 mwp_clamp_i32(19228, -20000, 20000)
+↵
+
+↳ proofs/mw_proof.c:114 mwp_clamp_i32(52502, 0, 60000)
+↵
+
+↳ proofs/mw_proof.c:115 mwp_clamp_i32(13357, 0, 30000)
+↵
+
+↳ proofs/mw_proof.c:117 mwp_clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mw_proof.c:112 mwp_clamp_i64(845077817571328l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mw_proof.c:113 mwp_clamp_i32(-18273, -20000, 20000)
+↵
+
+↳ proofs/mw_proof.c:114 mwp_clamp_i32(41503, 0, 60000)
+↵
+
+↳ proofs/mw_proof.c:115 mwp_clamp_i32(19489, 0, 30000)
+↵
+
+↳ proofs/mw_proof.c:117 mwp_clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mw_proof.c:112 mwp_clamp_i64(281474976710656l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mw_proof.c:113 mwp_clamp_i32(-20255, -20000, 20000)
+↵
+
+↳ proofs/mw_proof.c:114 mwp_clamp_i32(53822, 0, 60000)
+↵
+
+↳ proofs/mw_proof.c:115 mwp_clamp_i32(29066, 0, 30000)
+↵
+
+↳ proofs/mw_proof.c:117 mwp_clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mw_proof.c:112 mwp_clamp_i64(843325416454690l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mw_proof.c:113 mwp_clamp_i32(-14170, -20000, 20000)
+↵
+
+↳ proofs/mw_proof.c:114 mwp_clamp_i32(44140, 0, 60000)
+↵
+
+↳ proofs/mw_proof.c:115 mwp_clamp_i32(136481, 0, 30000)
+↵
+
+↳ proofs/mw_proof.c:117 mwp_clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mw_proof.c:112 mwp_clamp_i64(-844424930131968l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mw_proof.c:113 mwp_clamp_i32(-7342, -20000, 20000)
+↵
+
+↳ proofs/mw_proof.c:114 mwp_clamp_i32(51991, 0, 60000)
+↵
+
+↳ proofs/mw_proof.c:115 mwp_clamp_i32(28581, 0, 30000)
+↵
+
+↳ proofs/mw_proof.c:117 mwp_clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mw_proof.c:112 mwp_clamp_i64(863086679665664l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mw_proof.c:113 mwp_clamp_i32(-4208, -20000, 20000)
+↵
+
+↳ proofs/mw_proof.c:114 mwp_clamp_i32(55335, 0, 60000)
+↵
+
+↳ proofs/mw_proof.c:115 mwp_clamp_i32(30001, 0, 30000)
+↵
+
+↳ proofs/mw_proof.c:117 mwp_clamp_i32(0, 0, 4000)
+↵
+↵
+
+Violated property:
+  file proofs/mw_proof.c function mwp_check_step line 311 thread 0
+  P6a no lane change during the first MW_R79_RMF_LC_DELAY_MS (5 s) of the intervention clock
+  (signed int)(out->phase != 4u || el_post >= 5000u) != 0
+
+
+
+** 1 of 1 failed (2 iterations)
+VERIFICATION FAILED
+Command exited with non-zero status 10
+# time: 190.64 s wall, 1034244 KB max RSS, exit 10
