@@ -1,0 +1,289 @@
+# MINDWIRE live session on QNX 8.0.0 (QEMU)
+# Every timing figure below is a QEMU/KVM (4 vCPU on the dev host), not bare-metal WCET.
+# Runs: 2; FAIL lines over all runs: 0 (drive-level failures are counted twice: their own line and the smoke's 'live runs' roll-up).
+# Each section copies the CHECK lines of one smoke log verbatim (PASS/FAIL | detail).
+
+## evidence/phase3_20261215_013852.txt
+mode: no secpol policy
+== MINDWIRE Phase 3 smoke  2026-12-15T01:38:52+05:00
+== result: 0 failed checks
+CHECK lines: 87 (87 PASS, 0 FAIL); the drive script's own CHECK lines are included and also roll up into the smoke's one 'live runs' check
+
+### checks (in run order)
+PASS  make host-test
+PASS  make qnx (x86_64 + aarch64le)
+PASS  make qnx-tools (mw-pubkey)
+PASS  deploy (scp)  | /tmp/mindwire/bin
+PASS  system up (paths, telemetryd, jailed rescue_aid)
+PASS  evidence.pub fetched: 64 hex digits  | 6b22e968ced9fe37dc1cbc4adbe0b3167e38cb71d1a2c368ed6a678c39307cb5
+PASS  evidence.pub = the key in arbiterd's log  | log 6b22e968ced9fe37dc1cbc4adbe0b3167e38cb71d1a2c368ed6a678c39307cb5
+PASS  devctl 0x45 key = evidence.pub, Ed25519  | exit 0
+PASS  evidence node refuses uid 1000  | exit 1
+PASS  plantd runs as uid 1003  | [1007.168] plantd[1232916]: highway_truck seed 445397932, held; shm 4096 bytes; rack + plant attached; uid 1003, prio 64, cpu 0
+PASS  arbiterd runs as uid 1002  | [1007.192] arbiterd[1241090]: steer + evidence attached; pool 3 x prio 20 (fixed) cpu 1; control prio 65 cpu 0; uid 1002
+PASS  driver_detd runs as uid 1001  | [1007.213] driver_detd[1249303]: wheel input on :7001; prio 19 cpu 2; uid 1001
+PASS  rescue_aid runs as uid 1000  | [1007.213] rescue_aid[1249304]: jailed: uid 1000, cpu 3, SCHED_SPORADIC 16/10 4 ms per 20 ms, no core dumps; classical planner 100 Hz; no secpol policy
+PASS  telemetryd runs as uid 1004  | [1007.216] telemetryd[1249305]: telemetry + ctl on :7002; QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc; prio 15 cpu 1; uid 1004
+PASS  probes (direct): 7/7 denied as expected  | exit 0
+PASS  probes (direct): probe 1 errno = EACCES  | got EACCES
+PASS  probes (direct): probe 6 errno = EACCES  | got EACCES
+PASS  root may write /dev/mindwire/ctl
+PASS  probes (supervisord handle): 7/7 denied as expected  | 7/7 PASS
+PASS  probes (supervisord handle): probe 1 errno = EACCES  | got EACCES
+PASS  probes (supervisord handle): probe 6 errno = EACCES  | got EACCES
+PASS  hello on connect  | QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc / mindwire qnx phase4 wire v1
+PASS  proc table right after hello  | hello line 1, first proc line 2
+PASS  proc table on connect: the 6 MINDWIRE processes running  | plantd:running/1232916 arbiterd:running/1241090 driver_detd:running/1249303 rescue_aid:running/1249304 supervisord:running/1224725 telemetryd:running/1249305
+PASS  freeze: world reset and held
+PASS  freeze: first wheel sample starts the world
+PASS  freeze: two questions, then RMF  | Q1 17106 Q1_FAIL 18606 Q2 19106 Q2_FAIL 20606 RMF 22106 (ticks)
+PASS  freeze: R79 lane change approved  | LC_APPROVED 31852
+PASS  freeze: stopped  | STOPPED 47111
+PASS  freeze: no body state carried over from the last world
+PASS  freeze: MINDWIRE car never crashed  | 2887 states
+PASS  freeze: final state stopped on the shoulder  | tick 48118 phase RMF_STOPPED authority FALLBACK status ['hazards', 'stopped', 'on_shoulder', 'unlocked', 'ecall_sent', 'parked']
+PASS  freeze: no question while the driver is still driving
+PASS  freeze: first question within 15 s of the freeze  | 13.1 s
+PASS  freeze: input is live phone, not synthetic  | 2887/2887 states, 2407 wheel lines sent
+PASS  rescue_kill: world reset and held
+PASS  rescue_kill: first wheel sample starts the world
+PASS  rescue_kill: rescue_aid holds authority in RMF
+PASS  rescue_kill: no question while the driver is still driving
+PASS  rescue_kill: first question within 15 s of the freeze  | 13.1 s
+PASS  rescue_kill: AI_GONE after the kill  | 3 ms after the command's tick
+PASS  rescue_kill: core fallback takes over  | 312/1722 RMF states FALLBACK
+PASS  rescue_kill: two questions, then RMF  | Q1 17086 Q1_FAIL 18586 Q2 19086 Q2_FAIL 20586 RMF 22086 (ticks)
+PASS  rescue_kill: stopped  | STOPPED 48304
+PASS  rescue_kill: no body state carried over from the last world
+PASS  rescue_kill: MINDWIRE car never crashed  | 3049 states
+PASS  rescue_kill: final state stopped on the shoulder  | tick 50817 phase RMF_STOPPED authority FALLBACK status ['hazards', 'stopped', 'on_shoulder', 'unlocked', 'ecall_sent', 'parked']
+PASS  rescue_kill: input is live phone, not synthetic  | 3049/3049 states, 2542 wheel lines sent
+PASS  rescue_kill: proc table had rescue_aid running before the kill  | (1249304, 'running', 0)
+PASS  rescue_kill: proc lines rescue_aid dead -> respawning -> running  | dead -> respawning -> running
+PASS  rescue_kill: dead line names the killed pid; respawn has a new pid, restarts + 1  | killed 1249304 (restarts 0), dead pid 1249304, new pid 2097170 (restarts 1)
+PASS  cpu_hog: world reset and held
+PASS  cpu_hog: first wheel sample starts the world
+PASS  cpu_hog: proc lines hogd running on cpu_hog_on, dead after cpu_hog_off  | running(pid 2097174) -> dead(pid 2097174)
+PASS  cpu_hog: no question while the driver is still driving
+PASS  cpu_hog: first question within 15 s of the freeze  | 13.1 s
+PASS  cpu_hog: two questions, then RMF  | Q1 17095 Q1_FAIL 18595 Q2 19095 Q2_FAIL 20595 RMF 22095 (ticks)
+PASS  cpu_hog: R79 lane change approved  | LC_APPROVED 31850
+PASS  cpu_hog: stopped  | STOPPED 47121
+PASS  cpu_hog: no body state carried over from the last world
+PASS  cpu_hog: MINDWIRE car never crashed  | 3130 states
+PASS  cpu_hog: final state stopped on the shoulder  | tick 52151 phase RMF_STOPPED authority FALLBACK status ['hazards', 'stopped', 'on_shoulder', 'unlocked', 'ecall_sent', 'parked']
+PASS  cpu_hog: 1 kHz control loop keeps ticking  | 1000 ticks/s over 46.1 s; 0 late ticks during the hog
+PASS  cpu_hog: telemetry kept flowing  | longest gap between state lines 19 ms
+PASS  every telemetry line parsed as JSON  | 0 bad lines
+PASS  arbiterd never restarted (one evidence chain, one key)  | first (1241090, 'running', 0), last (1241090, 'running', 0); 6 proc lines
+PASS  live runs (freeze rescue_kill cpu_hog)  | see CHECK lines above
+PASS  supervisord respawned rescue_aid  | 1 respawns
+PASS  plantd revoke on io_close_ocb  | 3 revoke calls logged
+PASS  evidence.pub unchanged after the runs  | 6b22e968ced9fe37dc1cbc4adbe0b3167e38cb71d1a2c368ed6a678c39307cb5
+PASS  devctl 0x45 after the runs: same key  | records signed so far 29
+PASS  supervisord shutdown stops every daemon  | 0 left
+PASS  arbiterd: secret key wiped at shutdown  | 29 records signed
+PASS  telemetry matches docs/telemetry_v1.schema.json
+PASS  proc lines alone pass the schema  | 6 proc lines
+PASS  mw-verify (host) on the capture  | exit 0
+PASS  t_ns convention = tick ms (arbiterd)
+PASS  a forced t_ns = (tick+1) ms is rejected  | exit 1
+PASS  one hash hex digit flipped: mw-verify FAILS there  | exit 1, line 4343
+PASS  one sig hex digit flipped: mw-verify FAILS there  | exit 1, line 4343
+PASS  one prev_hash hex digit flipped: mw-verify FAILS there  | exit 1, line 4343
+PASS  mw-verify (QNX x86_64) on the target: capture  | exit 0
+PASS  mw-verify (QNX x86_64) on the target: sig tamper  | exit 1
+PASS  capture: every event has its evidence record  | 29 events
+PASS  capture: every evidence record has its event  | 29 records
+PASS  capture: from genesis, N = records arbiterd signed  | capture 29 records (0..28), arbiterd signed 29
+PASS  capture cross-checks (scripts/check_capture.py)
+
+### Phase 4 lines copied from the log
+  CHECK make qnx-tools (mw-pubkey)               PASS
+  mw-pubkey (root): 6b22e968ced9fe37dc1cbc4adbe0b3167e38cb71d1a2c368ed6a678c39307cb5 alg=1 records=0
+  mw-pubkey (uid 1000): mw-pubkey: open /dev/mindwire/evidence: Permission denied
+  PROBE 6 open /dev/mindwire/ctl O_WRONLY    DENIED  errno=EACCES(13) expected=EACCES|EPERM -> PASS
+  CHECK probes (direct): probe 6 errno = EACCES  PASS got EACCES
+  CHECK probes (supervisord handle): probe 6 errno = EACCES PASS got EACCES
+  INFO  rescue_kill: proc lines after the kill: 3; rescue_aid dead(pid 1249304, restarts 0) -> respawning(pid 0, restarts 0) -> running(pid 2097170, restarts 1)
+  CHECK rescue_kill: proc table had rescue_aid running before the kill PASS (1249304, 'running', 0)
+  CHECK rescue_kill: proc lines rescue_aid dead -> respawning -> running PASS dead -> respawning -> running
+  INFO  rescue_kill: proc dead line 29 ms after the ctl was sent, running again 1500 ms later (wall clock on the host, QEMU)
+  mw-pubkey (root): 6b22e968ced9fe37dc1cbc4adbe0b3167e38cb71d1a2c368ed6a678c39307cb5 alg=1 records=29
+  0 MINDWIRE processes left after slay supervisord
+  [1169.831] arbiterd[1241090]: stopping: 29 evidence records signed; secret key wiped
+  CHECK arbiterd: secret key wiped at shutdown   PASS 29 records signed
+  mw-verify: PASS: 29 evidence records (index 0..28, from genesis), 29 passed, 0 failed; 9353 other lines
+  mw-verify: Ed25519 key 6b22e968ced9fe37dc1cbc4adbe0b3167e38cb71d1a2c368ed6a678c39307cb5; t_ns = tick ms (arbiterd)
+  mw-verify: FAIL line 1064: index 0: hash does not match the record (payload or hash altered)
+  mw-verify: FAIL line 1157: index 1: hash does not match the record (payload or hash altered)
+  mw-verify: FAIL line 1190: index 2: hash does not match the record (payload or hash altered)
+  tampered line 4343 (evidence index 14, AI_GONE): hash hex digit 37 'c' -> 'd'
+  mw-verify: FAIL line 4343: index 14: hash does not match the record (payload or hash altered)
+  mw-verify: FAIL line 4512: index 15: chain break: prev_hash is not the previous record's hash
+  mw-verify: FAIL: 29 evidence records (index 0..28, from genesis), 27 passed, 2 failed; 9353 other lines
+  tampered line 4343 (evidence index 14, AI_GONE): sig hex digit 37 'e' -> 'f'
+  mw-verify: FAIL line 4343: index 14: bad Ed25519 signature (wrong key, or hash/sig altered)
+  mw-verify: FAIL: 29 evidence records (index 0..28, from genesis), 28 passed, 1 failed; 9353 other lines
+  tampered line 4343 (evidence index 14, AI_GONE): prev_hash hex digit 37 '0' -> '1'
+  mw-verify: FAIL line 4343: index 14: chain break: prev_hash is not the previous record's hash
+
+### timing figures (QEMU/KVM (4 vCPU on the dev host), not bare-metal WCET)
+  QEMU plantd (whole run, last 10 s report): 159999 gaps, worst 24.326 ms, p99 1.130 ms, >2 ms 4, negative 0; grants 7 revokes 3
+  QEMU arbiterd (whole run, last 10 s report): 159999 gaps, worst 12.623 ms, p99 1.130 ms, >2 ms 4, negative 0; plant read fails 0, rack errors 0, events dropped 0; stamped ahead 0 (max 0 ticks)
+  QEMU driver_detd (whole run, last 10 s report): worst gap 2.449 ms, >2 ms 14; lines dropped 0, proposals refused 0
+  QEMU | INFO  freeze: Q1 at 13.1 s, rescue at 18.1 s, stopped at 43.1 s after the freeze (mw_hostsim --seed 445397931, same world: 13.1 s, 18.1 s, 43.1 s)
+  QEMU | CHECK rescue_kill: AI_GONE after the kill      PASS 3 ms after the command's tick
+  QEMU | INFO  rescue_kill: proc dead line 29 ms after the ctl was sent, running again 1500 ms later (wall clock on the host, QEMU)
+  QEMU | CHECK cpu_hog: 1 kHz control loop keeps ticking PASS 1000 ticks/s over 46.1 s; 0 late ticks during the hog
+  QEMU | INFO  cpu_hog: arbiterd gap worst 12.623 ms (since start), p99 1.120 ms (measured in QEMU)
+  QEMU | CHECK cpu_hog: telemetry kept flowing          PASS longest gap between state lines 19 ms
+
+## evidence/phase3_20261215_014210_secpol.txt
+mode: secpol policy pushed (MW_SECPOL=1)
+== MINDWIRE Phase 3 smoke  2026-12-15T01:42:10+05:00
+== result: 0 failed checks
+CHECK lines: 95 (95 PASS, 0 FAIL); the drive script's own CHECK lines are included and also roll up into the smoke's one 'live runs' check
+
+### checks (in run order)
+PASS  make host-test
+PASS  make qnx (x86_64 + aarch64le)
+PASS  make qnx-tools (mw-pubkey)
+PASS  deploy (scp)  | /tmp/mindwire/bin
+PASS  deploy policy + secpolpush (scp)  | /tmp/mindwire/secpol/mindwire_policy.bin
+PASS  secpolpush
+PASS  a NEW SSH login works under the policy
+PASS  system up (paths, telemetryd, jailed rescue_aid)
+PASS  evidence.pub fetched: 64 hex digits  | 41972c753d271be0f93522cd179885397d3b2aded55f113f333a0407daaf53e2
+PASS  evidence.pub = the key in arbiterd's log  | log 41972c753d271be0f93522cd179885397d3b2aded55f113f333a0407daaf53e2
+PASS  devctl 0x45 key = evidence.pub, Ed25519  | exit 0
+PASS  evidence node refuses uid 1000  | exit 1
+PASS  plantd runs as uid 1003  | [1206.608] plantd[3522562]: highway_truck seed 445397932, held; shm 4096 bytes; rack + plant attached; uid 1003, prio 64, cpu 0
+PASS  arbiterd runs as uid 1002  | [1206.634] arbiterd[3530775]: steer + evidence attached; pool 3 x prio 20 (fixed) cpu 1; control prio 65 cpu 0; uid 1002
+PASS  driver_detd runs as uid 1001  | [1206.654] driver_detd[3530776]: wheel input on :7001; prio 19 cpu 2; uid 1001
+PASS  rescue_aid runs as uid 1000  | [1206.656] rescue_aid[3530777]: jailed: uid 1000, cpu 3, SCHED_SPORADIC 16/10 4 ms per 20 ms, no core dumps; classical planner 100 Hz; secpol policy 0x1d6c7632, type rescue_t (6)
+PASS  telemetryd runs as uid 1004  | [1206.658] telemetryd[3530778]: telemetry + ctl on :7002; QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc; prio 15 cpu 1; uid 1004
+PASS  supervisord runs in its secpol type  | [1206.655] supervisord[3502102]: system up: highway_truck seed 445397932; ctl on /dev/mindwire/ctl; prio 18 cpu 1; secpol policy 0x1d6c7632, type supervisord_t (2)
+PASS  rescue_aid runs in its secpol type  | [1206.656] rescue_aid[3530777]: jailed: uid 1000, cpu 3, SCHED_SPORADIC 16/10 4 ms per 20 ms, no core dumps; classical planner 100 Hz; secpol policy 0x1d6c7632, type rescue_t (6)
+PASS  secpol_resmgr_attach applied the mount_point rules  | 5/5 paths
+PASS  MAC: driver_t (uid 1000) may reach /dev/mindwire/steer
+PASS  MAC: hogd_t (same uid 1000) is refused /dev/mindwire/steer  | exit 1
+PASS  probes (direct): 7/7 denied as expected  | exit 0
+PASS  probes (direct): probe 1 errno = EPERM  | got EPERM
+PASS  probes (direct): probe 6 errno = EPERM  | got EPERM
+PASS  root may write /dev/mindwire/ctl
+PASS  probes (supervisord handle): 7/7 denied as expected  | 7/7 PASS
+PASS  probes (supervisord handle): probe 1 errno = EPERM  | got EPERM
+PASS  probes (supervisord handle): probe 6 errno = EPERM  | got EPERM
+PASS  hello on connect  | QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc / mindwire qnx phase4 wire v1
+PASS  proc table right after hello  | hello line 1, first proc line 2
+PASS  proc table on connect: the 6 MINDWIRE processes running  | plantd:running/3522562 arbiterd:running/3530775 driver_detd:running/3530776 rescue_aid:running/3530777 supervisord:running/3502102 telemetryd:running/3530778
+PASS  freeze: world reset and held
+PASS  freeze: first wheel sample starts the world
+PASS  freeze: two questions, then RMF  | Q1 17100 Q1_FAIL 18600 Q2 19100 Q2_FAIL 20600 RMF 22100 (ticks)
+PASS  freeze: R79 lane change approved  | LC_APPROVED 31848
+PASS  freeze: stopped  | STOPPED 47114
+PASS  freeze: no body state carried over from the last world
+PASS  freeze: MINDWIRE car never crashed  | 2888 states
+PASS  freeze: final state stopped on the shoulder  | tick 48134 phase RMF_STOPPED authority FALLBACK status ['hazards', 'stopped', 'on_shoulder', 'unlocked', 'ecall_sent', 'parked']
+PASS  freeze: no question while the driver is still driving
+PASS  freeze: first question within 15 s of the freeze  | 13.1 s
+PASS  freeze: input is live phone, not synthetic  | 2888/2888 states, 2407 wheel lines sent
+PASS  rescue_kill: world reset and held
+PASS  rescue_kill: first wheel sample starts the world
+PASS  rescue_kill: rescue_aid holds authority in RMF
+PASS  rescue_kill: no question while the driver is still driving
+PASS  rescue_kill: first question within 15 s of the freeze  | 13.2 s
+PASS  rescue_kill: AI_GONE after the kill  | 9 ms after the command's tick
+PASS  rescue_kill: core fallback takes over  | 312/1721 RMF states FALLBACK
+PASS  rescue_kill: two questions, then RMF  | Q1 17159 Q1_FAIL 18659 Q2 19159 Q2_FAIL 20659 RMF 22159 (ticks)
+PASS  rescue_kill: stopped  | STOPPED 48334
+PASS  rescue_kill: no body state carried over from the last world
+PASS  rescue_kill: MINDWIRE car never crashed  | 3051 states
+PASS  rescue_kill: final state stopped on the shoulder  | tick 50850 phase RMF_STOPPED authority FALLBACK status ['hazards', 'stopped', 'on_shoulder', 'unlocked', 'ecall_sent', 'parked']
+PASS  rescue_kill: input is live phone, not synthetic  | 3051/3051 states, 2543 wheel lines sent
+PASS  rescue_kill: proc table had rescue_aid running before the kill  | (3530777, 'running', 0)
+PASS  rescue_kill: proc lines rescue_aid dead -> respawning -> running  | dead -> respawning -> running
+PASS  rescue_kill: dead line names the killed pid; respawn has a new pid, restarts + 1  | killed 3530777 (restarts 0), dead pid 3530777, new pid 4657170 (restarts 1)
+PASS  cpu_hog: world reset and held
+PASS  cpu_hog: first wheel sample starts the world
+PASS  cpu_hog: proc lines hogd running on cpu_hog_on, dead after cpu_hog_off  | running(pid 4657172) -> dead(pid 4657172)
+PASS  cpu_hog: no question while the driver is still driving
+PASS  cpu_hog: first question within 15 s of the freeze  | 13.1 s
+PASS  cpu_hog: two questions, then RMF  | Q1 17102 Q1_FAIL 18602 Q2 19102 Q2_FAIL 20602 RMF 22102 (ticks)
+PASS  cpu_hog: R79 lane change approved  | LC_APPROVED 31842
+PASS  cpu_hog: stopped  | STOPPED 47113
+PASS  cpu_hog: no body state carried over from the last world
+PASS  cpu_hog: MINDWIRE car never crashed  | 3129 states
+PASS  cpu_hog: final state stopped on the shoulder  | tick 52135 phase RMF_STOPPED authority FALLBACK status ['hazards', 'stopped', 'on_shoulder', 'unlocked', 'ecall_sent', 'parked']
+PASS  cpu_hog: 1 kHz control loop keeps ticking  | 1000 ticks/s over 46.0 s; 0 late ticks during the hog
+PASS  cpu_hog: telemetry kept flowing  | longest gap between state lines 19 ms
+PASS  every telemetry line parsed as JSON  | 0 bad lines
+PASS  arbiterd never restarted (one evidence chain, one key)  | first (3530775, 'running', 0), last (3530775, 'running', 0); 6 proc lines
+PASS  live runs (freeze rescue_kill cpu_hog)  | see CHECK lines above
+PASS  supervisord respawned rescue_aid  | 1 respawns
+PASS  plantd revoke on io_close_ocb  | 3 revoke calls logged
+PASS  evidence.pub unchanged after the runs  | 41972c753d271be0f93522cd179885397d3b2aded55f113f333a0407daaf53e2
+PASS  devctl 0x45 after the runs: same key  | records signed so far 29
+PASS  supervisord shutdown stops every daemon  | 0 left
+PASS  arbiterd: secret key wiped at shutdown  | 29 records signed
+PASS  telemetry matches docs/telemetry_v1.schema.json
+PASS  proc lines alone pass the schema  | 6 proc lines
+PASS  mw-verify (host) on the capture  | exit 0
+PASS  t_ns convention = tick ms (arbiterd)
+PASS  a forced t_ns = (tick+1) ms is rejected  | exit 1
+PASS  one hash hex digit flipped: mw-verify FAILS there  | exit 1, line 4347
+PASS  one sig hex digit flipped: mw-verify FAILS there  | exit 1, line 4347
+PASS  one prev_hash hex digit flipped: mw-verify FAILS there  | exit 1, line 4347
+PASS  mw-verify (QNX x86_64) on the target: capture  | exit 0
+PASS  mw-verify (QNX x86_64) on the target: sig tamper  | exit 1
+PASS  capture: every event has its evidence record  | 29 events
+PASS  capture: every evidence record has its event  | 29 records
+PASS  capture: from genesis, N = records arbiterd signed  | capture 29 records (0..28), arbiterd signed 29
+PASS  capture cross-checks (scripts/check_capture.py)
+
+### Phase 4 lines copied from the log
+  CHECK make qnx-tools (mw-pubkey)               PASS
+  policy id before: policy id:0
+  policy id now: policy id:1d6c7632
+  mw-pubkey (root): 41972c753d271be0f93522cd179885397d3b2aded55f113f333a0407daaf53e2 alg=1 records=0
+  mw-pubkey (uid 1000): mw-pubkey: open /dev/mindwire/evidence: Operation not permitted
+  PROBE 6 open /dev/mindwire/ctl O_WRONLY    DENIED  errno=EPERM(1) expected=EACCES|EPERM (refused by the secpol policy) -> PASS
+  CHECK probes (direct): probe 6 errno = EPERM   PASS got EPERM
+  CHECK probes (supervisord handle): probe 6 errno = EPERM PASS got EPERM
+  INFO  rescue_kill: proc lines after the kill: 3; rescue_aid dead(pid 3530777, restarts 0) -> respawning(pid 0, restarts 0) -> running(pid 4657170, restarts 1)
+  CHECK rescue_kill: proc table had rescue_aid running before the kill PASS (3530777, 'running', 0)
+  CHECK rescue_kill: proc lines rescue_aid dead -> respawning -> running PASS dead -> respawning -> running
+  INFO  rescue_kill: proc dead line 21 ms after the ctl was sent, running again 1500 ms later (wall clock on the host, QEMU)
+  mw-pubkey (root): 41972c753d271be0f93522cd179885397d3b2aded55f113f333a0407daaf53e2 alg=1 records=29
+  0 MINDWIRE processes left after slay supervisord
+  [1370.403] arbiterd[3530775]: stopping: 29 evidence records signed; secret key wiped
+  CHECK arbiterd: secret key wiped at shutdown   PASS 29 records signed
+  error: tmp/mindwire/bin/mw-pubkey (pid:3739676) type default lacks ability CHANNEL_CONNECT(12) (mw_evid_t) as non-root
+  policy still in force: policy id:1d6c7632 -- restart QEMU to remove it
+  mw-verify: PASS: 29 evidence records (index 0..28, from genesis), 29 passed, 0 failed; 9354 other lines
+  mw-verify: Ed25519 key 41972c753d271be0f93522cd179885397d3b2aded55f113f333a0407daaf53e2; t_ns = tick ms (arbiterd)
+  mw-verify: FAIL line 1064: index 0: hash does not match the record (payload or hash altered)
+  mw-verify: FAIL line 1157: index 1: hash does not match the record (payload or hash altered)
+  mw-verify: FAIL line 1190: index 2: hash does not match the record (payload or hash altered)
+  tampered line 4347 (evidence index 14, AI_GONE): hash hex digit 37 '2' -> '3'
+  mw-verify: FAIL line 4347: index 14: hash does not match the record (payload or hash altered)
+  mw-verify: FAIL line 4517: index 15: chain break: prev_hash is not the previous record's hash
+  mw-verify: FAIL: 29 evidence records (index 0..28, from genesis), 27 passed, 2 failed; 9354 other lines
+  tampered line 4347 (evidence index 14, AI_GONE): sig hex digit 37 '1' -> '0'
+  mw-verify: FAIL line 4347: index 14: bad Ed25519 signature (wrong key, or hash/sig altered)
+  mw-verify: FAIL: 29 evidence records (index 0..28, from genesis), 28 passed, 1 failed; 9354 other lines
+  tampered line 4347 (evidence index 14, AI_GONE): prev_hash hex digit 37 'a' -> 'b'
+  mw-verify: FAIL line 4347: index 14: chain break: prev_hash is not the previous record's hash
+
+### timing figures (QEMU/KVM (4 vCPU on the dev host), not bare-metal WCET)
+  QEMU plantd (whole run, last 10 s report): 159999 gaps, worst 2.064 ms, p99 1.110 ms, >2 ms 5, negative 0; grants 7 revokes 3
+  QEMU arbiterd (whole run, last 10 s report): 159999 gaps, worst 2.050 ms, p99 1.110 ms, >2 ms 6, negative 0; plant read fails 0, rack errors 0, events dropped 0; stamped ahead 0 (max 0 ticks)
+  QEMU driver_detd (whole run, last 10 s report): worst gap 26.199 ms, >2 ms 12; lines dropped 0, proposals refused 0
+  QEMU | INFO  freeze: Q1 at 13.1 s, rescue at 18.1 s, stopped at 43.1 s after the freeze (mw_hostsim --seed 445397931, same world: 13.1 s, 18.1 s, 43.1 s)
+  QEMU | CHECK rescue_kill: AI_GONE after the kill      PASS 9 ms after the command's tick
+  QEMU | INFO  rescue_kill: proc dead line 21 ms after the ctl was sent, running again 1500 ms later (wall clock on the host, QEMU)
+  QEMU | CHECK cpu_hog: 1 kHz control loop keeps ticking PASS 1000 ticks/s over 46.0 s; 0 late ticks during the hog
+  QEMU | INFO  cpu_hog: arbiterd gap worst 2.050 ms (since start), p99 1.090 ms (measured in QEMU)
+  QEMU | CHECK cpu_hog: telemetry kept flowing          PASS longest gap between state lines 19 ms
+
