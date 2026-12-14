@@ -1,0 +1,6 @@
+mw_hostsim: evidence key 585d355b7d15dc61fbf6bf7634dbcbfa17715a9f671f3125ecbaf9f76ec7f374 (/dev/urandom)
+mw_hostsim: public key in evidence/phase5/fix/freeze_recapture_hostsim_telemetry.ndjson.pub
+mw_hostsim: highway_truck, wheel in 127.0.0.1:17001, telemetry+ctl 127.0.0.1:17002, seed 445397931; waiting for the first wheel sample
+mw_hostsim: client on 7002
+mw_hostsim: client on 7001
+mw_hostsim: 48181 steps; host loop worst gap 1.660 ms, p99 1.170 ms, late 0

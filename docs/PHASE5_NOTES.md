@@ -343,7 +343,22 @@ Done, inside its 45 min box. Commit `6f0b5f4`; this is the only `qnx/` change in
     - the native self-test runs 12M random ticks with 0 failures.
 
 ### After the merge
-Pending at the merge commit: `make hostsim` and the `freeze.ndjson` re-capture follow.
+`main` was fast-forwarded to `ac3fd0f` once every gate was green. On the merged code:
+- **`make hostsim`**: built, 0 warnings.
+- **Fixture re-capture** (`host/web/fixtures/freeze.ndjson`, so the cockpit demo matches the shipped code):
+  - `build/host/mw_hostsim --scenario highway_truck --seed 445397931 --port-input 17001 --port-telem 17002 --telemetry-out evidence/phase5/fix/freeze_recapture_hostsim_telemetry.ndjson`
+  - then `scripts/qnx_phase3_drive.py --input-port 17001 --telem-port 17002 --out evidence/phase5/fix/freeze_recapture freeze`
+  - The fixture is the drive script's 7002 capture, unedited: 3,094 lines (hello, 3,025 state, 50 timing, 9 event, 9 evidence), md5 `c74885fdfdc96a95ba1d535e41c5533c` (was `b0650042…`, 2,973 lines).
+  - Same structure as before: one world from tick 0, no reset, the same hello line. The same 9 events in the same order (Q1, Q1_FAIL, Q2, Q2_FAIL, RMF, LC_ALLOWED, 2 x LC_APPROVED, STOPPED), about 26 ticks later than the old file because the drive script runs on wall-clock time.
+  - Q1 13.1 s, RMF 18.1 s, stopped 43.1 s after the freeze; "no question while the driver is still driving" PASS (`evidence/phase5/fix/freeze_recapture_drive.log`).
+  - The new capture opens with 136 held tick-0 state lines (2.3 s before the first wheel sample), against 18 in the old one.
+  - The drive script's 3 `proc` checks FAIL on the host. They are QNX-only: mw_hostsim sends no `proc` lines. They are not a gate.
+  - Signatures: `mw-verify --pubkey evidence/phase5/fix/freeze_recapture_hostsim_telemetry.ndjson.pub` on the fixture: PASS, 9/9 from genesis, `t_ns = (tick+1) ms (mw_hostsim)`. The key is a fresh `/dev/urandom` key; its `.pub` is kept in `evidence/phase5/fix/`, not in `host/web/`.
+- **Recordings made before the fix are not expected to replay bit-identically.** F2 changed the core, and F1 the driver layer. Measured on `recordings/` (`evidence/phase5/fix/replay_prefix_vs_fixed.txt`, pre-fix build `7cd8d6f` vs fixed build):
+  - 3 sessions replay byte-identically on both builds;
+  - 3 hold no input lines;
+  - `trackc_check_20261212_235905` (514,229 telemetry lines) differs on 1,223 lines. Its first difference is a **HANDBACK 21 ms earlier with the fixed core** (tick 13,790 → 13,769): the F2 restart acting on recorded input. Both builds give 207 events, 13 of them handbacks.
+  - Replay identity holds within one build, as before. Across the fix it is not a property, and it was never claimed for recordings made with older code.
 
 ### New files and targets (fix pass)
 | File / target | What |
@@ -364,4 +379,5 @@ Pending at the merge commit: `make hostsim` and the `freeze.ndjson` re-capture f
 | `51576b1` | C: CBMC reverify evidence (groups, induct, TRACE 1-4, mutants) |
 | `662772f` | C: `step_ub` alone, PROOFS.md re-verification and UB sections, HANDOFF |
 | `6f0b5f4` | E: slog2 chain head, `scripts/check_evhead.py`, live freeze check |
-| (this commit) | PHASE5_NOTES fix-pass section |
+| `ac3fd0f` | PHASE5_NOTES fix-pass section; `main` fast-forwarded here |
+| (next) | after the merge: fixture re-capture, replay comparison |

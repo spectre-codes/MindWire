@@ -1,0 +1,23 @@
+CHECK hello on connect                         PASS Linux fedora 7.3.8-300.fc45.x86_64 x86_64 (MINDWIRE host sim, not QNX) / mw_hostsim phase2 wire v1
+CHECK proc table right after hello             FAIL hello line 1, first proc line None
+CHECK proc table on connect: the 6 MINDWIRE processes running FAIL no proc line
+== run: acted freeze (4 s of wheel motion on 7001, then the volunteer holds still)
+INFO  ctl scenario highway_truck
+CHECK freeze: world reset and held             PASS 
+CHECK freeze: first wheel sample starts the world PASS 
+INFO  freeze: volunteer holds still from about tick 4000
+CHECK freeze: two questions, then RMF          PASS Q1 17118 Q1_FAIL 18618 Q2 19118 Q2_FAIL 20618 RMF 22118 (ticks)
+CHECK freeze: R79 lane change approved         PASS LC_APPROVED 31865
+CHECK freeze: stopped                          PASS STOPPED 47143
+CHECK freeze: no body state carried over from the last world PASS 
+CHECK freeze: MINDWIRE car never crashed       PASS 2889 states
+CHECK freeze: final state stopped on the shoulder PASS tick 48150 phase RMF_STOPPED authority FALLBACK status ['hazards', 'stopped', 'on_shoulder', 'unlocked', 'ecall_sent', 'parked']
+INFO  freeze: authorities during RMF: ['FALLBACK', 'RESCUE']
+INFO  freeze: events ['Q1_START', 'Q1_FAIL', 'Q2_START', 'Q2_FAIL', 'RMF_START', 'LC_ALLOWED', 'LC_APPROVED', 'LC_APPROVED', 'STOPPED']
+CHECK freeze: no question while the driver is still driving PASS 
+CHECK freeze: first question within 15 s of the freeze PASS 13.1 s
+INFO  freeze: Q1 at 13.1 s, rescue at 18.1 s, stopped at 43.1 s after the freeze (mw_hostsim --seed 445397931, same world: 13.1 s, 18.1 s, 43.1 s)
+CHECK freeze: input is live phone, not synthetic PASS 2889/2889 states, 2408 wheel lines sent
+CHECK every telemetry line parsed as JSON      PASS 0 bad lines
+CHECK arbiterd never restarted (one evidence chain, one key) FAIL first None, last None; 0 proc lines
+drive: 3 failed checks

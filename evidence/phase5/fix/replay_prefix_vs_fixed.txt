@@ -1,0 +1,17 @@
+# Replay of the recordings in recordings/ with a pre-fix mw_hostsim (commit 7cd8d6f, core md5 ec9b3c04...) and the fixed one (ac3fd0f, core md5 7b78cd18...): mw_hostsim --replay R --out X --telemetry-out T; 2026-12-14T21:44:11Z
+# columns: recording, telemetry lines, md5 pre, md5 fixed, lines that differ
+trackc_check_20261212_212012 0 d41d8cd98f00 d41d8cd98f00 0  (recording has no input lines: replayed 0 steps)
+trackc_check_20261212_233100 0 d41d8cd98f00 d41d8cd98f00 0  (recording has no input lines: replayed 0 steps)
+trackc_check_20261212_233232 9429 c02aa7239e0b c02aa7239e0b 0
+trackc_check_20261212_233553 0 d41d8cd98f00 d41d8cd98f00 0  (recording has no input lines: replayed 0 steps)
+trackc_check_20261212_233607 870 cfdb5842340f cfdb5842340f 0
+trackc_check_20261212_233708 78318 6ae487e6e2d3 6ae487e6e2d3 0
+trackc_check_20261212_235905 514229 e92e80896777 d804b40a1038 1223
+# trackc_check_20261212_235905: first difference, event lines (< pre-fix, > fixed):
+< {"t":"event","v":1,"tick":13790,"code":"HANDBACK","values":[300,-52,-258,0,0,0,0,0],"evidence_index":26}
+< {"t":"event","v":1,"tick":15385,"code":"AEB","values":[16196,-4000,0,0,0,0,0,0],"evidence_index":27}
+< {"t":"event","v":1,"tick":27230,"code":"Q1_START","values":[1,-1801,324,1158,0,0,0,0],"evidence_index":28}
+> {"t":"event","v":1,"tick":13769,"code":"HANDBACK","values":[300,-52,-257,0,0,0,0,0],"evidence_index":26}
+> {"t":"event","v":1,"tick":15353,"code":"AEB","values":[16196,-4000,0,0,0,0,0,0],"evidence_index":27}
+> {"t":"event","v":1,"tick":27230,"code":"Q1_START","values":[1,-1802,328,1158,0,0,0,0],"evidence_index":28}
+# events: 207 in both, HANDBACK 13 in both; the first HANDBACK that differs comes 21 ms earlier with the fixed core (13790 -> 13769)
