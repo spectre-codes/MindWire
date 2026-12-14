@@ -183,7 +183,8 @@ endef
 define QNXD_BIN
 $(B)/$(1)/$(3): qnx/$(3)/$(3).c $(B)/$(1)/obj/qx_mw_qnxd.o $(B)/$(1)/libmw.a $(QNXD_HDRS)
 	$(QCC) -V$(2) $(STD_QNX) $(DWARN) $(OPT) $(QNXD_INC) qnx/$(3)/$(3).c $(B)/$(1)/obj/qx_mw_qnxd.o \
-	    $(B)/$(1)/libmw.a -lm -lsecpol $(if $(filter $(3),$(QNXD_NET)),-lsocket) -o $$@
+	    $(B)/$(1)/libmw.a -lm -lsecpol $(if $(filter $(3),$(QNXD_NET)),-lsocket) \
+	    $(if $(filter $(3),arbiterd),-lslog2) -o $$@
 endef
 
 $(eval $(call QNX_ARCH,x86_64,gcc_ntox86_64,ntox86_64))

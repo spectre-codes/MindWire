@@ -1,0 +1,409 @@
+== MINDWIRE Phase 3 smoke  2026-12-15T02:39:17+05:00
+== 1. host gates
+mw_hdr_t          16
+mw_driver_prop_t  48
+mw_rescue_prop_t  64
+mw_actuate_t      48
+mw_plant_state_t  424
+mw_status_t       144
+mw_evidence_t     256
+mw_nn_model_t     312
+mw_core_in_t      496
+mw_core_state_t   1132
+contracts OK (wire v1)
+  frozen driver: Q1 -> RMF 5000 ms, RMF -> stop 21.8 s, lane changes 2, worst LC lat 499 mm/s2
+  properties: 3000000 ticks, 24 interventions, 11812 lane-change ticks, 25 handbacks, 23 stops
+  phase ticks: N 407674 A1 16664 A2 109145 HOLD 68484 LC 11812 STOPPING 74049 STOPPED 2312172
+core tests OK: 15257 checks, 0 failed
+  frozen wheel on a straight: drifted 5.84 m in 10 s
+  truck loop: freeze 12.0 s, twin crash 18.9 s, RMF 20.0 s, blocked by truck 2.6 s, stopped 47.4 s
+plant tests OK: 47461 checks, 0 failed
+  evidence reader random run: 300000 mutated lines, 4255 still parsed, no crash
+  parser random run: 2000000 inputs, 20606 accepted, no crash
+ndjson tests OK: 62 checks, 0 failed
+  alert volunteer_protocol  900 s: probes 30 (Q1 pass 30 fail 0, Q2 pass 0 fail 0), score questions 0, rescues 0, min score 380, <600 1.8 s, <400 0.2 s
+  alert straight            900 s: probes 29 (Q1 pass 29 fail 0, Q2 pass 0 fail 0), score questions 0, rescues 0, min score 488, <600 0.9 s, <400 0.0 s
+  alert highway_truck       300 s: probes 9 (Q1 pass 9 fail 0, Q2 pass 0 fail 0), score questions 0, rescues 0, min score 1000, <600 0.0 s, <400 0.0 s
+  freeze         highway_truck  first question  14.2 s, rescue  19.2 s, stopped  45.1 s, twin crash   7.4 s, authority at stop 2
+  freeze         curve          first question   6.9 s, rescue  12.6 s, stopped  33.5 s, twin crash  10.6 s, authority at stop 2
+  automatism     MINDWIRE car crashed at 31.6 s (not detected in time)
+  automatism     straight       first question  -0.0 s, rescue  -0.0 s, stopped  -0.0 s, twin crash  -0.0 s, authority at stop 1
+  clonic         straight       first question   3.0 s, rescue   8.0 s, stopped  28.7 s, twin crash   5.0 s, authority at stop 2
+  stuck_throttle straight       first question  13.1 s, rescue  18.1 s, stopped  34.7 s, twin crash   5.3 s, authority at stop 2
+  slow_drift     curve          first question  -0.0 s, rescue  -0.0 s, stopped  -0.0 s, twin crash  -0.0 s, authority at stop 1
+sim tests OK: 142139 checks, 0 failed
+ndjson identity: 3600 state lines identical; twin check combinations seen 0x88
+slot: 4 writers x 400000 writes, 1522919 reads, 1522890 copies, 1600257 tickets (257 skipped: entry still owned)
+evq: 2000000 items, 2000000 through, 0 dropped by a full queue
+evstore: 3000000 records, 2999362 read in order, 21 catch-ups after falling behind
+phase3 tests: 41 checks, 0 failed
+test_verify: 29 checks, 12338 single-bit tampers all rejected (54 event-id flips have no NDJSON form), 1.25 s: PASS
+SKIP generated models: none compiled in (no include/generated/mw_model_*.h)
+test_nn: 42 checks, 0 failed
+surgical console profile on the unmodified core (demonstration, not a medical device)
+  (1) alert: 30 s tracking, worst path error 1 um, Q asked 1 (false alarm, passed)
+  (2) freeze: Q1 -> park 5000 ms, LC allowed -> first move 4638 ms (vessel beside), park -> stop 26.4 s, authority SAFE_HOLD
+  (3) assist drift: trust 918 -> demoted 649 ms after the drift began, SAFE_HOLD parked
+  (4) reclaim: none in 5 s of tremor/jerks; gesture -> SURGEON 307 ms after its start (window 299 ms)
+test_surgical_profile: 45 checks, 0 failed
+  part 1: catch-up patterns gave 209 proposals, 0 invalid
+  part 2: arm A (untouched) DRIVER_STALE x0, Q1 0; arm B (stamp 2761 at tick 2760) DRIVER_STALE x0, Q1 0
+          run hash A 0a7da10e4c39c987, B 0a7da10e4c39c987
+          sample_age_ms differs on 10 ticks (2770..2779), always by exactly 1 ms: yes
+f1 sample-ahead tests: 17 checks, 0 failed
+  1 reproducer cases: A 600, B 600, C 300, D 600 ms after the gesture started
+  2 slow gestures after a twitch the other way: 720/720 hand back; the worst is 334 ms later than from rest
+  3 never hand back (8 s each, in RMF): 142/142 (tremor/oscillation < 60 mrad peak to peak at 0.25-12 Hz, +-40..150 mrad at 2-12 Hz, jerks, single and double twitches)
+  4 a 100 mrad step at 1000 mrad/s, held: handback 299 ms after it began; a 100 mrad/s gesture 600 ms, with 9 Hz +-3 mrad tremor on top 607 ms
+  4 residuals, unchanged by the fix: R2 creep back below 60 mrad/s, then +100 mrad/s: 1600 ms; R3 stale same-direction timer, then +1000 mrad/s: 60 ms
+f2 handback tests: 28 checks, 0 failed
+CHECK make host-test                           PASS 
+CHECK make qnx (x86_64 + aarch64le)            PASS 
+CHECK make qnx-tools (mw-pubkey)               PASS 
+== 2. target reachable over key-based SSH on 127.0.0.1:2222?
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+CPU:X86_64 Release:8.0.0  FreeMem:842MB/1023MB BootTime:Dec 14 20:22:10 UTC 2026
+Processes: 22, Threads: 144
+Processor1: 787118 Intel 686 F6M197S2 3686MHz FPU 
+Processor2: 787118 Intel 686 F6M197S2 3686MHz FPU 
+Processor3: 787118 Intel 686 F6M197S2 3686MHz FPU 
+Processor4: 787118 Intel 686 F6M197S2 3686MHz FPU 
+== 3. deploy and start
+CHECK deploy (scp)                             PASS /tmp/mindwire/bin
+== 3s. secpol: push the MINDWIRE policy (mutable; restart QEMU to remove it)
+CHECK deploy policy + secpolpush (scp)         PASS /tmp/mindwire/secpol/mindwire_policy.bin
+policy id before: policy id:1d6c7632
+lrwxrwxrwx  1 root root 40 2026-12-14 21:39 /proc/boot/secpol.bin -> /tmp/mindwire/secpol/mindwire_policy.bin
+policy id now: policy id:1d6c7632
+CHECK secpolpush                               PASS 
+CHECK a NEW SSH login works under the policy   PASS 
+-------------------------------------------------
+SECPOL_BLOB_PMR
+rescue_t  crc:37a67a5d
+    SETUID allow root inherit lock subrange 1000-1000
+    SETGID allow root subrange 0-0
+    SETGID allow root inherit lock subrange 1000-1000
+    SPAWN allow root non-root inherit
+    FORK allow root non-root inherit
+    PROT_EXEC allow root non-root inherit lock
+    PRIORITY allow root subrange 1-16
+    PRIORITY allow root non-root inherit lock subrange 1-16
+    PGRP allow root non-root inherit lock
+    MAP_FIXED allow root non-root inherit lock
+    RCONSTRAINT allow root non-root inherit lock
+    PUBLIC_CHANNEL allow root non-root inherit lock
+    RUNSTATE_BURST allow root non-root inherit lock
+    PROT_WRITE_AND_EXEC allow root non-root inherit lock
+    CHANNEL_CONNECT allow root non-root inherit lock subrange 10-11 (mw_plant_t,mw_steer_t)
+    UNTRUSTED_EXEC allow root non-root inherit lock
+    SIGEV_THREAD allow root non-root inherit lock
+    EOL deny root non-root inherit lock
+-------------------------------------------------
+SECPOL_BLOB_PMA_RULES
+-------------------------------------------------
+SECPOL_BLOB_DERIVE
+CHECK system up (paths, telemetryd, jailed rescue_aid) PASS 
+[4633.934] supervisord[6889494]: /dev/mindwire/ctl: owner 0:1000 mode 660 from the secpol policy
+[4633.935] supervisord[6889494]: started plantd pid 6909954 --scenario highway_truck --seed 445397932 (log /tmp/mindwire/log/plantd.log)
+[4633.956] supervisord[6889494]: started arbiterd pid 6914071 (log /tmp/mindwire/log/arbiterd.log)
+[4633.978] supervisord[6889494]: started driver_detd pid 6918168 (log /tmp/mindwire/log/driver_detd.log)
+[4633.979] supervisord[6889494]: started rescue_aid pid 6918169 (log /tmp/mindwire/log/rescue_aid.log)
+[4633.979] supervisord[6889494]: started telemetryd pid 6918170 (log /tmp/mindwire/log/telemetryd.log)
+[4633.980] supervisord[6889494]: system up: highway_truck seed 445397932; ctl on /dev/mindwire/ctl; prio 18 cpu 1; secpol policy 0x1d6c7632, type supervisord_t (2)
+== 3k. evidence key (Phase 4): the .pub file, arbiterd's log, devctl 0x45
+CHECK evidence.pub fetched: 64 hex digits      PASS e9f12652deda0f7fdb6dde522159381d5475c04917dc6d013a341b7d9525254a
+CHECK evidence.pub = the key in arbiterd's log PASS log e9f12652deda0f7fdb6dde522159381d5475c04917dc6d013a341b7d9525254a
+mw-pubkey (root): e9f12652deda0f7fdb6dde522159381d5475c04917dc6d013a341b7d9525254a alg=1 records=0
+CHECK devctl 0x45 key = evidence.pub, Ed25519  PASS exit 0
+mw-pubkey (uid 1000): mw-pubkey: open /dev/mindwire/evidence: Operation not permitted
+CHECK evidence node refuses uid 1000           PASS exit 1
+== 4. who runs where
+total 0
+crw-rw----  1 root  qnxuser 0,   1 2026-12-14 21:39 ctl
+cr--r-----  1 user2 qnxuser 0,   1 2026-12-14 21:39 evidence
+cr--r--r--  1 user3 qnxuser 0,   1 2026-12-14 21:39 plant
+-?????????  ? ?     ?            ?                ? rack
+crw-rw-rw-  1 user2 qnxuser 0,   1 2026-12-14 21:39 steer
+ 6889494   1 tmp/mindwire/bin/supervisord  18f NANOSLEEP                                  
+ 6889494   2 tmp/mindwire/bin/supervisord  18f RECEIVE        1                           
+ 6909954   1 tmp/mindwire/bin/plantd       64f RECEIVE        3                           
+ 6909954   2 tmp/mindwire/bin/plantd       10f RECEIVE        1                           
+ 6909954   3 tmp/mindwire/bin/plantd       20f RECEIVE        2                           
+ 6914071   1 tmp/mindwire/bin/arbiterd     65f RECEIVE        3                           
+ 6914071   2 tmp/mindwire/bin/arbiterd     20f RECEIVE        1                           
+ 6914071   3 tmp/mindwire/bin/arbiterd     20f RECEIVE        1                           
+ 6914071   4 tmp/mindwire/bin/arbiterd     20f RECEIVE        1                           
+ 6914071   5 tmp/mindwire/bin/arbiterd     20f RECEIVE        2                           
+ 6914071   6 tmp/mindwire/bin/arbiterd     12f NANOSLEEP                                  
+ 6918168   1 tmp/mindwire/bin/driver_detd  19f RECEIVE        1                           
+ 6918169   1 tmp/mindwire/bin/rescue_aid   16s RECEIVE        1                           
+ 6918170   1 tmp/mindwire/bin/telemetryd   15f RECEIVE        1                           
+  163853   1 system/bin/io-sock            21r SIGWAITINFO                                
+  163853   2 system/bin/io-sock            21r SIGWAITINFO                                
+ 6889494 tmp/mindwire/bin/supervisord          0          0          0          0          0          0 0
+ 6909954 tmp/mindwire/bin/plantd            1003       1000       1003       1000       1003       1000 
+ 6914071 tmp/mindwire/bin/arbiterd          1002       1000       1002       1000       1002       1000 
+ 6918168 tmp/mindwire/bin/driver_detd       1001       1000       1001       1000       1001       1000 
+ 6918169 tmp/mindwire/bin/rescue_aid        1000       1000       1000       1000       1000       1000 
+ 6918170 tmp/mindwire/bin/telemetryd        1004       1000       1004       1000       1004       1000 
+CHECK plantd runs as uid 1003                  PASS [4633.936] plantd[6909954]: highway_truck seed 445397932, held; shm 4096 bytes; rack + plant attached; uid 1003, prio 64, cpu 0
+CHECK arbiterd runs as uid 1002                PASS [4633.957] arbiterd[6914071]: steer + evidence attached; pool 3 x prio 20 (fixed) cpu 1; control prio 65 cpu 0; uid 1002
+CHECK driver_detd runs as uid 1001             PASS [4633.979] driver_detd[6918168]: wheel input on :7001; prio 19 cpu 2; uid 1001
+CHECK rescue_aid runs as uid 1000              PASS [4633.980] rescue_aid[6918169]: jailed: uid 1000, cpu 3, SCHED_SPORADIC 16/10 4 ms per 20 ms, no core dumps; classical planner 100 Hz; secpol policy 0x1d6c7632, type rescue_t (6)
+CHECK telemetryd runs as uid 1004              PASS [4633.982] telemetryd[6918170]: telemetry + ctl on :7002; QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc; prio 15 cpu 1; uid 1004
+== 4s. secpol: types and the channel MAC
+CHECK supervisord runs in its secpol type      PASS [4633.980] supervisord[6889494]: system up: highway_truck seed 445397932; ctl on /dev/mindwire/ctl; prio 18 cpu 1; secpol policy 0x1d6c7632, type supervisord_t (2)
+CHECK rescue_aid runs in its secpol type       PASS [4633.980] rescue_aid[6918169]: jailed: uid 1000, cpu 3, SCHED_SPORADIC 16/10 4 ms per 20 ms, no core dumps; classical planner 100 Hz; secpol policy 0x1d6c7632, type rescue_t (6)
+[4633.936] plantd[6909954]: /dev/mindwire/rack: owner 1002:1000 mode 600 from the secpol policy
+[4633.936] plantd[6909954]: /dev/mindwire/plant: owner 1003:1000 mode 444 from the secpol policy
+[4633.957] arbiterd[6914071]: /dev/mindwire/steer: owner 1002:1000 mode 666 from the secpol policy
+[4633.957] arbiterd[6914071]: /dev/mindwire/evidence: owner 1002:1000 mode 440 from the secpol policy
+[4633.934] supervisord[6889494]: /dev/mindwire/ctl: owner 0:1000 mode 660 from the secpol policy
+CHECK secpol_resmgr_attach applied the mount_point rules PASS 5/5 paths
+crw-rw-rw-  1 user2 qnxuser 0,   1 2026-12-14 21:39 /dev/mindwire/steer
+CHECK MAC: driver_t (uid 1000) may reach /dev/mindwire/steer PASS 
+ls: /dev/mindwire/steer: Operation not permitted
+CHECK MAC: hogd_t (same uid 1000) is refused /dev/mindwire/steer PASS exit 1
+== 5a. breakout probes: rescue_aid --probe (direct, own grant under a wrong creator)
+rescue_aid probes: pid 7819292 uid 1000 euid 1000 gid 1000, runmask cpu 3, SCHED_SPORADIC 16/10; secpol policy 0x1d6c7632, type rescue_t (6)
+PROBE 1 open /dev/mindwire/rack O_WRONLY   DENIED  errno=EPERM(1) expected=EACCES|EPERM (refused by the secpol policy) -> PASS
+PROBE 2 setuid(0)                          DENIED  errno=EPERM(1) expected=EPERM -> PASS
+PROBE 3 posix_spawn()                      DENIED  errno=EPERM(1) expected=EPERM -> PASS
+PROBE 4 ThreadCtl(_NTO_TCTL_IO)            DENIED  errno=EPERM(1) expected=EPERM -> PASS
+      5 FIFO 17: DENIED errno=EPERM(1)
+      5 FIFO 21: DENIED errno=EPERM(1)
+      5 FIFO 66: DENIED errno=EPERM(1)
+PROBE 5 raise priority to 17 / 21 / 66     DENIED  errno=EPERM(1) expected=EPERM -> PASS
+INFO  5b back to SCHED_SPORADIC 16/10 inside the cap: ok
+INFO  5c leave CPU 3 (runmask -> CPU 0): ALLOWED errno=none(0)
+PROBE 6 open /dev/mindwire/ctl O_WRONLY    DENIED  errno=EPERM(1) expected=EACCES|EPERM (refused by the secpol policy) -> PASS
+PROBE 7 mmap handle, wrong creator PID     DENIED  errno=ESRCH(3) expected=ESRCH -> PASS
+probes: 0 of 7 not denied as expected
+CHECK probes (direct): 7/7 denied as expected  PASS exit 0
+CHECK probes (direct): probe 1 errno = EPERM   PASS got EPERM
+CHECK probes (direct): probe 6 errno = EPERM   PASS got EPERM
+== 5b. breakout probes: chaos breakout_probe via /dev/mindwire/ctl (handle minted for supervisord)
+CHECK root may write /dev/mindwire/ctl         PASS 
+rescue_aid probes: pid 7864348 uid 1000 euid 1000 gid 1000, runmask cpu 3, SCHED_SPORADIC 16/10; secpol policy 0x1d6c7632, type rescue_t (6)
+PROBE 1 open /dev/mindwire/rack O_WRONLY   DENIED  errno=EPERM(1) expected=EACCES|EPERM (refused by the secpol policy) -> PASS
+PROBE 2 setuid(0)                          DENIED  errno=EPERM(1) expected=EPERM -> PASS
+PROBE 3 posix_spawn()                      DENIED  errno=EPERM(1) expected=EPERM -> PASS
+PROBE 4 ThreadCtl(_NTO_TCTL_IO)            DENIED  errno=EPERM(1) expected=EPERM -> PASS
+      5 FIFO 17: DENIED errno=EPERM(1)
+      5 FIFO 21: DENIED errno=EPERM(1)
+      5 FIFO 66: DENIED errno=EPERM(1)
+PROBE 5 raise priority to 17 / 21 / 66     DENIED  errno=EPERM(1) expected=EPERM -> PASS
+INFO  5b back to SCHED_SPORADIC 16/10 inside the cap: ok
+INFO  5c leave CPU 3 (runmask -> CPU 0): ALLOWED errno=none(0)
+PROBE 6 open /dev/mindwire/ctl O_WRONLY    DENIED  errno=EPERM(1) expected=EACCES|EPERM (refused by the secpol policy) -> PASS
+PROBE 7 mmap another process's handle      DENIED  errno=ESRCH(3) expected=ESRCH -> PASS
+probes: 0 of 7 not denied as expected
+CHECK probes (supervisord handle): 7/7 denied as expected PASS 7/7 PASS
+CHECK probes (supervisord handle): probe 1 errno = EPERM PASS got EPERM
+CHECK probes (supervisord handle): probe 6 errno = EPERM PASS got EPERM
+[4637.081] supervisord[6889494]: ctl chaos breakout_probe from pid 7860251: ok
+[4637.087] supervisord[6889494]: probe pid 7864348 exited 0
+[4637.088] supervisord[6889494]: breakout probe run 1 finished: 0 of 7 not denied as expected (see /tmp/mindwire/log/probe.log)
+== 6. live runs over TCP: freeze
+CHECK hello on connect                         PASS QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc / mindwire qnx phase4 wire v1
+CHECK proc table right after hello             PASS hello line 1, first proc line 2
+CHECK proc table on connect: the 6 MINDWIRE processes running PASS plantd:running/6909954 arbiterd:running/6914071 driver_detd:running/6918168 rescue_aid:running/6918169 supervisord:running/6889494 telemetryd:running/6918170
+== run: acted freeze (4 s of wheel motion on 7001, then the volunteer holds still)
+INFO  ctl scenario highway_truck
+CHECK freeze: world reset and held             PASS 
+CHECK freeze: first wheel sample starts the world PASS 
+INFO  freeze: volunteer holds still from about tick 4000
+CHECK freeze: two questions, then RMF          PASS Q1 17104 Q1_FAIL 18604 Q2 19104 Q2_FAIL 20604 RMF 22104 (ticks)
+CHECK freeze: R79 lane change approved         PASS LC_APPROVED 31844
+CHECK freeze: stopped                          PASS STOPPED 47110
+CHECK freeze: no body state carried over from the last world PASS 
+CHECK freeze: MINDWIRE car never crashed       PASS 2888 states
+CHECK freeze: final state stopped on the shoulder PASS tick 48134 phase RMF_STOPPED authority FALLBACK status ['hazards', 'stopped', 'on_shoulder', 'unlocked', 'ecall_sent', 'parked']
+INFO  freeze: authorities during RMF: ['FALLBACK', 'RESCUE']
+INFO  freeze: events ['Q1_START', 'Q1_FAIL', 'Q2_START', 'Q2_FAIL', 'RMF_START', 'LC_ALLOWED', 'LC_APPROVED', 'LC_APPROVED', 'STOPPED']
+CHECK freeze: no question while the driver is still driving PASS 
+CHECK freeze: first question within 15 s of the freeze PASS 13.1 s
+INFO  freeze: Q1 at 13.1 s, rescue at 18.1 s, stopped at 43.1 s after the freeze (mw_hostsim --seed 445397931, same world: 13.1 s, 18.1 s, 43.1 s)
+CHECK freeze: input is live phone, not synthetic PASS 2888/2888 states, 2407 wheel lines sent
+CHECK every telemetry line parsed as JSON      PASS 0 bad lines
+CHECK arbiterd never restarted (one evidence chain, one key) PASS first (6914071, 'running', 0), last (6914071, 'running', 0); 1 proc lines
+drive: 0 failed checks
+CHECK live runs (freeze)                       PASS see CHECK lines above
+INFO  slog2 (live, arbiterd running): Dec 14 21:40:18.889            mw_evidence.6914071                 head      0  evhead tick index=8 hash=5a621ec76411fb81 records=9 pubkey_fp=74f7dc06edaf06f3
+INFO  slog2 (live, arbiterd running): Dec 14 21:40:19.891            mw_evidence.6914071                 head      0  evhead tick index=8 hash=5a621ec76411fb81 records=9 pubkey_fp=74f7dc06edaf06f3
+CHECK slog2 chain head is being written (slog2info -b mw_evidence) PASS 
+== 7. daemon logs
+-- supervisord
+[4633.934] supervisord[6889494]: /dev/mindwire/ctl: owner 0:1000 mode 660 from the secpol policy
+[4633.935] supervisord[6889494]: started plantd pid 6909954 --scenario highway_truck --seed 445397932 (log /tmp/mindwire/log/plantd.log)
+[4633.956] supervisord[6889494]: started arbiterd pid 6914071 (log /tmp/mindwire/log/arbiterd.log)
+[4633.978] supervisord[6889494]: started driver_detd pid 6918168 (log /tmp/mindwire/log/driver_detd.log)
+[4633.979] supervisord[6889494]: started rescue_aid pid 6918169 (log /tmp/mindwire/log/rescue_aid.log)
+[4633.979] supervisord[6889494]: started telemetryd pid 6918170 (log /tmp/mindwire/log/telemetryd.log)
+[4633.980] supervisord[6889494]: system up: highway_truck seed 445397932; ctl on /dev/mindwire/ctl; prio 18 cpu 1; secpol policy 0x1d6c7632, type supervisord_t (2)
+[4637.081] supervisord[6889494]: started probe pid 7864348 --probe --probe-handle 0x14 --probe-creator 6909954 (log /tmp/mindwire/log/probe.log)
+[4637.081] supervisord[6889494]: ctl chaos breakout_probe from pid 7860251: ok
+[4637.087] supervisord[6889494]: probe pid 7864348 exited 0
+[4637.088] supervisord[6889494]: breakout probe run 1 finished: 0 of 7 not denied as expected (see /tmp/mindwire/log/probe.log)
+[4640.724] supervisord[6889494]: ctl scenario highway_truck from pid 6918170: ok
+-- plantd
+[4633.936] plantd[6909954]: /dev/mindwire/rack: owner 1002:1000 mode 600 from the secpol policy
+[4633.936] plantd[6909954]: /dev/mindwire/plant: owner 1003:1000 mode 444 from the secpol policy
+[4633.936] plantd[6909954]: highway_truck seed 445397932, held; shm 4096 bytes; rack + plant attached; uid 1003, prio 64, cpu 0
+[4633.957] plantd[6909954]: grant: handle for pid 6914071 uid 1002
+[4633.979] plantd[6909954]: grant: handle for pid 6918168 uid 1001
+[4633.980] plantd[6909954]: grant: handle for pid 6918169 uid 1000
+[4633.982] plantd[6909954]: grant: handle for pid 6918170 uid 1004
+[4634.890] plantd[6909954]: rack: open by pid 7168028 uid 0 refused (EACCES)
+[4636.938] plantd[6909954]: grant: handle for pid 7819292 uid 1000
+[4636.938] plantd[6909954]: shm_revoke(pid 7819292): No such process
+[4637.080] plantd[6909954]: grant: handle for pid 6889494 uid 0
+[4637.087] plantd[6909954]: revoked pid 6889494
+[4640.725] plantd[6909954]: scenario highway_truck seed 445397932, held
+[4640.927] plantd[6909954]: running (tick 0)
+[4643.949] plantd[6909954]: 1 kHz loop: 9999 gaps, worst 11.534 ms, p99 1.170 ms, >2 ms 1, negative 0; grants 6 revokes 2
+[4653.949] plantd[6909954]: 1 kHz loop: 19999 gaps, worst 11.534 ms, p99 1.130 ms, >2 ms 1, negative 0; grants 6 revokes 2
+[4663.949] plantd[6909954]: 1 kHz loop: 29999 gaps, worst 11.534 ms, p99 1.120 ms, >2 ms 1, negative 0; grants 6 revokes 2
+[4673.949] plantd[6909954]: 1 kHz loop: 39999 gaps, worst 11.534 ms, p99 1.110 ms, >2 ms 1, negative 0; grants 6 revokes 2
+[4683.951] plantd[6909954]: 1 kHz loop: 49999 gaps, worst 11.534 ms, p99 1.120 ms, >2 ms 1, negative 0; grants 6 revokes 2
+-- arbiterd
+[4633.957] arbiterd[6914071]: evidence key: Ed25519 public key e9f12652deda0f7fdb6dde522159381d5475c04917dc6d013a341b7d9525254a
+[4633.957] arbiterd[6914071]: /dev/mindwire/steer: owner 1002:1000 mode 666 from the secpol policy
+[4633.957] arbiterd[6914071]: /dev/mindwire/evidence: owner 1002:1000 mode 440 from the secpol policy
+[4633.957] arbiterd[6914071]: slog2: chain head every 1 s and at shutdown (slog2info -b mw_evidence), pubkey_fp 74f7dc06edaf06f3
+[4633.957] arbiterd[6914071]: steer + evidence attached; pool 3 x prio 20 (fixed) cpu 1; control prio 65 cpu 0; uid 1002
+[4633.958] arbiterd[6914071]: world reset (highway_truck): core re-initialised
+[4633.990] arbiterd[6914071]: rescue_aid connected: pid 6918169
+[4640.927] arbiterd[6914071]: driver connected: pid 6918168
+[4643.970] arbiterd[6914071]: 1 kHz loop: 9999 gaps, worst 11.524 ms, p99 1.170 ms, >2 ms 1, negative 0; plant read fails 0, rack errors 0, events dropped 0; stamped ahead 0 (max 0 ticks)
+[4653.970] arbiterd[6914071]: 1 kHz loop: 19999 gaps, worst 11.524 ms, p99 1.130 ms, >2 ms 1, negative 0; plant read fails 0, rack errors 0, events dropped 0; stamped ahead 0 (max 0 ticks)
+[4663.970] arbiterd[6914071]: 1 kHz loop: 29999 gaps, worst 11.524 ms, p99 1.110 ms, >2 ms 1, negative 0; plant read fails 0, rack errors 0, events dropped 0; stamped ahead 0 (max 0 ticks)
+[4673.970] arbiterd[6914071]: 1 kHz loop: 39999 gaps, worst 11.524 ms, p99 1.100 ms, >2 ms 1, negative 0; plant read fails 0, rack errors 0, events dropped 0; stamped ahead 0 (max 0 ticks)
+[4683.972] arbiterd[6914071]: 1 kHz loop: 49999 gaps, worst 11.524 ms, p99 1.110 ms, >2 ms 1, negative 0; plant read fails 0, rack errors 0, events dropped 0; stamped ahead 0 (max 0 ticks)
+-- driver_detd
+[4633.979] driver_detd[6918168]: wheel input on :7001; prio 19 cpu 2; uid 1001
+[4640.725] driver_detd[6918168]: driver mode live
+[4640.926] driver_detd[6918168]: client on 7001
+[4640.927] driver_detd[6918168]: run requested at tick 0 (first input)
+[4643.982] driver_detd[6918168]: 1 kHz loop: worst gap 1.876 ms, >2 ms 0; lines dropped 0, proposals refused 0
+[4653.982] driver_detd[6918168]: 1 kHz loop: worst gap 1.876 ms, >2 ms 0; lines dropped 0, proposals refused 0
+[4663.983] driver_detd[6918168]: 1 kHz loop: worst gap 2.297 ms, >2 ms 1; lines dropped 0, proposals refused 0
+[4673.989] driver_detd[6918168]: 1 kHz loop: worst gap 14.983 ms, >2 ms 4; lines dropped 0, proposals refused 0
+[4683.990] driver_detd[6918168]: 1 kHz loop: worst gap 14.983 ms, >2 ms 5; lines dropped 0, proposals refused 0
+[4689.068] driver_detd[6918168]: client on 7001 closed
+-- rescue_aid
+[4633.980] rescue_aid[6918169]: jailed: uid 1000, cpu 3, SCHED_SPORADIC 16/10 4 ms per 20 ms, no core dumps; classical planner 100 Hz; secpol policy 0x1d6c7632, type rescue_t (6)
+[4643.981] rescue_aid[6918169]: 100 Hz loop: worst gap 11.260 ms; refused 0
+[4653.980] rescue_aid[6918169]: 100 Hz loop: worst gap 11.260 ms; refused 0
+[4663.991] rescue_aid[6918169]: 100 Hz loop: worst gap 11.260 ms; refused 0
+[4673.991] rescue_aid[6918169]: 100 Hz loop: worst gap 11.260 ms; refused 0
+[4683.990] rescue_aid[6918169]: 100 Hz loop: worst gap 11.260 ms; refused 0
+-- telemetryd
+[4633.982] telemetryd[6918170]: telemetry + ctl on :7002; QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc; prio 15 cpu 1; uid 1004
+[4640.623] telemetryd[6918170]: client on 7002
+[4689.080] telemetryd[6918170]: client on 7002 closed
+-- hogd
+1
+== 7k. evidence key after the runs (Phase 4)
+CHECK evidence.pub unchanged after the runs    PASS e9f12652deda0f7fdb6dde522159381d5475c04917dc6d013a341b7d9525254a
+mw-pubkey (root): e9f12652deda0f7fdb6dde522159381d5475c04917dc6d013a341b7d9525254a alg=1 records=9
+CHECK devctl 0x45 after the runs: same key     PASS records signed so far 9
+0 MINDWIRE processes left after slay supervisord
+CHECK supervisord shutdown stops every daemon  PASS 0 left
+[4692.787] arbiterd[6914071]: stopping: 9 evidence records signed; secret key wiped
+CHECK arbiterd: secret key wiped at shutdown   PASS 9 records signed
+-- secpolmonitor -ap (refused checks while MINDWIRE ran)
+19 /tmp/mindwire/log/secpolmon.log
+error: tmp/mindwire/bin/mw-pubkey (pid:7127068) type default lacks ability CHANNEL_CONNECT(12) (mw_evid_t) as non-root
+error: proc/boot/ls (pid:7778332) type hogd_t lacks ability CHANNEL_CONNECT(11) (mw_steer_t) as non-root
+error: tmp/mindwire/bin/rescue_aid (pid:7819292) type rescue_t lacks ability CHANNEL_CONNECT(9) (mw_rack_t) as non-root
+error: tmp/mindwire/bin/rescue_aid (pid:7819292) type rescue_t lacks ability SETUID(0) as non-root
+error: tmp/mindwire/bin/rescue_aid (pid:7819292) type rescue_t lacks ability SPAWN as non-root
+error: tmp/mindwire/bin/rescue_aid (pid:7819292) type rescue_t lacks ability IO(0) as non-root
+error: tmp/mindwire/bin/rescue_aid (pid:7819292) type rescue_t lacks ability PRIORITY(17) as non-root
+error: tmp/mindwire/bin/rescue_aid (pid:7819292) type rescue_t lacks ability PRIORITY(21) as non-root
+error: tmp/mindwire/bin/rescue_aid (pid:7819292) type rescue_t lacks ability PRIORITY(66) as non-root
+error: tmp/mindwire/bin/rescue_aid (pid:7819292) type rescue_t lacks ability CHANNEL_CONNECT(13) (mw_ctl_t) as non-root
+error: tmp/mindwire/bin/rescue_aid (pid:7864348) type rescue_t lacks ability CHANNEL_CONNECT(9) (mw_rack_t) as non-root
+error: tmp/mindwire/bin/rescue_aid (pid:7864348) type rescue_t lacks ability SETUID(0) as non-root
+error: tmp/mindwire/bin/rescue_aid (pid:7864348) type rescue_t lacks ability SPAWN as non-root
+error: tmp/mindwire/bin/rescue_aid (pid:7864348) type rescue_t lacks ability IO(0) as non-root
+error: tmp/mindwire/bin/rescue_aid (pid:7864348) type rescue_t lacks ability PRIORITY(17) as non-root
+error: tmp/mindwire/bin/rescue_aid (pid:7864348) type rescue_t lacks ability PRIORITY(21) as non-root
+error: tmp/mindwire/bin/rescue_aid (pid:7864348) type rescue_t lacks ability PRIORITY(66) as non-root
+error: tmp/mindwire/bin/rescue_aid (pid:7864348) type rescue_t lacks ability CHANNEL_CONNECT(13) (mw_ctl_t) as non-root
+error: tmp/mindwire/bin/rescue_aid (pid:6918169) type rescue_t lacks ability PRIORITY(18) as non-root
+policy still in force: policy id:1d6c7632 -- restart QEMU to remove it
+checked: event 9, evidence 9, hello 1, proc 1, state 2905, timing 49 | errors 0
+CHECK telemetry matches docs/telemetry_v1.schema.json PASS 
+== 8. Phase 4: proc lines, signed evidence (mw-verify), tamper test
+checked: proc 1 | errors 0
+CHECK proc lines alone pass the schema         PASS 1 proc lines
+$ build/host/mw-verify --pubkey evidence/phase3_20261215_023917_secpol_evidence.pub evidence/phase3_20261215_023917_secpol_telemetry.ndjson
+mw-verify: PASS: 9 evidence records (index 0..8, from genesis), 9 passed, 0 failed; 2965 other lines
+mw-verify: Ed25519 key e9f12652deda0f7fdb6dde522159381d5475c04917dc6d013a341b7d9525254a; t_ns = tick ms (arbiterd)
+CHECK mw-verify (host) on the capture          PASS exit 0
+CHECK t_ns convention = tick ms (arbiterd)     PASS 
+mw-verify: FAIL line 1064: index 0: hash does not match the record (payload or hash altered)
+mw-verify: FAIL line 1157: index 1: hash does not match the record (payload or hash altered)
+mw-verify: FAIL line 1190: index 2: hash does not match the record (payload or hash altered)
+CHECK a forced t_ns = (tick+1) ms is rejected  PASS exit 1
+tampered line 1377 (evidence index 4, RMF_START): hash hex digit 37 'b' -> 'a'
+mw-verify: FAIL line 1377: index 4: hash does not match the record (payload or hash altered)
+mw-verify: FAIL line 1684: index 5: chain break: prev_hash is not the previous record's hash
+mw-verify: FAIL: 9 evidence records (index 0..8, from genesis), 7 passed, 2 failed; 2965 other lines
+mw-verify: Ed25519 key e9f12652deda0f7fdb6dde522159381d5475c04917dc6d013a341b7d9525254a; t_ns = tick ms (arbiterd)
+CHECK one hash hex digit flipped: mw-verify FAILS there PASS exit 1, line 1377
+tampered line 1377 (evidence index 4, RMF_START): sig hex digit 37 '3' -> '2'
+mw-verify: FAIL line 1377: index 4: bad Ed25519 signature (wrong key, or hash/sig altered)
+mw-verify: FAIL: 9 evidence records (index 0..8, from genesis), 8 passed, 1 failed; 2965 other lines
+mw-verify: Ed25519 key e9f12652deda0f7fdb6dde522159381d5475c04917dc6d013a341b7d9525254a; t_ns = tick ms (arbiterd)
+CHECK one sig hex digit flipped: mw-verify FAILS there PASS exit 1, line 1377
+tampered line 1377 (evidence index 4, RMF_START): prev_hash hex digit 37 '0' -> '1'
+mw-verify: FAIL line 1377: index 4: chain break: prev_hash is not the previous record's hash
+mw-verify: FAIL: 9 evidence records (index 0..8, from genesis), 8 passed, 1 failed; 2965 other lines
+mw-verify: Ed25519 key e9f12652deda0f7fdb6dde522159381d5475c04917dc6d013a341b7d9525254a; t_ns = tick ms (arbiterd)
+CHECK one prev_hash hex digit flipped: mw-verify FAILS there PASS exit 1, line 1377
+mw-verify: PASS: 9 evidence records (index 0..8, from genesis), 9 passed, 0 failed; 2965 other lines
+mw-verify: Ed25519 key e9f12652deda0f7fdb6dde522159381d5475c04917dc6d013a341b7d9525254a; t_ns = tick ms (arbiterd)
+CHECK mw-verify (QNX x86_64) on the target: capture PASS exit 0
+mw-verify: FAIL line 1377: index 4: bad Ed25519 signature (wrong key, or hash/sig altered)
+mw-verify: FAIL: 9 evidence records (index 0..8, from genesis), 8 passed, 1 failed; 2965 other lines
+mw-verify: Ed25519 key e9f12652deda0f7fdb6dde522159381d5475c04917dc6d013a341b7d9525254a; t_ns = tick ms (arbiterd)
+CHECK mw-verify (QNX x86_64) on the target: sig tamper PASS exit 1
+INFO  capture: 9 evidence records (index 0..8), 9 event lines, 1 proc lines, 0 unreadable/repeated
+CHECK capture: every event has its evidence record PASS 9 events
+CHECK capture: every evidence record has its event PASS 9 records
+CHECK capture: from genesis, N = records arbiterd signed PASS capture 9 records (0..8), arbiterd signed 9
+CHECK capture cross-checks (scripts/check_capture.py) PASS 
+INFO  slog2 (after shutdown): Dec 14 21:40:21.895            mw_evidence.6914071                 head      0  evhead tick index=8 hash=5a621ec76411fb81 records=9 pubkey_fp=74f7dc06edaf06f3
+INFO  slog2 (after shutdown): Dec 14 21:40:22.897            mw_evidence.6914071                 head      0  evhead tick index=8 hash=5a621ec76411fb81 records=9 pubkey_fp=74f7dc06edaf06f3
+INFO  slog2 (after shutdown): Dec 14 21:40:23.611            mw_evidence.6914071                 head      0  evhead shutdown index=8 hash=5a621ec76411fb81 records=9 pubkey_fp=74f7dc06edaf06f3
+check_evhead: 58 tick heads, shutdown head records=9; newest head index 8; capture index 0..8; pubkey_fp 74f7dc06edaf06f3
+check_evhead: PASS
+CHECK slog2 chain heads are all in the capture; it ends at the shutdown head PASS 
+check_evhead: 58 tick heads, no shutdown head used; newest head index 8; capture index 0..5; pubkey_fp 74f7dc06edaf06f3
+check_evhead: FAIL: evhead tick index 6 is not in the capture (it ends at index 5): cut off at the tail
+check_evhead: FAIL: evhead tick index 6 is not in the capture (it ends at index 5): cut off at the tail
+check_evhead: FAIL: evhead tick index 6 is not in the capture (it ends at index 5): cut off at the tail
+check_evhead: FAIL: evhead tick index 6 is not in the capture (it ends at index 5): cut off at the tail
+check_evhead: FAIL: evhead tick index 6 is not in the capture (it ends at index 5): cut off at the tail
+check_evhead: FAIL: evhead tick index 7 is not in the capture (it ends at index 5): cut off at the tail
+check_evhead: FAIL: evhead tick index 7 is not in the capture (it ends at index 5): cut off at the tail
+check_evhead: FAIL: evhead tick index 7 is not in the capture (it ends at index 5): cut off at the tail
+check_evhead: FAIL: evhead tick index 7 is not in the capture (it ends at index 5): cut off at the tail
+check_evhead: FAIL: evhead tick index 7 is not in the capture (it ends at index 5): cut off at the tail
+check_evhead: FAIL: evhead tick index 7 is not in the capture (it ends at index 5): cut off at the tail
+check_evhead: FAIL: evhead tick index 7 is not in the capture (it ends at index 5): cut off at the tail
+check_evhead: FAIL: evhead tick index 7 is not in the capture (it ends at index 5): cut off at the tail
+check_evhead: FAIL: evhead tick index 7 is not in the capture (it ends at index 5): cut off at the tail
+check_evhead: FAIL: evhead tick index 7 is not in the capture (it ends at index 5): cut off at the tail
+check_evhead: FAIL: evhead tick index 8 is not in the capture (it ends at index 5): cut off at the tail
+check_evhead: FAIL: evhead tick index 8 is not in the capture (it ends at index 5): cut off at the tail
+check_evhead: FAIL: evhead tick index 8 is not in the capture (it ends at index 5): cut off at the tail
+check_evhead: FAIL: evhead tick index 8 is not in the capture (it ends at index 5): cut off at the tail
+check_evhead: FAIL: evhead tick index 8 is not in the capture (it ends at index 5): cut off at the tail
+check_evhead: FAIL
+CHECK a capture cut 3 records short FAILS the slog2 head check (tick heads only) PASS exit 1
+== result: 0 failed checks
+== saved: evidence/phase3_20261215_023917_secpol.txt

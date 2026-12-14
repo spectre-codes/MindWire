@@ -46,6 +46,7 @@
 #include <string.h>
 #include <unistd.h>
 #include <sys/neutrino.h>
+#include <sys/slog2.h>
 
 #include "mw_arbiter.h"
 #include "mw_core.h"
@@ -376,24 +377,81 @@ static int key_init(void)
 
 /* ---- Evidence thread ---- */
 
+/* Fix pass, item E: the chain head goes to slog2 every second and once at shutdown (buffer set
+ * "mw_evidence", read with `slog2info -b mw_evidence`): "evhead tick|shutdown index=N hash=<first 16 hex
+ * of record N's hash> records=N+1 pubkey_fp=<first 16 hex of SHA-512(public key)>". This record of how far
+ * the chain got stays on the target, apart from the 7002 capture, and it is written while arbiterd runs:
+ * a capture whose last record is older than a logged head was cut off at the tail, even when arbiterd
+ * never reached its shutdown line. Same trust domain as arbiterd's own log (see PHASE5_NOTES). If
+ * slog2 refuses the registration, arbiterd runs as before and says so once. */
+#define EVLOG_PERIOD_NS 1000000000ull
+
+static slog2_buffer_t g_evlog;
+static char g_evlog_fp[17];
+
+static void evlog_open(void)
+{
+    slog2_buffer_set_config_t cfg;
+    uint8_t d[64];
+    char hex[2u * sizeof d + 1u];
+    mw_sha512(G.key.pk, MW_ED25519_PK_LEN, d);
+    mw_hex(d, 8u, hex);
+    memcpy(g_evlog_fp, hex, 17u);
+    memset(&cfg, 0, sizeof cfg);
+    cfg.buffer_set_name = "mw_evidence";
+    cfg.num_buffers = 1;
+    cfg.verbosity_level = SLOG2_INFO;
+    cfg.buffer_config[0].buffer_name = "head";
+    cfg.buffer_config[0].num_pages = 4;
+    if (slog2_register(&cfg, &g_evlog, 0) != 0) {
+        g_evlog = NULL;
+        mw_qx_log("slog2: chain-head log not available (%s); evidence is signed as before", strerror(errno));
+        return;
+    }
+    mw_qx_log("slog2: chain head every 1 s and at shutdown (slog2info -b mw_evidence), pubkey_fp %s", g_evlog_fp);
+}
+
+static void evlog_head(const mw_evchain_t *ch, const char *when)
+{
+    char h[2u * 8u + 1u];
+    if (g_evlog == NULL) {
+        return;
+    }
+    if (ch->next_index == 0u) {
+        (void)slog2f(g_evlog, 0, SLOG2_INFO, "evhead %s records=0 pubkey_fp=%s", when, g_evlog_fp);
+        return;
+    }
+    mw_hex(ch->last_hash, 8u, h);
+    (void)slog2f(g_evlog, 0, SLOG2_INFO, "evhead %s index=%llu hash=%s records=%llu pubkey_fp=%s", when,
+                 (unsigned long long)(ch->next_index - 1u), h, (unsigned long long)ch->next_index, g_evlog_fp);
+}
+
 static void *evidence_main(void *arg)
 {
     mw_evchain_t ch;
     struct timespec ts = { 0, 2000000 };
+    uint64_t next_log = mw_qx_now_ns() + EVLOG_PERIOD_NS;
     (void)arg;
     (void)mw_qx_self_runmask(MW_CPU_SERVICE);
     mw_evchain_init(&ch);
     mw_evchain_set_key(&ch, &G.key);                 /* every record is signed here, at priority 12 */
     while (atomic_load_explicit(&G.ev_quit, memory_order_acquire) == 0) {
         mw_evq_item_t it;
+        uint64_t now;
         while (atomic_load_explicit(&G.ev_quit, memory_order_acquire) == 0 && mw_evq_pop(&G.evq, &it) != 0) {
             mw_evidence_t e;
             mw_evchain_append(&ch, &e, it.t_ns, it.tick, it.bit, it.v);
             mw_evstore_put(&G.evs, &e);
             atomic_fetch_add_explicit(&G.ev_signed, 1u, memory_order_relaxed);
         }
+        now = mw_qx_now_ns();
+        if (now >= next_log) {
+            evlog_head(&ch, "tick");
+            next_log = now + EVLOG_PERIOD_NS;
+        }
         (void)nanosleep(&ts, NULL);
     }
+    evlog_head(&ch, "shutdown");
     atomic_store_explicit(&G.ev_done, 1, memory_order_release);
     return NULL;
 }
@@ -404,6 +462,7 @@ static int start_evidence_thread(void)
     struct sched_param sp;
     pthread_t tid;
     int rc;
+    evlog_open();                                    /* the key exists here; before the uid drop */
     pthread_attr_init(&pa);
     pthread_attr_setdetachstate(&pa, PTHREAD_CREATE_DETACHED);
     pthread_attr_setinheritsched(&pa, PTHREAD_EXPLICIT_SCHED);

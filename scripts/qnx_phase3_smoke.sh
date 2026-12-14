@@ -26,6 +26,10 @@
 #      hex digit flipped (hash, sig, prev_hash) must FAIL with their diagnostic;
 #      the QNX mw-verify on the target; scripts/check_capture.py (event <->
 #      evidence one to one; records from genesis = arbiterd's signed count)
+#  6e/8e (fix pass, item E): arbiterd's chain head in slog2 (slog2info -b mw_evidence):
+#      written while it runs; after shutdown every logged head is in the capture, the
+#      capture ends at the shutdown head, the fingerprint is the published key's, and a
+#      copy cut 3 records short FAILS scripts/check_evhead.py on the 1 s heads alone
 # MW_SECPOL=1 (Step 7): before 3, push build/secpol/mindwire_policy.bin with
 # secpolpush (mutable; RAM only: restarting QEMU removes it), check that a NEW
 # SSH login still works, start supervisord as supervisord_t (on -T), watch
@@ -217,6 +221,11 @@ log "== 6. live runs over TCP: $RUNS"
 # shellcheck disable=SC2086
 "$PY" scripts/qnx_phase3_drive.py --host "$T_HOST" --drive-s "$DRIVE_S" --out "evidence/phase3_${STAMP}" $RUNS 2>&1 | tee -a "$OUT"
 check "live runs ($RUNS)" "${PIPESTATUS[0]}" "see CHECK lines above"
+# fix pass, item E: arbiterd's chain head in slog2, live (arbiterd still running)
+EVH_LIVE="$("${SSH[@]}" "slog2info -b mw_evidence 2>/dev/null | grep evhead | tail -2" 2>/dev/null)"
+printf '%s\n' "$EVH_LIVE" | sed 's/^/INFO  slog2 (live, arbiterd running): /' | tee -a "$OUT"
+check "slog2 chain head is being written (slog2info -b mw_evidence)" \
+    "$(printf '%s' "$EVH_LIVE" | grep -q 'evhead tick' && echo 0 || echo 1)" ""
 
 log "== 7. daemon logs"
 sleep 2
@@ -305,6 +314,25 @@ check "mw-verify (QNX x86_64) on the target: sig tamper" "$([ $rc = 1 ] && echo 
 "${SSH[@]}" "rm -f /tmp/mindwire/capture.ndjson /tmp/mindwire/capture_t_sig.ndjson" >/dev/null 2>&1
 "$PY" scripts/check_capture.py "$CAP" ${SIGNED:+--signed "$SIGNED"} 2>&1 | tee -a "$OUT"
 check "capture cross-checks (scripts/check_capture.py)" "${PIPESTATUS[0]}" ""
+
+# 8e (fix pass, item E): every chain head arbiterd logged to slog2 (1 s + shutdown) is in the capture,
+# the capture ends at the shutdown head, and the fingerprint is the published key's
+EVH="$("${SSH[@]}" "slog2info -b mw_evidence 2>/dev/null | grep evhead" 2>/dev/null)"
+printf '%s\n' "$EVH" | tail -3 | sed 's/^/INFO  slog2 (after shutdown): /' | tee -a "$OUT"
+printf '%s\n' "$EVH" | "$PY" scripts/check_evhead.py "$CAP" ${PK:+--pubkey "$PK"} ${SIGNED:+--signed "$SIGNED"} 2>&1 | tee -a "$OUT"
+check "slog2 chain heads are all in the capture; it ends at the shutdown head" "${PIPESTATUS[1]}" ""
+CUT="evidence/phase3_${STAMP}_cut3.ndjson"
+"$PY" - "$CAP" "$CUT" <<'PYCUT'
+import sys
+lines = open(sys.argv[1], encoding="utf-8").read().splitlines(True)
+ev = [i for i, l in enumerate(lines) if '"t":"evidence"' in l]
+drop = set(ev[-3:])
+open(sys.argv[2], "w", encoding="utf-8").writelines(l for i, l in enumerate(lines) if i not in drop)
+PYCUT
+printf '%s\n' "$EVH" | "$PY" scripts/check_evhead.py "$CUT" --no-shutdown 2>&1 | tee -a "$OUT"
+rc=${PIPESTATUS[1]}
+check "a capture cut 3 records short FAILS the slog2 head check (tick heads only)" "$([ "$rc" = 1 ] && echo 0 || echo 1)" "exit $rc"
+rm -f "$CUT"
 
 log "== result: $FAILS failed checks"
 log "== saved: $OUT"
