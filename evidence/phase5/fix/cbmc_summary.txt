@@ -22,3 +22,4 @@
 2026-12-14T20:57:58Z mutant_m3_lc_delay_4s_induct: VERIFICATION FAILED | properties 1, failed 1 | ** 1 of 1 failed (2 iterations) | 170.03 s wall, 996592 KB max RSS, exit 10
 2026-12-14T20:59:23Z mutant_m4_warn_to_rmf_4s_induct: VERIFICATION FAILED | properties 1, failed 1 | ** 1 of 1 failed (2 iterations) | 84.16 s wall, 925304 KB max RSS, exit 10
 2026-12-14T20:59:43Z mutant_m8_warn_clock_induct: VERIFICATION SUCCESSFUL | properties 1, failed 0 | ** 0 of 1 failed (1 iterations) | 20.14 s wall, 892856 KB max RSS, exit 0
+2026-12-14T21:38:03Z step_ub: VERIFICATION SUCCESSFUL | properties 2674, failed 0 | ** 0 of 2674 failed (1 iterations) | 1617.95 s wall, 2673324 KB max RSS, exit 0

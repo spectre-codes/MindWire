@@ -17,7 +17,7 @@ What was checked, how, with which bounds, and what was not.
 | P2g (RESCUE only while its proposal adds <= 1 m/s^2 lateral acceleration), P5e (AEB active exactly when a collision is predicted) | **no verdict within the 60 min budget** (64-bit nonlinear arithmetic) |
 | Non-interference P2-N1 | **no verdict** within the 15 min cap |
 | Non-interference P2-N2, P2-N3 | **not run** |
-| Memory safety / UB of one step (`step_ub`) | **not run**: no UB claim is made |
+| Memory safety / UB of one step (`step_ub`) | **verified, one step from any state satisfying S, with any input** (fix pass, fixed core): 0 of 2,674 automatic checks failed. See the UB section for what this covers |
 | TRACE depth K, mutants | see the sections below |
 | P4 as worded in `mw_core.h` | **F2 is fixed** (fix pass). The liveness argument now covers a gesture that starts from rest, after a fast reversal, or against an earlier gesture with no progress (the F2 case). Three residuals (R1-R3) are stated in the P4 section. |
 
@@ -126,7 +126,7 @@ The conjuncts:
 | P6b-c, P7 | during a lane change \|lateral accel\| <= 1 m/s^2; countdown 0..5000 ms only in RMF_HOLD; no lane change while the vehicle behind would need > 3.7 m/s^2 (P6, P7) | STEP `step_P6P7` | one step \| S | **SUCCESS** (4/4) | 6.0 s | S | - |
 | O1-O10 | output ranges: phase, cue only in ASK1/2, question clock < 3 s, trust 0..1000, only defined hmi/body/event bits; hazards + banner on every RMF tick; unlock/eCall/park/horn only in STOPPED; brake lights exactly when braking > 1 m/s^2 | STEP `step_O` | one step \| S | **SUCCESS** (10/10) | 80.3 s | S | - |
 | S-base, S-ind | S holds after init and is preserved (S1-S9) | STEP `step_S` | one step \| S | **SUCCESS** (10/10) | 18.7 s | S | - |
-| UB | memory safety and no UB in one step (bounds, pointer, signed overflow, shift, conversion, div-by-zero, unwinding) | STEP `step_ub` | one step \| S | **not run** (see the UB section) | - | S | - |
+| UB | memory safety and no UB in one step (bounds, pointer, signed overflow, shift, conversion, div-by-zero, unwinding) | STEP `step_ub` | one step \| S | **SUCCESS** (2,674/2,674, fixed core) | 1,618 s (fix pass) | S | - |
 | P8a-d | validators read only inside `*p` and never write it; accept only if every field is in range; accept every in-range proposal; NULL and return codes (P8) | VALIDATORS | all inputs | **SUCCESS** (10/10) | 4.2 s | none | m5 (P8b) |
 | HLP1-3 | `mw_rear_decel_required_mm_s2` >= 0, gap < 2 m saturates (= reject); `mw_lat_accel_mm_s2` = 0 with no steering on a straight road; no UB for any argument | VALIDATORS | all inputs | **SUCCESS** (3/3) | 4.2 s | none | - |
 | H1a-d | question sequence: Q1 only from NORMAL; a Q1 result only after a Q1 start; Q2 only after Q1 of the same sequence failed, once; a Q2 result only after a Q2 start, once | INDUCT `induct_H` | induction \| J | **SUCCESS** | 17.2 s (+ J 201 s) | tick += 1 | - |
@@ -188,8 +188,46 @@ The conjuncts:
 - **The native self-test shows the same class.** Its `R_SLOW` regime (+/-90 mrad/s, alternating every 4 s) is an F2-class input. Handbacks per 3M-tick seed rose from 56-61 (pre-fix) to 69-74 (fix pass), with 0 property failures (`evidence/phase5/fix_proofs_selftest.log`).
 - **`test_core`'s 3M-tick random run** keeps its 24 interventions, 25 handbacks and 23 stops; its phase-tick totals move by <= 29 ticks (`evidence/phase5/fix_host_test_diff.txt`). No existing assertion in `make host-test` changed (`test_surgical_profile` 45/45, its reclaim still 307 ms).
 
+## Re-verification after the fix pass (Dec 15, core md5 `7b78cd18…`)
+Every CBMC run that had a SUCCESS verdict on the pre-fix core was repeated on the fixed core, with the same harnesses and flags. The only change to the property code is P4c's narrowed precondition and the new P4f.
+- Command: `podman run --rm --memory=5g -v "$PWD":/w:z -w /w -e MW_EV=evidence/phase5/fix mw-verify-tools sh proofs/run.sh reverify` (= `make proofs-reverify`). One container, one CBMC job at a time, 20 min cap per run (10 min for TRACE).
+- Evidence: `evidence/phase5/fix/cbmc_*.txt` (each header names core md5 `7b78cd18fb85b5f827970d12370f9f9f`), `evidence/phase5/fix/cbmc_summary.txt`, `evidence/phase5/fix/reverify.log`.
+- **Wall times are not comparable with Dec 14.** The two live QEMU smoke runs (Item D) ran on the same host during the STEP groups and TRACE.
+
+| Run | Dec 14, pre-fix core | Fix pass, fixed core |
+|---|---|---|
+| constants mirror | 0 mismatches | 0 mismatches (18 constants) |
+| validators (P8, helpers) | SUCCESS, 0 of 2,861 automatic checks failed, 4.2 s | **SUCCESS**, 0 of 2,856, 3.2 s. The 5 fewer checks are all in `purposeful_step()` (`evidence/phase5/fix/validators_property_diff.txt`) |
+| `step_P1` | SUCCESS 3/3, 5.8 s | **SUCCESS** 3/3, 5.5 s |
+| `step_P2` | SUCCESS 6/6, 8.2 s | **SUCCESS** 6/6, 18.2 s |
+| `step_P3` | SUCCESS 11/11, 8.3 s | **SUCCESS** 11/11, 6.4 s |
+| `step_P4` | SUCCESS 5/5 (P4a-e), 11.6 s | **SUCCESS 6/6 (P4a-f)**, 10.2 s |
+| `step_P5ad` | SUCCESS 4/4, 5.4 s | **SUCCESS** 4/4, 5.3 s |
+| `step_P5fh` | SUCCESS 3/3, 10.0 s | **SUCCESS** 3/3, 10.6 s |
+| `step_P6P7` | SUCCESS 4/4, 6.0 s | **SUCCESS** 4/4, 6.3 s |
+| `step_O` | SUCCESS 10/10, 80.3 s | **SUCCESS** 10/10, 20.6 s |
+| `step_S` (S-base, S-ind) | SUCCESS 10/10, 18.7 s | **SUCCESS** 10/10, 54.0 s |
+| `induct_H` (H1-H4) | SUCCESS 9/9, 17.2 s | **SUCCESS** 9/9, 39.6 s |
+| `induct_J` (J-base, J-ind) | SUCCESS 11/11, 201.3 s | **SUCCESS** 11/11, 91.5 s |
+| TRACE K = 1 / 2 / 3 / 4 | SUCCESS 20/20 each; 13.6 / 15.5 / 29.9 / 40.9 s | **SUCCESS** 20/20 each; 16.7 / 10.1 / 34.0 / 174.3 s (max RSS 3.09 GB). K=5 was not re-run (no verdict before) |
+| mutants (8 runs) | 7 caught, m8 survives its H2 run | **7 caught, m8 survives its H2 run**: the same verdict per run (m1 P1b 142 s, m3 P6a 191 s, m4 P3a 64 s, m7 P4a 126 s, m5 P8b 0.2 s, m3 H3 170 s, m4 H2 84 s; m8 H2 SUCCESS 20 s) |
+| `step_ub` (alone, after the above) | not run | **SUCCESS**: 0 of 2,674 automatic checks failed (2,544 pointer, 97 arithmetic overflow/conversion, 29 array bounds, 4 division by zero), 1,618 s, max RSS 2.67 GB, `--memory=5g`, 60 min cap, nothing else running |
+| not re-run (no verdict before) | P2g, P5e, NONINT mode 1, TRACE K=5 | - |
+
+So every result in the property table holds for the fixed core, by the same method, and the P4 rows now include P4f. History properties H1-H4 still hold by induction with J; J9 survives the P4f restart.
+
 ## Memory safety and absence of UB (`step_ub`)
-**Not run to a verdict.** The `step_ub` group (every automatic check in `core/mw_core.c`: bounds, pointer, signed overflow, shift, conversion, div-by-zero, unwinding, for one step from any S state) was lost to the environment failure above, and it was not in the wrap-up plan. The group runs above check only their selected assertions. **So no claim of memory safety or absence of UB is made here.** `make proofs` runs it (`proofs/run.sh step ub`). Other evidence, not a proof: `make ubsan-test` (`tests/test_core.c` built with `-fsanitize=undefined,bounds-strict -fsanitize-trap=all`, 3M random ticks), and the 12M-tick native self-test.
+**Verified, one step from any state satisfying S, with any input (fix pass, Dec 15, core md5 `7b78cd18…`).**
+- What ran: the `step_ub` group selects every automatic check CBMC generates in `core/mw_core.c` (`--bounds-check --pointer-check --signed-overflow-check --undefined-shift-check --conversion-check --div-by-zero-check --unwind 66 --unwinding-assertions --slice-formula`).
+- How it ran: alone, after every other run, `--memory=5g`, 60 min cap, `:z` mount. The QEMU target was up but idle.
+- Result: **VERIFICATION SUCCESSFUL, 0 of 2,674 properties failed**, 1,617.95 s wall, 2.67 GB max RSS (`evidence/phase5/fix/cbmc_step_ub.txt`). The 2,674 checks:
+  - 2,544 pointer dereference;
+  - 97 arithmetic overflow and conversion;
+  - 29 array bounds;
+  - 4 division by zero (`lane_of`, `mw_rear_decel_required_mm_s2`, `aeb_decel`, `rw_for_accel`).
+- Every loop in the core has a constant bound (at most 64 iterations: the prediction ring) and was unwound completely.
+- Because S is inductive (`step_S`), this covers one step from every reachable state, for every input. It says nothing about qcc's object code, or about code outside `core/mw_core.c`.
+- History: on Dec 14 this group was lost to the `:Z` environment failure and then stopped by hand at 2.5 min (`evidence/phase5/cbmc_step_ub_stopped.txt`). Those runs had no verdict and are not counted. Other evidence, not a proof: `make ubsan-test` (3M random ticks under UBSan trap), the 12M-tick native self-test.
 
 ## TRACE harness (item 2b): depth reached
 `proofs/run.sh trace-sweep 600`: K = 1, 2, 3, ..., each run capped at 10 min, `--memory=4g`, stopped at the first run without a verdict. Each run checks 20 properties on every step: H1a-d, H2, H2b, H3, H4, H4b, J-base and the 10 J-ind conjuncts. The first tick and the init seed are free, and every input field is free on every step.
@@ -205,6 +243,8 @@ The conjuncts:
 **K reached: 4** (bounded model checking, depth 4 from `mw_core_init`). Memory, not time, is the limit: RSS grows by about 0.8-1 GB per step, so the 4 GB cap ends the sweep at K=5. For scale: from `mw_core_init` the earliest Q1 result is at tick 101, the earliest Q2 start at 601, and the earliest RMF at 5,001. So within any depth CBMC reaches here, only NORMAL and ASK1 occur, and the history properties beyond Q1 hold vacuously within K. The INDUCT results above are what cover the deep phases.
 
 ## Mutation sanity (item 2c)
+The table below is the Dec 14 run on the pre-fix core; the fix-pass re-run gave the same verdict for each of the 8 runs (see "Re-verification after the fix pass").
+
 Only properties that pass on the real core, at most 8 runs, each a copy under `proofs/mutants/gen/` (diffs: `proofs/mutants/gen/<id>.diff`, regenerated by `mutate.py`). Each run checks only the named property (`--property`), with `--trace --compact-trace`. Evidence: `evidence/phase5/cbmc_mutant_<id>_<harness>.txt`.
 
 | Mutant (copy of the core) | Defect | Harness, property | Result | Time |
@@ -240,5 +280,6 @@ Only properties that pass on the real core, at most 8 runs, each a copy under `p
 - "One step | S" results hold in every reachable state only because S is inductive (S-base, S-ind). S was checked in the `step_S` group, which uses the same harness and flags.
 - History results hold by induction (two CBMC-checked cases), not by one CBMC run over unbounded traces.
 - P4 is verified as lemmas plus a hand-written induction over the gesture's ticks (above). F2 is fixed; residuals R1-R3 (P4 section) remain and are stated.
-- P2g and P5e have no CBMC verdict. Non-interference modes 2 and 3 were not run. The `step_ub` group was not run: no memory-safety or UB claim.
+- P2g and P5e have no CBMC verdict. Non-interference modes 2 and 3 were not run.
+- The memory-safety / UB result (`step_ub`) is one step from any S state on the fixed core, in CBMC's C semantics; it is not a claim about qcc's object code, other compilers' choices for implementation-defined behaviour, or code outside `core/mw_core.c`.
 - The `notargets` TRACE variant is an input restriction. No result above uses it.

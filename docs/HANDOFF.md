@@ -154,8 +154,9 @@ Wire v1 and the 7001/7002 NDJSON are unchanged. Evidence, decisions and open que
   **Done live Dec 14 (Phase 5 item 1, `docs/PHASE5_NOTES.md`, `evidence/phase4_live_20261214_214722.txt`):**
   - every Phase 4 check passed with and without the policy: key = log = devctl, mw-verify from genesis, tamper
     FAILs, signed count = capture, proc lines, probe 6 EACCES/EPERM, key wiped
-  - open defect **F1** (frozen driver_detd/lib code, not fixed; `make repro-drv-stale`): a wheel sample stamped
-    ahead of the stepped tick raises DRIVER_STALE + Q1 while the driver steers. 11 events in 9 live worlds.
+  - defect **F1** (driver_detd/lib; `make repro-drv-stale`): a wheel sample stamped ahead of the stepped tick raised
+    DRIVER_STALE + Q1 while the driver steered. 11 events in 9 live worlds. **Fixed in the fix pass (Dec 15,
+    `lib/mw_driver.c`), 0 F1 events in 6 live worlds; F2 (core handback) fixed too: `docs/PHASE5_NOTES.md`, "Fix pass".**
   - the target still has the policy pushed until QEMU restarts.
 
 **Phase 3, QNX end-to-end (Dec 12).** Gate: acted freeze -> two questions -> R79 rescue to the shoulder,
