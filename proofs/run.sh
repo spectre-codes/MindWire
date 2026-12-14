@@ -6,6 +6,7 @@
 #   proofs/run.sh mutant ID HARNESS PROP     (HARNESS: step|induct|validators|nonint2|trace1)
 #   proofs/run.sh mutants                    (the mutation table, item 2c)
 #   proofs/run.sh all                        (everything except mutants and deep trace sweeps)
+#   proofs/run.sh reverify                   (fix pass: the groups that passed, induct, trace 1-4, mutants)
 # Each CBMC run writes evidence/phase5/cbmc_<name>.txt (command, versions, core md5, CBMC output,
 # wall time, max RSS) and appends one line to evidence/phase5/cbmc_summary.txt.
 set -u
@@ -164,6 +165,16 @@ TABLE
 all)
     "$0" constants && "$0" selftest && "$0" validators && "$0" step &&
         "$0" nonint 1 && "$0" nonint 2 && "$0" nonint 3 && "$0" induct ;;
+reverify)
+    # Fix pass (F1/F2): every run that had a verdict of SUCCESS before the fix, one CBMC job at a time,
+    # then TRACE K = 1..4 and the 8-run mutation table. step_ub is NOT here: it runs alone afterwards.
+    # Use MW_EV=evidence/phase5/fix so the pre-fix evidence files stay as they were.
+    "$0" constants || exit 1
+    "$0" validators
+    "$0" step P1 P2 P3 P4 P5ad P5fh P6P7 O S
+    "$0" induct
+    for k in 1 2 3 4; do MW_TIMEOUT=600 "$0" trace "$k"; done
+    "$0" mutants ;;
 *)
     sed -n '3,8p' "$0"; exit 2 ;;
 esac

@@ -1,0 +1,13 @@
+gcc -std=c11 -O1 -g -Iinclude -Ilib -Ithird_party/monocypher   -fsanitize=undefined,bounds-strict -fsanitize-trap=all \
+    tests/test_core.c core/mw_core.c -lm -o build/host/test_core_ubsan
+gcc -std=c11 -O1 -g -Iinclude -Ilib -Ithird_party/monocypher   -fsanitize=undefined,bounds-strict -fsanitize-trap=all \
+    tests/test_ndjson.c lib/mw_ndjson.c lib/mw_sha512.c third_party/monocypher/monocypher.c third_party/monocypher/monocypher-ed25519.c -o build/host/test_ndjson_ubsan
+./build/host/test_core_ubsan 3000000
+  frozen driver: Q1 -> RMF 5000 ms, RMF -> stop 21.8 s, lane changes 2, worst LC lat 499 mm/s2
+  properties: 3000000 ticks, 24 interventions, 11812 lane-change ticks, 25 handbacks, 23 stops
+  phase ticks: N 407674 A1 16664 A2 109145 HOLD 68484 LC 11812 STOPPING 74049 STOPPED 2312172
+core tests OK: 15257 checks, 0 failed
+./build/host/test_ndjson_ubsan 1000000
+  evidence reader random run: 300000 mutated lines, 4255 still parsed, no crash
+  parser random run: 1000000 inputs, 10280 accepted, no crash
+ndjson tests OK: 62 checks, 0 failed

@@ -212,18 +212,21 @@ qnx-tools: $(B)/x86_64/mw-pubkey $(B)/aarch64le/mw-pubkey
 # Phase 5 item 2 (new targets): CBMC proofs of the unmodified core (proofs/, docs/PROOFS.md). Every CBMC run
 # happens inside the mw-verify-tools image (tools/Containerfile, built once if missing); when make itself
 # already runs inside that image (cbmc on PATH) the runner is called directly.
+# The bind mount uses :z (shared label), never :Z: :Z relabels the tree private to the newest container,
+# and a second container then cut off the first one mid-run (PROOFS.md, "Runs without a verdict").
+# One CBMC container at a time; 5g leaves room for the QEMU target (1 GB) on the 7 GB dev host.
 PODMAN    ?= podman
 PROOF_IMG ?= mw-verify-tools
-PROOF_MEM ?= 4500m
+PROOF_MEM ?= 5g
 K         ?= 2
 ifeq ($(shell command -v cbmc 2>/dev/null),)
-PROOF_RUN  = $(PODMAN) run --rm --memory=$(PROOF_MEM) -v "$(CURDIR)":/w:Z -w /w $(PROOF_IMG)
+PROOF_RUN  = $(PODMAN) run --rm --memory=$(PROOF_MEM) -v "$(CURDIR)":/w:z -w /w $(PROOF_IMG)
 PROOF_DEP  = proofs-image
 else
 PROOF_RUN  =
 PROOF_DEP  =
 endif
-.PHONY: proofs proofs-image proofs-trace proofs-mutants proofs-selftest
+.PHONY: proofs proofs-image proofs-trace proofs-mutants proofs-selftest proofs-reverify proofs-ub
 proofs-image:
 	$(PODMAN) image exists $(PROOF_IMG) || $(PODMAN) build -t $(PROOF_IMG) -f tools/Containerfile .
 proofs: $(PROOF_DEP)
@@ -232,6 +235,12 @@ proofs-trace: $(PROOF_DEP)
 	$(PROOF_RUN) proofs/run.sh trace $(K) $(TRACE_OPTS)
 proofs-mutants: $(PROOF_DEP)
 	$(PROOF_RUN) proofs/run.sh mutants
+# Fix pass (new targets): the runs that passed before the F1/F2 fixes, into evidence/phase5/fix/; then
+# step_ub on its own (60 min cap). Never start both at once.
+proofs-reverify: $(PROOF_DEP)
+	$(PROOF_RUN) env MW_EV=evidence/phase5/fix proofs/run.sh reverify
+proofs-ub: $(PROOF_DEP)
+	$(PROOF_RUN) env MW_EV=evidence/phase5/fix MW_TIMEOUT=3600 proofs/run.sh step ub
 # Phase 5 item 2 finding F2 (docs/PHASE5_NOTES.md): a slow handback gesture is absorbed by a stale gesture
 # timer. Exit 0 = the defect reproduced. F2 is fixed (fix pass, core/mw_core.c purposeful_step()), so on
 # today's core it prints NOT reproduced and exits 1; kept for the record. Regression test:

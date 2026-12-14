@@ -1,0 +1,28 @@
+1310c1310
+<       1 purposeful_step.overflow | arithmetic overflow on signed * in rate * dir: SUCCESS
+---
+>       2 purposeful_step.overflow | arithmetic overflow on signed * in rate * dir: SUCCESS
+1318c1318
+<       3 purposeful_step.pointer_dereference | dereference failure: dead object in w->hw: SUCCESS
+---
+>       2 purposeful_step.pointer_dereference | dereference failure: dead object in w->hw: SUCCESS
+1324c1324
+<       3 purposeful_step.pointer_dereference | dereference failure: deallocated dynamic object in w->hw: SUCCESS
+---
+>       2 purposeful_step.pointer_dereference | dereference failure: deallocated dynamic object in w->hw: SUCCESS
+1330c1330
+<       3 purposeful_step.pointer_dereference | dereference failure: invalid integer address in w->hw: SUCCESS
+---
+>       2 purposeful_step.pointer_dereference | dereference failure: invalid integer address in w->hw: SUCCESS
+1336c1336
+<       3 purposeful_step.pointer_dereference | dereference failure: pointer invalid in w->hw: SUCCESS
+---
+>       2 purposeful_step.pointer_dereference | dereference failure: pointer invalid in w->hw: SUCCESS
+1342c1342
+<       3 purposeful_step.pointer_dereference | dereference failure: pointer NULL in w->hw: SUCCESS
+---
+>       2 purposeful_step.pointer_dereference | dereference failure: pointer NULL in w->hw: SUCCESS
+1348c1348
+<       3 purposeful_step.pointer_dereference | dereference failure: pointer outside object bounds in w->hw: SUCCESS
+---
+>       2 purposeful_step.pointer_dereference | dereference failure: pointer outside object bounds in w->hw: SUCCESS

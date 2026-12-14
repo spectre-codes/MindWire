@@ -1,7 +1,9 @@
 # MINDWIRE proofs: CBMC on `core/mw_core.c` (Phase 5 item 2, Track A, Dec 14 2026)
 
 What was checked, how, with which bounds, and what was not.
-- Code under check: `core/mw_core.c` md5 `ec9b3c04abb2ff1189f2676514cbbc2c`, unchanged since Phase 2.
+- Code under check: `core/mw_core.c` md5 **`7b78cd18fb85b5f827970d12370f9f9f`**, the core after the fix pass (Dec 15: the F2 fix in `purposeful_step()`, the only change).
+  - The item 2 runs (Dec 14) were made on md5 `ec9b3c04abb2ff1189f2676514cbbc2c`, unchanged since Phase 2.
+  - Every run that had a SUCCESS verdict then was repeated on the fixed core, and `step_ub` ran for the first time: see "Re-verification after the fix pass". Their evidence is in `evidence/phase5/fix/`; the Dec 14 files in `evidence/phase5/` are kept as they were.
 - Tools: CBMC 5.95.1 with its default MiniSat back end, in the `mw-verify-tools` image (`tools/Containerfile`, Ubuntu 24.04).
 - Evidence: `evidence/phase5/cbmc_*.txt`. Each file holds the exact command, the core md5, the full CBMC output, wall time, max RSS and exit code. `evidence/phase5/cbmc_summary.txt` has one line per run.
 - **Wording.** "Verified, one step" means: CBMC reported VERIFICATION SUCCESSFUL for one `mw_core_step()` from any state satisfying the stated predicate, with any input. "By induction" means: base case and step case were each CBMC-checked. Nothing here says "proven" without one of these qualifiers.
@@ -9,7 +11,7 @@ What was checked, how, with which bounds, and what was not.
 ## Status
 | Group | Result |
 |---|---|
-| Per-tick properties P1, P2a-f, P3a-k, P4a-e, P5a-d, P5f-h, P6a-c, P7, O1-O10 | **verified, one step from any state satisfying S, with any input** (S is CBMC-checked inductive from `mw_core_init`) |
+| Per-tick properties P1, P2a-f, P3a-k, P4a-f, P5a-d, P5f-h, P6a-c, P7, O1-O10 | **verified, one step from any state satisfying S, with any input** (S is CBMC-checked inductive from `mw_core_init`) |
 | P8 (validators) | **verified for any proposal bytes and any `n_lanes`** |
 | History properties H1-H4 (question order, RMF only after Q1 fail + Q2 fail + >= 5 s, lane change >= 5 s after RMF start, handback after >= 300 ms of input) | **verified by induction with the invariant J**: any execution from `mw_core_init` with tick += 1, any length, any inputs |
 | P2g (RESCUE only while its proposal adds <= 1 m/s^2 lateral acceleration), P5e (AEB active exactly when a collision is predicted) | **no verdict within the 60 min budget** (64-bit nonlinear arithmetic) |
@@ -17,7 +19,7 @@ What was checked, how, with which bounds, and what was not.
 | Non-interference P2-N2, P2-N3 | **not run** |
 | Memory safety / UB of one step (`step_ub`) | **not run**: no UB claim is made |
 | TRACE depth K, mutants | see the sections below |
-| P4 as worded in `mw_core.h` | **does not hold unconditionally**: finding F2 (a slow handback gesture after a stale twitch). The P4 lemmas hold; F2 is the case they exclude. |
+| P4 as worded in `mw_core.h` | **F2 is fixed** (fix pass). The liveness argument now covers a gesture that starts from rest, after a fast reversal, or against an earlier gesture with no progress (the F2 case). Three residuals (R1-R3) are stated in the P4 section. |
 
 ## How to run
 ```
@@ -28,7 +30,13 @@ make proofs-selftest         # host gcc only: the proof library on 4 x 3M random
 make repro-handback-slow     # finding F2
 proofs/run.sh step P1 P3 ... # single STEP groups; proofs/run.sh trace-sweep 600; proofs/summarize.py FILE...
 ```
-All CBMC runs happen inside the container. `make` starts it, with `--memory=4500m` by default; the wrap-up runs used `--memory=4g`, one CBMC job at a time. The flags on every run are `--bounds-check --pointer-check --signed-overflow-check --undefined-shift-check --conversion-check --div-by-zero-check --unwind 66 --unwinding-assertions --slice-formula`. The longest loop in the core is the 64-entry prediction ring, so 66 unwindings cover every loop, and the unwinding assertions check that.
+All CBMC runs happen inside the container, one CBMC job at a time. `make` starts it with `--memory=5g` and a `:z` bind mount (since the fix pass; before: 4500m and `:Z`, see "Runs without a verdict" for what `:Z` did). The Dec 14 wrap-up runs used `--memory=4g`.
+```
+make proofs-reverify         # fix pass: every run that passed before, into evidence/phase5/fix/ (one container)
+make proofs-ub               # then, alone: step_ub, 60 min cap
+# by hand (what the fix pass ran):
+podman run --rm --memory=5g -v "$PWD":/w:z -w /w -e MW_EV=evidence/phase5/fix mw-verify-tools sh proofs/run.sh reverify
+``` The flags on every run are `--bounds-check --pointer-check --signed-overflow-check --undefined-shift-check --conversion-check --div-by-zero-check --unwind 66 --unwinding-assertions --slice-formula`. The longest loop in the core is the 64-entry prediction ring, so 66 unwindings cover every loop, and the unwinding assertions check that.
 
 ## Method
 - **STEP harness** (`proofs/harness_step.c`, item 2a):
@@ -96,7 +104,7 @@ The conjuncts:
 **Columns.**
 - "One step | S" = one step from any S state, any input.
 - "Induction | J" = base + step, so any depth.
-- Runtime is the wall time of the group run that checked the row (several rows share a run).
+- Runtime is the wall time of the group run that checked the row (several rows share a run): the Dec 14 run on the pre-fix core, except the P4 rows (fix pass). Every fix-pass time is in "Re-verification after the fix pass".
 - Mutant: the mutant in the mutation table that CBMC caught on this property, if any.
 
 | ID | Property (contract item) | Harness | Depth | Result | Runtime | Assumptions | Mutant caught |
@@ -109,8 +117,8 @@ The conjuncts:
 | P2-N2, N3 | under RESCUE / FALLBACK the other source cannot change the command | NONINT modes 2, 3 | - | **not run** | - | - | - |
 | P3a | DRIVER -> other only from the ASK2 check-in after Q2 failed, >= 5 s after the first warning (P3) | STEP `step_P3` | one step \| S | **SUCCESS** | 8.3 s | S | m4 (P3a) |
 | P3b-k | documented phase graph; RMF_START exactly at the start; the intervention clock starts there and never restarts; Q1 only from NORMAL and it starts the first-warning clock; Q2 only after the pause; results only while a question runs; HOLD -> STOPPED only at the 5 s mark when already stopped (P3) | STEP `step_P3` | one step \| S | **SUCCESS** (P3a-k: 11/11) | 8.3 s | S | - |
-| P4a | RMF -> DRIVER only by HANDBACK with valid jerk-free input, gesture timer >= 299 before the tick, deflection >= 60 mrad (P4 soundness) | STEP `step_P4` | one step \| S | **SUCCESS** | 11.6 s | S | m7 (P4a) |
-| P4b-e | lemmas: a held gesture fires; a non-reversing gesture keeps its anchor and counts +1 ms; from rest, motion >= 60 mrad/s starts a gesture; a reversal > 120 mrad/s resets (P4 liveness, see below) | STEP `step_P4` | one step \| S | **SUCCESS** (P4a-e: 5/5) | 11.6 s | S | - |
+| P4a | RMF -> DRIVER only by HANDBACK with valid jerk-free input, gesture timer >= 299 before the tick, deflection >= 60 mrad (P4 soundness) | STEP `step_P4` | one step \| S | **SUCCESS** (fixed core) | 10.2 s (fix pass) | S | m7 (P4a) |
+| P4b-f | lemmas: a held gesture fires; a non-reversing gesture keeps its anchor and counts +1 ms (unless P4f); from rest, motion >= 60 mrad/s starts a gesture; a reversal > 120 mrad/s resets; **P4f (fix pass):** 60..120 mrad/s against a gesture with no progress restarts it the other way (P4 liveness, see below) | STEP `step_P4` | one step \| S | **SUCCESS** (P4a-f: 6/6, fixed core) | 10.2 s (fix pass) | S | - |
 | P5a-d | without AEB braking <= 4 m/s^2; never > 9 m/s^2; accel <= 3 m/s^2; `aeb_active` is 0/1 (P5) | STEP `step_P5ad` | one step \| S | **SUCCESS** (4/4) | 5.4 s | S | - |
 | P5e | AEB active exactly when a collision is predicted (overlap ahead, closing, TTC < 1.6 s) (P5 "only the emergency path") | STEP `step_P5e` | one step \| S | **no verdict within the 60 min budget (64-bit nonlinear arithmetic)** | - | S | none |
 | P5f-h | AEB brakes >= 4 m/s^2; during an intervention never accelerates; RMF_STOPPING/STOPPED brake >= 1 m/s^2 (P5, code-level) | STEP `step_P5fh` | one step \| S | **SUCCESS** (3/3) | 10.0 s | S | - |
@@ -147,23 +155,38 @@ The conjuncts:
   - Modes 2 (RESCUE; the driver side varies) and 3 (FALLBACK; both vary): **not run**.
   - So P2's "commands from the authority's source only" rests on the one-step functional properties P2a-f, which are verified. P2e pins the RESCUE output to the rescue proposal, and P1 bounds every command. The non-interference form ("the other source cannot influence the output") is unverified for all three authorities.
 
-## P4: handback, and finding F2
-- **Lemmas P4b-P4e (verified, one step from any S state):**
+## P4: handback, and finding F2 (fixed in the fix pass, Dec 15)
+- **Lemmas P4b-P4f (verified, one step from any S state; re-run on the fixed core, `evidence/phase5/fix/cbmc_step_P4.txt`):**
   - P4d (start): from rest (timer 0 or no direction), valid input at 60..6000 mrad/s starts a gesture with timer 1, anchor at the current position, direction = sign.
-  - P4c (continue): while the input stays valid, jerk-free and does not reverse by more than 120 mrad/s, the gesture keeps its anchor and direction and its timer counts +1 per tick (or the handback happens).
+  - P4c (continue): while the input stays valid, jerk-free, does not reverse by more than 120 mrad/s, **and is not a P4f restart**, the gesture keeps its anchor and direction and its timer counts +1 per tick (or the handback happens).
   - P4b (fire): once the timer has reached 299 before the tick and the deflection from the anchor is >= 60 mrad, that tick hands back (DRIVER, HANDBACK, NORMAL).
   - P4e (reset): a reversal faster than 120 mrad/s resets the gesture; the next tick starts a new one (P4d).
-- **Consequence (by induction on the ticks of the gesture, from these lemmas):** a smooth gesture of 60..6000 mrad/s in one direction, held for 300 ticks with >= 60 mrad deflection from its first tick, hands back at its 300th tick. That holds when the gesture starts from rest, or when its first tick reverses an earlier gesture faster than 120 mrad/s (then at the 301st tick, "within one more tick").
-- **Soundness (verified):** P4a (one step) and H4 (by induction): no handback without 300 consecutive ms of valid jerk-free input.
+  - **P4f (restart, new with the F2 fix):** motion of 60..120 mrad/s against a gesture that has made no progress (deflection from its anchor <= 0) starts a new gesture that way: timer 1, anchor = this position, direction = the new sign, and no handback on that tick.
+- **What changed in P4c.** Its precondition gained "and not (motion >= 60 mrad/s against the direction with deflection <= 0)". Before the fix that input continued the old gesture, which is F2. The four other lemmas and P4a are unchanged, word for word.
+- **Consequence (by induction on the ticks of the gesture, from these lemmas):** a smooth gesture of 60..6000 mrad/s in one direction, held for 300 ticks with >= 60 mrad deflection from its first tick, hands back on its 300th tick when its first tick finds
+  - (a) no gesture (P4d), or
+  - (b) a gesture it reverses faster than 120 mrad/s (P4e, then P4d: "within one more tick"), or
+  - (c) **(new)** a gesture the other way that has made no progress, the wheel at or behind that gesture's start (P4f), or
+  - (d) a gesture the same way whose deflection is >= 0 (P4c: the old anchor is at or behind this gesture's start, and the old timer is at least as long, so the handback comes no later).
+  Every later tick of a smooth one-direction gesture is a P4c tick: its rate is with the direction, never against it.
+- **Soundness (verified):** P4a (one step) and H4 (by induction): no handback without 300 consecutive ms of valid jerk-free input. A P4f restart sets the timer to 1, so J9 (timer <= the run of valid jerk-free ticks) is preserved; `induct_J` re-checked it on the fixed core.
 
-**F2.**
-- **What.** During an intervention, any wheel motion of >= 60 mrad/s starts a gesture timer. The timer keeps counting while the wheel is held still: only lost input, a jerk, or a reversal faster than 120 mrad/s resets it. A later slow handback gesture (60-120 mrad/s) in the other direction is therefore absorbed into the stale gesture. Its deflection is measured from the old anchor with the old sign, so it never reaches +60 mrad, and the handback never comes.
-- **Reproducer.** `make repro-handback-slow` (`tools/repro/handback_slow_gesture.c`, unmodified core, open loop; output in `evidence/phase5/item2_repro_handback_slow.txt`).
-  - A 200 mrad gesture at 100 mrad/s hands back 600 ms after it starts from rest.
-  - After a 1 ms +80 mrad/s twitch the other way, the same gesture gets no handback in 2,000 ms (gesture timer 3,001 ms, anchor 0).
-  - Controls: a 200 mrad/s gesture, and a slow gesture in the twitch's direction, both still hand back.
-- **Real-world impact: safety (low severity).** No unsafe command results: authority stays with the rescue or fallback, which keeps running the R79 minimal-risk manoeuvre. What is lost is the driver's override for slow gestures. R79 requires the driver to be able to override, and P4 promises it. A normal-speed gesture (> 120 mrad/s, about 7 degrees/s at the hand wheel) or one in the earlier direction still overrides, so the driver is delayed, not locked out.
-- **Does the core need a fix?** Yes, before P4 is claimed unconditionally in the README or video. Otherwise P4's wording must be narrowed to "a gesture that starts from rest or reverses faster than 120 mrad/s". Fix candidates: restart the gesture when the rate opposes the stored direction for N ms even inside the dead band, or expire a gesture whose deflection has not grown for N ms. **Not fixed: `core/` is frozen.** The Phase 4 surgical finding (the timer runs while the hand is still) is the other face of the same dead band.
+**F2 (fixed).**
+- **What it was.** During an intervention, any wheel motion of >= 60 mrad/s starts a gesture timer. The timer kept counting while the wheel was held still: only lost input, a jerk, or a reversal faster than 120 mrad/s reset it. A later slow handback gesture (60-120 mrad/s) in the other direction was absorbed into the stale gesture. Its deflection was measured from the old anchor with the old sign, so it never reached +60 mrad, and the handback never came.
+- **Reproducer.** `make repro-handback-slow` (`tools/repro/handback_slow_gesture.c`, open loop). On the unfixed core (`evidence/phase5/fix_f2_repro_before.txt`, = `item2_repro_handback_slow.txt`): A 600 ms, **B no handback in 2,000 ms**, C 300 ms, D 600 ms. On the fixed core (`evidence/phase5/fix_f2_repro_after.txt`): A 600, **B 600**, C 300, D 600 ms. The program exits 0 only when F2 reproduces, so it now exits 1 (NOT reproduced).
+- **The fix** (`core/mw_core.c`, `purposeful_step()`, 7 lines; no new state, integer only, `-Wpadded -Wconversion -Wsign-conversion -mgeneral-regs-only` clean): the deflection is computed before the start test, and the start test gained one alternative, `((rate * dir) <= -MW_CORE_PURP_RATE_MIN_MRAD_S) && (dev <= 0)`. The reset test and the handback test are unchanged (the handback `return` line is byte-identical, so mutant m7 still applies).
+- **Regression test** `tests/test_f2_handback.c` (in `make host-test`; on the fixed core 28 checks, 0 failed: `evidence/phase5/fix/host_test.log`; the same test built against the unfixed core: 543 of 568 checks fail, `evidence/phase5/fix_f2_test_on_unfixed.txt`):
+  - the reproducer's four cases: A 600, B 600, C 300, D 600 ms;
+  - 720 slow gestures after a twitch the other way (twitch 60/80/119/300/1000 mrad/s x 1/5/20 ms, hold 0.3/1/3 s, gesture 60/61/80/100/119/120/121/200 mrad/s, both sides): **720/720 hand back on the fixed core, 180/720 on the unfixed core** (the 180 are the 121 and 200 mrad/s gestures, which reset the old gesture as before). The worst case is 334 ms later than the same gesture from rest: a 20 mrad twitch, undone at 60 mrad/s;
+  - 142 inputs that must never hand back, 8 s each in RMF: tremor/oscillation with < 60 mrad peak to peak at 0.25-12 Hz (40 cases), +/-40..150 mrad at 2-12 Hz (15), jerks with and without tremor (3), single and double twitches at 60..6000 mrad/s (84). **142/142 on both cores**;
+  - unchanged: a held 100 mrad step hands back on its 300th tick (index 299); a 100 mrad/s gesture from rest 600 ms; with 9 Hz +/-3 mrad tremor on top 607 ms (both cores).
+- **Residuals (unchanged by the fix, pinned in the test, identical on both cores):**
+  - **R1** a slow gesture against an earlier gesture that made partial progress p (0 < p < 60 mrad) must first bring the wheel back to that gesture's start: at most p/rate later (<= 983 ms at 60 mrad/s) and <= 59 mrad more travel. Measured worst in the grid: +334 ms.
+  - **R2** if the wheel crept back behind a gesture's anchor slower than 60 mrad/s (no P4f restart), a later gesture the same way continues the old one and must first undo the creep: 1,600 ms instead of 600 ms for a 100 mrad creep.
+  - **R3** the timer counts held ticks (the Phase 4 surgical note): after a twitch and a 1 s hold, a fast move the same way hands back as soon as it is 60 mrad out (60 ms into the move). H4 holds: the input had been valid and jerk-free for >= 300 ms.
+- **Real-world impact before the fix: safety (low severity).** No unsafe command resulted: authority stayed with the rescue or fallback, which kept running the R79 minimal-risk manoeuvre. The driver's override for slow gestures was lost; normal-speed gestures (> 120 mrad/s) still overrode.
+- **The native self-test shows the same class.** Its `R_SLOW` regime (+/-90 mrad/s, alternating every 4 s) is an F2-class input. Handbacks per 3M-tick seed rose from 56-61 (pre-fix) to 69-74 (fix pass), with 0 property failures (`evidence/phase5/fix_proofs_selftest.log`).
+- **`test_core`'s 3M-tick random run** keeps its 24 interventions, 25 handbacks and 23 stops; its phase-tick totals move by <= 29 ticks (`evidence/phase5/fix_host_test_diff.txt`). No existing assertion in `make host-test` changed (`test_surgical_profile` 45/45, its reclaim still 307 ms).
 
 ## Memory safety and absence of UB (`step_ub`)
 **Not run to a verdict.** The `step_ub` group (every automatic check in `core/mw_core.c`: bounds, pointer, signed overflow, shift, conversion, div-by-zero, unwinding, for one step from any S state) was lost to the environment failure above, and it was not in the wrap-up plan. The group runs above check only their selected assertions. **So no claim of memory safety or absence of UB is made here.** `make proofs` runs it (`proofs/run.sh step ub`). Other evidence, not a proof: `make ubsan-test` (`tests/test_core.c` built with `-fsanitize=undefined,bounds-strict -fsanitize-trap=all`, 3M random ticks), and the 12M-tick native self-test.
@@ -216,6 +239,6 @@ Only properties that pass on the real core, at most 8 runs, each a copy under `p
 - The results are about the C semantics CBMC gives `core/mw_core.c` on x86_64 LP64. They are not about qcc's object code, the wrapper (`lib/mw_arbiter`, `qnx/arbiterd`), the sensors, the plant or the rescue AI. A wrapper that breaks tick += 1 keeps every one-step result, but the history results assume tick += 1.
 - "One step | S" results hold in every reachable state only because S is inductive (S-base, S-ind). S was checked in the `step_S` group, which uses the same harness and flags.
 - History results hold by induction (two CBMC-checked cases), not by one CBMC run over unbounded traces.
-- P4 is verified as lemmas plus a hand-written induction over the gesture's ticks (above). It does not hold for the F2 input.
+- P4 is verified as lemmas plus a hand-written induction over the gesture's ticks (above). F2 is fixed; residuals R1-R3 (P4 section) remain and are stated.
 - P2g and P5e have no CBMC verdict. Non-interference modes 2 and 3 were not run. The `step_ub` group was not run: no memory-safety or UB claim.
 - The `notargets` TRACE variant is an input restriction. No result above uses it.
