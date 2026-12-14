@@ -227,6 +227,15 @@ proofs-trace: $(PROOF_DEP)
 	$(PROOF_RUN) proofs/run.sh trace $(K) $(TRACE_OPTS)
 proofs-mutants: $(PROOF_DEP)
 	$(PROOF_RUN) proofs/run.sh mutants
+# Phase 5 item 2 finding F2 (docs/PHASE5_NOTES.md): a slow handback gesture is absorbed by a stale gesture
+# timer. Unmodified core only.
+.PHONY: repro-handback-slow
+$(B)/host/repro_handback_slow: tools/repro/handback_slow_gesture.c $(CORE) $(HDRS)
+	@mkdir -p $(@D)
+	$(CC_HOST) $(STD_PURE) $(TWARN) $(OPT) -Iinclude tools/repro/handback_slow_gesture.c $(CORE) -o $@
+repro-handback-slow: $(B)/host/repro_handback_slow
+	./$(B)/host/repro_handback_slow
+
 proofs-selftest:
 	@mkdir -p $(B)/proofs
 	$(CC_HOST) $(STD_PURE) $(TWARN) $(OPT) -Iinclude -Iproofs proofs/selftest.c proofs/mw_proof.c $(CORE) \
