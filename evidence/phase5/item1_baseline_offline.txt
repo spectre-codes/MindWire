@@ -1,0 +1,15 @@
+# Offline checks on the baseline capture evidence/phase3_20261214_212803_telemetry.ndjson (2026-12-14T21:37:01+05:00)
+# key: arbiterd's log line 'evidence key: Ed25519 public key ...' (SSH, target) = /tmp/mindwire/evidence.pub read afterwards over SSH (same):
+0d442f2320ce34d44470511852ec7069f26342cba07d3e94a540296b905231fa
+# arbiterd's last log line (read over SSH after the smoke's shutdown):
+[838.714] arbiterd[1044498]: stopping: 37 evidence records signed; secret key wiped
+$ build/host/mw-verify --pubkey <key> capture
+mw-verify: PASS: 37 evidence records (index 0..36, from genesis), 37 passed, 0 failed; 7927 other lines
+mw-verify: Ed25519 key 0d442f2320ce34d44470511852ec7069f26342cba07d3e94a540296b905231fa; t_ns = tick ms (arbiterd)
+exit 0
+$ scripts/check_capture.py capture --signed 37
+INFO  capture: 37 evidence records (index 0..36), 37 event lines, 6 proc lines, 0 unreadable/repeated
+CHECK capture: every event has its evidence record PASS 37 events
+CHECK capture: every evidence record has its event PASS 37 records
+CHECK capture: from genesis, N = records arbiterd signed PASS capture 37 records (0..36), arbiterd signed 37
+exit 0

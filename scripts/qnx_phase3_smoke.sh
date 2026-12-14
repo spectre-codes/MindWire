@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# Phase 3 live smoke for MINDWIRE on the QNX 8.0.0 QEMU target.
+# Phase 3 + 4 live smoke for MINDWIRE on the QNX 8.0.0 QEMU target.
 #
 #   scripts/qnx_phase3_smoke.sh
 #
@@ -15,6 +15,17 @@
 #  6. over TCP 7001/7002 only (scripts/qnx_phase3_drive.py): acted freeze ->
 #     two questions -> R79 shoulder rescue; rescue_kill fallback; cpu_hog_on
 #  7. daemon logs (gap statistics, respawns, grants/revokes), stop, schema check
+# Phase 4 checks (added in the Phase 5 live session):
+#  3k. evidence key: /tmp/mindwire/evidence.pub (scp, saved as _evidence.pub) =
+#      the key in arbiterd's log = devctl 0x45 (tools/mw-pubkey, make qnx-tools);
+#      the evidence node refuses uid 1000
+#  5.  probes 1 and 6: EACCES without the policy, EPERM with it (strict)
+#  7k. key unchanged after the runs; arbiterd logs "secret key wiped" at shutdown
+#  8.  proc lines alone through the schema; build/host/mw-verify on the capture
+#      (PASS, t_ns = tick ms); a wrong t_ns convention and three copies with one
+#      hex digit flipped (hash, sig, prev_hash) must FAIL with their diagnostic;
+#      the QNX mw-verify on the target; scripts/check_capture.py (event <->
+#      evidence one to one; records from genesis = arbiterd's signed count)
 # MW_SECPOL=1 (Step 7): before 3, push build/secpol/mindwire_policy.bin with
 # secpolpush (mutable; RAM only: restarting QEMU removes it), check that a NEW
 # SSH login still works, start supervisord as supervisord_t (on -T), watch
@@ -68,10 +79,13 @@ if [ "${MW_SKIP_BUILD:-0}" != 1 ]; then
     log "== 1. host gates"
     make -s host-test >>"$OUT" 2>&1; check "make host-test" $? ""
     make -s qnx >>"$OUT" 2>&1; check "make qnx (x86_64 + aarch64le)" $? ""
+    make -s qnx-tools >>"$OUT" 2>&1; check "make qnx-tools (mw-pubkey)" $? ""
 fi
-for d in $DAEMONS; do
-    [ -x "build/$ARCH/$d" ] || { log "missing build/$ARCH/$d: run make qnx"; exit 1; }
+for d in $DAEMONS mw-verify mw-pubkey; do
+    [ -x "build/$ARCH/$d" ] || { log "missing build/$ARCH/$d: run make qnx qnx-tools"; exit 1; }
 done
+VERIFY=build/host/mw-verify
+[ -x "$VERIFY" ] || { log "missing $VERIFY: run make verify"; exit 1; }
 POLICY=build/secpol/mindwire_policy.bin
 PUSH="$SDP/target/qnx/$ARCH/bin/secpolpush"
 if [ "$SECPOL" = 1 ]; then
@@ -89,9 +103,9 @@ tsh uname -a
 tsh "pidin info | head -12"
 
 log "== 3. deploy and start"
-"${SSH[@]}" "for p in supervisord hogd telemetryd rescue_aid driver_detd arbiterd plantd; do slay -f \$p >/dev/null 2>&1; done; sleep 1; rm -rf $LOG; mkdir -p $BIN $LOG" 2>&1 | tee -a "$OUT"
+"${SSH[@]}" "for p in supervisord hogd telemetryd rescue_aid driver_detd arbiterd plantd; do slay -f \$p >/dev/null 2>&1; done; sleep 1; rm -rf $LOG; rm -f /tmp/mindwire/evidence.pub; mkdir -p $BIN $LOG" 2>&1 | tee -a "$OUT"
 # shellcheck disable=SC2086
-scp -O -P "$T_PORT" -o BatchMode=yes $(for d in $DAEMONS; do printf 'build/%s/%s ' "$ARCH" "$d"; done) \
+scp -O -P "$T_PORT" -o BatchMode=yes $(for d in $DAEMONS mw-verify mw-pubkey; do printf 'build/%s/%s ' "$ARCH" "$d"; done) \
     "${T_USER}@${T_HOST}:$BIN/" >>"$OUT" 2>&1
 check "deploy (scp)" $? "$BIN"
 START="$BIN/supervisord"
@@ -123,6 +137,23 @@ done
 check "system up (paths, telemetryd, jailed rescue_aid)" $up ""
 tsh "cat $LOG/supervisord.log"
 
+log "== 3k. evidence key (Phase 4): the .pub file, arbiterd's log, devctl 0x45"
+PUB="evidence/phase3_${STAMP}_evidence.pub"
+scp -O -P "$T_PORT" -o BatchMode=yes "${T_USER}@${T_HOST}:/tmp/mindwire/evidence.pub" "$PUB" >>"$OUT" 2>&1
+rc=$?
+PK="$(tr -d '\n' <"$PUB" 2>/dev/null)"
+check "evidence.pub fetched: 64 hex digits" "$([ $rc = 0 ] && [[ $PK =~ ^[0-9a-f]{64}$ ]] && echo 0 || echo 1)" "${PK:-none}"
+LOGPK="$("${SSH[@]}" "grep -o 'Ed25519 public key [0-9a-f]*' $LOG/arbiterd.log | tail -1" 2>/dev/null | awk '{print $4}')"
+check "evidence.pub = the key in arbiterd's log" "$([ -n "$PK" ] && [ "$PK" = "$LOGPK" ] && echo 0 || echo 1)" "log ${LOGPK:-none}"
+DEVPK="$("${SSH[@]}" "$BIN/mw-pubkey" 2>&1)"
+rc=$?
+log "mw-pubkey (root): $DEVPK"
+check "devctl 0x45 key = evidence.pub, Ed25519" "$([ $rc = 0 ] && [ "${DEVPK%% *}" = "$PK" ] && echo 0 || echo 1)" "exit $rc"
+DEVU="$("${SSH[@]}" "on -u 1000:1000 $BIN/mw-pubkey" 2>&1)"
+rc=$?
+log "mw-pubkey (uid 1000): $DEVU"
+check "evidence node refuses uid 1000" "$([ $rc != 0 ] && echo 0 || echo 1)" "exit $rc"
+
 log "== 4. who runs where"
 tsh "ls -l /dev/mindwire"
 # threads with priority+policy (f = FIFO, s = sporadic) and state
@@ -153,12 +184,22 @@ if [ "$SECPOL" = 1 ]; then
     check "MAC: hogd_t (same uid 1000) is refused /dev/mindwire/steer" "$([ $rc != 0 ] && echo 0 || echo 1)" "exit $rc"
 fi
 
+probe_errno() {   # probe_errno LABEL N TEXT: probes 1 and 6 get EACCES without the policy, EPERM with it
+    local want=EACCES got
+    [ "$SECPOL" = 1 ] && want=EPERM
+    got="$(printf '%s\n' "$3" | sed -n "s/^PROBE $2 .*errno=\([A-Z]*\)(.*/\1/p" | head -1)"
+    check "$1: probe $2 errno = $want" "$([ "$got" = "$want" ] && echo 0 || echo 1)" "got ${got:-no PROBE $2 line}"
+}
+
 log "== 5a. breakout probes: rescue_aid --probe (direct, own grant under a wrong creator)"
 PROBE_AS=""
 [ "$SECPOL" = 1 ] && PROBE_AS="on -T rescue_t "       # under the policy: in its own type, as supervisord starts it
 tsh "${PROBE_AS}$BIN/rescue_aid --probe"
 rc=$?
 check "probes (direct): 7/7 denied as expected" "$([ $rc = 0 ] && echo 0 || echo 1)" "exit $rc"
+P5A="$(sed -n '/^== 5a\./,$p' "$OUT")"
+probe_errno "probes (direct)" 1 "$P5A"
+probe_errno "probes (direct)" 6 "$P5A"
 
 log "== 5b. breakout probes: chaos breakout_probe via /dev/mindwire/ctl (handle minted for supervisord)"
 "${SSH[@]}" "echo '{\"t\":\"ctl\",\"v\":1,\"cmd\":\"chaos\",\"arg\":\"breakout_probe\"}' > /dev/mindwire/ctl" >>"$OUT" 2>&1
@@ -167,6 +208,9 @@ sleep 3
 tsh "cat $LOG/probe.log"
 npass="$("${SSH[@]}" "grep -c '^PROBE .*-> PASS' $LOG/probe.log" 2>/dev/null)"
 check "probes (supervisord handle): 7/7 denied as expected" "$([ "${npass:-0}" = 7 ] && echo 0 || echo 1)" "${npass:-0}/7 PASS"
+P5B="$("${SSH[@]}" "cat $LOG/probe.log" 2>/dev/null)"
+probe_errno "probes (supervisord handle)" 1 "$P5B"
+probe_errno "probes (supervisord handle)" 6 "$P5B"
 tsh "grep -E 'breakout probe|probe' $LOG/supervisord.log | tail -3"
 
 log "== 6. live runs over TCP: $RUNS"
@@ -189,7 +233,22 @@ case " $RUNS " in *" rescue_kill "*)
     r="$("${SSH[@]}" "grep -cE 'revoked pid|shm_revoke\\(pid' $LOG/plantd.log" 2>/dev/null)"
     check "plantd revoke on io_close_ocb" "$([ "${r:-0}" -ge 1 ] && echo 0 || echo 1)" "${r:-0} revoke calls logged";;
 esac
-"${SSH[@]}" "slay -f supervisord >/dev/null 2>&1; sleep 2; pidin | grep -cE 'plantd|arbiterd|driver_detd|rescue_aid|telemetryd|hogd'" 2>/dev/null | tee -a "$OUT"
+log "== 7k. evidence key after the runs (Phase 4)"
+PK2="$("${SSH[@]}" "cat /tmp/mindwire/evidence.pub" 2>/dev/null | tr -d '\n')"
+check "evidence.pub unchanged after the runs" "$([ -n "$PK" ] && [ "$PK2" = "$PK" ] && echo 0 || echo 1)" "${PK2:-none}"
+DEV2="$("${SSH[@]}" "$BIN/mw-pubkey" 2>&1)"
+rc=$?
+log "mw-pubkey (root): $DEV2"
+SIGNED_LIVE="$(printf '%s' "$DEV2" | sed -n 's/.*records=\([0-9]*\).*/\1/p')"
+check "devctl 0x45 after the runs: same key" "$([ $rc = 0 ] && [ "${DEV2%% *}" = "$PK" ] && echo 0 || echo 1)" \
+    "records signed so far ${SIGNED_LIVE:-?}"
+left="$("${SSH[@]}" "slay -f supervisord >/dev/null 2>&1; sleep 2; pidin | grep -cE 'plantd|arbiterd|driver_detd|rescue_aid|telemetryd|hogd'" 2>/dev/null)"
+log "$left MINDWIRE processes left after slay supervisord"
+check "supervisord shutdown stops every daemon" "$([ "$left" = 0 ] && echo 0 || echo 1)" "${left:-?} left"
+WIPE="$("${SSH[@]}" "grep 'secret key wiped' $LOG/arbiterd.log | tail -1" 2>/dev/null)"
+log "${WIPE:-arbiterd logged no key wipe}"
+SIGNED="$(printf '%s' "$WIPE" | sed -n 's/.*stopping: \([0-9]*\) evidence records signed.*/\1/p')"
+check "arbiterd: secret key wiped at shutdown" "$([ -n "$SIGNED" ] && echo 0 || echo 1)" "${SIGNED:-?} records signed"
 if [ "$SECPOL" = 1 ]; then
     log "-- secpolmonitor -ap (refused checks while MINDWIRE ran)"
     tsh "slay -f secpolmonitor >/dev/null 2>&1; sleep 1; wc -l $LOG/secpolmon.log; head -80 $LOG/secpolmon.log"
@@ -202,6 +261,50 @@ if "$PY" -c 'import jsonschema' 2>/dev/null; then
 else
     log "INFO  schema check skipped: $PY has no jsonschema (see scripts/check_telemetry.py)"
 fi
+
+log "== 8. Phase 4: proc lines, signed evidence (mw-verify), tamper test"
+CAP="evidence/phase3_${STAMP}_telemetry.ndjson"
+TMPD="$(mktemp -d)"
+trap 'rm -rf "$TMPD"' EXIT
+grep '"t":"proc"' "$CAP" >"$TMPD/proc.ndjson"
+nproc="$(wc -l <"$TMPD/proc.ndjson")"
+if "$PY" -c 'import jsonschema' 2>/dev/null; then
+    "$PY" scripts/check_telemetry.py "$TMPD/proc.ndjson" 2>&1 | tee -a "$OUT"
+    rc=${PIPESTATUS[0]}
+    check "proc lines alone pass the schema" "$([ $rc = 0 ] && [ "$nproc" -ge 1 ] && echo 0 || echo 1)" "$nproc proc lines"
+fi
+log "\$ $VERIFY --pubkey $PUB $CAP"
+vout="$("$VERIFY" --pubkey "$PUB" "$CAP" 2>&1)"
+rc=$?
+log "$vout"
+check "mw-verify (host) on the capture" "$rc" "exit $rc"
+check "t_ns convention = tick ms (arbiterd)" "$(printf '%s' "$vout" | grep -q 't_ns = tick ms (arbiterd)' && echo 0 || echo 1)" ""
+vout="$("$VERIFY" --pubkey "$PUB" --t-ns tick1 "$CAP" 2>&1)"
+rc=$?
+log "$(printf '%s\n' "$vout" | head -3)"
+check "a forced t_ns = (tick+1) ms is rejected" "$([ $rc = 1 ] && echo 0 || echo 1)" "exit $rc"
+for fld in hash sig prev_hash; do
+    tline="$("$PY" scripts/evidence_tamper.py "$CAP" "$TMPD/t_$fld.ndjson" --field "$fld" 2>&1)"
+    log "$tline"
+    ln="$(printf '%s' "$tline" | sed -n 's/^tampered line \([0-9]*\) .*/\1/p')"
+    vout="$("$VERIFY" --pubkey "$PUB" "$TMPD/t_$fld.ndjson" 2>&1)"
+    rc=$?
+    log "$vout"
+    check "one $fld hex digit flipped: mw-verify FAILS there" \
+        "$([ $rc = 1 ] && [ -n "$ln" ] && printf '%s' "$vout" | grep -q "FAIL line $ln:" && echo 0 || echo 1)" \
+        "exit $rc, line ${ln:-?}"
+done
+scp -O -P "$T_PORT" -o BatchMode=yes "$CAP" "${T_USER}@${T_HOST}:/tmp/mindwire/capture.ndjson" >>"$OUT" 2>&1 &&
+scp -O -P "$T_PORT" -o BatchMode=yes "$TMPD/t_sig.ndjson" "${T_USER}@${T_HOST}:/tmp/mindwire/capture_t_sig.ndjson" >>"$OUT" 2>&1
+tsh "$BIN/mw-verify --pubkey /tmp/mindwire/evidence.pub /tmp/mindwire/capture.ndjson"
+rc=$?
+check "mw-verify (QNX x86_64) on the target: capture" "$rc" "exit $rc"
+tsh "$BIN/mw-verify --pubkey /tmp/mindwire/evidence.pub /tmp/mindwire/capture_t_sig.ndjson"
+rc=$?
+check "mw-verify (QNX x86_64) on the target: sig tamper" "$([ $rc = 1 ] && echo 0 || echo 1)" "exit $rc"
+"${SSH[@]}" "rm -f /tmp/mindwire/capture.ndjson /tmp/mindwire/capture_t_sig.ndjson" >/dev/null 2>&1
+"$PY" scripts/check_capture.py "$CAP" ${SIGNED:+--signed "$SIGNED"} 2>&1 | tee -a "$OUT"
+check "capture cross-checks (scripts/check_capture.py)" "${PIPESTATUS[0]}" ""
 
 log "== result: $FAILS failed checks"
 log "== saved: $OUT"

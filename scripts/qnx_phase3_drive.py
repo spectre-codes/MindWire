@@ -26,6 +26,14 @@ stopped 43.1 s after the freeze.
 Writes PREFIX_telemetry.ndjson (everything received on 7002) and prints
 "CHECK name PASS|FAIL detail" lines. Exit status = number of failed checks.
 Timings are QEMU numbers (host jitter included), not bare-metal WCET.
+
+Phase 4 additions (Phase 5 live session): "proc" lines are recorded and
+checked: the table right after hello; rescue_aid dead -> respawning ->
+running (new pid, restarts + 1) on rescue_kill; hogd running/dead on
+cpu_hog_on/off; arbiterd never restarted (one evidence chain, one key).
+A question while the driver still drives is classified: DRIVER_STALE with
+[driver_age 0, sample_age 1000000, ...] is finding F1 in docs/PHASE5_NOTES.md
+(make repro-drv-stale), not a host-side wheel gap.
 """
 import argparse
 import json
@@ -38,6 +46,7 @@ import time
 
 PHASES_RMF = ("RMF_HOLD", "RMF_LANE_CHANGE", "RMF_STOPPING", "RMF_STOPPED")
 fails = 0
+TEL = None                # the one Telemetry connection (main)
 
 
 def check(name, ok, detail=""):
@@ -65,6 +74,10 @@ class Telemetry:
         self.states = []          # (wall, tick, phase, authority, ego_status, scenario, input)
         self.events = []          # (wall, tick, code)
         self.timing = []          # (wall, total, late, worst_ns, p99_ns)
+        self.procs = []           # (wall, line number, {name: (pid, state, restarts)})
+        self.stale = {}           # tick -> DRIVER_STALE values (F1 signature check)
+        self.nlines = 0
+        self.hello_line = 0
         self.hello = None
         self.bad = 0
         self.stop = False
@@ -90,6 +103,7 @@ class Telemetry:
     def _line(self, line):
         now = time.monotonic()
         self.rec.write(line + "\n")
+        self.nlines += 1
         try:
             m = json.loads(line)
         except ValueError:
@@ -106,10 +120,16 @@ class Telemetry:
                                     m["scenario"], m["input"]))
             elif t == "event":
                 self.events.append((now, m["tick"], m["code"]))
+                if m["code"] == "DRIVER_STALE":
+                    self.stale[m["tick"]] = m["values"]
+            elif t == "proc":
+                self.procs.append((now, self.nlines,
+                                   {e["name"]: (e["pid"], e["state"], e["restarts"]) for e in m["procs"]}))
             elif t == "timing":
                 self.timing.append((now, m["ticks_total"], m["ticks_late"], m["gap_worst_ns"], m["gap_p99_ns"]))
             elif t == "hello":
                 self.hello = m
+                self.hello_line = self.nlines
 
     def ctl(self, cmd, arg):
         line = json.dumps({"t": "ctl", "v": 1, "cmd": cmd, "arg": arg}, separators=(",", ":")) + "\n"
@@ -153,6 +173,14 @@ class Telemetry:
     def since(self, mark):
         with self.lock:
             return self.events[mark[0]:], self.states[mark[1]:], self.timing[mark[2]:]
+
+    def procs_after(self, wall):
+        with self.lock:
+            return [p for p in self.procs if p[0] >= wall]
+
+    def proc_now(self, name):
+        with self.lock:
+            return self.procs[-1][2].get(name) if self.procs else None
 
     def close(self):
         self.stop = True
@@ -355,6 +383,13 @@ def question_check(tag, evs, freeze_tick):
     early = [(t, c) for _, t, c in evs if c in ("Q1_START", "DRIVER_STALE") and t < freeze_tick]
     check(f"{tag}: no question while the driver is still driving", not early,
           f"{early[0][1]} at tick {early[0][0]}, the freeze at {freeze_tick}" if early else "")
+    with TEL.lock:
+        stale = [(t, TEL.stale.get(t)) for _, t, c in evs if c == "DRIVER_STALE"]
+    for t, v in stale:
+        f1 = v is not None and v[0] == 0 and v[1] == 1000000 and not (v[3] & 1)
+        info(f"{tag}: DRIVER_STALE at tick {t} values {v} -> "
+             + ("F1 signature (fresh proposal, sample stamped ahead: driver_detd catch-up; docs/PHASE5_NOTES.md)"
+                if f1 else "not the F1 signature"))
     q1 = first(evs, "Q1_START", freeze_tick)
     check(f"{tag}: first question within 15 s of the freeze", q1 is not None and q1 - freeze_tick <= 15000,
           f"{(q1 - freeze_tick) / 1000.0:.1f} s" if q1 is not None else "no question")
@@ -372,6 +407,8 @@ def run_rescue_kill(tel, args):
         wheel.close()
         return
     kill_tick = st["tick"]
+    before = tel.proc_now("rescue_aid")
+    kill_wall = time.monotonic()
     tel.ctl("chaos", "rescue_kill")
     tel.wait(lambda s: "stopped" in s["ego"]["status"] or "crashed" in s["ego"]["status"], args.timeout,
              "the car to stop")
@@ -388,10 +425,36 @@ def run_rescue_kill(tel, args):
     rescue_checks("rescue_kill", evs, states, need_lc=False)
     if args.freeze == "acted":
         live_input_check("rescue_kill", states, wheel)
+    proc_respawn_check(tel, before, kill_wall)
+
+
+def proc_respawn_check(tel, before, kill_wall):
+    """Phase 4 proc lines: rescue_aid dead -> respawning -> running, new pid, restarts + 1."""
+    seq = [(w, p["rescue_aid"]) for w, _, p in tel.procs_after(kill_wall) if "rescue_aid" in p]
+    states = [e[1] for _, e in seq]
+    info(f"rescue_kill: proc lines after the kill: {len(tel.procs_after(kill_wall))}; rescue_aid "
+         + " -> ".join(f"{e[1]}(pid {e[0]}, restarts {e[2]})" for _, e in seq))
+    if not check("rescue_kill: proc table had rescue_aid running before the kill",
+                 before is not None and before[1] == "running", f"{before}"):
+        return
+    want = ["dead", "respawning", "running"]
+    it = iter(states)
+    ordered = all(any(s == w for s in it) for w in want)
+    check("rescue_kill: proc lines rescue_aid dead -> respawning -> running", ordered, " -> ".join(states))
+    dead = next(((w, e) for w, e in seq if e[1] == "dead"), None)
+    run = next(((w, e) for w, e in seq if e[1] == "running" and w >= dead[0]), None) if dead else None
+    if dead is not None and run is not None:
+        check("rescue_kill: dead line names the killed pid; respawn has a new pid, restarts + 1",
+              dead[1][0] == before[0] and run[1][0] not in (0, before[0]) and run[1][2] == before[2] + 1,
+              f"killed {before[0]} (restarts {before[2]}), dead pid {dead[1][0]}, new pid {run[1][0]} "
+              f"(restarts {run[1][2]})")
+        info(f"rescue_kill: proc dead line {(dead[0] - kill_wall) * 1000:.0f} ms after the ctl was sent, "
+             f"running again {(run[0] - dead[0]) * 1000:.0f} ms later (wall clock on the host, QEMU)")
 
 
 def run_cpu_hog(tel, args):
     print(f"== run: cpu_hog_on (prio 14 on every CPU) during driving and an {args.freeze} freeze", flush=True)
+    on_wall = time.monotonic()
     tel.ctl("chaos", "cpu_hog_on")
     time.sleep(1.0)
     hog_on = time.monotonic()
@@ -406,6 +469,11 @@ def run_cpu_hog(tel, args):
     tel.ctl("chaos", "cpu_hog_off")
     time.sleep(5.0)                      # the starved evidence thread catches up
     wheel.close()
+    hog = [(w, p["hogd"]) for w, _, p in tel.procs_after(on_wall) if "hogd" in p]
+    ran = [w for w, e in hog if e[1] == "running" and w < hog_off]
+    died = [w for w, e in hog if e[1] == "dead" and w >= hog_off]
+    check("cpu_hog: proc lines hogd running on cpu_hog_on, dead after cpu_hog_off", bool(ran) and bool(died),
+          " -> ".join(f"{e[1]}(pid {e[0]})" for _, e in hog))
     evs, states, timing = tel.since(mark)
     question_check("cpu_hog", evs, freeze_tick)
     rescue_checks("cpu_hog", evs, states)
@@ -441,7 +509,9 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("runs", nargs="+", choices=["freeze", "rescue_kill", "cpu_hog"])
     args = ap.parse_args()
+    global TEL
     tel = Telemetry(args.host, args.telem_port, args.out + "_telemetry.ndjson")
+    TEL = tel
     hello = None
     end = time.monotonic() + 5.0
     while hello is None and time.monotonic() < end:
@@ -449,6 +519,17 @@ def main():
         time.sleep(0.05)
     check("hello on connect", hello is not None and hello.get("wire_version") == 1,
           f"{hello.get('uname')} / {hello.get('build')}" if hello else "")
+    end = time.monotonic() + 2.0
+    while not tel.procs and time.monotonic() < end:
+        time.sleep(0.05)
+    with tel.lock:
+        p0 = tel.procs[0] if tel.procs else None
+    core6 = ("supervisord", "plantd", "arbiterd", "driver_detd", "rescue_aid", "telemetryd")
+    check("proc table right after hello", p0 is not None and p0[1] == tel.hello_line + 1,
+          f"hello line {tel.hello_line}, first proc line {p0[1] if p0 else None}")
+    check("proc table on connect: the 6 MINDWIRE processes running",
+          p0 is not None and all(p0[2].get(n, (0, ""))[1] == "running" for n in core6),
+          " ".join(f"{n}:{p0[2][n][1]}/{p0[2][n][0]}" for n in p0[2]) if p0 else "no proc line")
     for r in args.runs:
         if r == "freeze":
             run_freeze(tel, args.host, args)
@@ -457,6 +538,12 @@ def main():
         elif r == "cpu_hog":
             run_cpu_hog(tel, args)
     check("every telemetry line parsed as JSON", tel.bad == 0, f"{tel.bad} bad lines")
+    with tel.lock:
+        first_t, last_t, nproc = (tel.procs[0][2], tel.procs[-1][2], len(tel.procs)) if tel.procs else ({}, {}, 0)
+    a0, a1 = first_t.get("arbiterd"), last_t.get("arbiterd")
+    check("arbiterd never restarted (one evidence chain, one key)",
+          a0 is not None and a1 is not None and a0[0] == a1[0] and a1[2] == 0 and a1[1] == "running",
+          f"first {a0}, last {a1}; {nproc} proc lines")
     tel.close()
     print(f"drive: {fails} failed checks", flush=True)
     return fails
