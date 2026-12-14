@@ -165,3 +165,57 @@ build/host/mw-verify --pubkey evidence/phase3_<stamp>_evidence.pub evidence/phas
 scripts/check_capture.py evidence/phase3_<stamp>_telemetry.ndjson --signed <N from arbiterd's shutdown line>
 scripts/live_summary.py evidence/phase4_live_<stamp>.txt evidence/phase3_<run>.txt ...
 ```
+
+## Item 2: CBMC on core/mw_core.c (Dec 14)
+**Full write-up, property table and method: `docs/PROOFS.md`.**
+- Evidence: `evidence/phase5/cbmc_*.txt`, one file per run, with command, versions, core md5, output, wall time, RSS. `cbmc_summary.txt` has one line per run.
+- Core unchanged (md5 `ec9b3c04…`). Nothing in `core/`, `include/` or `lib/` was edited.
+- All runs: CBMC 5.95.1 (MiniSat) in the `mw-verify-tools` image (`tools/Containerfile`, Ubuntu 24.04 + cbmc, clang 18 + compiler-rt, cppcheck, emscripten).
+
+### What ran and the numbers
+| Harness | What | Result |
+|---|---|---|
+| STEP (2a), one step from any S state, any `mw_core_in_t` | 10 property groups | P1 (3), P2a-f (6), P3a-k (11), P4a-e (5), P5a-d (4), P5f-h (3), P6/P7 (4), O1-O10 (10), S-base + S-ind (10): **all VERIFICATION SUCCESSFUL**, 5.4-80.3 s per group, <= 1.0 GB RSS |
+| STEP | P2g (RESCUE lateral-accel bound), P5e (AEB <=> predicted collision) | **no verdict within the 60 min budget (64-bit nonlinear arithmetic)**. Attempts: both inside the 25 min monolithic run (no verdict). P2g: one 330 s Z3 attempt (VERIFICATION ERROR). P5e: never run alone, because its group run was lost to the environment failure below. Not re-run per the wrap-up plan. The cause is presumed, not measured |
+| VALIDATORS (P8) | exact-size heap objects, any bytes, any `n_lanes` | **SUCCESS**: 13 properties (P8a-d both validators + 3 helper checks), 4.2 s |
+| INDUCT (history) | base: J after init; step: one step from any J state with tick += 1 | **SUCCESS**: H1-H4 (9) in 17.2 s, J-base + J-ind (11) in 201.3 s, so H1-H4 hold on every execution from init by induction |
+| TRACE (2b) | BMC from init, depth K, H1-H4 + J on every step, 10 min cap per K | pending (next commit) |
+| NONINT mode 1 (P2) | DRIVER: the rescue side cannot change authority or command | pending (next commit) (modes 2-3 **not run**) |
+| STEP `step_ub` | automatic memory/UB checks of the core, one step | **not run**: lost to the environment failure below and not in the wrap-up plan. **No UB claim** |
+| Mutants (2c) | 8 copies under `proofs/mutants/gen/`, each run only against a property that passes on the real core | **7 of 8 caught**: m1 P1b, m3 P6a and H3, m4 P3a and H2, m5 P8b, m7 P4a (counterexamples in 0.2-208 s). **m8 survived** its H2 run (see Findings) |
+| native self-test | the same property/invariant code under gcc, 4 x 3M random ticks (not a proof) | 0 failures, every phase reached |
+
+### Findings
+- **F2 (frozen core, not fixed): a slow handback gesture can be absorbed by a stale gesture timer.**
+  - Reproducer: `make repro-handback-slow`.
+  - A 200 mrad gesture at 100 mrad/s hands back 600 ms after it starts from rest, but never (2,000 ms) after a 1 ms +80 mrad/s twitch the other way.
+  - Impact: safety-relevant, low severity. No unsafe command results; the driver's override is delayed for slow gestures, not blocked for normal ones (> 120 mrad/s).
+  - The core needs a fix, or P4's wording must be narrowed, before P4 is claimed unconditionally. Details: `docs/PROOFS.md`, P4 section.
+- **Environment failure (proof infrastructure, not the core).** Two CBMC containers ran at once on the same tree. Podman's `:Z` gives the bind mount a label private to the newest container, so the older container lost access mid-run (`Permission denied`). Lost: the `step_P5` group (log stops 3 s in) and the `spec`, `ub`, `P2g` groups after it. Rule since then: one CBMC container at a time, `--memory=4g`.
+- **Spec corrections (the core was right each time):**
+  - ASK2 -> RMF_STOPPING and RMF_HOLD -> RMF_STOPPED can happen within one tick. The first was found by the self-test, the second by a CBMC counterexample; the second is pinned by the new P3k.
+  - The first J was not inductive (unbounded ghost counters); the counters now saturate at 2^62.
+- **m8 survived its H2 run.** In an induction step, a mutant that stops Q1 from setting the first-warning clock still satisfies H2 on that step, because J assumes a correct clock. It breaks J's preservation (J2), which that run did not check (8-run mutant limit). The native self-test with m8 (gcc, seed 1, 3M ticks) fails 2,041,429 checks (P3f, J2; `evidence/phase5/item2_selftest_mutant_m8.txt`). So this run shows only that **H2 alone, one step from J, is not a sufficient check for this kind of defect**; the induction needs J-ind as well.
+
+### Limits (stated, not hidden)
+- "Verified, one step | S" covers every reachable state only because S is inductive (`step_S`: S-base + S-ind).
+- The history results are induction over two CBMC-checked cases, not a single unbounded CBMC run. They assume tick += 1.
+- P4 is verified as one-step lemmas plus a hand-written induction over the gesture ticks. It does not hold for the F2 input.
+- P2g and P5e have no CBMC verdict.
+  - Other evidence: the existing 3M-tick random property run in `tests/test_core.c` checks P1-P3 and P5-P8 (decel bounds included) on every tick, though not P2g/P5e as stated here.
+  - The native self-test evaluates P2g/P5e on 12M random ticks with 0 failures.
+  - The Item 3 property fuzzer will also cover them. It has not run yet.
+- The group runs check only their selected assertions. "No UB in one step" rests on `step_ub` alone (see the table).
+- Results are about CBMC's C semantics of the core on x86_64 LP64. They do not cover qcc's object code, the wrapper, sensors, plant or the rescue AI.
+
+### New files and targets (Item 2)
+| File / target | What |
+|---|---|
+| `tools/Containerfile` | the `mw-verify-tools` image (built once; `make proofs-image`) |
+| `proofs/mw_proof.[ch]` | S, every per-tick property, ghost record, J, history properties |
+| `proofs/harness_{step,validators,nonint,induct,trace}.c` | CBMC harnesses |
+| `proofs/run.sh`, `proofs/summarize.py`, `proofs/check_constants.py` | runner (groups, sweep, mutants), evidence summariser, core-constant mirror check |
+| `proofs/selftest.c` | native self-test of the proof library |
+| `proofs/mutants/mutate.py` | mutant copies of the core in `proofs/mutants/gen/` (git-ignored, regenerated) |
+| `tools/repro/handback_slow_gesture.c`, `make repro-handback-slow` | F2 reproducer |
+| `make proofs`, `proofs-trace K=`, `proofs-mutants`, `proofs-selftest` | new Makefile targets |

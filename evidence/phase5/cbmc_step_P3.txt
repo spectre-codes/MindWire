@@ -1,7 +1,7 @@
 # MINDWIRE Phase 5 item 2: CBMC run 'step_P3'
-# date: 2026-12-14T17:38:48Z; container mw-verify-tools; cbmc 5.95.1 (cbmc-5.95.1)
+# date: 2026-12-14T18:26:45Z; container mw-verify-tools; cbmc 5.95.1 (cbmc-5.95.1)
 # core/mw_core.c md5: ec9b3c04abb2ff1189f2676514cbbc2c
-# cmd: cbmc proofs/harness_step.c proofs/mw_proof.c core/mw_core.c -Iinclude -Iproofs -DMWP_CBMC --bounds-check --pointer-check --signed-overflow-check --undefined-shift-check --conversion-check --div-by-zero-check --unwind 66 --unwinding-assertions --slice-formula --property mwp_check_step.assertion.11 --property mwp_check_step.assertion.12 --property mwp_check_step.assertion.13 --property mwp_check_step.assertion.14 --property mwp_check_step.assertion.15 --property mwp_check_step.assertion.16 --property mwp_check_step.assertion.17 --property mwp_check_step.assertion.18 --property mwp_check_step.assertion.19 --property mwp_check_step.assertion.20
+# cmd: cbmc proofs/harness_step.c proofs/mw_proof.c core/mw_core.c -Iinclude -Iproofs -DMWP_CBMC --bounds-check --pointer-check --signed-overflow-check --undefined-shift-check --conversion-check --div-by-zero-check --unwind 66 --unwinding-assertions --slice-formula --property mwp_check_step.assertion.11 --property mwp_check_step.assertion.12 --property mwp_check_step.assertion.13 --property mwp_check_step.assertion.14 --property mwp_check_step.assertion.15 --property mwp_check_step.assertion.16 --property mwp_check_step.assertion.17 --property mwp_check_step.assertion.18 --property mwp_check_step.assertion.19 --property mwp_check_step.assertion.20 --property mwp_check_step.assertion.21
 CBMC version 5.95.1 (cbmc-5.95.1) 64-bit x86_64 linux
 Parsing proofs/harness_step.c
 Parsing proofs/mw_proof.c
@@ -417,51 +417,45 @@ Unwinding loop lane_check.0 iteration 8 file core/mw_core.c line 413 function la
 Unwinding loop mw_validate_rescue_prop.0 iteration 1 file core/mw_core.c line 267 function mw_validate_rescue_prop thread 0
 Unwinding loop mw_validate_rescue_prop.0 iteration 2 file core/mw_core.c line 267 function mw_validate_rescue_prop thread 0
 Unwinding loop mw_validate_rescue_prop.0 iteration 3 file core/mw_core.c line 267 function mw_validate_rescue_prop thread 0
-Unwinding loop mwp_aeb_threat.0 iteration 1 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
-Unwinding loop mwp_aeb_threat.0 iteration 2 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
-Unwinding loop mwp_aeb_threat.0 iteration 3 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
-Unwinding loop mwp_aeb_threat.0 iteration 4 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
-Unwinding loop mwp_aeb_threat.0 iteration 5 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
-Unwinding loop mwp_aeb_threat.0 iteration 6 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
-Unwinding loop mwp_aeb_threat.0 iteration 7 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
-Unwinding loop mwp_aeb_threat.0 iteration 8 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
-Runtime Symex: 1.9954s
-size of program expression: 53396 steps
-slicing removed 17332 assignments
-Generated 10 VCC(s), 10 remaining after simplification
-Runtime Postprocess Equation: 0.0233295s
+Unwinding loop mwp_aeb_threat.0 iteration 1 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 2 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 3 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 4 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 5 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 6 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 7 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 8 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Runtime Symex: 1.92312s
+size of program expression: 53445 steps
+slicing removed 17338 assignments
+Generated 11 VCC(s), 11 remaining after simplification
+Runtime Postprocess Equation: 0.0277479s
 Passing problem to propositional reduction
 converting SSA
-Runtime Convert SSA: 1.0053s
+Runtime Convert SSA: 0.938875s
 Running propositional reduction
 Post-processing
-Runtime Post-process: 2.464e-06s
+Runtime Post-process: 2.527e-06s
 Solving with MiniSAT 2.2.1 with simplifier
-1442708 variables, 6167324 clauses
-SAT checker: instance is SATISFIABLE
-Runtime Solver: 68.5229s
-Runtime decision procedure: 69.529s
-Running propositional reduction
-Solving with MiniSAT 2.2.1 with simplifier
-1442708 variables, 4561261 clauses
-SAT checker inconsistent: instance is UNSATISFIABLE
-Runtime Solver: 3.281e-06s
-Runtime decision procedure: 2.1076e-05s
+1443202 variables, 6168976 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 4.83658s
+Runtime decision procedure: 5.77618s
 
 ** Results:
 proofs/mw_proof.c function mwp_check_step
-[mwp_check_step.assertion.11] line 221 P3a DRIVER -> other only from the ASK2 check-in after Q2 failed, >= 5 s after the first warning: SUCCESS
-[mwp_check_step.assertion.12] line 228 P3b every phase change is an edge of the documented graph: FAILURE
-[mwp_check_step.assertion.13] line 229 P3c RMF_START is raised exactly when the intervention starts: SUCCESS
-[mwp_check_step.assertion.14] line 231 P3d the intervention clock (rmf_t0) starts at the RMF_START tick: SUCCESS
-[mwp_check_step.assertion.15] line 233 P3e the intervention clock never restarts inside an intervention: SUCCESS
-[mwp_check_step.assertion.16] line 235 P3f Q1 starts only from NORMAL, and starts the first-warning clock: SUCCESS
-[mwp_check_step.assertion.17] line 238 P3g the first-warning clock never restarts while asking: SUCCESS
-[mwp_check_step.assertion.18] line 241 P3h Q2 starts only in ASK2 after Q1 ended (the pause): SUCCESS
-[mwp_check_step.assertion.19] line 245 P3i Q1 results only in ASK1: SUCCESS
-[mwp_check_step.assertion.20] line 247 P3j Q2 results only while Q2 runs: SUCCESS
+[mwp_check_step.assertion.11] line 225 P3a DRIVER -> other only from the ASK2 check-in after Q2 failed, >= 5 s after the first warning: SUCCESS
+[mwp_check_step.assertion.12] line 232 P3b every phase change is an edge of the documented graph: SUCCESS
+[mwp_check_step.assertion.13] line 233 P3k RMF_HOLD -> RMF_STOPPED in one tick only at the 5 s mark (LC_ALLOWED), already stopped: SUCCESS
+[mwp_check_step.assertion.14] line 238 P3c RMF_START is raised exactly when the intervention starts: SUCCESS
+[mwp_check_step.assertion.15] line 240 P3d the intervention clock (rmf_t0) starts at the RMF_START tick: SUCCESS
+[mwp_check_step.assertion.16] line 242 P3e the intervention clock never restarts inside an intervention: SUCCESS
+[mwp_check_step.assertion.17] line 244 P3f Q1 starts only from NORMAL, and starts the first-warning clock: SUCCESS
+[mwp_check_step.assertion.18] line 247 P3g the first-warning clock never restarts while asking: SUCCESS
+[mwp_check_step.assertion.19] line 250 P3h Q2 starts only in ASK2 after Q1 ended (the pause): SUCCESS
+[mwp_check_step.assertion.20] line 254 P3i Q1 results only in ASK1: SUCCESS
+[mwp_check_step.assertion.21] line 256 P3j Q2 results only while Q2 runs: SUCCESS
 
-** 1 of 10 failed (2 iterations)
-VERIFICATION FAILED
-Command exited with non-zero status 10
-# time: 72.10 s wall, 894508 KB max RSS, exit 10
+** 0 of 11 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+# time: 8.25 s wall, 894532 KB max RSS, exit 0

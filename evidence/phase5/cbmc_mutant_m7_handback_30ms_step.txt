@@ -1,0 +1,1069 @@
+# MINDWIRE Phase 5 item 2: CBMC run 'mutant_m7_handback_30ms_step'
+# date: 2026-12-14T18:32:59Z; container mw-verify-tools; cbmc 5.95.1 (cbmc-5.95.1)
+# core/mw_core.c md5: ec9b3c04abb2ff1189f2676514cbbc2c
+# cmd: cbmc proofs/harness_step.c proofs/mw_proof.c proofs/mutants/gen/mw_core_m7_handback_30ms.c -Iinclude -Iproofs -DMWP_CBMC -DMWP_NO_P2G --bounds-check --pointer-check --signed-overflow-check --undefined-shift-check --conversion-check --div-by-zero-check --unwind 66 --unwinding-assertions --slice-formula --property mwp_check_step.assertion.21 --trace --compact-trace
+CBMC version 5.95.1 (cbmc-5.95.1) 64-bit x86_64 linux
+Parsing proofs/harness_step.c
+Parsing proofs/mw_proof.c
+Parsing proofs/mutants/gen/mw_core_m7_handback_30ms.c
+Converting
+Type-checking harness_step
+Type-checking mw_core_m7_handback_30ms
+Type-checking mw_proof
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 8 object bits, 56 offset bits (default)
+Starting Bounded Model Checking
+Unwinding loop mw_core_init.0 iteration 1 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 2 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 3 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 4 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 5 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 6 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 7 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 8 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 1 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 2 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 3 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 4 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 5 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 6 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 7 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 8 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 9 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 10 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 11 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 12 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 13 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 14 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 15 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 16 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 17 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 18 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 19 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 20 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 21 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 22 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 23 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 24 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 25 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 26 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 27 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 28 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 29 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 30 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 31 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 32 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 33 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 34 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 35 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 36 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 37 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 38 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 39 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 40 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 41 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 42 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 43 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 44 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 45 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 46 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 47 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 48 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 49 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 50 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 51 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 52 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 53 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 54 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 55 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 56 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 57 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 58 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 59 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 60 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 61 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 62 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 63 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 64 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 1066 function mw_core_init thread 0
+Unwinding loop pred_clear.0 iteration 1 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 2 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 3 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 4 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 5 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 6 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 7 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 8 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 9 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 10 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 11 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 12 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 13 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 14 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 15 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 16 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 17 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 18 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 19 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 20 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 21 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 22 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 23 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 24 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 25 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 26 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 27 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 28 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 29 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 30 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 31 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 32 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 33 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 34 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 35 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 36 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 37 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 38 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 39 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 40 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 41 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 42 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 43 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 44 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 45 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 46 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 47 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 48 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 49 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 50 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 51 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 52 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 53 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 54 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 55 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 56 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 57 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 58 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 59 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 60 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 61 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 62 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 63 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 64 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 1 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 268 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 2 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 268 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 3 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 268 function mw_validate_rescue_prop thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 388 function lane_busy_alongside thread 0
+Unwinding loop pred_clear.0 iteration 1 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 2 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 3 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 4 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 5 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 6 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 7 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 8 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 9 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 10 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 11 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 12 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 13 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 14 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 15 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 16 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 17 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 18 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 19 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 20 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 21 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 22 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 23 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 24 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 25 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 26 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 27 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 28 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 29 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 30 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 31 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 32 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 33 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 34 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 35 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 36 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 37 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 38 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 39 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 40 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 41 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 42 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 43 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 44 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 45 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 46 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 47 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 48 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 49 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 50 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 51 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 52 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 53 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 54 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 55 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 56 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 57 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 58 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 59 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 60 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 61 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 62 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 63 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 64 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_check.0 iteration 1 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 2 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 3 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 4 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 5 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 6 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 7 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 8 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 9 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 10 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 11 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 12 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 13 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 14 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 15 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 16 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 17 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 18 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 19 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 20 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 21 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 22 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 23 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 24 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 25 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 26 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 27 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 28 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 29 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 30 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 31 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 32 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 33 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 34 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 35 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 36 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 37 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 38 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 39 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 40 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 41 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 42 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 43 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 44 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 45 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 46 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 47 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 48 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 49 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 50 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 51 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 52 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 53 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 54 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 55 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 56 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 57 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 58 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 59 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 60 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 61 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 62 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 63 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 64 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 681 function pred_check thread 0
+Unwinding loop pred_store.0 iteration 1 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 708 function pred_store thread 0
+Unwinding loop pred_store.0 iteration 2 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 708 function pred_store thread 0
+Unwinding loop pred_store.0 iteration 3 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 708 function pred_store thread 0
+Unwinding loop pred_clear.0 iteration 1 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 2 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 3 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 4 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 5 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 6 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 7 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 8 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 9 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 10 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 11 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 12 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 13 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 14 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 15 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 16 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 17 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 18 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 19 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 20 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 21 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 22 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 23 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 24 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 25 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 26 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 27 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 28 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 29 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 30 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 31 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 32 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 33 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 34 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 35 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 36 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 37 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 38 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 39 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 40 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 41 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 42 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 43 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 44 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 45 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 46 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 47 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 48 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 49 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 50 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 51 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 52 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 53 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 54 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 55 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 56 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 57 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 58 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 59 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 60 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 61 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 62 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 63 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 64 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 660 function pred_clear thread 0
+Unwinding loop lane_check.0 iteration 1 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 2 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 3 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 4 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 5 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 6 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 7 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 8 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 1 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 2 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 3 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 4 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 5 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 6 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 7 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 8 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop aeb_decel.0 iteration 1 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 448 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 2 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 448 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 3 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 448 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 4 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 448 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 5 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 448 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 6 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 448 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 7 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 448 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 8 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 448 function aeb_decel thread 0
+Unwinding loop lane_check.0 iteration 1 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 2 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 3 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 4 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 5 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 6 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 7 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 8 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 414 function lane_check thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 1 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 268 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 2 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 268 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 3 file proofs/mutants/gen/mw_core_m7_handback_30ms.c line 268 function mw_validate_rescue_prop thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 1 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 2 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 3 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 4 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 5 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 6 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 7 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 8 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Runtime Symex: 1.92818s
+size of program expression: 53237 steps
+slicing removed 17213 assignments
+Generated 1 VCC(s), 1 remaining after simplification
+Runtime Postprocess Equation: 0.0232987s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.984071s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 2.467e-06s
+Solving with MiniSAT 2.2.1 with simplifier
+1445294 variables, 6183556 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 151.069s
+Runtime decision procedure: 152.054s
+Building error trace
+
+** Results:
+proofs/mw_proof.c function mwp_check_step
+[mwp_check_step.assertion.21] line 261 P4a RMF -> DRIVER only by HANDBACK: valid jerk-free input, gesture timer >= 300 ms, deflection >= 60 mrad: FAILURE
+
+Trace for mwp_check_step.assertion.21:
+
+↳ proofs/harness_step.c:18 main()
+
+↳ mw_core_init(&s0!0@1, 0u)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:1062 lfsr_step(268437504u)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:1071 pred_clear(&s0!0@1)
+↵
+↵
+
+↳ mwp_state_sane(&s0!0@1)
+↵
+
+↳ mwp_state_sane(&st!0@1)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  163: goto_symex$$return_value$$mwp_state_sane=1 (00000000 00000000 00000000 00000001)
+↵
+  return_value_mwp_state_sane$0=1 (00000000 00000000 00000000 00000001)
+  33: pre.phase=5u (00000000 00000000 00000000 00000101)
+  33: pre.q_hw0_mrad=3760 (00000000 00000000 00001110 10110000)
+  33: pre.q_last_sign=-2147483646 (10000000 00000000 00000000 00000010)
+  33: pre.purposeful_ms=64u (00000000 00000000 00000000 01000000)
+
+↳ mw_core_step(&in!0@1, &st!0@1, &out!0@1)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:1096 make_view(&in!0@1, &w!0@1)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:330 clamp_i64(-1125899906841707l, -1125899906842624l, 1125899906842624l)
+  120: goto_symex$$return_value$$clamp_i64=-1125899906841707l (11111111 11111100 00000000 00000000 00000000 00000000 00000011 10010101)
+↵
+  330: return_value_clamp_i64=-1125899906841707l (11111111 11111100 00000000 00000000 00000000 00000000 00000011 10010101)
+  330: w.s=-1125899906841707l (11111111 11111100 00000000 00000000 00000000 00000000 00000011 10010101)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:331 clamp_i32(0, -20000, 20000)
+  115: goto_symex$$return_value$$clamp_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  331: return_value_clamp_i32=0 (00000000 00000000 00000000 00000000)
+  331: w.d=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:332 clamp_i32(-275630, -500000, 500000)
+  115: goto_symex$$return_value$$clamp_i32=-275630 (11111111 11111011 11001011 01010010)
+↵
+  332: return_value_clamp_i32$0=-275630 (11111111 11111011 11001011 01010010)
+  332: w.psi=-275630 (11111111 11111011 11001011 01010010)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:333 clamp_i32(47549, 0, 60000)
+  115: goto_symex$$return_value$$clamp_i32=47549 (00000000 00000000 10111001 10111101)
+↵
+  333: return_value_clamp_i32$1=47549 (00000000 00000000 10111001 10111101)
+  333: w.v=47549 (00000000 00000000 10111001 10111101)
+  334: vl=-13105l (11111111 11111111 11111111 11111111 11111111 11111111 11001100 11001111)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:335 sat_i32(-13105l)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:125 clamp_i64(-13105l, -2147483648l, 2147483647l)
+  120: goto_symex$$return_value$$clamp_i64=-13105l (11111111 11111111 11111111 11111111 11111111 11111111 11001100 11001111)
+↵
+  125: return_value_clamp_i64=-13105l (11111111 11111111 11111111 11111111 11111111 11111111 11001100 11001111)
+  125: goto_symex$$return_value$$sat_i32=-13105 (11111111 11111111 11001100 11001111)
+↵
+  335: return_value_sat_i32=-13105 (11111111 11111111 11001100 11001111)
+  335: w.v_lat=-13105 (11111111 11111111 11001100 11001111)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:336 clamp_i32(0, -20000, 20000)
+  115: goto_symex$$return_value$$clamp_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  336: return_value_clamp_i32$2=0 (00000000 00000000 00000000 00000000)
+  336: w.kappa=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:337 clamp_i32(2552, 2500, 6000)
+  115: goto_symex$$return_value$$clamp_i32=2552 (00000000 00000000 00001001 11111000)
+↵
+  337: return_value_clamp_i32$3=2552 (00000000 00000000 00001001 11111000)
+  337: w.lane_w=2552 (00000000 00000000 00001001 11111000)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:338 clamp_i32(4700, 0, 6000)
+  115: goto_symex$$return_value$$clamp_i32=4700 (00000000 00000000 00010010 01011100)
+↵
+  338: return_value_clamp_i32$4=4700 (00000000 00000000 00010010 01011100)
+  338: w.sh_w=4700 (00000000 00000000 00010010 01011100)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:339 clamp_i32(4, 1, 6)
+  115: goto_symex$$return_value$$clamp_i32=4 (00000000 00000000 00000000 00000100)
+↵
+  339: return_value_clamp_i32$5=4 (00000000 00000000 00000000 00000100)
+  339: w.n_lanes=4 (00000000 00000000 00000000 00000100)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:340 clamp_i32(24848, 0, 100000000)
+  115: goto_symex$$return_value$$clamp_i32=24848 (00000000 00000000 01100001 00010000)
+↵
+  340: return_value_clamp_i32$6=24848 (00000000 00000000 01100001 00010000)
+  340: w.sh_ok=24848 (00000000 00000000 01100001 00010000)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:341 lane_of(0, 2552, 4)
+  185: half=1276 (00000000 00000000 00000100 11111100)
+  190: idx=0 (00000000 00000000 00000000 00000000)
+  191: goto_symex$$return_value$$lane_of=0 (00000000 00000000 00000000 00000000)
+↵
+  341: return_value_lane_of=0 (00000000 00000000 00000000 00000000)
+  341: w.lane=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:342 lane_centre(0, 2552, 4700)
+  196: goto_symex$$return_value$$lane_centre=0 (00000000 00000000 00000000 00000000)
+↵
+  342: return_value_lane_centre=0 (00000000 00000000 00000000 00000000)
+  342: w.e=0 (00000000 00000000 00000000 00000000)
+  343: w.n_t=1u (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:345 mw_validate_driver_prop(&in!0@1.driver)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:229 in_range(-8922, -9000, 9000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  229: return_value_in_range=1 (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:230 in_range(0, -20000, 20000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  230: return_value_in_range$0=1 (00000000 00000000 00000000 00000001)
+  229: tmp_if_expr=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:231 in_range(904, 0, 1000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  231: return_value_in_range$1=1 (00000000 00000000 00000000 00000001)
+  231: tmp_if_expr$0=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:232 in_range(928, 0, 1000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  232: return_value_in_range$2=1 (00000000 00000000 00000000 00000001)
+  232: tmp_if_expr$1=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:233 in_range(644, 0, 1000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  233: return_value_in_range$3=1 (00000000 00000000 00000000 00000001)
+  233: tmp_if_expr$2=FALSE (0)
+  239: s=0u (00000000 00000000 00000000 00000000)
+↵
+  345: return_value_mw_validate_driver_prop=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:347 age_add(100u, 96u)
+  323: goto_symex$$return_value$$age_add=196u (00000000 00000000 00000000 11000100)
+↵
+  347: return_value_age_add=196u (00000000 00000000 00000000 11000100)
+  345: tmp_if_expr=TRUE (1)
+  345: w.drv_ok=1u (00000000 00000000 00000000 00000001)
+  348: w.hw=-8922 (11111111 11111111 11011101 00100110)
+  349: w.hw_rate=0 (00000000 00000000 00000000 00000000)
+  350: w.score_ok=1u (00000000 00000000 00000000 00000001)
+  351: w.score=644 (00000000 00000000 00000010 10000100)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:352 mw_validate_rescue_prop(&in!0@1.rescue, 4)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:264 in_range(0, -600000, 600000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  264: return_value_in_range=1 (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:265 in_range(32, -12000, 12000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  265: return_value_in_range$0=1 (00000000 00000000 00000000 00000001)
+  264: tmp_if_expr=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:269 in_range(32, -20000, 20000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  269: return_value_in_range$1=1 (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:270 in_range(10000, 0, 10000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  270: return_value_in_range$2=1 (00000000 00000000 00000000 00000001)
+  269: tmp_if_expr$0=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:269 in_range(32, -20000, 20000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  269: return_value_in_range$1=1 (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:270 in_range(17827713, 0, 10000)
+  212: goto_symex$$return_value$$in_range=0 (00000000 00000000 00000000 00000000)
+↵
+  270: return_value_in_range$2=0 (00000000 00000000 00000000 00000000)
+  269: tmp_if_expr$0=TRUE (1)
+↵
+  352: return_value_mw_validate_rescue_prop=-3 (11111111 11111111 11111111 11111101)
+  352: w.rsc_ok=0u (00000000 00000000 00000000 00000000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:1097 lfsr_step(64u)
+  152: y=32u (00000000 00000000 00000000 00100000)
+  156: goto_symex$$return_value$$lfsr_step=32u (00000000 00000000 00000000 00100000)
+↵
+  1097: return_value_lfsr_step=32u (00000000 00000000 00000000 00100000)
+  1097: st.lfsr=32u (00000000 00000000 00000000 00100000)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:1108 is_rmf(5u)
+  1076: goto_symex$$return_value$$is_rmf=1u (00000000 00000000 00000000 00000001)
+↵
+  1108: return_value_is_rmf=1u (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:1112 is_rmf(5u)
+  1076: goto_symex$$return_value$$is_rmf=1u (00000000 00000000 00000000 00000001)
+↵
+  1112: return_value_is_rmf$0=1u (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:1113 rmf_logic(&in!0@1, &w!0@1, &st!0@1, 0u, &ev!0@1)
+  919: tick=549479002u (00100000 11000000 01100010 01011010)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:920 elapsed_ms(549479002u, 575143936u)
+  141: d=4269302362u (11111110 01111000 01100010 01011010)
+  142: goto_symex$$return_value$$elapsed_ms=0u (00000000 00000000 00000000 00000000)
+↵
+  920: return_value_elapsed_ms=0u (00000000 00000000 00000000 00000000)
+  920: el=0u (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:924 purposeful_step(&st!0@1, &w!0@1)
+  621: rate=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:622 sign_i32(-2147483646)
+  135: goto_symex$$return_value$$sign_i32=-1 (11111111 11111111 11111111 11111111)
+↵
+  622: return_value_sign_i32=-1 (11111111 11111111 11111111 11111111)
+  622: dir=-1 (11111111 11111111 11111111 11111111)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:624 abs_sat(0)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:130 sat_i32(0l)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:125 clamp_i64(0l, -2147483648l, 2147483647l)
+  120: goto_symex$$return_value$$clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+↵
+  125: return_value_clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  125: goto_symex$$return_value$$sat_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  130: return_value_sat_i32=0 (00000000 00000000 00000000 00000000)
+  130: goto_symex$$return_value$$abs_sat=0 (00000000 00000000 00000000 00000000)
+↵
+  624: return_value_abs_sat=0 (00000000 00000000 00000000 00000000)
+  624: tmp_if_expr=FALSE (0)
+  642: st.purposeful_ms=65u (00000000 00000000 00000000 01000001)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:644 clamp_i32(3760, -9000, 9000)
+  115: goto_symex$$return_value$$clamp_i32=3760 (00000000 00000000 00001110 10110000)
+↵
+  644: return_value_clamp_i32=3760 (00000000 00000000 00001110 10110000)
+  644: dev=12682 (00000000 00000000 00110001 10001010)
+  645: goto_symex$$return_value$$purposeful_step=1u (00000000 00000000 00000000 00000001)
+↵
+  924: return_value_purposeful_step=1u (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:925 handback(&st!0@1, 549479002u, &ev!0@1)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:775 to_normal(&st!0@1, 0u)
+↵
+  778: ev=131072u (00000000 00000010 00000000 00000000)
+↵
+↵
+  1113: auth=1u (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:1125 driver_rw(&w!0@1, &st!0@1)
+  992: centre=0 (00000000 00000000 00000000 00000000)
+  997: rw=-594800 (11111111 11110110 11101100 10010000)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:1012 support_rw(&w!0@1, 0, 0, 0u)
+  505: err=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:513 pd_accel(0, -13105, 800, 1400, 800)
+  488: a=18347l (00000000 00000000 00000000 00000000 00000000 00000000 01000111 10101011)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:489 clamp_i64(18347l, -800l, 800l)
+  120: goto_symex$$return_value$$clamp_i64=800l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 00100000)
+↵
+  489: return_value_clamp_i64=800l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 00100000)
+  489: goto_symex$$return_value$$pd_accel=800 (00000000 00000000 00000011 00100000)
+↵
+  513: a=800 (00000000 00000000 00000011 00100000)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:514 clamp_i32(0, 0, 1000)
+  115: goto_symex$$return_value$$clamp_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  514: return_value_clamp_i32=0 (00000000 00000000 00000000 00000000)
+  514: a=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:515 rw_for_accel(0, 47549)
+  475: v=47549l (00000000 00000000 00000000 00000000 00000000 00000000 10111001 10111101)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:476 sat_i32(0l)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:125 clamp_i64(0l, -2147483648l, 2147483647l)
+  120: goto_symex$$return_value$$clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+↵
+  125: return_value_clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  125: goto_symex$$return_value$$sat_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  476: return_value_sat_i32=0 (00000000 00000000 00000000 00000000)
+  476: goto_symex$$return_value$$rw_for_accel=0 (00000000 00000000 00000000 00000000)
+↵
+  515: return_value_rw_for_accel=0 (00000000 00000000 00000000 00000000)
+  515: tmp_if_expr=0 (00000000 00000000 00000000 00000000)
+  515: goto_symex$$return_value$$support_rw=0 (00000000 00000000 00000000 00000000)
+↵
+  1012: return_value_support_rw=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:1012 sat_i32(-594800l)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:125 clamp_i64(-594800l, -2147483648l, 2147483647l)
+  120: goto_symex$$return_value$$clamp_i64=-594800l (11111111 11111111 11111111 11111111 11111111 11110110 11101100 10010000)
+↵
+  125: return_value_clamp_i64=-594800l (11111111 11111111 11111111 11111111 11111111 11110110 11101100 10010000)
+  125: goto_symex$$return_value$$sat_i32=-594800 (11111111 11110110 11101100 10010000)
+↵
+  1012: return_value_sat_i32=-594800 (11111111 11110110 11101100 10010000)
+  1012: goto_symex$$return_value$$driver_rw=-594800 (11111111 11110110 11101100 10010000)
+↵
+  1125: rw=-594800 (11111111 11110110 11101100 10010000)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:1130 aeb_decel(&in!0@1, &w!0@1)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:449 tgt_view(in!0@1.targets, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:368 clamp_i64(-1125642208870138l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:370 clamp_i32(17186, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:371 clamp_i32(47649, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:372 clamp_i32(29306, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:450 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:449 tgt_view(in!0@1.targets + 1l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:368 clamp_i64(-1125899906842284l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:370 clamp_i32(4099, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:371 clamp_i32(55196, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:372 clamp_i32(28847, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:450 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:449 tgt_view(in!0@1.targets + 2l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:368 clamp_i64(1124800932106860l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:370 clamp_i32(10817, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:371 clamp_i32(59576, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:372 clamp_i32(16006, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:450 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:449 tgt_view(in!0@1.targets + 3l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:368 clamp_i64(12224l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:370 clamp_i32(-16191, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:371 clamp_i32(47550, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:372 clamp_i32(30064, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:450 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:449 tgt_view(in!0@1.targets + 4l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:368 clamp_i64(-1125887021944059l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:370 clamp_i32(28194, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:371 clamp_i32(54333, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:372 clamp_i32(28306, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:450 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:449 tgt_view(in!0@1.targets + 5l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:368 clamp_i64(-1125899906826084l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:370 clamp_i32(-19998, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:371 clamp_i32(48591, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:372 clamp_i32(4248, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:450 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:449 tgt_view(in!0@1.targets + 6l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:368 clamp_i64(-985162418487225l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:370 clamp_i32(17025, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:371 clamp_i32(43326, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:372 clamp_i32(28069, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:450 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:449 tgt_view(in!0@1.targets + 7l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:368 clamp_i64(-1125657778155504l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:370 clamp_i32(20000, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:371 clamp_i32(49483, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:372 clamp_i32(21629, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:450 clamp_i32(0, 0, 4000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:1137 clamp_i32(0, -4000, 3000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:1139 clamp_i32(-221771, -600000, 600000)
+  115: goto_symex$$return_value$$clamp_i32=-221771 (11111111 11111100 10011101 10110101)
+↵
+  1139: last=-221771 (11111111 11111100 10011101 10110101)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:1140 clamp_i32(-594800, -222471, -221071)
+  115: goto_symex$$return_value$$clamp_i32=-222471 (11111111 11111100 10011010 11111001)
+↵
+  1140: rw=-222471 (11111111 11111100 10011010 11111001)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:1141 clamp_i32(-222471, -600000, 600000)
+  115: goto_symex$$return_value$$clamp_i32=-222471 (11111111 11111100 10011010 11111001)
+↵
+  1141: rw=-222471 (11111111 11111100 10011010 11111001)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:1142 mw_lat_accel_mm_s2(47549, -222471, 0)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:312 clamp_i64(47549l, -60000l, 60000l)
+  120: goto_symex$$return_value$$clamp_i64=47549l (00000000 00000000 00000000 00000000 00000000 00000000 10111001 10111101)
+↵
+  312: return_value_clamp_i64=47549l (00000000 00000000 00000000 00000000 00000000 00000000 10111001 10111101)
+  312: v=47549l (00000000 00000000 00000000 00000000 00000000 00000000 10111001 10111101)
+  313: v2=2260907401l (00000000 00000000 00000000 00000000 10000110 11000010 10110101 10001001)
+  314: steer=-176486l (11111111 11111111 11111111 11111111 11111111 11111101 01001110 10011010)
+  315: road=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:316 sat_i32(-176486l)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:125 clamp_i64(-176486l, -2147483648l, 2147483647l)
+  120: goto_symex$$return_value$$clamp_i64=-176486l (11111111 11111111 11111111 11111111 11111111 11111101 01001110 10011010)
+↵
+  125: return_value_clamp_i64=-176486l (11111111 11111111 11111111 11111111 11111111 11111101 01001110 10011010)
+  125: goto_symex$$return_value$$sat_i32=-176486 (11111111 11111101 01001110 10011010)
+↵
+  316: return_value_sat_i32=-176486 (11111111 11111101 01001110 10011010)
+  316: goto_symex$$return_value$$mw_lat_accel_mm_s2=-176486 (11111111 11111101 01001110 10011010)
+↵
+  1142: lat=-176486 (11111111 11111101 01001110 10011010)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:1143 elapsed_ms(549479002u, 575143936u)
+  141: d=4269302362u (11111110 01111000 01100010 01011010)
+  142: goto_symex$$return_value$$elapsed_ms=0u (00000000 00000000 00000000 00000000)
+↵
+  1143: el=0u (00000000 00000000 00000000 00000000)
+  1151: rear=0 (00000000 00000000 00000000 00000000)
+  1166: out.authority=1u (00000000 00000000 00000000 00000001)
+  1167: out.phase=0u (00000000 00000000 00000000 00000000)
+  1170: out.events=131072u (00000000 00000010 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:1194 is_rmf(0u)
+↵
+↵
+
+↳ mwp_check_step(&pre!0@1, &in!0@1, &st!0@1, &out!0@1)
+  178: ev=131072u (00000000 00000010 00000000 00000000)
+
+↳ proofs/mw_proof.c:179 mwp_driver_ok(&in!0@1)
+  77: a=100u (00000000 00000000 00000000 01100100)
+  78: b=96u (00000000 00000000 00000000 01100000)
+  79: age=196u (00000000 00000000 00000000 11000100)
+
+↳ proofs/mw_proof.c:80 mw_validate_driver_prop(&in!0@1.driver)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:229 in_range(-8922, -9000, 9000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  229: return_value_in_range=1 (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:230 in_range(0, -20000, 20000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  230: return_value_in_range$0=1 (00000000 00000000 00000000 00000001)
+  229: tmp_if_expr=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:231 in_range(904, 0, 1000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  231: return_value_in_range$1=1 (00000000 00000000 00000000 00000001)
+  231: tmp_if_expr$0=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:232 in_range(928, 0, 1000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  232: return_value_in_range$2=1 (00000000 00000000 00000000 00000001)
+  232: tmp_if_expr$1=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m7_handback_30ms.c:233 in_range(644, 0, 1000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  233: return_value_in_range$3=1 (00000000 00000000 00000000 00000001)
+  233: tmp_if_expr$2=FALSE (0)
+  239: s=0u (00000000 00000000 00000000 00000000)
+↵
+  80: return_value_mw_validate_driver_prop=0 (00000000 00000000 00000000 00000000)
+  80: goto_symex$$return_value$$mwp_driver_ok=1 (00000000 00000000 00000000 00000001)
+↵
+  179: return_value_mwp_driver_ok=1 (00000000 00000000 00000000 00000001)
+  179: drv=1 (00000000 00000000 00000000 00000001)
+  180: hw=-8922 (11111111 11111111 11011101 00100110)
+  181: rate=0 (00000000 00000000 00000000 00000000)
+  182: jerkfree=1 (00000000 00000000 00000000 00000001)
+  183: dir=-1 (11111111 11111111 11111111 11111111)
+
+↳ proofs/mw_proof.c:184 mwp_clamp_i32(3760, -9000, 9000)
+  23: goto_symex$$return_value$$mwp_clamp_i32=3760 (00000000 00000000 00001110 10110000)
+↵
+  184: return_value_mwp_clamp_i32=3760 (00000000 00000000 00001110 10110000)
+  184: dev=12682 (00000000 00000000 00110001 10001010)
+  185: ms=64u (00000000 00000000 00000000 01000000)
+
+↳ proofs/mw_proof.c:186 mwp_is_rmf(5u)
+  39: goto_symex$$return_value$$mwp_is_rmf=1 (00000000 00000000 00000000 00000001)
+↵
+  186: return_value_mwp_is_rmf=1 (00000000 00000000 00000000 00000001)
+  186: pre_rmf=1 (00000000 00000000 00000000 00000001)
+
+↳ proofs/mw_proof.c:187 mwp_is_rmf(0u)
+↵
+
+↳ proofs/mw_proof.c:189 mwp_elapsed(549479002u, 0u)
+↵
+
+↳ proofs/mw_proof.c:190 mwp_elapsed(549479002u, 575143936u)
+↵
+
+↳ proofs/mw_proof.c:232 mwp_phase_edge_ok(5u, 0u)
+↵
+
+Violated property:
+  file proofs/mw_proof.c function mwp_check_step line 261 thread 0
+  P4a RMF -> DRIVER only by HANDBACK: valid jerk-free input, gesture timer >= 300 ms, deflection >= 60 mrad
+  (signed int)(!(pre_rmf != 0 && out->authority == 1u) || (ev & 1u << 17) != 0u && drv != 0 && jerkfree != 0 && dir != 0 && ms >= 300u - 1u && dev >= 60 && rate * dir >= -120 && out->phase == 0u) != 0
+
+
+
+** 1 of 1 failed (2 iterations)
+VERIFICATION FAILED
+Command exited with non-zero status 10
+# time: 154.55 s wall, 1010104 KB max RSS, exit 10

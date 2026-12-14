@@ -1,0 +1,935 @@
+# MINDWIRE Phase 5 item 2: CBMC run 'mutant_m1_rate_limit_step'
+# date: 2026-12-14T18:27:09Z; container mw-verify-tools; cbmc 5.95.1 (cbmc-5.95.1)
+# core/mw_core.c md5: ec9b3c04abb2ff1189f2676514cbbc2c
+# cmd: cbmc proofs/harness_step.c proofs/mw_proof.c proofs/mutants/gen/mw_core_m1_rate_limit.c -Iinclude -Iproofs -DMWP_CBMC -DMWP_NO_P2G --bounds-check --pointer-check --signed-overflow-check --undefined-shift-check --conversion-check --div-by-zero-check --unwind 66 --unwinding-assertions --slice-formula --property mwp_check_step.assertion.2 --trace --compact-trace
+CBMC version 5.95.1 (cbmc-5.95.1) 64-bit x86_64 linux
+Parsing proofs/harness_step.c
+Parsing proofs/mw_proof.c
+Parsing proofs/mutants/gen/mw_core_m1_rate_limit.c
+Converting
+Type-checking harness_step
+Type-checking mw_core_m1_rate_limit
+Type-checking mw_proof
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 8 object bits, 56 offset bits (default)
+Starting Bounded Model Checking
+Unwinding loop mw_core_init.0 iteration 1 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 2 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 3 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 4 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 5 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 6 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 7 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 8 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 1 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 2 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 3 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 4 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 5 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 6 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 7 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 8 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 9 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 10 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 11 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 12 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 13 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 14 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 15 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 16 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 17 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 18 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 19 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 20 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 21 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 22 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 23 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 24 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 25 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 26 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 27 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 28 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 29 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 30 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 31 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 32 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 33 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 34 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 35 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 36 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 37 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 38 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 39 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 40 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 41 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 42 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 43 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 44 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 45 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 46 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 47 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 48 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 49 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 50 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 51 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 52 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 53 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 54 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 55 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 56 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 57 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 58 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 59 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 60 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 61 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 62 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 63 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 64 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 1066 function mw_core_init thread 0
+Unwinding loop pred_clear.0 iteration 1 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 2 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 3 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 4 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 5 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 6 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 7 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 8 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 9 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 10 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 11 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 12 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 13 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 14 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 15 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 16 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 17 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 18 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 19 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 20 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 21 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 22 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 23 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 24 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 25 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 26 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 27 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 28 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 29 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 30 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 31 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 32 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 33 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 34 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 35 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 36 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 37 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 38 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 39 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 40 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 41 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 42 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 43 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 44 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 45 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 46 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 47 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 48 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 49 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 50 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 51 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 52 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 53 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 54 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 55 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 56 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 57 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 58 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 59 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 60 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 61 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 62 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 63 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 64 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 1 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 268 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 2 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 268 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 3 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 268 function mw_validate_rescue_prop thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 388 function lane_busy_alongside thread 0
+Unwinding loop pred_clear.0 iteration 1 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 2 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 3 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 4 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 5 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 6 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 7 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 8 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 9 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 10 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 11 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 12 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 13 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 14 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 15 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 16 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 17 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 18 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 19 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 20 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 21 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 22 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 23 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 24 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 25 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 26 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 27 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 28 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 29 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 30 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 31 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 32 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 33 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 34 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 35 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 36 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 37 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 38 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 39 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 40 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 41 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 42 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 43 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 44 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 45 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 46 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 47 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 48 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 49 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 50 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 51 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 52 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 53 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 54 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 55 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 56 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 57 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 58 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 59 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 60 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 61 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 62 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 63 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 64 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_check.0 iteration 1 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 2 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 3 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 4 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 5 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 6 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 7 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 8 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 9 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 10 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 11 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 12 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 13 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 14 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 15 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 16 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 17 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 18 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 19 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 20 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 21 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 22 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 23 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 24 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 25 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 26 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 27 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 28 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 29 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 30 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 31 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 32 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 33 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 34 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 35 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 36 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 37 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 38 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 39 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 40 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 41 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 42 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 43 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 44 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 45 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 46 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 47 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 48 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 49 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 50 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 51 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 52 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 53 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 54 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 55 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 56 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 57 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 58 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 59 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 60 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 61 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 62 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 63 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 64 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 681 function pred_check thread 0
+Unwinding loop pred_store.0 iteration 1 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 708 function pred_store thread 0
+Unwinding loop pred_store.0 iteration 2 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 708 function pred_store thread 0
+Unwinding loop pred_store.0 iteration 3 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 708 function pred_store thread 0
+Unwinding loop pred_clear.0 iteration 1 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 2 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 3 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 4 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 5 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 6 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 7 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 8 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 9 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 10 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 11 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 12 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 13 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 14 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 15 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 16 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 17 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 18 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 19 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 20 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 21 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 22 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 23 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 24 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 25 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 26 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 27 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 28 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 29 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 30 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 31 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 32 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 33 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 34 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 35 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 36 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 37 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 38 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 39 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 40 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 41 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 42 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 43 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 44 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 45 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 46 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 47 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 48 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 49 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 50 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 51 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 52 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 53 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 54 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 55 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 56 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 57 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 58 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 59 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 60 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 61 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 62 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 63 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 64 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 660 function pred_clear thread 0
+Unwinding loop lane_check.0 iteration 1 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 2 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 3 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 4 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 5 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 6 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 7 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 8 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 1 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 2 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 3 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 4 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 5 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 6 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 7 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 8 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop aeb_decel.0 iteration 1 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 448 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 2 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 448 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 3 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 448 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 4 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 448 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 5 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 448 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 6 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 448 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 7 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 448 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 8 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 448 function aeb_decel thread 0
+Unwinding loop lane_check.0 iteration 1 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 2 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 3 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 4 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 5 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 6 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 7 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 8 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 414 function lane_check thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 1 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 268 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 2 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 268 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 3 file proofs/mutants/gen/mw_core_m1_rate_limit.c line 268 function mw_validate_rescue_prop thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 1 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 2 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 3 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 4 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 5 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 6 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 7 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 8 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Runtime Symex: 1.82658s
+size of program expression: 53227 steps
+slicing removed 18561 assignments
+Generated 1 VCC(s), 1 remaining after simplification
+Runtime Postprocess Equation: 0.0228593s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.872529s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 2.585e-06s
+Solving with MiniSAT 2.2.1 with simplifier
+1343559 variables, 5712143 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 156.471s
+Runtime decision procedure: 157.344s
+Building error trace
+
+** Results:
+proofs/mw_proof.c function mwp_check_step
+[mwp_check_step.assertion.2] line 197 P1b road_wheel_urad changes by at most MW_ROAD_WHEEL_STEP_MAX_URAD per tick: FAILURE
+
+Trace for mwp_check_step.assertion.2:
+
+↳ proofs/harness_step.c:18 main()
+
+↳ mw_core_init(&s0!0@1, 0u)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:1062 lfsr_step(65792u)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:1071 pred_clear(&s0!0@1)
+↵
+↵
+
+↳ mwp_state_sane(&s0!0@1)
+↵
+
+↳ mwp_state_sane(&st!0@1)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  163: goto_symex$$return_value$$mwp_state_sane=1 (00000000 00000000 00000000 00000001)
+↵
+  return_value_mwp_state_sane$0=1 (00000000 00000000 00000000 00000001)
+  33: pre.last_road_wheel_urad=391944 (00000000 00000101 11111011 00001000)
+
+↳ mw_core_step(&in!0@1, &st!0@1, &out!0@1)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:1096 make_view(&in!0@1, &w!0@1)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:330 clamp_i64(-1125830927668358l, -1125899906842624l, 1125899906842624l)
+  120: goto_symex$$return_value$$clamp_i64=-1125830927668358l (11111111 11111100 00000000 00010000 00001111 01111010 10101011 01111010)
+↵
+  330: return_value_clamp_i64=-1125830927668358l (11111111 11111100 00000000 00010000 00001111 01111010 10101011 01111010)
+  330: w.s=-1125830927668358l (11111111 11111100 00000000 00010000 00001111 01111010 10101011 01111010)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:331 clamp_i32(-12022, -20000, 20000)
+  115: goto_symex$$return_value$$clamp_i32=-12022 (11111111 11111111 11010001 00001010)
+↵
+  331: return_value_clamp_i32=-12022 (11111111 11111111 11010001 00001010)
+  331: w.d=-12022 (11111111 11111111 11010001 00001010)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:332 clamp_i32(173736, -500000, 500000)
+  115: goto_symex$$return_value$$clamp_i32=173736 (00000000 00000010 10100110 10101000)
+↵
+  332: return_value_clamp_i32$0=173736 (00000000 00000010 10100110 10101000)
+  332: w.psi=173736 (00000000 00000010 10100110 10101000)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:333 clamp_i32(17287, 0, 60000)
+  115: goto_symex$$return_value$$clamp_i32=17287 (00000000 00000000 01000011 10000111)
+↵
+  333: return_value_clamp_i32$1=17287 (00000000 00000000 01000011 10000111)
+  333: w.v=17287 (00000000 00000000 01000011 10000111)
+  334: vl=3003l (00000000 00000000 00000000 00000000 00000000 00000000 00001011 10111011)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:335 sat_i32(3003l)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:125 clamp_i64(3003l, -2147483648l, 2147483647l)
+  120: goto_symex$$return_value$$clamp_i64=3003l (00000000 00000000 00000000 00000000 00000000 00000000 00001011 10111011)
+↵
+  125: return_value_clamp_i64=3003l (00000000 00000000 00000000 00000000 00000000 00000000 00001011 10111011)
+  125: goto_symex$$return_value$$sat_i32=3003 (00000000 00000000 00001011 10111011)
+↵
+  335: return_value_sat_i32=3003 (00000000 00000000 00001011 10111011)
+  335: w.v_lat=3003 (00000000 00000000 00001011 10111011)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:336 clamp_i32(324, -20000, 20000)
+  115: goto_symex$$return_value$$clamp_i32=324 (00000000 00000000 00000001 01000100)
+↵
+  336: return_value_clamp_i32$2=324 (00000000 00000000 00000001 01000100)
+  336: w.kappa=324 (00000000 00000000 00000001 01000100)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:337 clamp_i32(4623, 2500, 6000)
+  115: goto_symex$$return_value$$clamp_i32=4623 (00000000 00000000 00010010 00001111)
+↵
+  337: return_value_clamp_i32$3=4623 (00000000 00000000 00010010 00001111)
+  337: w.lane_w=4623 (00000000 00000000 00010010 00001111)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:338 clamp_i32(4119, 0, 6000)
+  115: goto_symex$$return_value$$clamp_i32=4119 (00000000 00000000 00010000 00010111)
+↵
+  338: return_value_clamp_i32$4=4119 (00000000 00000000 00010000 00010111)
+  338: w.sh_w=4119 (00000000 00000000 00010000 00010111)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:339 clamp_i32(3, 1, 6)
+  115: goto_symex$$return_value$$clamp_i32=3 (00000000 00000000 00000000 00000011)
+↵
+  339: return_value_clamp_i32$5=3 (00000000 00000000 00000000 00000011)
+  339: w.n_lanes=3 (00000000 00000000 00000000 00000011)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:340 clamp_i32(100000000, 0, 100000000)
+  115: goto_symex$$return_value$$clamp_i32=100000000 (00000101 11110101 11100001 00000000)
+↵
+  340: return_value_clamp_i32$6=100000000 (00000101 11110101 11100001 00000000)
+  340: w.sh_ok=100000000 (00000101 11110101 11100001 00000000)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:341 lane_of(-12022, 4623, 3)
+  185: half=2311 (00000000 00000000 00001001 00000111)
+↵
+  341: return_value_lane_of=-1 (11111111 11111111 11111111 11111111)
+  341: w.lane=-1 (11111111 11111111 11111111 11111111)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:342 lane_centre(-1, 4623, 4119)
+  196: goto_symex$$return_value$$lane_centre=-4371 (11111111 11111111 11101110 11101101)
+↵
+  342: return_value_lane_centre=-4371 (11111111 11111111 11101110 11101101)
+  342: w.e=-7651 (11111111 11111111 11100010 00011101)
+  343: w.n_t=8u (00000000 00000000 00000000 00001000)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:345 mw_validate_driver_prop(&in!0@1.driver)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:229 in_range(5690, -9000, 9000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  229: return_value_in_range=1 (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:230 in_range(0, -20000, 20000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  230: return_value_in_range$0=1 (00000000 00000000 00000000 00000001)
+  229: tmp_if_expr=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:231 in_range(864, 0, 1000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  231: return_value_in_range$1=1 (00000000 00000000 00000000 00000001)
+  231: tmp_if_expr$0=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:232 in_range(800, 0, 1000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  232: return_value_in_range$2=1 (00000000 00000000 00000000 00000001)
+  232: tmp_if_expr$1=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:233 in_range(375, 0, 1000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  233: return_value_in_range$3=1 (00000000 00000000 00000000 00000001)
+  233: tmp_if_expr$2=FALSE (0)
+  239: s=0u (00000000 00000000 00000000 00000000)
+↵
+  345: return_value_mw_validate_driver_prop=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:347 age_add(0u, 0u)
+  323: goto_symex$$return_value$$age_add=0u (00000000 00000000 00000000 00000000)
+↵
+  347: return_value_age_add=0u (00000000 00000000 00000000 00000000)
+  345: tmp_if_expr=TRUE (1)
+  345: w.drv_ok=1u (00000000 00000000 00000000 00000001)
+  348: w.hw=5690 (00000000 00000000 00010110 00111010)
+  349: w.hw_rate=0 (00000000 00000000 00000000 00000000)
+  350: w.score_ok=1u (00000000 00000000 00000000 00000001)
+  351: w.score=375 (00000000 00000000 00000001 01110111)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:352 mw_validate_rescue_prop(&in!0@1.rescue, 3)
+↵
+  352: return_value_mw_validate_rescue_prop=-2 (11111111 11111111 11111111 11111110)
+  352: w.rsc_ok=0u (00000000 00000000 00000000 00000000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:1097 lfsr_step(2684354563u)
+  152: y=1342177281u (01010000 00000000 00000000 00000001)
+  154: y=2147483648u (10000000 00000000 00000000 00000000)
+  156: goto_symex$$return_value$$lfsr_step=2147483648u (10000000 00000000 00000000 00000000)
+↵
+  1097: return_value_lfsr_step=2147483648u (10000000 00000000 00000000 00000000)
+  1097: st.lfsr=2147483648u (10000000 00000000 00000000 00000000)
+  1102: st.low_score_t0=1073741824u (01000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:1108 is_rmf(0u)
+  1076: goto_symex$$return_value$$is_rmf=0u (00000000 00000000 00000000 00000000)
+↵
+  1108: return_value_is_rmf=0u (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:1108 ask_logic(&in!0@1, &w!0@1, &st!0@1, &ev!0@1)
+  801: tick=3439462784u (11001101 00000010 00001001 10000000)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:805 abs_sat(3003)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:130 sat_i32(3003l)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:125 clamp_i64(3003l, -2147483648l, 2147483647l)
+  120: goto_symex$$return_value$$clamp_i64=3003l (00000000 00000000 00000000 00000000 00000000 00000000 00001011 10111011)
+↵
+  125: return_value_clamp_i64=3003l (00000000 00000000 00000000 00000000 00000000 00000000 00001011 10111011)
+  125: goto_symex$$return_value$$sat_i32=3003 (00000000 00000000 00001011 10111011)
+↵
+  130: return_value_sat_i32=3003 (00000000 00000000 00001011 10111011)
+  130: goto_symex$$return_value$$abs_sat=3003 (00000000 00000000 00001011 10111011)
+↵
+  805: return_value_abs_sat=3003 (00000000 00000000 00001011 10111011)
+  805: steady=0u (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:807 elapsed_ms(3439462784u, 1073741824u)
+  141: d=2365720960u (10001101 00000010 00001001 10000000)
+  142: goto_symex$$return_value$$elapsed_ms=0u (00000000 00000000 00000000 00000000)
+↵
+  807: return_value_elapsed_ms=0u (00000000 00000000 00000000 00000000)
+  806: tmp_if_expr=FALSE (0)
+  811: low_long=0u (00000000 00000000 00000000 00000000)
+  860: goto_symex$$return_value$$ask_logic=0u (00000000 00000000 00000000 00000000)
+↵
+  1108: return_value_ask_logic=0u (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:1112 is_rmf(0u)
+  1076: goto_symex$$return_value$$is_rmf=0u (00000000 00000000 00000000 00000000)
+↵
+  1112: return_value_is_rmf$0=0u (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:1125 driver_rw(&w!0@1, &st!0@1)
+  992: centre=-4371 (11111111 11111111 11101110 11101101)
+  997: rw=379333 (00000000 00000101 11001001 11000101)
+  1005: g=750 (00000000 00000000 00000010 11101110)
+  1006: g=750 (00000000 00000000 00000010 11101110)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:1012 support_rw(&w!0@1, -4371, 750, 0u)
+  505: err=-7651 (11111111 11111111 11100010 00011101)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:513 pd_accel(-7651, 3003, 800, 1400, 800)
+  488: a=1916l (00000000 00000000 00000000 00000000 00000000 00000000 00000111 01111100)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:489 clamp_i64(1916l, -800l, 800l)
+  120: goto_symex$$return_value$$clamp_i64=800l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 00100000)
+↵
+  489: return_value_clamp_i64=800l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 00100000)
+  489: goto_symex$$return_value$$pd_accel=800 (00000000 00000000 00000011 00100000)
+↵
+  513: a=800 (00000000 00000000 00000011 00100000)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:514 clamp_i32(750, 0, 1000)
+  115: goto_symex$$return_value$$clamp_i32=750 (00000000 00000000 00000010 11101110)
+↵
+  514: return_value_clamp_i32=750 (00000000 00000000 00000010 11101110)
+  514: a=600 (00000000 00000000 00000010 01011000)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:515 rw_for_accel(600, 17287)
+  475: v=17287l (00000000 00000000 00000000 00000000 00000000 00000000 01000011 10000111)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:476 sat_i32(5722l)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:125 clamp_i64(5722l, -2147483648l, 2147483647l)
+  120: goto_symex$$return_value$$clamp_i64=5722l (00000000 00000000 00000000 00000000 00000000 00000000 00010110 01011010)
+↵
+  125: return_value_clamp_i64=5722l (00000000 00000000 00000000 00000000 00000000 00000000 00010110 01011010)
+  125: goto_symex$$return_value$$sat_i32=5722 (00000000 00000000 00010110 01011010)
+↵
+  476: return_value_sat_i32=5722 (00000000 00000000 00010110 01011010)
+  476: goto_symex$$return_value$$rw_for_accel=5722 (00000000 00000000 00010110 01011010)
+↵
+  515: return_value_rw_for_accel=5722 (00000000 00000000 00010110 01011010)
+  515: tmp_if_expr=5722 (00000000 00000000 00010110 01011010)
+  515: goto_symex$$return_value$$support_rw=5722 (00000000 00000000 00010110 01011010)
+↵
+  1012: return_value_support_rw=5722 (00000000 00000000 00010110 01011010)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:1012 sat_i32(385055l)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:125 clamp_i64(385055l, -2147483648l, 2147483647l)
+  120: goto_symex$$return_value$$clamp_i64=385055l (00000000 00000000 00000000 00000000 00000000 00000101 11100000 00011111)
+↵
+  125: return_value_clamp_i64=385055l (00000000 00000000 00000000 00000000 00000000 00000101 11100000 00011111)
+  125: goto_symex$$return_value$$sat_i32=385055 (00000000 00000101 11100000 00011111)
+↵
+  1012: return_value_sat_i32=385055 (00000000 00000101 11100000 00011111)
+  1012: goto_symex$$return_value$$driver_rw=385055 (00000000 00000101 11100000 00011111)
+↵
+  1125: rw=385055 (00000000 00000101 11100000 00011111)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:1130 aeb_decel(&in!0@1, &w!0@1)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:449 tgt_view(in!0@1.targets, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:368 clamp_i64(914587230333787l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:370 clamp_i32(-6266, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:371 clamp_i32(42640, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:372 clamp_i32(1073905061, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:450 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:449 tgt_view(in!0@1.targets + 1l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:368 clamp_i64(-1125847067367565l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:370 clamp_i32(-16884, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:371 clamp_i32(21311, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:372 clamp_i32(9205160, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:450 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:449 tgt_view(in!0@1.targets + 2l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:368 clamp_i64(-1125899859809532l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:370 clamp_i32(-13306, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:371 clamp_i32(59231, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:372 clamp_i32(24034, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:450 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:449 tgt_view(in!0@1.targets + 3l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:368 clamp_i64(-1125899906837248l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:370 clamp_i32(-19061, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:371 clamp_i32(17289, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:372 clamp_i32(-2130678363, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:450 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:449 tgt_view(in!0@1.targets + 4l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:368 clamp_i64(1047364144126534l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:370 clamp_i32(-13708, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:371 clamp_i32(43009, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:372 clamp_i32(-1610588042, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:450 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:449 tgt_view(in!0@1.targets + 5l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:368 clamp_i64(-1125006293947142l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:370 clamp_i32(-20119, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:371 clamp_i32(47710, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:372 clamp_i32(28561, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:450 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:449 tgt_view(in!0@1.targets + 6l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:368 clamp_i64(-1124735174152838l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:370 clamp_i32(16800, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:371 clamp_i32(20920, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:372 clamp_i32(20837, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:450 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:449 tgt_view(in!0@1.targets + 7l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:368 clamp_i64(140806467535730l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:370 clamp_i32(-12360, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:371 clamp_i32(20903, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:372 clamp_i32(28068, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:450 clamp_i32(0, 0, 4000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:1137 clamp_i32(0, -4000, 3000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:1139 clamp_i32(391944, -600000, 600000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:1141 clamp_i32(385055, -600000, 600000)
+  115: goto_symex$$return_value$$clamp_i32=385055 (00000000 00000101 11100000 00011111)
+↵
+  1141: rw=385055 (00000000 00000101 11100000 00011111)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:1142 mw_lat_accel_mm_s2(17287, 385055, 324)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:312 clamp_i64(0l, -60000l, 60000l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:316 sat_i32(1l)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:125 clamp_i64(0l, -2147483648l, 2147483647l)
+↵
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:1143 elapsed_ms(3439462784u, 3453946784u)
+↵
+  1168: out.road_wheel_urad=385055 (00000000 00000101 11100000 00011111)
+
+↳ proofs/mutants/gen/mw_core_m1_rate_limit.c:1194 is_rmf(2u)
+↵
+↵
+
+↳ mwp_check_step(&pre!0@1, &in!0@1, &st!0@1, &out!0@1)
+
+↳ proofs/mw_proof.c:179 mwp_driver_ok(&in!0@1)
+
+↳ proofs/mw_proof.c:80 mw_validate_driver_prop(&in!0@1.driver)
+↵
+↵
+
+↳ proofs/mw_proof.c:184 mwp_clamp_i32(0, -9000, 9000)
+↵
+
+↳ proofs/mw_proof.c:186 mwp_is_rmf(0u)
+↵
+
+↳ proofs/mw_proof.c:187 mwp_is_rmf(0u)
+↵
+  188: drw=-6889l (11111111 11111111 11111111 11111111 11111111 11111111 11100101 00010111)
+
+↳ proofs/mw_proof.c:189 mwp_elapsed(3439462784u, 0u)
+↵
+
+↳ proofs/mw_proof.c:190 mwp_elapsed(3439462784u, 3453946784u)
+↵
+
+Violated property:
+  file proofs/mw_proof.c function mwp_check_step line 197 thread 0
+  P1b road_wheel_urad changes by at most MW_ROAD_WHEEL_STEP_MAX_URAD per tick
+  (signed int)(drw >= -((int64_t)(700000 / 1000)) && drw <= (int64_t)(700000 / 1000)) != 0
+
+
+
+** 1 of 1 failed (2 iterations)
+VERIFICATION FAILED
+Command exited with non-zero status 10
+# time: 159.72 s wall, 908708 KB max RSS, exit 10

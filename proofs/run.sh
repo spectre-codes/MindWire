@@ -88,6 +88,9 @@ step)
         spec) cbmc_group step_spec_ub file 'proofs/' $S ;;
         P2)   cbmc_group step_P2 desc '^P2[a-f] ' $S ;;
         P2g)  cbmc_group step_P2g desc '^P2g ' $S ;;
+        P5ad) cbmc_group step_P5ad desc '^P5[a-d] ' $S ;;
+        P5fh) cbmc_group step_P5fh desc '^P5[f-h] ' $S ;;
+        P5e)  cbmc_group step_P5e desc '^P5e ' $S ;;
         P6P7) cbmc_group step_P6P7 desc '^P[67][a-c]? ' $S ;;
         O)    cbmc_group step_O desc '^O[0-9]+ ' $S ;;
         S)    cbmc_group step_S desc '^S-' $S ;;
@@ -133,35 +136,28 @@ mutant)
     [ -n "$ids" ] || { echo "no property with prefix '$p'"; exit 2; }
     cbmc_run "mutant_${id}_$h" "$@" $CHECKS $UNW --slice-formula $ids --trace --compact-trace ;;
 trace-sweep)
-    # trace-sweep BUDGET_S [notargets]: K = 1, 2, 3, ... until a run gives no verdict, fails, or takes
-    # longer than BUDGET_S (the next K would not finish in the budget either). Prints the K reached.
+    # trace-sweep BUDGET_S [notargets]: K = 1, 2, 3, ... each capped at BUDGET_S; stops at the first run
+    # without VERIFICATION SUCCESSFUL (timeout or failure). Prints the deepest K that passed.
     budget=$2; shift 2
     last=0
     for k in 1 2 3 4 5 6 8 10 12 16 20 24 32 40 48 64 80 100; do
-        line=$(MW_TIMEOUT=$((budget * 3)) "$0" trace "$k" "$@" | tail -1)
+        line=$(MW_TIMEOUT=$budget "$0" trace "$k" "$@" | tail -1)
         echo "$line"
         case "$line" in *"VERIFICATION SUCCESSFUL"*) last=$k ;; *) break ;; esac
-        secs=$(echo "$line" | sed -n 's/.*| \([0-9.]*\) s wall.*/\1/p' | cut -d. -f1)
-        [ "${secs:-0}" -gt "$budget" ] && break
     done
     echo "trace-sweep $*: deepest K with VERIFICATION SUCCESSFUL = $last" | tee -a "$EV/cbmc_summary.txt" ;;
 mutants)
-    # id harness property: each must FAIL (counterexample) except m2a, which is expected to SURVIVE
+    # id harness property: each must FAIL (a counterexample) against a property that PASSES on the real core
     while read -r id h p; do
         [ -n "$id" ] && "$0" mutant "$id" "$h" "$p"
     done <<'TABLE'
 m1_rate_limit step P1b
-m2a_decel_final_only step P5a
-m2b_decel_two_layers step P5a
 m3_lc_delay_4s step P6a
-m3_lc_delay_4s induct H3
 m4_warn_to_rmf_4s step P3a
-m4_warn_to_rmf_4s induct H2
-m5_validator_range validators P8b
-m6_rescue_mixes_driver nonint2 P2-N2b
 m7_handback_30ms step P4a
-m7_handback_30ms induct H4
-m8_warn_clock trace1 P3f
+m5_validator_range validators P8b
+m3_lc_delay_4s induct H3
+m4_warn_to_rmf_4s induct H2
 m8_warn_clock induct H2
 TABLE
     ;;

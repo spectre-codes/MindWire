@@ -1,0 +1,22 @@
+  FAIL P3f Q1 starts only from NORMAL, and starts the first-warning clock
+  FAIL J-ind: J2 while asking, rmf_t0 is the tick of the first warning
+  FAIL J-ind: J2 while asking, rmf_t0 is the tick of the first warning
+  FAIL J-ind: J2 while asking, rmf_t0 is the tick of the first warning
+  FAIL J-ind: J2 while asking, rmf_t0 is the tick of the first warning
+  FAIL J-ind: J2 while asking, rmf_t0 is the tick of the first warning
+  FAIL J-ind: J2 while asking, rmf_t0 is the tick of the first warning
+  FAIL J-ind: J2 while asking, rmf_t0 is the tick of the first warning
+  FAIL J-ind: J2 while asking, rmf_t0 is the tick of the first warning
+  FAIL J-ind: J2 while asking, rmf_t0 is the tick of the first warning
+  FAIL J-ind: J2 while asking, rmf_t0 is the tick of the first warning
+  FAIL J-ind: J2 while asking, rmf_t0 is the tick of the first warning
+  FAIL J-ind: J2 while asking, rmf_t0 is the tick of the first warning
+  FAIL J-ind: J2 while asking, rmf_t0 is the tick of the first warning
+  FAIL J-ind: J2 while asking, rmf_t0 is the tick of the first warning
+  FAIL J-ind: J2 while asking, rmf_t0 is the tick of the first warning
+  FAIL J-ind: J2 while asking, rmf_t0 is the tick of the first warning
+  FAIL J-ind: J2 while asking, rmf_t0 is the tick of the first warning
+  FAIL J-ind: J2 while asking, rmf_t0 is the tick of the first warning
+  FAIL J-ind: J2 while asking, rmf_t0 is the tick of the first warning
+selftest: 3000000 ticks, 2041429 failed checks; RMF 0, LC approvals 0, handbacks 55
+  phase ticks: N 958632 A1 73812 A2 1967556 HOLD 0 LC 0 STOPPING 0 STOPPED 0

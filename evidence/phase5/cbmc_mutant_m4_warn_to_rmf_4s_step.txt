@@ -1,0 +1,1174 @@
+# MINDWIRE Phase 5 item 2: CBMC run 'mutant_m4_warn_to_rmf_4s_step'
+# date: 2026-12-14T18:32:09Z; container mw-verify-tools; cbmc 5.95.1 (cbmc-5.95.1)
+# core/mw_core.c md5: ec9b3c04abb2ff1189f2676514cbbc2c
+# cmd: cbmc proofs/harness_step.c proofs/mw_proof.c proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c -Iinclude -Iproofs -DMWP_CBMC -DMWP_NO_P2G --bounds-check --pointer-check --signed-overflow-check --undefined-shift-check --conversion-check --div-by-zero-check --unwind 66 --unwinding-assertions --slice-formula --property mwp_check_step.assertion.10 --trace --compact-trace
+CBMC version 5.95.1 (cbmc-5.95.1) 64-bit x86_64 linux
+Parsing proofs/harness_step.c
+Parsing proofs/mw_proof.c
+Parsing proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c
+Converting
+Type-checking harness_step
+Type-checking mw_core_m4_warn_to_rmf_4s
+Type-checking mw_proof
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 8 object bits, 56 offset bits (default)
+Starting Bounded Model Checking
+Unwinding loop mw_core_init.0 iteration 1 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 2 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 3 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 4 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 5 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 6 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 7 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 8 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1063 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 1 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 2 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 3 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 4 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 5 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 6 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 7 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 8 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 9 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 10 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 11 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 12 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 13 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 14 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 15 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 16 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 17 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 18 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 19 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 20 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 21 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 22 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 23 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 24 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 25 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 26 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 27 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 28 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 29 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 30 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 31 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 32 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 33 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 34 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 35 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 36 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 37 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 38 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 39 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 40 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 41 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 42 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 43 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 44 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 45 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 46 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 47 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 48 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 49 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 50 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 51 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 52 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 53 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 54 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 55 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 56 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 57 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 58 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 59 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 60 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 61 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 62 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 63 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 64 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 1066 function mw_core_init thread 0
+Unwinding loop pred_clear.0 iteration 1 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 2 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 3 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 4 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 5 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 6 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 7 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 8 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 9 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 10 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 11 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 12 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 13 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 14 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 15 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 16 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 17 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 18 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 19 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 20 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 21 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 22 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 23 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 24 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 25 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 26 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 27 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 28 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 29 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 30 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 31 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 32 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 33 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 34 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 35 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 36 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 37 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 38 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 39 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 40 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 41 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 42 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 43 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 44 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 45 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 46 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 47 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 48 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 49 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 50 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 51 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 52 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 53 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 54 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 55 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 56 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 57 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 58 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 59 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 60 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 61 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 62 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 63 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 64 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 1 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 268 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 2 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 268 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 3 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 268 function mw_validate_rescue_prop thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 388 function lane_busy_alongside thread 0
+Unwinding loop pred_clear.0 iteration 1 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 2 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 3 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 4 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 5 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 6 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 7 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 8 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 9 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 10 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 11 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 12 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 13 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 14 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 15 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 16 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 17 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 18 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 19 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 20 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 21 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 22 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 23 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 24 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 25 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 26 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 27 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 28 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 29 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 30 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 31 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 32 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 33 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 34 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 35 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 36 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 37 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 38 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 39 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 40 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 41 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 42 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 43 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 44 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 45 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 46 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 47 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 48 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 49 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 50 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 51 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 52 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 53 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 54 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 55 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 56 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 57 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 58 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 59 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 60 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 61 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 62 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 63 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 64 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_check.0 iteration 1 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 2 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 3 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 4 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 5 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 6 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 7 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 8 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 9 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 10 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 11 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 12 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 13 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 14 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 15 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 16 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 17 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 18 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 19 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 20 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 21 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 22 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 23 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 24 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 25 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 26 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 27 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 28 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 29 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 30 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 31 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 32 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 33 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 34 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 35 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 36 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 37 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 38 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 39 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 40 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 41 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 42 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 43 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 44 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 45 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 46 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 47 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 48 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 49 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 50 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 51 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 52 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 53 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 54 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 55 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 56 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 57 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 58 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 59 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 60 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 61 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 62 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 63 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 64 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 681 function pred_check thread 0
+Unwinding loop pred_store.0 iteration 1 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 708 function pred_store thread 0
+Unwinding loop pred_store.0 iteration 2 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 708 function pred_store thread 0
+Unwinding loop pred_store.0 iteration 3 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 708 function pred_store thread 0
+Unwinding loop pred_clear.0 iteration 1 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 2 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 3 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 4 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 5 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 6 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 7 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 8 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 9 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 10 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 11 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 12 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 13 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 14 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 15 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 16 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 17 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 18 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 19 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 20 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 21 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 22 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 23 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 24 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 25 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 26 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 27 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 28 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 29 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 30 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 31 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 32 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 33 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 34 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 35 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 36 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 37 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 38 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 39 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 40 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 41 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 42 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 43 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 44 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 45 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 46 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 47 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 48 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 49 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 50 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 51 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 52 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 53 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 54 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 55 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 56 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 57 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 58 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 59 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 60 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 61 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 62 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 63 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 64 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 660 function pred_clear thread 0
+Unwinding loop lane_check.0 iteration 1 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 2 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 3 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 4 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 5 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 6 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 7 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 8 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 1 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 2 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 3 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 4 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 5 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 6 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 7 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 8 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop aeb_decel.0 iteration 1 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 448 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 2 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 448 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 3 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 448 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 4 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 448 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 5 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 448 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 6 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 448 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 7 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 448 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 8 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 448 function aeb_decel thread 0
+Unwinding loop lane_check.0 iteration 1 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 2 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 3 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 4 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 5 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 6 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 7 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 8 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 414 function lane_check thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 1 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 268 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 2 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 268 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 3 file proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c line 268 function mw_validate_rescue_prop thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 1 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 2 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 3 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 4 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 5 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 6 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 7 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 8 file proofs/mw_proof.c line 110 function mwp_aeb_threat thread 0
+Runtime Symex: 1.82956s
+size of program expression: 53237 steps
+slicing removed 17466 assignments
+Generated 1 VCC(s), 1 remaining after simplification
+Runtime Postprocess Equation: 0.0233843s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.939982s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 2.838e-06s
+Solving with MiniSAT 2.2.1 with simplifier
+1440395 variables, 6161037 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 46.7001s
+Runtime decision procedure: 47.6408s
+Building error trace
+
+** Results:
+proofs/mw_proof.c function mwp_check_step
+[mwp_check_step.assertion.10] line 225 P3a DRIVER -> other only from the ASK2 check-in after Q2 failed, >= 5 s after the first warning: FAILURE
+
+Trace for mwp_check_step.assertion.10:
+
+↳ proofs/harness_step.c:18 main()
+
+↳ mw_core_init(&s0!0@1, 0u)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:1062 lfsr_step(2484342784u)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:1071 pred_clear(&s0!0@1)
+↵
+↵
+
+↳ mwp_state_sane(&s0!0@1)
+↵
+
+↳ mwp_state_sane(&st!0@1)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  161: ok=1 (00000000 00000000 00000000 00000001)
+  163: goto_symex$$return_value$$mwp_state_sane=1 (00000000 00000000 00000000 00000001)
+↵
+  return_value_mwp_state_sane$0=1 (00000000 00000000 00000000 00000001)
+  33: pre.phase=2u (00000000 00000000 00000000 00000010)
+  33: pre.authority=1u (00000000 00000000 00000000 00000001)
+  33: pre.q_started=3221225474u (11000000 00000000 00000000 00000010)
+  33: pre.rmf_t0=536870912u (00100000 00000000 00000000 00000000)
+
+↳ mw_core_step(&in!0@1, &st!0@1, &out!0@1)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:1096 make_view(&in!0@1, &w!0@1)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:330 clamp_i64(-794950799196160l, -1125899906842624l, 1125899906842624l)
+  120: goto_symex$$return_value$$clamp_i64=-794950799196160l (11111111 11111101 00101100 11111111 00011000 00000000 00000000 00000000)
+↵
+  330: return_value_clamp_i64=-794950799196160l (11111111 11111101 00101100 11111111 00011000 00000000 00000000 00000000)
+  330: w.s=-794950799196160l (11111111 11111101 00101100 11111111 00011000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:331 clamp_i32(-1, -20000, 20000)
+  115: goto_symex$$return_value$$clamp_i32=-1 (11111111 11111111 11111111 11111111)
+↵
+  331: return_value_clamp_i32=-1 (11111111 11111111 11111111 11111111)
+  331: w.d=-1 (11111111 11111111 11111111 11111111)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:332 clamp_i32(307168, -500000, 500000)
+  115: goto_symex$$return_value$$clamp_i32=307168 (00000000 00000100 10101111 11100000)
+↵
+  332: return_value_clamp_i32$0=307168 (00000000 00000100 10101111 11100000)
+  332: w.psi=307168 (00000000 00000100 10101111 11100000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:333 clamp_i32(24100, 0, 60000)
+  115: goto_symex$$return_value$$clamp_i32=24100 (00000000 00000000 01011110 00100100)
+↵
+  333: return_value_clamp_i32$1=24100 (00000000 00000000 01011110 00100100)
+  333: w.v=24100 (00000000 00000000 01011110 00100100)
+  334: vl=7402l (00000000 00000000 00000000 00000000 00000000 00000000 00011100 11101010)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:335 sat_i32(7402l)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:125 clamp_i64(7402l, -2147483648l, 2147483647l)
+  120: goto_symex$$return_value$$clamp_i64=7402l (00000000 00000000 00000000 00000000 00000000 00000000 00011100 11101010)
+↵
+  125: return_value_clamp_i64=7402l (00000000 00000000 00000000 00000000 00000000 00000000 00011100 11101010)
+  125: goto_symex$$return_value$$sat_i32=7402 (00000000 00000000 00011100 11101010)
+↵
+  335: return_value_sat_i32=7402 (00000000 00000000 00011100 11101010)
+  335: w.v_lat=7402 (00000000 00000000 00011100 11101010)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:336 clamp_i32(0, -20000, 20000)
+  115: goto_symex$$return_value$$clamp_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  336: return_value_clamp_i32$2=0 (00000000 00000000 00000000 00000000)
+  336: w.kappa=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:337 clamp_i32(5984, 2500, 6000)
+  115: goto_symex$$return_value$$clamp_i32=5984 (00000000 00000000 00010111 01100000)
+↵
+  337: return_value_clamp_i32$3=5984 (00000000 00000000 00010111 01100000)
+  337: w.lane_w=5984 (00000000 00000000 00010111 01100000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:338 clamp_i32(5025, 0, 6000)
+  115: goto_symex$$return_value$$clamp_i32=5025 (00000000 00000000 00010011 10100001)
+↵
+  338: return_value_clamp_i32$4=5025 (00000000 00000000 00010011 10100001)
+  338: w.sh_w=5025 (00000000 00000000 00010011 10100001)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:339 clamp_i32(6, 1, 6)
+  115: goto_symex$$return_value$$clamp_i32=6 (00000000 00000000 00000000 00000110)
+↵
+  339: return_value_clamp_i32$5=6 (00000000 00000000 00000000 00000110)
+  339: w.n_lanes=6 (00000000 00000000 00000000 00000110)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:340 clamp_i32(24848, 0, 100000000)
+  115: goto_symex$$return_value$$clamp_i32=24848 (00000000 00000000 01100001 00010000)
+↵
+  340: return_value_clamp_i32$6=24848 (00000000 00000000 01100001 00010000)
+  340: w.sh_ok=24848 (00000000 00000000 01100001 00010000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:341 lane_of(-1, 5984, 6)
+  185: half=2992 (00000000 00000000 00001011 10110000)
+  190: idx=0 (00000000 00000000 00000000 00000000)
+  191: goto_symex$$return_value$$lane_of=0 (00000000 00000000 00000000 00000000)
+↵
+  341: return_value_lane_of=0 (00000000 00000000 00000000 00000000)
+  341: w.lane=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:342 lane_centre(0, 5984, 5025)
+  196: goto_symex$$return_value$$lane_centre=0 (00000000 00000000 00000000 00000000)
+↵
+  342: return_value_lane_centre=0 (00000000 00000000 00000000 00000000)
+  342: w.e=-1 (11111111 11111111 11111111 11111111)
+  343: w.n_t=1u (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:345 mw_validate_driver_prop(&in!0@1.driver)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:229 in_range(-8192, -9000, 9000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  229: return_value_in_range=1 (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:230 in_range(-19456, -20000, 20000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  230: return_value_in_range$0=1 (00000000 00000000 00000000 00000001)
+  229: tmp_if_expr=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:231 in_range(552, 0, 1000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  231: return_value_in_range$1=1 (00000000 00000000 00000000 00000001)
+  231: tmp_if_expr$0=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:232 in_range(544, 0, 1000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  232: return_value_in_range$2=1 (00000000 00000000 00000000 00000001)
+  232: tmp_if_expr$1=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:233 in_range(0, 0, 1000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  233: return_value_in_range$3=1 (00000000 00000000 00000000 00000001)
+  233: tmp_if_expr$2=FALSE (0)
+  239: s=0u (00000000 00000000 00000000 00000000)
+↵
+  345: return_value_mw_validate_driver_prop=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:347 age_add(16u, 112u)
+  323: goto_symex$$return_value$$age_add=128u (00000000 00000000 00000000 10000000)
+↵
+  347: return_value_age_add=128u (00000000 00000000 00000000 10000000)
+  345: tmp_if_expr=TRUE (1)
+  345: w.drv_ok=1u (00000000 00000000 00000000 00000001)
+  348: w.hw=-8192 (11111111 11111111 11100000 00000000)
+  349: w.hw_rate=-19456 (11111111 11111111 10110100 00000000)
+  350: w.score_ok=1u (00000000 00000000 00000000 00000001)
+  351: w.score=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:352 mw_validate_rescue_prop(&in!0@1.rescue, 6)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:264 in_range(0, -600000, 600000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  264: return_value_in_range=1 (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:265 in_range(32, -12000, 12000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  265: return_value_in_range$0=1 (00000000 00000000 00000000 00000001)
+  264: tmp_if_expr=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:269 in_range(32, -20000, 20000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  269: return_value_in_range$1=1 (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:270 in_range(10000, 0, 10000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  270: return_value_in_range$2=1 (00000000 00000000 00000000 00000001)
+  269: tmp_if_expr$0=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:269 in_range(32, -20000, 20000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  269: return_value_in_range$1=1 (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:270 in_range(0, 0, 10000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  270: return_value_in_range$2=1 (00000000 00000000 00000000 00000001)
+  269: tmp_if_expr$0=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:269 in_range(32, -20000, 20000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  269: return_value_in_range$1=1 (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:270 in_range(0, 0, 10000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  270: return_value_in_range$2=1 (00000000 00000000 00000000 00000001)
+  269: tmp_if_expr$0=FALSE (0)
+  277: max_lane=5 (00000000 00000000 00000000 00000101)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:278 in_range(5, 0, 5)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  278: return_value_in_range$3=1 (00000000 00000000 00000000 00000001)
+↵
+  352: return_value_mw_validate_rescue_prop=0 (00000000 00000000 00000000 00000000)
+  352: w.rsc_ok=1u (00000000 00000000 00000000 00000001)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:1097 lfsr_step(2u)
+  152: y=1u (00000000 00000000 00000000 00000001)
+  156: goto_symex$$return_value$$lfsr_step=1u (00000000 00000000 00000000 00000001)
+↵
+  1097: return_value_lfsr_step=1u (00000000 00000000 00000000 00000001)
+  1097: st.lfsr=1u (00000000 00000000 00000000 00000001)
+  1102: st.low_score_t0=2144338944u (01111111 11010000 00000100 00000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:1108 is_rmf(2u)
+  1076: goto_symex$$return_value$$is_rmf=0u (00000000 00000000 00000000 00000000)
+↵
+  1108: return_value_is_rmf=0u (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:1108 ask_logic(&in!0@1, &w!0@1, &st!0@1, &ev!0@1)
+  801: tick=536874944u (00100000 00000000 00001111 11000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:805 abs_sat(7402)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:130 sat_i32(7402l)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:125 clamp_i64(7402l, -2147483648l, 2147483647l)
+  120: goto_symex$$return_value$$clamp_i64=7402l (00000000 00000000 00000000 00000000 00000000 00000000 00011100 11101010)
+↵
+  125: return_value_clamp_i64=7402l (00000000 00000000 00000000 00000000 00000000 00000000 00011100 11101010)
+  125: goto_symex$$return_value$$sat_i32=7402 (00000000 00000000 00011100 11101010)
+↵
+  130: return_value_sat_i32=7402 (00000000 00000000 00011100 11101010)
+  130: goto_symex$$return_value$$abs_sat=7402 (00000000 00000000 00011100 11101010)
+↵
+  805: return_value_abs_sat=7402 (00000000 00000000 00011100 11101010)
+  805: steady=0u (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:807 elapsed_ms(536874944u, 2144338944u)
+  141: d=2687503296u (10100000 00110000 00001011 11000000)
+  142: goto_symex$$return_value$$elapsed_ms=0u (00000000 00000000 00000000 00000000)
+↵
+  807: return_value_elapsed_ms=0u (00000000 00000000 00000000 00000000)
+  806: tmp_if_expr=FALSE (0)
+  811: low_long=0u (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:853 elapsed_ms(536874944u, 536870912u)
+  141: d=4032u (00000000 00000000 00001111 11000000)
+  142: goto_symex$$return_value$$elapsed_ms=4032u (00000000 00000000 00001111 11000000)
+↵
+  853: return_value_elapsed_ms$6=4032u (00000000 00000000 00001111 11000000)
+  860: goto_symex$$return_value$$ask_logic=1u (00000000 00000000 00000000 00000001)
+↵
+  1108: return_value_ask_logic=1u (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:1109 rmf_start(&in!0@1, &w!0@1, &st!0@1, &ev!0@1)
+  784: st.phase_t0=536874944u (00100000 00000000 00001111 11000000)
+  785: st.rmf_t0=536874944u (00100000 00000000 00001111 11000000)
+  788: st.ai_trust_pm=500 (00000000 00000000 00000001 11110100)
+  789: st.ai_demoted_until=536874944u (00100000 00000000 00001111 11000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:790 pred_clear(&st!0@1)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:791 purposeful_reset(&st!0@1, &w!0@1)
+  652: st.q_hw0_mrad=-8192 (11111111 11111111 11100000 00000000)
+↵
+  793: ev=64u (00000000 00000000 00000000 01000000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:1112 is_rmf(3u)
+  1076: goto_symex$$return_value$$is_rmf=1u (00000000 00000000 00000000 00000001)
+↵
+  1112: return_value_is_rmf$0=1u (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:1113 rmf_logic(&in!0@1, &w!0@1, &st!0@1, 1u, &ev!0@1)
+  919: tick=536874944u (00100000 00000000 00001111 11000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:920 elapsed_ms(536874944u, 536874944u)
+  141: d=0u (00000000 00000000 00000000 00000000)
+  142: goto_symex$$return_value$$elapsed_ms=0u (00000000 00000000 00000000 00000000)
+↵
+  920: return_value_elapsed_ms=0u (00000000 00000000 00000000 00000000)
+  920: el=0u (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:924 purposeful_step(&st!0@1, &w!0@1)
+  621: rate=-19456 (11111111 11111111 10110100 00000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:622 sign_i32(0)
+  135: goto_symex$$return_value$$sign_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  622: return_value_sign_i32=0 (00000000 00000000 00000000 00000000)
+  622: dir=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:624 abs_sat(-19456)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:130 sat_i32(19456l)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:125 clamp_i64(19456l, -2147483648l, 2147483647l)
+  120: goto_symex$$return_value$$clamp_i64=19456l (00000000 00000000 00000000 00000000 00000000 00000000 01001100 00000000)
+↵
+  125: return_value_clamp_i64=19456l (00000000 00000000 00000000 00000000 00000000 00000000 01001100 00000000)
+  125: goto_symex$$return_value$$sat_i32=19456 (00000000 00000000 01001100 00000000)
+↵
+  130: return_value_sat_i32=19456 (00000000 00000000 01001100 00000000)
+  130: goto_symex$$return_value$$abs_sat=19456 (00000000 00000000 01001100 00000000)
+↵
+  624: return_value_abs_sat=19456 (00000000 00000000 01001100 00000000)
+  624: tmp_if_expr=TRUE (1)
+↵
+  924: return_value_purposeful_step=0u (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:931 ai_authority(&st!0@1, &in!0@1, &w!0@1, 1u, &ev!0@1)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:731 pred_check(&st!0@1, &w!0@1, 536874944u)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+  682: h=0u (00000000 00000000 00000000 00000000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:733 pred_store(&st!0@1, &in!0@1)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:748 reached(536874944u, 536874944u)
+  147: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  748: return_value_reached=1u (00000000 00000000 00000000 00000001)
+  748: tmp_if_expr=TRUE (1)
+  757: goto_symex$$return_value$$ai_authority=2u (00000000 00000000 00000000 00000010)
+↵
+  931: auth=2u (00000000 00000000 00000000 00000010)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:933 mw_lat_accel_mm_s2(24100, 0, 0)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:312 clamp_i64(24100l, -60000l, 60000l)
+  120: goto_symex$$return_value$$clamp_i64=24100l (00000000 00000000 00000000 00000000 00000000 00000000 01011110 00100100)
+↵
+  312: return_value_clamp_i64=24100l (00000000 00000000 00000000 00000000 00000000 00000000 01011110 00100100)
+  312: v=24100l (00000000 00000000 00000000 00000000 00000000 00000000 01011110 00100100)
+  313: v2=580810000l (00000000 00000000 00000000 00000000 00100010 10011110 01110101 00010000)
+  314: steer=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  315: road=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:316 sat_i32(0l)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:125 clamp_i64(0l, -2147483648l, 2147483647l)
+  120: goto_symex$$return_value$$clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+↵
+  125: return_value_clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  125: goto_symex$$return_value$$sat_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  316: return_value_sat_i32=0 (00000000 00000000 00000000 00000000)
+  316: goto_symex$$return_value$$mw_lat_accel_mm_s2=0 (00000000 00000000 00000000 00000000)
+↵
+  933: return_value_mw_lat_accel_mm_s2=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:933 abs_sat(0)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:130 sat_i32(0l)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:125 clamp_i64(0l, -2147483648l, 2147483647l)
+  120: goto_symex$$return_value$$clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+↵
+  125: return_value_clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  125: goto_symex$$return_value$$sat_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  130: return_value_sat_i32=0 (00000000 00000000 00000000 00000000)
+  130: goto_symex$$return_value$$abs_sat=0 (00000000 00000000 00000000 00000000)
+↵
+  933: return_value_abs_sat=0 (00000000 00000000 00000000 00000000)
+  985: goto_symex$$return_value$$rmf_logic=2u (00000000 00000000 00000000 00000010)
+↵
+  1113: auth=2u (00000000 00000000 00000000 00000010)
+  1119: rw=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:1120 rmf_accel(&in!0@1, &w!0@1, &st!0@1, 2u)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:1025 clamp_i32(32, -4000, 0)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:1130 aeb_decel(&in!0@1, &w!0@1)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:449 tgt_view(in!0@1.targets, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:368 clamp_i64(-793572961809758l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:370 clamp_i32(-998241005, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:371 clamp_i32(8578, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:372 clamp_i32(2562, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:450 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:449 tgt_view(in!0@1.targets + 1l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:368 clamp_i64(-796050310840960l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:370 clamp_i32(19226, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:371 clamp_i32(24100, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:372 clamp_i32(29349, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:450 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:449 tgt_view(in!0@1.targets + 2l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:368 clamp_i64(-794948651712512l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:370 clamp_i32(-5274, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:371 clamp_i32(26660, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:372 clamp_i32(1360, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:450 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:449 tgt_view(in!0@1.targets + 3l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:368 clamp_i64(-795870132454229l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:370 clamp_i32(17969, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:371 clamp_i32(41492, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:372 clamp_i32(12734, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:450 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:449 tgt_view(in!0@1.targets + 4l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:368 clamp_i64(-794882608268304l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:370 clamp_i32(2544, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:371 clamp_i32(24102, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:372 clamp_i32(14245, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:450 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:449 tgt_view(in!0@1.targets + 5l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:368 clamp_i64(-834528788603246l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:370 clamp_i32(20064, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:371 clamp_i32(55846, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:372 clamp_i32(13459, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:450 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:449 tgt_view(in!0@1.targets + 6l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:368 clamp_i64(-794123391286527l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:370 clamp_i32(9521, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:371 clamp_i32(42772, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:372 clamp_i32(13218, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:450 clamp_i32(0, 0, 4000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:449 tgt_view(in!0@1.targets + 7l, &w!0@1, &t!0@1)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:368 clamp_i64(-602108511597504l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:370 clamp_i32(-3825, -20000, 20000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:371 clamp_i32(28678, 0, 60000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:372 clamp_i32(30001, 0, 30000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:450 clamp_i32(0, 0, 4000)
+↵
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:1137 clamp_i32(0, -4000, 3000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:1139 clamp_i32(-692, -600000, 600000)
+  115: goto_symex$$return_value$$clamp_i32=-692 (11111111 11111111 11111101 01001100)
+↵
+  1139: last=-692 (11111111 11111111 11111101 01001100)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:1140 clamp_i32(0, -1392, 8)
+  115: goto_symex$$return_value$$clamp_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  1140: rw=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:1141 clamp_i32(0, -600000, 600000)
+  115: goto_symex$$return_value$$clamp_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  1141: rw=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:1142 mw_lat_accel_mm_s2(24100, 0, 0)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:312 clamp_i64(24100l, -60000l, 60000l)
+  120: goto_symex$$return_value$$clamp_i64=24100l (00000000 00000000 00000000 00000000 00000000 00000000 01011110 00100100)
+↵
+  312: return_value_clamp_i64=24100l (00000000 00000000 00000000 00000000 00000000 00000000 01011110 00100100)
+  312: v=24100l (00000000 00000000 00000000 00000000 00000000 00000000 01011110 00100100)
+  313: v2=580810000l (00000000 00000000 00000000 00000000 00100010 10011110 01110101 00010000)
+  314: steer=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  315: road=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:316 sat_i32(0l)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:125 clamp_i64(0l, -2147483648l, 2147483647l)
+  120: goto_symex$$return_value$$clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+↵
+  125: return_value_clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  125: goto_symex$$return_value$$sat_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  316: return_value_sat_i32=0 (00000000 00000000 00000000 00000000)
+  316: goto_symex$$return_value$$mw_lat_accel_mm_s2=0 (00000000 00000000 00000000 00000000)
+↵
+  1142: lat=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:1143 elapsed_ms(536874944u, 536874944u)
+  141: d=0u (00000000 00000000 00000000 00000000)
+  142: goto_symex$$return_value$$elapsed_ms=0u (00000000 00000000 00000000 00000000)
+↵
+  1143: el=0u (00000000 00000000 00000000 00000000)
+  1151: rear=0 (00000000 00000000 00000000 00000000)
+  1166: out.authority=2u (00000000 00000000 00000000 00000010)
+  1167: out.phase=5u (00000000 00000000 00000000 00000101)
+  1170: out.events=64u (00000000 00000000 00000000 01000000)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:1194 is_rmf(5u)
+↵
+↵
+
+↳ mwp_check_step(&pre!0@1, &in!0@1, &st!0@1, &out!0@1)
+  178: ev=64u (00000000 00000000 00000000 01000000)
+
+↳ proofs/mw_proof.c:179 mwp_driver_ok(&in!0@1)
+
+↳ proofs/mw_proof.c:80 mw_validate_driver_prop(&in!0@1.driver)
+↵
+↵
+
+↳ proofs/mw_proof.c:184 mwp_clamp_i32(0, -9000, 9000)
+↵
+
+↳ proofs/mw_proof.c:186 mwp_is_rmf(2u)
+↵
+
+↳ proofs/mw_proof.c:187 mwp_is_rmf(5u)
+↵
+
+↳ proofs/mw_proof.c:189 mwp_elapsed(536874944u, 536870912u)
+  33: d=4032u (00000000 00000000 00001111 11000000)
+  34: goto_symex$$return_value$$mwp_elapsed=4032u (00000000 00000000 00001111 11000000)
+↵
+  189: return_value_mwp_elapsed=4032u (00000000 00000000 00001111 11000000)
+  189: el_pre=4032u (00000000 00000000 00001111 11000000)
+
+↳ proofs/mw_proof.c:190 mwp_elapsed(536874944u, 536874944u)
+↵
+
+↳ proofs/mw_proof.c:208 mwp_rescue_ok(&in!0@1)
+
+↳ proofs/mw_proof.c:86 mwp_clamp_i32(6, 1, 6)
+↵
+
+↳ proofs/mw_proof.c:87 mw_validate_rescue_prop(&in!0@1.rescue, 0)
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:264 in_range(0, -600000, 600000)
+↵
+
+↳ proofs/mutants/gen/mw_core_m4_warn_to_rmf_4s.c:265 in_range(32, -12000, 12000)
+↵
+↵
+↵
+
+↳ proofs/mw_proof.c:210 mwp_rate_limit(0, 0)
+
+↳ proofs/mw_proof.c:93 mwp_clamp_i32(0, -600000, 600000)
+↵
+
+↳ proofs/mw_proof.c:94 mwp_clamp_i32(0, 199524, 200924)
+↵
+
+↳ proofs/mw_proof.c:95 mwp_clamp_i32(0, -600000, 600000)
+↵
+↵
+
+Violated property:
+  file proofs/mw_proof.c function mwp_check_step line 225 thread 0
+  P3a DRIVER -> other only from the ASK2 check-in after Q2 failed, >= 5 s after the first warning
+  (signed int)(pre->authority != 1u || out->authority == 1u || (ev & 1u << 6) != 0u && pre->phase == 2u && (pre->q_started & qs_checkin) == qs_checkin && (pre->q_started & 0xFFu) != 0u && el_pre >= 5000u && (out->phase == 3u || out->phase == 5u)) != 0
+
+
+
+** 1 of 1 failed (2 iterations)
+VERIFICATION FAILED
+Command exited with non-zero status 10
+# time: 50.04 s wall, 889088 KB max RSS, exit 10

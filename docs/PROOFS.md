@@ -1,0 +1,208 @@
+# MINDWIRE proofs: CBMC on `core/mw_core.c` (Phase 5 item 2, Track A, Dec 14 2026)
+
+What was checked, how, with which bounds, and what was not.
+- Code under check: `core/mw_core.c` md5 `ec9b3c04abb2ff1189f2676514cbbc2c`, unchanged since Phase 2.
+- Tools: CBMC 5.95.1 with its default MiniSat back end, in the `mw-verify-tools` image (`tools/Containerfile`, Ubuntu 24.04).
+- Evidence: `evidence/phase5/cbmc_*.txt`. Each file holds the exact command, the core md5, the full CBMC output, wall time, max RSS and exit code. `evidence/phase5/cbmc_summary.txt` has one line per run.
+- **Wording.** "Verified, one step" means: CBMC reported VERIFICATION SUCCESSFUL for one `mw_core_step()` from any state satisfying the stated predicate, with any input. "By induction" means: base case and step case were each CBMC-checked. Nothing here says "proven" without one of these qualifiers.
+
+## Status
+| Group | Result |
+|---|---|
+| Per-tick properties P1, P2a-f, P3a-k, P4a-e, P5a-d, P5f-h, P6a-c, P7, O1-O10 | **verified, one step from any state satisfying S, with any input** (S is CBMC-checked inductive from `mw_core_init`) |
+| P8 (validators) | **verified for any proposal bytes and any `n_lanes`** |
+| History properties H1-H4 (question order, RMF only after Q1 fail + Q2 fail + >= 5 s, lane change >= 5 s after RMF start, handback after >= 300 ms of input) | **verified by induction with the invariant J**: any execution from `mw_core_init` with tick += 1, any length, any inputs |
+| P2g (RESCUE only while its proposal adds <= 1 m/s^2 lateral acceleration), P5e (AEB active exactly when a collision is predicted) | **no verdict within the 60 min budget** (64-bit nonlinear arithmetic) |
+| Non-interference P2-N1 / N2 / N3 | see the P2 section |
+| Memory safety / UB of one step (`step_ub`) | **not run**: no UB claim is made |
+| TRACE depth K, mutants | see the sections below |
+| P4 as worded in `mw_core.h` | **does not hold unconditionally**: finding F2 (a slow handback gesture after a stale twitch). The P4 lemmas hold; F2 is the case they exclude. |
+
+## How to run
+```
+make proofs                  # constants check, native self-test, validators, STEP groups, non-interference, induction
+make proofs-trace K=3        # TRACE harness, depth 3 (TRACE_OPTS="notargets" / "reach 2")
+make proofs-mutants          # mutation sanity (item 2c)
+make proofs-selftest         # host gcc only: the proof library on 4 x 3M random ticks (not a proof)
+make repro-handback-slow     # finding F2
+proofs/run.sh step P1 P3 ... # single STEP groups; proofs/run.sh trace-sweep 600; proofs/summarize.py FILE...
+```
+All CBMC runs happen inside the container. `make` starts it, with `--memory=4500m` by default; the wrap-up runs used `--memory=4g`, one CBMC job at a time. The flags on every run are `--bounds-check --pointer-check --signed-overflow-check --undefined-shift-check --conversion-check --div-by-zero-check --unwind 66 --unwinding-assertions --slice-formula`. The longest loop in the core is the 64-entry prediction ring, so 66 unwindings cover every loop, and the unwinding assertions check that.
+
+## Method
+- **STEP harness** (`proofs/harness_step.c`, item 2a):
+  - One `mw_core_step()` from every state satisfying S, with every `mw_core_in_t`: all fields, all bits, no input range assumed, because the contract says "for every `mw_core_in_t` value".
+  - S-base checks S after `mw_core_init()` for every seed. S-ind checks S after that one step.
+  - So S holds in every reachable state, and a per-tick property verified this way holds on every tick of every execution, for any input sequence (even one that breaks tick += 1).
+  - **Property groups.** One CBMC run per property group (`--property` + `--slice-formula`), each with its own cone of influence. A single run with all 61 assertions gave no verdict in 25 min (`cbmc_step_monolithic_stopped.txt`). A group run checks only its own assertions. The automatic UB checks of the core are their own group, `step_ub`.
+- **INDUCT harness** (`proofs/harness_induct.c`):
+  - The state is extended with a ghost record that the harness keeps from the core's events. J is the invariant over both.
+  - **Base:** J after `mw_core_init()`, any seed and start tick.
+  - **Step:** from any (state, ghost) satisfying J, with any input whose tick is the previous tick + 1: the history properties H1-H4 hold on that step, and J holds again.
+  - Both cases passed, so by induction on the number of steps H1-H4 hold on every step of every execution from `mw_core_init` with tick += 1, tick wrap included.
+  - This closes the depth gap of the TRACE harness: RMF needs >= 5,001 ticks from init and Q2 >= 601, far beyond any depth BMC reaches here.
+- **TRACE harness** (`proofs/harness_trace.c`, item 2b): bounded model checking. Every execution of exactly K steps from `mw_core_init`, with a nondeterministic first tick, tick += 1, and a fresh nondeterministic input each step. On every step it checks H1-H4 and J (and with `MW_TRACE_ALL=1` every per-tick property). `-DMWP_REACH_PHASE=n` adds a witness check, "phase n is never reached", which fails when phase n is reachable within K.
+- **Non-interference harness** (`proofs/harness_nonint.c`): two runs from the same S state. The inputs are identical except for the fields of the source not in authority (P2's "commands from that source only").
+- **Validators harness** (`proofs/harness_validators.c`): each proposal in a heap object of exactly its size with arbitrary bytes, `n_lanes` any int32. Pointer and bounds checks flag any read outside `*p`.
+- **Mutants** (`proofs/mutants/mutate.py`, item 2c): a COPY of the core with one deliberate defect, in `proofs/mutants/gen/`. Each edit must match the core exactly once. CBMC must print a counterexample for the property the defect breaks. `core/` is never touched.
+- **Native self-test** (`proofs/selftest.c`, not a proof): the same property and invariant code under gcc, on 4 x 3,000,000 random ticks from init. Result: 0 failures, every phase reached (55-58 interventions, 56-61 handbacks, 3,935-19,206 lane-change approvals per seed). It caught one spec error before any CBMC time was spent.
+
+## Assumptions
+### Input
+- **STEP, non-interference, validators:** none.
+- **INDUCT, TRACE:** none except `tick` = previous + 1 (mod 2^32). The first TRACE tick is free.
+- **TRACE `notargets` variant:** also `n_targets == 0`. Not used in the results below unless stated.
+
+### S: state sanity (`MWP_S_PARTS` in `proofs/mw_proof.c`)
+| | Conjunct | Needed for |
+|---|---|---|
+| S1 | phase is one of the 7 defined phases | the phase graph (P3b) |
+| S2 | authority is DRIVER exactly in NORMAL/ASK1/ASK2, else RESCUE or FALLBACK | "leaves DRIVER" (P3a) is about the stored authority |
+| S3 | `q_side` is NONE/LEFT/RIGHT | cue range (O2) |
+| S4 | `last_road_wheel_urad` within +/-MW_ROAD_WHEEL_MAX_URAD | P1b |
+| S5 | `lc_active` is 0/1, and 1 exactly in RMF_LANE_CHANGE | lane-change steering |
+| S6 | `lc_target_lane` is UNSET (-100), the shoulder, or 0..5 | `lane * width` has no overflow |
+| S7 | in RMF_LANE_CHANGE the target is the shoulder or 0..4 | as S6 |
+| S8 | `ai_trust_pm` within 0..1000 | trust range (O4) |
+| S9 | in the ASK2 check-in, Q2's recorded result is a failure | P3a |
+
+Every other field is unconstrained in the STEP harness: all timers (`phase_t0`, `rmf_t0`, `low_score_t0`, `ai_demoted_until`), the gesture fields, `q_started` outside S9, the 64-entry prediction ring, the counters and the LFSR.
+
+### J: history invariant (`MWP_J_PARTS`)
+The ghost record holds:
+- the last tick;
+- the flags warned, Q1 failed, Q2 started, Q2 failed (since the last Q1_START), and RMF seen;
+- the true elapsed ms since the last Q1_START and since the last RMF_START (64-bit, saturating at 2^62);
+- the run of consecutive ticks with valid, jerk-free driver input.
+
+The conjuncts:
+- **J0** S
+- **J1** the ghost counters are within their saturation bound
+- **J2** while asking, `rmf_t0` is the first-warning tick (mod 2^32)
+- **J3** in ASK1, no Q2 has started
+- **J4** in ASK2, Q1 failed
+- **J5** in the pause, Q2 has not started
+- **J6** while Q2 runs, it has started and not failed
+- **J7** in the check-in, Q2 failed
+- **J8** in RMF, `rmf_t0` is the RMF_START tick (mod 2^32)
+- **J9** in the check-in and in RMF, the gesture timer <= the run of valid jerk-free driver ticks
+
+### Spec values
+- From `mw_units.h` / `mw_wire.h`, except ">= 5 s after the first warning" (prose in HANDOFF B.2), which is `MWP_SPEC_WARN_TO_RMF_MS` = 5000 in the proofs, independent of the core's own constant.
+- 18 core-private values that the predicates mirror (`MWP_CORE_*`) are compared with `core/mw_core.c` before every run (`proofs/check_constants.py`: 0 mismatches).
+
+## Property table
+**Columns.**
+- "One step | S" = one step from any S state, any input.
+- "Induction | J" = base + step, so any depth.
+- Runtime is the wall time of the group run that checked the row (several rows share a run).
+- Mutant: the mutant in the mutation table that CBMC caught on this property, if any.
+
+| ID | Property (contract item) | Harness | Depth | Result | Runtime | Assumptions | Mutant caught |
+|---|---|---|---|---|---|---|---|
+| P1a-c | road-wheel command within +/-600,000 urad; changes <= 700 urad per tick; the stored last command is the output (P1) | STEP `step_P1` | one step \| S | **SUCCESS** (3/3) | 5.8 s | S | m1 (P1b) |
+| P2a-c | authority is exactly one of DRIVER/RESCUE/FALLBACK, equals the stored one, DRIVER exactly in NORMAL/ASK1/ASK2 (P2) | STEP `step_P2` | one step \| S | **SUCCESS** | 8.2 s | S | - |
+| P2d-f | RESCUE only with a valid, fresh (<= 50 ms) proposal from a live rescue_aid; then the command IS that proposal's angle, rate-limited; trust >= 300 (P2) | STEP `step_P2` | one step \| S | **SUCCESS** (P2a-f: 6/6) | 8.2 s | S | - |
+| P2g | RESCUE only while the proposal adds <= 1 m/s^2 lateral acceleration (code-level) | STEP `step_P2g` | one step \| S | **no verdict within the 60 min budget (64-bit nonlinear arithmetic)** | - | S | none |
+| P2-N1 | under DRIVER the rescue side cannot change the authority or the command (P2, non-interference) | NONINT mode 1 | one step \| S, two runs | see the P2 section | - | S | - |
+| P2-N2, N3 | under RESCUE / FALLBACK the other source cannot change the command | NONINT modes 2, 3 | - | **not run** | - | - | - |
+| P3a | DRIVER -> other only from the ASK2 check-in after Q2 failed, >= 5 s after the first warning (P3) | STEP `step_P3` | one step \| S | **SUCCESS** | 8.3 s | S | m4 (P3a) |
+| P3b-k | documented phase graph; RMF_START exactly at the start; the intervention clock starts there and never restarts; Q1 only from NORMAL and it starts the first-warning clock; Q2 only after the pause; results only while a question runs; HOLD -> STOPPED only at the 5 s mark when already stopped (P3) | STEP `step_P3` | one step \| S | **SUCCESS** (P3a-k: 11/11) | 8.3 s | S | - |
+| P4a | RMF -> DRIVER only by HANDBACK with valid jerk-free input, gesture timer >= 299 before the tick, deflection >= 60 mrad (P4 soundness) | STEP `step_P4` | one step \| S | **SUCCESS** | 11.6 s | S | m7 (P4a) |
+| P4b-e | lemmas: a held gesture fires; a non-reversing gesture keeps its anchor and counts +1 ms; from rest, motion >= 60 mrad/s starts a gesture; a reversal > 120 mrad/s resets (P4 liveness, see below) | STEP `step_P4` | one step \| S | **SUCCESS** (P4a-e: 5/5) | 11.6 s | S | - |
+| P5a-d | without AEB braking <= 4 m/s^2; never > 9 m/s^2; accel <= 3 m/s^2; `aeb_active` is 0/1 (P5) | STEP `step_P5ad` | one step \| S | **SUCCESS** (4/4) | 5.4 s | S | - |
+| P5e | AEB active exactly when a collision is predicted (overlap ahead, closing, TTC < 1.6 s) (P5 "only the emergency path") | STEP `step_P5e` | one step \| S | **no verdict within the 60 min budget (64-bit nonlinear arithmetic)** | - | S | none |
+| P5f-h | AEB brakes >= 4 m/s^2; during an intervention never accelerates; RMF_STOPPING/STOPPED brake >= 1 m/s^2 (P5, code-level) | STEP `step_P5fh` | one step \| S | **SUCCESS** (3/3) | 10.0 s | S | - |
+| P6a | no lane change during the first 5 s of the intervention clock (P6) | STEP `step_P6P7` | one step \| S | **SUCCESS** | 6.0 s | S | m3 (P6a) |
+| P6b-c, P7 | during a lane change \|lateral accel\| <= 1 m/s^2; countdown 0..5000 ms only in RMF_HOLD; no lane change while the vehicle behind would need > 3.7 m/s^2 (P6, P7) | STEP `step_P6P7` | one step \| S | **SUCCESS** (4/4) | 6.0 s | S | - |
+| O1-O10 | output ranges: phase, cue only in ASK1/2, question clock < 3 s, trust 0..1000, only defined hmi/body/event bits; hazards + banner on every RMF tick; unlock/eCall/park/horn only in STOPPED; brake lights exactly when braking > 1 m/s^2 | STEP `step_O` | one step \| S | **SUCCESS** (10/10) | 80.3 s | S | - |
+| S-base, S-ind | S holds after init and is preserved (S1-S9) | STEP `step_S` | one step \| S | **SUCCESS** (10/10) | 18.7 s | S | - |
+| UB | memory safety and no UB in one step (bounds, pointer, signed overflow, shift, conversion, div-by-zero, unwinding) | STEP `step_ub` | one step \| S | **not run** (see the UB section) | - | S | - |
+| P8a-d | validators read only inside `*p` and never write it; accept only if every field is in range; accept every in-range proposal; NULL and return codes (P8) | VALIDATORS | all inputs | **SUCCESS** (10/10) | 4.2 s | none | m5 (P8b) |
+| HLP1-3 | `mw_rear_decel_required_mm_s2` >= 0, gap < 2 m saturates (= reject); `mw_lat_accel_mm_s2` = 0 with no steering on a straight road; no UB for any argument | VALIDATORS | all inputs | **SUCCESS** (3/3) | 4.2 s | none | - |
+| H1a-d | question sequence: Q1 only from NORMAL; a Q1 result only after a Q1 start; Q2 only after Q1 of the same sequence failed, once; a Q2 result only after a Q2 start, once | INDUCT `induct_H` | induction \| J | **SUCCESS** | 17.2 s (+ J 201 s) | tick += 1 | - |
+| H2, H2b | RMF starts only after Q1 failed, Q2 failed and >= 5 s (true ms) after the first warning; authority leaves DRIVER only with RMF_START (P3) | INDUCT `induct_H` | induction \| J | **SUCCESS** | 17.2 s (+ J 201 s) | tick += 1 | m4 (H2), m8 (H2) |
+| H3 | a lane change only >= 5 s (true ms) after RMF_START (P6 over history) | INDUCT `induct_H` | induction \| J | **SUCCESS** | 17.2 s (+ J 201 s) | tick += 1 | m3 (H3) |
+| H4, H4b | handback only after >= 300 consecutive ms of valid jerk-free driver input; authority returns to DRIVER only with HANDBACK (P4) | INDUCT `induct_H` | induction \| J | **SUCCESS** (H: 9/9) | 17.2 s (+ J 201 s) | tick += 1 | - |
+| J-base, J-ind | J holds after init (any seed, any start tick) and is preserved (J0-J9) | INDUCT `induct_J` | induction \| J | **SUCCESS** (11/11) | 201.3 s | tick += 1 | - |
+| TRACE | H1-H4 and J on every step of every K-step execution from init | TRACE | BMC, depth K | see the TRACE section | - | tick += 1 | - |
+
+**What was actually attempted for P2g and P5e:**
+- Both were inside the 61-assertion monolithic run (no verdict in about 25 min).
+- P2g had one more 330 s attempt with CBMC's Z3 back end, which ended with VERIFICATION ERROR (exit 6). That image layer has since been removed.
+- P5e has never had a run of its own. Its group run (`step_P5`, all of P5) was lost to an environment failure 3 s after start (see "Runs without a verdict").
+- Under the wrap-up plan neither was re-run. "64-bit nonlinear arithmetic" is the presumed cause: both recompute 64-bit multiply/divide chains (lateral acceleration; TTC over 8 targets), while the P5 sub-properties without them verify in 5-10 s. It is not measured.
+
+**Other evidence for the two no-verdict rows (P2g, P5e), not a proof:**
+- The existing randomised property run in `tests/test_core.c` (3,000,000 ticks in `make host-test`) checks P1-P3 and P5-P8 on every tick, including "no braking beyond 4 m/s^2 without AEB" and "never beyond 9 m/s^2". It does not state P2g or P5e as written here.
+- The proof library's native self-test evaluates exactly P2g and P5e on 4 x 3,000,000 random ticks: 0 failures.
+- The Item 3 property fuzzer will also cover both. It has not run yet.
+
+## P2: commands from the authority's source only
+- **P2e (verified):** under RESCUE the output is exactly the rescue proposal's angle through the P1 limiter.
+- **P2a-c (verified):** DRIVER exactly in NORMAL/ASK1/ASK2, otherwise RESCUE or FALLBACK.
+- **Non-interference by self-composition** (two runs, a miter). This kind of query is hard for MiniSat: the two runs contain two copies of the same 64-bit divide on the steering path.
+  - Mode 1 (DRIVER): see below.
+  - Modes 2 and 3: not run.
+
+## P4: handback, and finding F2
+- **Lemmas P4b-P4e (verified, one step from any S state):**
+  - P4d (start): from rest (timer 0 or no direction), valid input at 60..6000 mrad/s starts a gesture with timer 1, anchor at the current position, direction = sign.
+  - P4c (continue): while the input stays valid, jerk-free and does not reverse by more than 120 mrad/s, the gesture keeps its anchor and direction and its timer counts +1 per tick (or the handback happens).
+  - P4b (fire): once the timer has reached 299 before the tick and the deflection from the anchor is >= 60 mrad, that tick hands back (DRIVER, HANDBACK, NORMAL).
+  - P4e (reset): a reversal faster than 120 mrad/s resets the gesture; the next tick starts a new one (P4d).
+- **Consequence (by induction on the ticks of the gesture, from these lemmas):** a smooth gesture of 60..6000 mrad/s in one direction, held for 300 ticks with >= 60 mrad deflection from its first tick, hands back at its 300th tick. That holds when the gesture starts from rest, or when its first tick reverses an earlier gesture faster than 120 mrad/s (then at the 301st tick, "within one more tick").
+- **Soundness (verified):** P4a (one step) and H4 (by induction): no handback without 300 consecutive ms of valid jerk-free input.
+
+**F2.**
+- **What.** During an intervention, any wheel motion of >= 60 mrad/s starts a gesture timer. The timer keeps counting while the wheel is held still: only lost input, a jerk, or a reversal faster than 120 mrad/s resets it. A later slow handback gesture (60-120 mrad/s) in the other direction is therefore absorbed into the stale gesture. Its deflection is measured from the old anchor with the old sign, so it never reaches +60 mrad, and the handback never comes.
+- **Reproducer.** `make repro-handback-slow` (`tools/repro/handback_slow_gesture.c`, unmodified core, open loop; output in `evidence/phase5/item2_repro_handback_slow.txt`).
+  - A 200 mrad gesture at 100 mrad/s hands back 600 ms after it starts from rest.
+  - After a 1 ms +80 mrad/s twitch the other way, the same gesture gets no handback in 2,000 ms (gesture timer 3,001 ms, anchor 0).
+  - Controls: a 200 mrad/s gesture, and a slow gesture in the twitch's direction, both still hand back.
+- **Real-world impact: safety (low severity).** No unsafe command results: authority stays with the rescue or fallback, which keeps running the R79 minimal-risk manoeuvre. What is lost is the driver's override for slow gestures. R79 requires the driver to be able to override, and P4 promises it. A normal-speed gesture (> 120 mrad/s, about 7 degrees/s at the hand wheel) or one in the earlier direction still overrides, so the driver is delayed, not locked out.
+- **Does the core need a fix?** Yes, before P4 is claimed unconditionally in the README or video. Otherwise P4's wording must be narrowed to "a gesture that starts from rest or reverses faster than 120 mrad/s". Fix candidates: restart the gesture when the rate opposes the stored direction for N ms even inside the dead band, or expire a gesture whose deflection has not grown for N ms. **Not fixed: `core/` is frozen.** The Phase 4 surgical finding (the timer runs while the hand is still) is the other face of the same dead band.
+
+## Memory safety and absence of UB (`step_ub`)
+**Not run.** The `step_ub` group (every automatic check in `core/mw_core.c`: bounds, pointer, signed overflow, shift, conversion, div-by-zero, unwinding, for one step from any S state) was lost to the environment failure above, and it was not in the wrap-up plan. The group runs above check only their selected assertions. **So no claim of memory safety or absence of UB is made here.** `make proofs` runs it (`proofs/run.sh step ub`). Other evidence, not a proof: `make ubsan-test` (`tests/test_core.c` built with `-fsanitize=undefined,bounds-strict -fsanitize-trap=all`, 3M random ticks), and the 12M-tick native self-test.
+
+## TRACE harness (item 2b): depth reached
+See the results below. For scale: from `mw_core_init` the earliest Q1 result is at tick 101, the earliest Q2 start at 601, and the earliest RMF at 5,001. So within any depth CBMC reaches here, only NORMAL and ASK1 occur, and the history properties beyond Q1 hold vacuously within K. The INDUCT results above are what cover the deep phases.
+
+## Mutation sanity (item 2c)
+Only properties that pass on the real core, at most 8 runs, each a copy under `proofs/mutants/gen/` (diffs: `proofs/mutants/gen/<id>.diff`, regenerated by `mutate.py`). Each run checks only the named property (`--property`), with `--trace --compact-trace`. Evidence: `evidence/phase5/cbmc_mutant_<id>_<harness>.txt`.
+
+| Mutant (copy of the core) | Defect | Harness, property | Result | Time |
+|---|---|---|---|---|
+| m1_rate_limit | the per-tick road-wheel rate limiter is deleted | STEP, P1b | **caught** (counterexample) | 159.7 s |
+| m3_lc_delay_4s | the core uses a 4 s lane-change delay | STEP, P6a | **caught** | 139.3 s |
+| m4_warn_to_rmf_4s | the intervention may start 4 s after the first warning | STEP, P3a | **caught** | 50.0 s |
+| m7_handback_30ms | a 30 ms gesture hands back | STEP, P4a | **caught** | 154.6 s |
+| m5_validator_range | the driver validator accepts twice the hand-wheel range | VALIDATORS, P8b | **caught** (driver P8b: hand wheel -18,000 mrad accepted; rescue P8b still holds) | 0.2 s |
+| m3_lc_delay_4s | as above | INDUCT, H3 | **caught** | 208.3 s |
+| m4_warn_to_rmf_4s | as above | INDUCT, H2 | **caught** | 75.4 s |
+| m8_warn_clock | Q1 no longer starts the first-warning clock (`rmf_t0` left stale) | INDUCT, H2 | **survived** (SUCCESS, 18.6 s) | 18.6 s |
+
+**7 of 8 caught.** About m8: an induction step starts from a state that satisfies J, and J2 already guarantees a correct first-warning clock. So H2 still holds on that one step. The defect breaks J's preservation (J2 after a Q1_START), which this run did not check. Running m8 against J-ind would be a ninth mutant run, beyond the 8-run limit, so it was not run. The native self-test with m8 (gcc, seed 1, 3M ticks; `evidence/phase5/item2_selftest_mutant_m8.txt`) fails 2,041,429 checks, P3f and J2 among them, and never reaches RMF. Lesson: for an induction proof, a history defect is caught by J-ind, not by the history property alone. Not run under the limit: m2a/m2b (P5a, a property that had no verdict when the table was fixed), m6 (needs non-interference mode 2, not run), m7 against H4, m8 against TRACE P3f.
+
+## Spec corrections found along the way (the core was right each time)
+1. **ASK2 -> RMF_STOPPING in one tick.** Found by the native self-test. The intervention starts in RMF_HOLD, and when the car is already on the shoulder (or the AI asks to stop at once) the same tick moves on to RMF_STOPPING. Added to the documented graph.
+2. **RMF_HOLD -> RMF_STOPPED in one tick.** CBMC P3b counterexample, `evidence/phase5/cbmc_step_P3b_counterexample.txt`. At the 5 s mark with no reachable shoulder, RMF_HOLD becomes RMF_STOPPING. If the car is already below 0.1 m/s, the same tick becomes RMF_STOPPED. Now allowed, and pinned by the new P3k (only with LC_ALLOWED + STOPPED events, already stopped, at the 5 s mark).
+3. **J1 was not inductive** (unbounded 64-bit ghost counters: 2^62 - 1 + 1 breaks the bound). The ghost counters now saturate at 2^62 ms (about 146 million years). J was re-checked: 11/11.
+
+## Runs without a verdict (kept, not counted)
+| File | What |
+|---|---|
+| `cbmc_step_monolithic_stopped.txt` | all 61 STEP assertions in one run; stopped after about 25 min without a verdict; replaced by the groups |
+| `cbmc_step_P5.txt` | the whole P5 group, P5e included. **Environment failure, not a solver result.** The log stops at "Post-processing" 3 s after start and has no exit or time line, and the run script then got `Permission denied` reading it. A second CBMC container had been started on the same tree, and podman's `:Z` relabels the bind mount with a label private to the newest container, so the first one lost access. The next three groups in that container (`spec`, `ub`, `P2g`) could not read the sources ("no property matches"). Since then: one CBMC container at a time |
+| `cbmc_nonint1_minisat_stopped.txt` | non-interference mode 1, first attempt (started 18:00:57Z, parallel to other runs); stopped by hand without a verdict when the plan changed |
+| `cbmc_step_P2g_z3_aborted.txt` | one 330 s attempt of P2g with CBMC's Z3 back end (an image layer since removed); ended `VERIFICATION ERROR` (exit 6), no verdict |
+| (no file) | P2g was also inside the 25 min monolithic run |
+
+## Limits (stated, not hidden)
+- The results are about the C semantics CBMC gives `core/mw_core.c` on x86_64 LP64. They are not about qcc's object code, the wrapper (`lib/mw_arbiter`, `qnx/arbiterd`), the sensors, the plant or the rescue AI. A wrapper that breaks tick += 1 keeps every one-step result, but the history results assume tick += 1.
+- "One step | S" results hold in every reachable state only because S is inductive (S-base, S-ind). S was checked in the `step_S` group, which uses the same harness and flags.
+- History results hold by induction (two CBMC-checked cases), not by one CBMC run over unbounded traces.
+- P4 is verified as lemmas plus a hand-written induction over the gesture's ticks (above). It does not hold for the F2 input.
+- P2g and P5e have no CBMC verdict. Non-interference modes 2 and 3 were not run. The `step_ub` group was not run: no memory-safety or UB claim.
+- The `notargets` TRACE variant is an input restriction. No result above uses it.

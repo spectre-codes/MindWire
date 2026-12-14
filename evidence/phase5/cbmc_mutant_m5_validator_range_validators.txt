@@ -1,0 +1,238 @@
+# MINDWIRE Phase 5 item 2: CBMC run 'mutant_m5_validator_range_validators'
+# date: 2026-12-14T18:35:33Z; container mw-verify-tools; cbmc 5.95.1 (cbmc-5.95.1)
+# core/mw_core.c md5: ec9b3c04abb2ff1189f2676514cbbc2c
+# cmd: cbmc proofs/harness_validators.c proofs/mutants/gen/mw_core_m5_validator_range.c -Iinclude -Iproofs -DMWP_CBMC --bounds-check --pointer-check --signed-overflow-check --undefined-shift-check --conversion-check --div-by-zero-check --unwind 66 --unwinding-assertions --slice-formula --property check_driver.assertion.2 --property check_rescue.assertion.2 --trace --compact-trace
+CBMC version 5.95.1 (cbmc-5.95.1) 64-bit x86_64 linux
+Parsing proofs/harness_validators.c
+Parsing proofs/mutants/gen/mw_core_m5_validator_range.c
+Converting
+Type-checking harness_validators
+Type-checking mw_core_m5_validator_range
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 8 object bits, 56 offset bits (default)
+Starting Bounded Model Checking
+Unwinding loop memcmp.0 iteration 1 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 2 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 3 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 4 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 5 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 6 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 7 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 8 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 9 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 10 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 11 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 12 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 13 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 14 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 15 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 16 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 17 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 18 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 19 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 20 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 21 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 22 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 23 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 24 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 25 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 26 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 27 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 28 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 29 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 30 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 31 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 32 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 33 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 34 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 35 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 36 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 37 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 38 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 39 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 40 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 41 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 42 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 43 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 44 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 45 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 46 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 47 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 48 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 1 file proofs/mutants/gen/mw_core_m5_validator_range.c line 268 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 2 file proofs/mutants/gen/mw_core_m5_validator_range.c line 268 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 3 file proofs/mutants/gen/mw_core_m5_validator_range.c line 268 function mw_validate_rescue_prop thread 0
+Unwinding loop check_rescue.0 iteration 1 file proofs/harness_validators.c line 70 function check_rescue thread 0
+Unwinding loop check_rescue.0 iteration 2 file proofs/harness_validators.c line 70 function check_rescue thread 0
+Unwinding loop check_rescue.0 iteration 3 file proofs/harness_validators.c line 70 function check_rescue thread 0
+Unwinding loop memcmp.0 iteration 1 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 2 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 3 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 4 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 5 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 6 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 7 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 8 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 9 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 10 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 11 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 12 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 13 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 14 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 15 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 16 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 17 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 18 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 19 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 20 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 21 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 22 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 23 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 24 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 25 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 26 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 27 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 28 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 29 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 30 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 31 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 32 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 33 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 34 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 35 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 36 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 37 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 38 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 39 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 40 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 41 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 42 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 43 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 44 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 45 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 46 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 47 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 48 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 49 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 50 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 51 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 52 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 53 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 54 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 55 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 56 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 57 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 58 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 59 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 60 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 61 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 62 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 63 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Unwinding loop memcmp.0 iteration 64 file <builtin-library-memcmp> line 25 function memcmp thread 0
+Runtime Symex: 0.0472934s
+size of program expression: 4804 steps
+slicing removed 2052 assignments
+Generated 2 VCC(s), 2 remaining after simplification
+Runtime Postprocess Equation: 0.000858441s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.00661832s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 2.077e-06s
+Solving with MiniSAT 2.2.1 with simplifier
+9143 variables, 20589 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00965574s
+Runtime decision procedure: 0.0163319s
+Building error trace
+Running propositional reduction
+Solving with MiniSAT 2.2.1 with simplifier
+9143 variables, 9042 clauses
+SAT checker inconsistent: instance is UNSATISFIABLE
+Runtime Solver: 2.935e-06s
+Runtime decision procedure: 1.1788e-05s
+
+** Results:
+proofs/harness_validators.c function check_driver
+[check_driver.assertion.2] line 42 P8b driver: accepted => type, version, every field in range, <= 1 source bit: FAILURE
+
+proofs/harness_validators.c function check_rescue
+[check_rescue.assertion.2] line 75 P8b rescue: accepted => type, version, every field in range, target lane shoulder or 0..n_lanes-1 (n_lanes 1..6): SUCCESS
+
+Trace for check_driver.assertion.2:
+
+↳ proofs/harness_validators.c:97 main()
+
+↳ proofs/harness_validators.c:99 check_driver()
+
+↳ proofs/harness_validators.c:24 malloc(sizeof(mw_driver_prop_t) /*48ul*/ )
+↵
+  30: dynamic_object.hdr.type=1 (00000000 00000001)
+  30: dynamic_object.hdr.version=1 (00000000 00000001)
+  30: dynamic_object.hand_wheel_mrad=-18000 (11111111 11111111 10111001 10110000)
+  30: dynamic_object.hand_wheel_rate_mrad_s=-20000 (11111111 11111111 10110001 11100000)
+  30: dynamic_object.accel_pedal_pm=0 (00000000 00000000 00000000 00000000)
+  30: dynamic_object.brake_pedal_pm=0 (00000000 00000000 00000000 00000000)
+  30: dynamic_object.mind_score_pm=8 (00000000 00000000 00000000 00001000)
+  30: dynamic_object.flags=0u (00000000 00000000 00000000 00000000)
+
+↳ mw_validate_driver_prop(&dynamic_object)
+
+↳ proofs/mutants/gen/mw_core_m5_validator_range.c:229 in_range(-18000, -18000, 18000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  229: return_value_in_range=1 (00000000 00000000 00000000 00000001)
+
+↳ proofs/mutants/gen/mw_core_m5_validator_range.c:230 in_range(-20000, -20000, 20000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  230: return_value_in_range$0=1 (00000000 00000000 00000000 00000001)
+  229: tmp_if_expr=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m5_validator_range.c:231 in_range(0, 0, 1000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  231: return_value_in_range$1=1 (00000000 00000000 00000000 00000001)
+  231: tmp_if_expr$0=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m5_validator_range.c:232 in_range(0, 0, 1000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  232: return_value_in_range$2=1 (00000000 00000000 00000000 00000001)
+  232: tmp_if_expr$1=FALSE (0)
+
+↳ proofs/mutants/gen/mw_core_m5_validator_range.c:233 in_range(8, 0, 1000)
+  212: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  233: return_value_in_range$3=1 (00000000 00000000 00000000 00000001)
+  233: tmp_if_expr$2=FALSE (0)
+  239: s=0u (00000000 00000000 00000000 00000000)
+↵
+  r=0 (00000000 00000000 00000000 00000000)
+  33: src=0u (00000000 00000000 00000000 00000000)
+
+↳ proofs/harness_validators.c:35 in_rng(-18000, -9000, 9000)
+  18: goto_symex$$return_value$$in_rng=0 (00000000 00000000 00000000 00000000)
+↵
+  35: return_value_in_rng=0 (00000000 00000000 00000000 00000000)
+  34: tmp_if_expr=FALSE (0)
+  34: ranges=0 (00000000 00000000 00000000 00000000)
+
+↳ proofs/harness_validators.c:41 memcmp((const void *)&copy!0@1.hdr.type, (const void *)&dynamic_object.hdr.type, sizeof(mw_driver_prop_t) /*48ul*/ )
+↵
+
+Violated property:
+  file proofs/harness_validators.c function check_driver line 42 thread 0
+  P8b driver: accepted => type, version, every field in range, <= 1 source bit
+  (signed int)(r != 0 || ranges != 0) != 0
+
+
+
+** 1 of 2 failed (2 iterations)
+VERIFICATION FAILED
+Command exited with non-zero status 10
+# time: 0.20 s wall, 33488 KB max RSS, exit 10
