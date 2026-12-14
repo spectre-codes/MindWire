@@ -154,6 +154,9 @@ Daemons that need more than 63 (plantd, arbiterd) keep `PROCMGR_AID_PRIORITY` in
      driver was steering. arbiterd logs how often it happens ("stamped ahead N (max M ticks)"), and the drive
      script now checks "no question while the driver is still driving". Residual edge: a world that lived
      under 50 ms, then reset, could hand one old proposal to the new world (the pid binding still applies).
+     **Erratum (Phase 5, Dec 14):** the DRIVER_STALE events in `231538` carry driver_age 0 and sample age
+     1,000,000. That is driver_detd's own stamp-ahead (finding F1 in `docs/PHASE5_NOTES.md`), not this discard.
+     F1 still fires with "stamped ahead 0".
    - Only the proposal from the PID currently bound to the role is used. A dead process's last proposal is
      never used after a respawn.
    - Liveness = an open, role-bound steer connection. arbiterd learns of a death through `io_close_ocb`.
