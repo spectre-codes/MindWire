@@ -42,10 +42,29 @@ cbmc_run() { # name, then cbmc arguments
     summarize "$out" "$name"
 }
 
-prop_id() { # description prefix, then cbmc files/defines: the CBMC property id(s) of that assertion
+prop_id() { # description prefix, then cbmc files/defines: "--property ID" for that assertion
     pfx=$1; shift
+    prop_sel desc "^$pfx " "$@"
+}
+
+prop_sel() { # desc|file REGEX, then cbmc files/defines: "--property ID ..." for every property whose
+             # description (desc) or source file (file) matches REGEX
+    m=$1; pat=$2; shift 2
     cbmc --show-properties "$@" 2>/dev/null |
-        awk -v p="$pfx" '/^Property /{id=$2; sub(":$","",id)} $0 ~ "^  "p" " {print id}' | paste -sd, -
+        awk -v m="$m" -v p="$pat" '
+            /^Property /{id=$2; sub(":$","",id); n=0; next}
+            id != "" { n++
+                if (n == 1) { f = $2 }
+                if (n == 2) { d = $0; sub(/^  /, "", d)
+                    if ((m == "desc" && d ~ p) || (m == "file" && f ~ p)) printf "--property %s ", id
+                    id = "" } }'
+}
+
+cbmc_group() { # name desc|file REGEX, then cbmc files/defines (checks, unwinding, slicing added here)
+    gname=$1; gm=$2; gp=$3; shift 3
+    sel=$(prop_sel "$gm" "$gp" "$@" $CHECKS $UNW)
+    [ -n "$sel" ] || { echo "$gname: no property matches $gm '$gp'"; return 2; }
+    cbmc_run "$gname" "$@" $CHECKS $UNW --slice-formula $sel
 }
 
 job=${1:-all}
@@ -57,13 +76,31 @@ selftest)
 constants)
     python3 proofs/check_constants.py ;;
 validators)
-    cbmc_run validators proofs/harness_validators.c $LIB $CORE $INC $CHECKS $UNW ;;
+    cbmc_run validators proofs/harness_validators.c $CORE $INC $CHECKS $UNW ;;
 step)
-    cbmc_run step proofs/harness_step.c $LIB $CORE $INC $CHECKS $UNW --slice-formula ;;
+    # The STEP harness, one CBMC run per property group (a single 61-assertion run gave no verdict
+    # in 25 min; see PROOFS.md). Each group: same harness, same flags, its own cone of influence.
+    S="proofs/harness_step.c $LIB $CORE $INC"
+    shift
+    for g in ${*:-ub P1 P2 P2g P3 P4 P5 P6P7 O S spec}; do
+        case "$g" in
+        ub)   cbmc_group step_ub file 'core/mw_core\.c' $S ;;
+        spec) cbmc_group step_spec_ub file 'proofs/' $S ;;
+        P2)   cbmc_group step_P2 desc '^P2[a-f] ' $S ;;
+        P2g)  cbmc_group step_P2g desc '^P2g ' $S ;;
+        P6P7) cbmc_group step_P6P7 desc '^P[67][a-c]? ' $S ;;
+        O)    cbmc_group step_O desc '^O[0-9]+ ' $S ;;
+        S)    cbmc_group step_S desc '^S-' $S ;;
+        *)    cbmc_group "step_$g" desc "^$g[a-z]? " $S ;;
+        esac
+    done ;;
 nonint)
-    cbmc_run "nonint$2" proofs/harness_nonint.c $LIB $CORE $INC -DMWP_NI_MODE="$2" $CHECKS $UNW --slice-formula ;;
+    cbmc_group "nonint$2" desc '^P2-N' proofs/harness_nonint.c $LIB $CORE $INC -DMWP_NI_MODE="$2" ;;
 induct)
-    cbmc_run induct proofs/harness_induct.c $LIB $CORE $INC $CHECKS $UNW --slice-formula ;;
+    # History only: the per-tick properties and core UB under J are implied by the STEP groups (J => S).
+    I="proofs/harness_induct.c $LIB $CORE $INC -DMWP_INDUCT_HISTORY_ONLY"
+    cbmc_group induct_H desc '^H[0-9]' $I
+    cbmc_group induct_J desc '^J-' $I ;;
 trace)
     k=$2; shift 2; extra=""; tag="trace_k$k"
     while [ $# -gt 0 ]; do
@@ -74,7 +111,12 @@ trace)
         shift
     done
     u=$((k + 1)); [ $u -lt 66 ] && u=66
-    cbmc_run "$tag" proofs/harness_trace.c $LIB $CORE $INC -DMWP_K="$k" $extra $CHECKS --unwind $u --unwinding-assertions --slice-formula ;;
+    # History properties, J and the reach witness on every one of the K steps. (Per-tick properties
+    # and UB are covered for ALL reachable states by the STEP groups; set MW_TRACE_ALL=1 to add them.)
+    T="proofs/harness_trace.c $LIB $CORE $INC -DMWP_K=$k $extra"
+    sel=$(prop_sel desc "${MW_TRACE_PROPS:-^(H[0-9]|J-|REACH)}" $T $CHECKS)
+    [ -n "${MW_TRACE_ALL:-}" ] && sel=""
+    cbmc_run "$tag" $T $CHECKS --unwind $u --unwinding-assertions --slice-formula $sel ;;
 mutant)
     id=$2; h=$3; p=$4
     python3 proofs/mutants/mutate.py "$id" >/dev/null || exit 1
@@ -82,14 +124,27 @@ mutant)
     case "$h" in
     step)       set -- proofs/harness_step.c $LIB $m $INC -DMWP_NO_P2G ;;
     induct)     set -- proofs/harness_induct.c $LIB $m $INC -DMWP_INDUCT_HISTORY_ONLY ;;
-    validators) set -- proofs/harness_validators.c $LIB $m $INC ;;
+    validators) set -- proofs/harness_validators.c $m $INC ;;
     nonint2)    set -- proofs/harness_nonint.c $LIB $m $INC -DMWP_NI_MODE=2 ;;
     trace1)     set -- proofs/harness_trace.c $LIB $m $INC -DMWP_K=1 ;;
     *) echo "unknown harness $h"; exit 2 ;;
     esac
-    ids=$(prop_id "$p" "$@")
+    ids=$(prop_id "$p" "$@" $CHECKS $UNW)
     [ -n "$ids" ] || { echo "no property with prefix '$p'"; exit 2; }
-    cbmc_run "mutant_${id}_$h" "$@" $CHECKS $UNW --slice-formula --property "$ids" --trace --compact-trace ;;
+    cbmc_run "mutant_${id}_$h" "$@" $CHECKS $UNW --slice-formula $ids --trace --compact-trace ;;
+trace-sweep)
+    # trace-sweep BUDGET_S [notargets]: K = 1, 2, 3, ... until a run gives no verdict, fails, or takes
+    # longer than BUDGET_S (the next K would not finish in the budget either). Prints the K reached.
+    budget=$2; shift 2
+    last=0
+    for k in 1 2 3 4 5 6 8 10 12 16 20 24 32 40 48 64 80 100; do
+        line=$(MW_TIMEOUT=$((budget * 3)) "$0" trace "$k" "$@" | tail -1)
+        echo "$line"
+        case "$line" in *"VERIFICATION SUCCESSFUL"*) last=$k ;; *) break ;; esac
+        secs=$(echo "$line" | sed -n 's/.*| \([0-9.]*\) s wall.*/\1/p' | cut -d. -f1)
+        [ "${secs:-0}" -gt "$budget" ] && break
+    done
+    echo "trace-sweep $*: deepest K with VERIFICATION SUCCESSFUL = $last" | tee -a "$EV/cbmc_summary.txt" ;;
 mutants)
     # id harness property: each must FAIL (counterexample) except m2a, which is expected to SURVIVE
     while read -r id h p; do

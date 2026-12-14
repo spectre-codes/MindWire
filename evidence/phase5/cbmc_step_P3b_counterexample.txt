@@ -1,0 +1,2918 @@
+CBMC version 5.95.1 (cbmc-5.95.1) 64-bit x86_64 linux
+Parsing proofs/harness_step.c
+Parsing proofs/mw_proof.c
+Parsing core/mw_core.c
+Converting
+Type-checking harness_step
+Type-checking mw_core
+Type-checking mw_proof
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 8 object bits, 56 offset bits (default)
+Starting Bounded Model Checking
+Unwinding loop mw_core_init.0 iteration 1 file core/mw_core.c line 1062 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 2 file core/mw_core.c line 1062 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 3 file core/mw_core.c line 1062 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 4 file core/mw_core.c line 1062 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 5 file core/mw_core.c line 1062 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 6 file core/mw_core.c line 1062 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 7 file core/mw_core.c line 1062 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 8 file core/mw_core.c line 1062 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 1 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 2 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 3 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 4 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 5 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 6 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 7 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 8 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 9 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 10 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 11 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 12 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 13 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 14 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 15 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 16 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 17 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 18 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 19 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 20 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 21 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 22 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 23 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 24 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 25 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 26 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 27 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 28 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 29 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 30 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 31 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 32 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 33 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 34 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 35 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 36 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 37 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 38 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 39 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 40 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 41 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 42 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 43 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 44 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 45 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 46 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 47 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 48 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 49 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 50 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 51 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 52 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 53 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 54 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 55 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 56 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 57 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 58 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 59 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 60 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 61 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 62 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 63 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 64 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop pred_clear.0 iteration 1 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 2 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 3 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 4 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 5 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 6 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 7 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 8 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 9 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 10 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 11 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 12 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 13 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 14 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 15 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 16 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 17 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 18 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 19 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 20 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 21 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 22 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 23 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 24 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 25 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 26 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 27 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 28 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 29 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 30 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 31 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 32 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 33 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 34 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 35 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 36 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 37 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 38 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 39 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 40 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 41 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 42 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 43 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 44 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 45 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 46 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 47 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 48 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 49 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 50 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 51 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 52 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 53 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 54 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 55 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 56 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 57 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 58 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 59 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 60 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 61 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 62 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 63 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 64 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 1 file core/mw_core.c line 267 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 2 file core/mw_core.c line 267 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 3 file core/mw_core.c line 267 function mw_validate_rescue_prop thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop pred_clear.0 iteration 1 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 2 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 3 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 4 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 5 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 6 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 7 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 8 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 9 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 10 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 11 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 12 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 13 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 14 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 15 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 16 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 17 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 18 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 19 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 20 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 21 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 22 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 23 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 24 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 25 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 26 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 27 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 28 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 29 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 30 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 31 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 32 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 33 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 34 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 35 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 36 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 37 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 38 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 39 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 40 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 41 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 42 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 43 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 44 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 45 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 46 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 47 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 48 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 49 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 50 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 51 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 52 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 53 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 54 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 55 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 56 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 57 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 58 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 59 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 60 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 61 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 62 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 63 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 64 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_check.0 iteration 1 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 2 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 3 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 4 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 5 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 6 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 7 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 8 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 9 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 10 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 11 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 12 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 13 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 14 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 15 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 16 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 17 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 18 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 19 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 20 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 21 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 22 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 23 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 24 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 25 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 26 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 27 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 28 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 29 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 30 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 31 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 32 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 33 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 34 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 35 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 36 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 37 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 38 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 39 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 40 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 41 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 42 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 43 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 44 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 45 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 46 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 47 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 48 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 49 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 50 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 51 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 52 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 53 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 54 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 55 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 56 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 57 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 58 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 59 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 60 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 61 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 62 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 63 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 64 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_store.0 iteration 1 file core/mw_core.c line 707 function pred_store thread 0
+Unwinding loop pred_store.0 iteration 2 file core/mw_core.c line 707 function pred_store thread 0
+Unwinding loop pred_store.0 iteration 3 file core/mw_core.c line 707 function pred_store thread 0
+Unwinding loop pred_clear.0 iteration 1 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 2 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 3 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 4 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 5 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 6 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 7 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 8 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 9 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 10 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 11 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 12 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 13 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 14 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 15 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 16 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 17 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 18 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 19 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 20 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 21 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 22 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 23 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 24 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 25 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 26 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 27 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 28 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 29 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 30 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 31 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 32 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 33 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 34 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 35 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 36 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 37 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 38 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 39 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 40 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 41 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 42 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 43 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 44 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 45 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 46 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 47 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 48 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 49 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 50 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 51 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 52 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 53 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 54 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 55 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 56 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 57 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 58 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 59 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 60 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 61 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 62 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 63 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 64 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop lane_check.0 iteration 1 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 2 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 3 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 4 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 5 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 6 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 7 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 8 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 1 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 2 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 3 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 4 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 5 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 6 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 7 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 8 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop aeb_decel.0 iteration 1 file core/mw_core.c line 447 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 2 file core/mw_core.c line 447 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 3 file core/mw_core.c line 447 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 4 file core/mw_core.c line 447 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 5 file core/mw_core.c line 447 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 6 file core/mw_core.c line 447 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 7 file core/mw_core.c line 447 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 8 file core/mw_core.c line 447 function aeb_decel thread 0
+Unwinding loop lane_check.0 iteration 1 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 2 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 3 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 4 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 5 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 6 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 7 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 8 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 1 file core/mw_core.c line 267 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 2 file core/mw_core.c line 267 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 3 file core/mw_core.c line 267 function mw_validate_rescue_prop thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 1 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 2 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 3 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 4 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 5 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 6 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 7 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 8 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
+Runtime Symex: 2.21902s
+size of program expression: 53396 steps
+slicing removed 17555 assignments
+Generated 1 VCC(s), 1 remaining after simplification
+Runtime Postprocess Equation: 0.0346987s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 1.5184s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 4.778e-06s
+Solving with MiniSAT 2.2.1 with simplifier
+1442177 variables, 6165021 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 70.061s
+Runtime decision procedure: 71.5841s
+Building error trace
+
+** Results:
+proofs/mw_proof.c function mwp_check_step
+[mwp_check_step.assertion.12] line 228 P3b every phase change is an edge of the documented graph: FAILURE
+
+Trace for mwp_check_step.assertion.12:
+
+↳ proofs/harness_step.c:18 main()
+
+↳ mw_core_init(&s0!0@1, 0u)
+
+↳ core/mw_core.c:1061 lfsr_step(269504512u)
+↵
+
+↳ core/mw_core.c:1070 pred_clear(&s0!0@1)
+↵
+↵
+
+↳ mwp_state_sane(&s0!0@1)
+↵
+
+↳ mwp_state_sane(&st!0@1)
+  157: ok=1 (00000000 00000000 00000000 00000001)
+  157: ok=1 (00000000 00000000 00000000 00000001)
+  157: ok=1 (00000000 00000000 00000000 00000001)
+  157: ok=1 (00000000 00000000 00000000 00000001)
+  157: ok=1 (00000000 00000000 00000000 00000001)
+  157: ok=1 (00000000 00000000 00000000 00000001)
+  157: ok=1 (00000000 00000000 00000000 00000001)
+  157: ok=1 (00000000 00000000 00000000 00000001)
+  157: ok=1 (00000000 00000000 00000000 00000001)
+  159: goto_symex$$return_value$$mwp_state_sane=1 (00000000 00000000 00000000 00000001)
+↵
+  return_value_mwp_state_sane$0=1 (00000000 00000000 00000000 00000001)
+  33: pre.phase=3u (00000000 00000000 00000000 00000011)
+
+↳ mw_core_step(&in!0@1, &st!0@1, &out!0@1)
+
+↳ core/mw_core.c:1095 make_view(&in!0@1, &w!0@1)
+
+↳ core/mw_core.c:329 clamp_i64(-985162573223758l, -1125899906842624l, 1125899906842624l)
+  119: goto_symex$$return_value$$clamp_i64=-985162573223758l (11111111 11111100 01111111 11111111 11110110 11000110 11101000 10110010)
+↵
+  329: return_value_clamp_i64=-985162573223758l (11111111 11111100 01111111 11111111 11110110 11000110 11101000 10110010)
+  329: w.s=-985162573223758l (11111111 11111100 01111111 11111111 11110110 11000110 11101000 10110010)
+
+↳ core/mw_core.c:330 clamp_i32(-3202, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-3202 (11111111 11111111 11110011 01111110)
+↵
+  330: return_value_clamp_i32=-3202 (11111111 11111111 11110011 01111110)
+  330: w.d=-3202 (11111111 11111111 11110011 01111110)
+
+↳ core/mw_core.c:331 clamp_i32(495168, -500000, 500000)
+  114: goto_symex$$return_value$$clamp_i32=495168 (00000000 00000111 10001110 01000000)
+↵
+  331: return_value_clamp_i32$0=495168 (00000000 00000111 10001110 01000000)
+  331: w.psi=495168 (00000000 00000111 10001110 01000000)
+
+↳ core/mw_core.c:332 clamp_i32(0, 0, 60000)
+  114: goto_symex$$return_value$$clamp_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  332: return_value_clamp_i32$1=0 (00000000 00000000 00000000 00000000)
+  332: w.v=0 (00000000 00000000 00000000 00000000)
+  333: vl=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+↳ core/mw_core.c:334 sat_i32(0l)
+
+↳ core/mw_core.c:124 clamp_i64(0l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+↵
+  124: return_value_clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  124: goto_symex$$return_value$$sat_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  334: return_value_sat_i32=0 (00000000 00000000 00000000 00000000)
+  334: w.v_lat=0 (00000000 00000000 00000000 00000000)
+
+↳ core/mw_core.c:335 clamp_i32(-16384, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-16384 (11111111 11111111 11000000 00000000)
+↵
+  335: return_value_clamp_i32$2=-16384 (11111111 11111111 11000000 00000000)
+  335: w.kappa=-16384 (11111111 11111111 11000000 00000000)
+
+↳ core/mw_core.c:336 clamp_i32(4608, 2500, 6000)
+  114: goto_symex$$return_value$$clamp_i32=4608 (00000000 00000000 00010010 00000000)
+↵
+  336: return_value_clamp_i32$3=4608 (00000000 00000000 00010010 00000000)
+  336: w.lane_w=4608 (00000000 00000000 00010010 00000000)
+
+↳ core/mw_core.c:337 clamp_i32(5473, 0, 6000)
+  114: goto_symex$$return_value$$clamp_i32=5473 (00000000 00000000 00010101 01100001)
+↵
+  337: return_value_clamp_i32$4=5473 (00000000 00000000 00010101 01100001)
+  337: w.sh_w=5473 (00000000 00000000 00010101 01100001)
+
+↳ core/mw_core.c:338 clamp_i32(1, 1, 6)
+  114: goto_symex$$return_value$$clamp_i32=1 (00000000 00000000 00000000 00000001)
+↵
+  338: return_value_clamp_i32$5=1 (00000000 00000000 00000000 00000001)
+  338: w.n_lanes=1 (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:339 clamp_i32(24834, 0, 100000000)
+  114: goto_symex$$return_value$$clamp_i32=24834 (00000000 00000000 01100001 00000010)
+↵
+  339: return_value_clamp_i32$6=24834 (00000000 00000000 01100001 00000010)
+  339: w.sh_ok=24834 (00000000 00000000 01100001 00000010)
+
+↳ core/mw_core.c:340 lane_of(-3202, 4608, 1)
+  184: half=2304 (00000000 00000000 00001001 00000000)
+↵
+  340: return_value_lane_of=-1 (11111111 11111111 11111111 11111111)
+  340: w.lane=-1 (11111111 11111111 11111111 11111111)
+
+↳ core/mw_core.c:341 lane_centre(-1, 4608, 5473)
+  195: goto_symex$$return_value$$lane_centre=-5040 (11111111 11111111 11101100 01010000)
+↵
+  341: return_value_lane_centre=-5040 (11111111 11111111 11101100 01010000)
+  341: w.e=1838 (00000000 00000000 00000111 00101110)
+  342: w.n_t=8u (00000000 00000000 00000000 00001000)
+
+↳ core/mw_core.c:344 mw_validate_driver_prop(&in!0@1.driver)
+
+↳ core/mw_core.c:228 in_range(702, -9000, 9000)
+  211: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  228: return_value_in_range=1 (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:229 in_range(0, -20000, 20000)
+  211: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  229: return_value_in_range$0=1 (00000000 00000000 00000000 00000001)
+  228: tmp_if_expr=FALSE (0)
+
+↳ core/mw_core.c:230 in_range(72, 0, 1000)
+  211: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  230: return_value_in_range$1=1 (00000000 00000000 00000000 00000001)
+  230: tmp_if_expr$0=FALSE (0)
+
+↳ core/mw_core.c:231 in_range(72, 0, 1000)
+  211: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  231: return_value_in_range$2=1 (00000000 00000000 00000000 00000001)
+  231: tmp_if_expr$1=FALSE (0)
+
+↳ core/mw_core.c:232 in_range(22, 0, 1000)
+  211: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  232: return_value_in_range$3=1 (00000000 00000000 00000000 00000001)
+  232: tmp_if_expr$2=FALSE (0)
+  238: s=0u (00000000 00000000 00000000 00000000)
+↵
+  344: return_value_mw_validate_driver_prop=0 (00000000 00000000 00000000 00000000)
+
+↳ core/mw_core.c:346 age_add(0u, 0u)
+  322: goto_symex$$return_value$$age_add=0u (00000000 00000000 00000000 00000000)
+↵
+  346: return_value_age_add=0u (00000000 00000000 00000000 00000000)
+  344: tmp_if_expr=TRUE (1)
+  344: w.drv_ok=1u (00000000 00000000 00000000 00000001)
+  347: w.hw=702 (00000000 00000000 00000010 10111110)
+  348: w.hw_rate=0 (00000000 00000000 00000000 00000000)
+  349: w.score_ok=0u (00000000 00000000 00000000 00000000)
+  350: w.score=1000 (00000000 00000000 00000011 11101000)
+
+↳ core/mw_core.c:351 mw_validate_rescue_prop(&in!0@1.rescue, 1)
+
+↳ core/mw_core.c:263 in_range(-370480, -600000, 600000)
+  211: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  263: return_value_in_range=1 (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:264 in_range(32, -12000, 12000)
+  211: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  264: return_value_in_range$0=1 (00000000 00000000 00000000 00000001)
+  263: tmp_if_expr=FALSE (0)
+
+↳ core/mw_core.c:268 in_range(32, -20000, 20000)
+  211: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  268: return_value_in_range$1=1 (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:269 in_range(0, 0, 10000)
+  211: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  269: return_value_in_range$2=1 (00000000 00000000 00000000 00000001)
+  268: tmp_if_expr$0=FALSE (0)
+
+↳ core/mw_core.c:268 in_range(32, -20000, 20000)
+  211: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  268: return_value_in_range$1=1 (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:269 in_range(10000, 0, 10000)
+  211: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  269: return_value_in_range$2=1 (00000000 00000000 00000000 00000001)
+  268: tmp_if_expr$0=FALSE (0)
+
+↳ core/mw_core.c:268 in_range(32, -20000, 20000)
+  211: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  268: return_value_in_range$1=1 (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:269 in_range(784, 0, 10000)
+  211: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  269: return_value_in_range$2=1 (00000000 00000000 00000000 00000001)
+  268: tmp_if_expr$0=FALSE (0)
+  276: max_lane=0 (00000000 00000000 00000000 00000000)
+
+↳ core/mw_core.c:277 in_range(0, 0, 0)
+  211: goto_symex$$return_value$$in_range=1 (00000000 00000000 00000000 00000001)
+↵
+  277: return_value_in_range$3=1 (00000000 00000000 00000000 00000001)
+↵
+  351: return_value_mw_validate_rescue_prop=0 (00000000 00000000 00000000 00000000)
+  351: w.rsc_ok=1u (00000000 00000000 00000000 00000001)
+↵
+
+↳ core/mw_core.c:1096 lfsr_step(2684354563u)
+  151: y=1342177281u (01010000 00000000 00000000 00000001)
+  153: y=2147483648u (10000000 00000000 00000000 00000000)
+  155: goto_symex$$return_value$$lfsr_step=2147483648u (10000000 00000000 00000000 00000000)
+↵
+  1096: return_value_lfsr_step=2147483648u (10000000 00000000 00000000 00000000)
+  1096: st.lfsr=2147483648u (10000000 00000000 00000000 00000000)
+
+↳ core/mw_core.c:1107 is_rmf(3u)
+  1075: goto_symex$$return_value$$is_rmf=1u (00000000 00000000 00000000 00000001)
+↵
+  1107: return_value_is_rmf=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:1111 is_rmf(3u)
+  1075: goto_symex$$return_value$$is_rmf=1u (00000000 00000000 00000000 00000001)
+↵
+  1111: return_value_is_rmf$0=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:1112 rmf_logic(&in!0@1, &w!0@1, &st!0@1, 0u, &ev!0@1)
+  918: tick=2214658573u (10000100 00000001 00000010 00001101)
+
+↳ core/mw_core.c:919 elapsed_ms(2214658573u, 2080366849u)
+  140: d=134291724u (00001000 00000001 00100001 00001100)
+  141: goto_symex$$return_value$$elapsed_ms=134291724u (00001000 00000001 00100001 00001100)
+↵
+  919: return_value_elapsed_ms=134291724u (00001000 00000001 00100001 00001100)
+  919: el=134291724u (00001000 00000001 00100001 00001100)
+
+↳ core/mw_core.c:923 purposeful_step(&st!0@1, &w!0@1)
+  620: rate=0 (00000000 00000000 00000000 00000000)
+
+↳ core/mw_core.c:621 sign_i32(0)
+  134: goto_symex$$return_value$$sign_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  621: return_value_sign_i32=0 (00000000 00000000 00000000 00000000)
+  621: dir=0 (00000000 00000000 00000000 00000000)
+
+↳ core/mw_core.c:623 abs_sat(0)
+
+↳ core/mw_core.c:129 sat_i32(0l)
+
+↳ core/mw_core.c:124 clamp_i64(0l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+↵
+  124: return_value_clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  124: goto_symex$$return_value$$sat_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  129: return_value_sat_i32=0 (00000000 00000000 00000000 00000000)
+  129: goto_symex$$return_value$$abs_sat=0 (00000000 00000000 00000000 00000000)
+↵
+  623: return_value_abs_sat=0 (00000000 00000000 00000000 00000000)
+  623: tmp_if_expr=FALSE (0)
+
+↳ core/mw_core.c:634 abs_sat(0)
+
+↳ core/mw_core.c:129 sat_i32(2113918976l)
+
+↳ core/mw_core.c:124 clamp_i64(0l, -2147483648l, 2147483647l)
+↵
+↵
+↵
+↵
+  923: return_value_purposeful_step=0u (00000000 00000000 00000000 00000000)
+
+↳ core/mw_core.c:930 ai_authority(&st!0@1, &in!0@1, &w!0@1, 0u, &ev!0@1)
+
+↳ core/mw_core.c:730 pred_check(&st!0@1, &w!0@1, 2214658573u)
+  681: h=2u (00000000 00000000 00000000 00000010)
+
+↳ core/mw_core.c:682 reached(2214658573u, 66062u)
+  146: goto_symex$$return_value$$reached=0u (00000000 00000000 00000000 00000000)
+↵
+  682: return_value_reached=0u (00000000 00000000 00000000 00000000)
+  681: h=4194306u (00000000 01000000 00000000 00000010)
+  681: h=524291u (00000000 00001000 00000000 00000011)
+  681: h=2u (00000000 00000000 00000000 00000010)
+
+↳ core/mw_core.c:682 reached(2214658573u, 67191303u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-3206, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-3206 (11111111 11111111 11110011 01111010)
+↵
+  683: return_value_clamp_i32=-3206 (11111111 11111111 11110011 01111010)
+
+↳ core/mw_core.c:683 abs_sat(4)
+
+↳ core/mw_core.c:129 sat_i32(4l)
+
+↳ core/mw_core.c:124 clamp_i64(4l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=4l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000100)
+↵
+  124: return_value_clamp_i64=4l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000100)
+  124: goto_symex$$return_value$$sat_i32=4 (00000000 00000000 00000000 00000100)
+↵
+  129: return_value_sat_i32=4 (00000000 00000000 00000000 00000100)
+  129: goto_symex$$return_value$$abs_sat=4 (00000000 00000000 00000000 00000100)
+↵
+  683: miss=4 (00000000 00000000 00000000 00000100)
+
+↳ core/mw_core.c:684 clamp_i32(-2147483264, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  684: return_value_clamp_i32$0=0 (00000000 00000000 00000000 00000000)
+  684: lim=0 (00000000 00000000 00000000 00000000)
+  685: lim=0 (00000000 00000000 00000000 00000000)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(880l)
+
+↳ core/mw_core.c:124 clamp_i64(880l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=880l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 01110000)
+↵
+  124: return_value_clamp_i64=880l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 01110000)
+  124: goto_symex$$return_value$$sat_i32=880 (00000000 00000000 00000011 01110000)
+↵
+  667: return_value_sat_i32=880 (00000000 00000000 00000011 01110000)
+
+↳ core/mw_core.c:667 clamp_i32(880, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=880 (00000000 00000000 00000011 01110000)
+↵
+  667: return_value_clamp_i32=880 (00000000 00000000 00000011 01110000)
+  667: st.ai_trust_pm=880 (00000000 00000000 00000011 01110000)
+↵
+  681: h=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:682 reached(2214658573u, 1073808143u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-26912, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-20000 (11111111 11111111 10110001 11100000)
+↵
+  683: return_value_clamp_i32=-20000 (11111111 11111111 10110001 11100000)
+
+↳ core/mw_core.c:683 abs_sat(16798)
+
+↳ core/mw_core.c:129 sat_i32(16798l)
+
+↳ core/mw_core.c:124 clamp_i64(16798l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=16798l (00000000 00000000 00000000 00000000 00000000 00000000 01000001 10011110)
+↵
+  124: return_value_clamp_i64=16798l (00000000 00000000 00000000 00000000 00000000 00000000 01000001 10011110)
+  124: goto_symex$$return_value$$sat_i32=16798 (00000000 00000000 01000001 10011110)
+↵
+  129: return_value_sat_i32=16798 (00000000 00000000 01000001 10011110)
+  129: goto_symex$$return_value$$abs_sat=16798 (00000000 00000000 01000001 10011110)
+↵
+  683: miss=16798 (00000000 00000000 01000001 10011110)
+
+↳ core/mw_core.c:684 clamp_i32(44, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=44 (00000000 00000000 00000000 00101100)
+↵
+  684: return_value_clamp_i32$0=44 (00000000 00000000 00000000 00101100)
+  684: lim=132 (00000000 00000000 00000000 10000100)
+  685: lim=132 (00000000 00000000 00000000 10000100)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(855l)
+
+↳ core/mw_core.c:124 clamp_i64(855l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=855l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 01010111)
+↵
+  124: return_value_clamp_i64=855l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 01010111)
+  124: goto_symex$$return_value$$sat_i32=855 (00000000 00000000 00000011 01010111)
+↵
+  667: return_value_sat_i32=855 (00000000 00000000 00000011 01010111)
+
+↳ core/mw_core.c:667 clamp_i32(855, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=855 (00000000 00000000 00000011 01010111)
+↵
+  667: return_value_clamp_i32=855 (00000000 00000000 00000011 01010111)
+  667: st.ai_trust_pm=855 (00000000 00000000 00000011 01010111)
+↵
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 2147549966u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(0, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  683: return_value_clamp_i32=0 (00000000 00000000 00000000 00000000)
+
+↳ core/mw_core.c:683 abs_sat(-3202)
+
+↳ core/mw_core.c:129 sat_i32(3202l)
+
+↳ core/mw_core.c:124 clamp_i64(3202l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=3202l (00000000 00000000 00000000 00000000 00000000 00000000 00001100 10000010)
+↵
+  124: return_value_clamp_i64=3202l (00000000 00000000 00000000 00000000 00000000 00000000 00001100 10000010)
+  124: goto_symex$$return_value$$sat_i32=3202 (00000000 00000000 00001100 10000010)
+↵
+  129: return_value_sat_i32=3202 (00000000 00000000 00001100 10000010)
+  129: goto_symex$$return_value$$abs_sat=3202 (00000000 00000000 00001100 10000010)
+↵
+  683: miss=3202 (00000000 00000000 00001100 10000010)
+
+↳ core/mw_core.c:684 clamp_i32(91, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=91 (00000000 00000000 00000000 01011011)
+↵
+  684: return_value_clamp_i32$0=91 (00000000 00000000 00000000 01011011)
+  684: lim=273 (00000000 00000000 00000001 00010001)
+  685: lim=273 (00000000 00000000 00000001 00010001)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(830l)
+
+↳ core/mw_core.c:124 clamp_i64(830l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=830l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 00111110)
+↵
+  124: return_value_clamp_i64=830l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 00111110)
+  124: goto_symex$$return_value$$sat_i32=830 (00000000 00000000 00000011 00111110)
+↵
+  667: return_value_sat_i32=830 (00000000 00000000 00000011 00111110)
+
+↳ core/mw_core.c:667 clamp_i32(830, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=830 (00000000 00000000 00000011 00111110)
+↵
+  667: return_value_clamp_i32=830 (00000000 00000000 00000011 00111110)
+  667: st.ai_trust_pm=830 (00000000 00000000 00000011 00111110)
+↵
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 1275134479u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-2817, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-2817 (11111111 11111111 11110100 11111111)
+↵
+  683: return_value_clamp_i32=-2817 (11111111 11111111 11110100 11111111)
+
+↳ core/mw_core.c:683 abs_sat(-385)
+
+↳ core/mw_core.c:129 sat_i32(385l)
+
+↳ core/mw_core.c:124 clamp_i64(385l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=385l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 10000001)
+↵
+  124: return_value_clamp_i64=385l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 10000001)
+  124: goto_symex$$return_value$$sat_i32=385 (00000000 00000000 00000001 10000001)
+↵
+  129: return_value_sat_i32=385 (00000000 00000000 00000001 10000001)
+  129: goto_symex$$return_value$$abs_sat=385 (00000000 00000000 00000001 10000001)
+↵
+  683: miss=385 (00000000 00000000 00000001 10000001)
+
+↳ core/mw_core.c:684 clamp_i32(132, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=132 (00000000 00000000 00000000 10000100)
+↵
+  684: return_value_clamp_i32$0=132 (00000000 00000000 00000000 10000100)
+  684: lim=396 (00000000 00000000 00000001 10001100)
+  685: lim=396 (00000000 00000000 00000001 10001100)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, 2)
+
+↳ core/mw_core.c:667 sat_i32(832l)
+
+↳ core/mw_core.c:124 clamp_i64(832l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=832l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 01000000)
+↵
+  124: return_value_clamp_i64=832l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 01000000)
+  124: goto_symex$$return_value$$sat_i32=832 (00000000 00000000 00000011 01000000)
+↵
+  667: return_value_sat_i32=832 (00000000 00000000 00000011 01000000)
+
+↳ core/mw_core.c:667 clamp_i32(832, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=832 (00000000 00000000 00000011 01000000)
+↵
+  667: return_value_clamp_i32=832 (00000000 00000000 00000011 01000000)
+  667: st.ai_trust_pm=832 (00000000 00000000 00000011 01000000)
+↵
+  681: h=2u (00000000 00000000 00000000 00000010)
+
+↳ core/mw_core.c:682 reached(2214658573u, 66319u)
+  146: goto_symex$$return_value$$reached=0u (00000000 00000000 00000000 00000000)
+↵
+  682: return_value_reached=0u (00000000 00000000 00000000 00000000)
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 201392911u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-3203, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-3203 (11111111 11111111 11110011 01111101)
+↵
+  683: return_value_clamp_i32=-3203 (11111111 11111111 11110011 01111101)
+
+↳ core/mw_core.c:683 abs_sat(1)
+
+↳ core/mw_core.c:129 sat_i32(1l)
+
+↳ core/mw_core.c:124 clamp_i64(1l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=1l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)
+↵
+  124: return_value_clamp_i64=1l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)
+  124: goto_symex$$return_value$$sat_i32=1 (00000000 00000000 00000000 00000001)
+↵
+  129: return_value_sat_i32=1 (00000000 00000000 00000000 00000001)
+  129: goto_symex$$return_value$$abs_sat=1 (00000000 00000000 00000000 00000001)
+↵
+  683: miss=1 (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:684 clamp_i32(-2147483648, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  684: return_value_clamp_i32$0=0 (00000000 00000000 00000000 00000000)
+  684: lim=0 (00000000 00000000 00000000 00000000)
+  685: lim=0 (00000000 00000000 00000000 00000000)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(807l)
+
+↳ core/mw_core.c:124 clamp_i64(807l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=807l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 00100111)
+↵
+  124: return_value_clamp_i64=807l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 00100111)
+  124: goto_symex$$return_value$$sat_i32=807 (00000000 00000000 00000011 00100111)
+↵
+  667: return_value_sat_i32=807 (00000000 00000000 00000011 00100111)
+
+↳ core/mw_core.c:667 clamp_i32(807, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=807 (00000000 00000000 00000011 00100111)
+↵
+  667: return_value_clamp_i32=807 (00000000 00000000 00000011 00100111)
+  667: st.ai_trust_pm=807 (00000000 00000000 00000011 00100111)
+↵
+  681: h=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:682 reached(2214658573u, 1275142927u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-3202, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-3202 (11111111 11111111 11110011 01111110)
+↵
+  683: return_value_clamp_i32=-3202 (11111111 11111111 11110011 01111110)
+
+↳ core/mw_core.c:683 abs_sat(0)
+
+↳ core/mw_core.c:129 sat_i32(0l)
+
+↳ core/mw_core.c:124 clamp_i64(0l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+↵
+  124: return_value_clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  124: goto_symex$$return_value$$sat_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  129: return_value_sat_i32=0 (00000000 00000000 00000000 00000000)
+  129: goto_symex$$return_value$$abs_sat=0 (00000000 00000000 00000000 00000000)
+↵
+  683: miss=0 (00000000 00000000 00000000 00000000)
+
+↳ core/mw_core.c:684 clamp_i32(-2147483648, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  684: return_value_clamp_i32$0=0 (00000000 00000000 00000000 00000000)
+  684: lim=0 (00000000 00000000 00000000 00000000)
+  685: lim=0 (00000000 00000000 00000000 00000000)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, 2)
+
+↳ core/mw_core.c:667 sat_i32(809l)
+
+↳ core/mw_core.c:124 clamp_i64(809l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=809l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 00101001)
+↵
+  124: return_value_clamp_i64=809l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 00101001)
+  124: goto_symex$$return_value$$sat_i32=809 (00000000 00000000 00000011 00101001)
+↵
+  667: return_value_sat_i32=809 (00000000 00000000 00000011 00101001)
+
+↳ core/mw_core.c:667 clamp_i32(809, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=809 (00000000 00000000 00000011 00101001)
+↵
+  667: return_value_clamp_i32=809 (00000000 00000000 00000011 00101001)
+  667: st.ai_trust_pm=809 (00000000 00000000 00000011 00101001)
+↵
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 1208034311u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-3232, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-3232 (11111111 11111111 11110011 01100000)
+↵
+  683: return_value_clamp_i32=-3232 (11111111 11111111 11110011 01100000)
+
+↳ core/mw_core.c:683 abs_sat(30)
+
+↳ core/mw_core.c:129 sat_i32(30l)
+
+↳ core/mw_core.c:124 clamp_i64(30l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=30l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00011110)
+↵
+  124: return_value_clamp_i64=30l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00011110)
+  124: goto_symex$$return_value$$sat_i32=30 (00000000 00000000 00000000 00011110)
+↵
+  129: return_value_sat_i32=30 (00000000 00000000 00000000 00011110)
+  129: goto_symex$$return_value$$abs_sat=30 (00000000 00000000 00000000 00011110)
+↵
+  683: miss=30 (00000000 00000000 00000000 00011110)
+
+↳ core/mw_core.c:684 clamp_i32(135, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=135 (00000000 00000000 00000000 10000111)
+↵
+  684: return_value_clamp_i32$0=135 (00000000 00000000 00000000 10000111)
+  684: lim=405 (00000000 00000000 00000001 10010101)
+  685: lim=405 (00000000 00000000 00000001 10010101)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, 2)
+
+↳ core/mw_core.c:667 sat_i32(811l)
+
+↳ core/mw_core.c:124 clamp_i64(811l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=811l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 00101011)
+↵
+  124: return_value_clamp_i64=811l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 00101011)
+  124: goto_symex$$return_value$$sat_i32=811 (00000000 00000000 00000011 00101011)
+↵
+  667: return_value_sat_i32=811 (00000000 00000000 00000011 00101011)
+
+↳ core/mw_core.c:667 clamp_i32(811, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=811 (00000000 00000000 00000011 00101011)
+↵
+  667: return_value_clamp_i32=811 (00000000 00000000 00000011 00101011)
+  667: st.ai_trust_pm=811 (00000000 00000000 00000011 00101011)
+↵
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 1208034063u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(19456, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=19456 (00000000 00000000 01001100 00000000)
+↵
+  683: return_value_clamp_i32=19456 (00000000 00000000 01001100 00000000)
+
+↳ core/mw_core.c:683 abs_sat(-22658)
+
+↳ core/mw_core.c:129 sat_i32(22658l)
+
+↳ core/mw_core.c:124 clamp_i64(22658l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=22658l (00000000 00000000 00000000 00000000 00000000 00000000 01011000 10000010)
+↵
+  124: return_value_clamp_i64=22658l (00000000 00000000 00000000 00000000 00000000 00000000 01011000 10000010)
+  124: goto_symex$$return_value$$sat_i32=22658 (00000000 00000000 01011000 10000010)
+↵
+  129: return_value_sat_i32=22658 (00000000 00000000 01011000 10000010)
+  129: goto_symex$$return_value$$abs_sat=22658 (00000000 00000000 01011000 10000010)
+↵
+  683: miss=22658 (00000000 00000000 01011000 10000010)
+
+↳ core/mw_core.c:684 clamp_i32(561, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=561 (00000000 00000000 00000010 00110001)
+↵
+  684: return_value_clamp_i32$0=561 (00000000 00000000 00000010 00110001)
+  684: lim=1683 (00000000 00000000 00000110 10010011)
+  685: lim=600 (00000000 00000000 00000010 01011000)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(786l)
+
+↳ core/mw_core.c:124 clamp_i64(786l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=786l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 00010010)
+↵
+  124: return_value_clamp_i64=786l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 00010010)
+  124: goto_symex$$return_value$$sat_i32=786 (00000000 00000000 00000011 00010010)
+↵
+  667: return_value_sat_i32=786 (00000000 00000000 00000011 00010010)
+
+↳ core/mw_core.c:667 clamp_i32(786, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=786 (00000000 00000000 00000011 00010010)
+↵
+  667: return_value_clamp_i32=786 (00000000 00000000 00000011 00010010)
+  667: st.ai_trust_pm=786 (00000000 00000000 00000011 00010010)
+↵
+  681: h=4u (00000000 00000000 00000000 00000100)
+  681: h=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:682 reached(2214658573u, 142606336u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(3958, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=3958 (00000000 00000000 00001111 01110110)
+↵
+  683: return_value_clamp_i32=3958 (00000000 00000000 00001111 01110110)
+
+↳ core/mw_core.c:683 abs_sat(-7160)
+
+↳ core/mw_core.c:129 sat_i32(7160l)
+
+↳ core/mw_core.c:124 clamp_i64(7160l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=7160l (00000000 00000000 00000000 00000000 00000000 00000000 00011011 11111000)
+↵
+  124: return_value_clamp_i64=7160l (00000000 00000000 00000000 00000000 00000000 00000000 00011011 11111000)
+  124: goto_symex$$return_value$$sat_i32=7160 (00000000 00000000 00011011 11111000)
+↵
+  129: return_value_sat_i32=7160 (00000000 00000000 00011011 11111000)
+  129: goto_symex$$return_value$$abs_sat=7160 (00000000 00000000 00011011 11111000)
+↵
+  683: miss=7160 (00000000 00000000 00011011 11111000)
+
+↳ core/mw_core.c:684 clamp_i32(2116368, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=10000 (00000000 00000000 00100111 00010000)
+↵
+  684: return_value_clamp_i32$0=10000 (00000000 00000000 00100111 00010000)
+  684: lim=30000 (00000000 00000000 01110101 00110000)
+  685: lim=150 (00000000 00000000 00000000 10010110)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(761l)
+
+↳ core/mw_core.c:124 clamp_i64(761l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=761l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 11111001)
+↵
+  124: return_value_clamp_i64=761l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 11111001)
+  124: goto_symex$$return_value$$sat_i32=761 (00000000 00000000 00000010 11111001)
+↵
+  667: return_value_sat_i32=761 (00000000 00000000 00000010 11111001)
+
+↳ core/mw_core.c:667 clamp_i32(761, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=761 (00000000 00000000 00000010 11111001)
+↵
+  667: return_value_clamp_i32=761 (00000000 00000000 00000010 11111001)
+  667: st.ai_trust_pm=761 (00000000 00000000 00000010 11111001)
+↵
+  681: h=8192u (00000000 00000000 00100000 00000000)
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 201597198u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-3074, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-3074 (11111111 11111111 11110011 11111110)
+↵
+  683: return_value_clamp_i32=-3074 (11111111 11111111 11110011 11111110)
+
+↳ core/mw_core.c:683 abs_sat(-128)
+
+↳ core/mw_core.c:129 sat_i32(128l)
+
+↳ core/mw_core.c:124 clamp_i64(128l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=128l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 10000000)
+↵
+  124: return_value_clamp_i64=128l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 10000000)
+  124: goto_symex$$return_value$$sat_i32=128 (00000000 00000000 00000000 10000000)
+↵
+  129: return_value_sat_i32=128 (00000000 00000000 00000000 10000000)
+  129: goto_symex$$return_value$$abs_sat=128 (00000000 00000000 00000000 10000000)
+↵
+  683: miss=128 (00000000 00000000 00000000 10000000)
+
+↳ core/mw_core.c:684 clamp_i32(171, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=171 (00000000 00000000 00000000 10101011)
+↵
+  684: return_value_clamp_i32$0=171 (00000000 00000000 00000000 10101011)
+  684: lim=513 (00000000 00000000 00000010 00000001)
+  685: lim=513 (00000000 00000000 00000010 00000001)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, 2)
+
+↳ core/mw_core.c:667 sat_i32(763l)
+
+↳ core/mw_core.c:124 clamp_i64(763l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=763l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 11111011)
+↵
+  124: return_value_clamp_i64=763l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 11111011)
+  124: goto_symex$$return_value$$sat_i32=763 (00000000 00000000 00000010 11111011)
+↵
+  667: return_value_sat_i32=763 (00000000 00000000 00000010 11111011)
+
+↳ core/mw_core.c:667 clamp_i32(763, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=763 (00000000 00000000 00000010 11111011)
+↵
+  667: return_value_clamp_i32=763 (00000000 00000000 00000010 11111011)
+  667: st.ai_trust_pm=763 (00000000 00000000 00000010 11111011)
+↵
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 134349603u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-19969, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-19969 (11111111 11111111 10110001 11111111)
+↵
+  683: return_value_clamp_i32=-19969 (11111111 11111111 10110001 11111111)
+
+↳ core/mw_core.c:683 abs_sat(16767)
+
+↳ core/mw_core.c:129 sat_i32(16767l)
+
+↳ core/mw_core.c:124 clamp_i64(16767l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=16767l (00000000 00000000 00000000 00000000 00000000 00000000 01000001 01111111)
+↵
+  124: return_value_clamp_i64=16767l (00000000 00000000 00000000 00000000 00000000 00000000 01000001 01111111)
+  124: goto_symex$$return_value$$sat_i32=16767 (00000000 00000000 01000001 01111111)
+↵
+  129: return_value_sat_i32=16767 (00000000 00000000 01000001 01111111)
+  129: goto_symex$$return_value$$abs_sat=16767 (00000000 00000000 01000001 01111111)
+↵
+  683: miss=16767 (00000000 00000000 01000001 01111111)
+
+↳ core/mw_core.c:684 clamp_i32(7, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=7 (00000000 00000000 00000000 00000111)
+↵
+  684: return_value_clamp_i32$0=7 (00000000 00000000 00000000 00000111)
+  684: lim=21 (00000000 00000000 00000000 00010101)
+  685: lim=21 (00000000 00000000 00000000 00010101)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(738l)
+
+↳ core/mw_core.c:124 clamp_i64(738l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=738l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 11100010)
+↵
+  124: return_value_clamp_i64=738l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 11100010)
+  124: goto_symex$$return_value$$sat_i32=738 (00000000 00000000 00000010 11100010)
+↵
+  667: return_value_sat_i32=738 (00000000 00000000 00000010 11100010)
+
+↳ core/mw_core.c:667 clamp_i32(738, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=738 (00000000 00000000 00000010 11100010)
+↵
+  667: return_value_clamp_i32=738 (00000000 00000000 00000010 11100010)
+  667: st.ai_trust_pm=738 (00000000 00000000 00000010 11100010)
+↵
+  681: h=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:682 reached(2214658573u, 3422687504u)
+  146: goto_symex$$return_value$$reached=0u (00000000 00000000 00000000 00000000)
+↵
+  682: return_value_reached=0u (00000000 00000000 00000000 00000000)
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 1275306511u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(17855, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=17855 (00000000 00000000 01000101 10111111)
+↵
+  683: return_value_clamp_i32=17855 (00000000 00000000 01000101 10111111)
+
+↳ core/mw_core.c:683 abs_sat(-21057)
+
+↳ core/mw_core.c:129 sat_i32(21057l)
+
+↳ core/mw_core.c:124 clamp_i64(21057l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=21057l (00000000 00000000 00000000 00000000 00000000 00000000 01010010 01000001)
+↵
+  124: return_value_clamp_i64=21057l (00000000 00000000 00000000 00000000 00000000 00000000 01010010 01000001)
+  124: goto_symex$$return_value$$sat_i32=21057 (00000000 00000000 01010010 01000001)
+↵
+  129: return_value_sat_i32=21057 (00000000 00000000 01010010 01000001)
+  129: goto_symex$$return_value$$abs_sat=21057 (00000000 00000000 01010010 01000001)
+↵
+  683: miss=21057 (00000000 00000000 01010010 01000001)
+
+↳ core/mw_core.c:684 clamp_i32(132, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=132 (00000000 00000000 00000000 10000100)
+↵
+  684: return_value_clamp_i32$0=132 (00000000 00000000 00000000 10000100)
+  684: lim=396 (00000000 00000000 00000001 10001100)
+  685: lim=396 (00000000 00000000 00000001 10001100)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(713l)
+
+↳ core/mw_core.c:124 clamp_i64(713l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=713l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 11001001)
+↵
+  124: return_value_clamp_i64=713l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 11001001)
+  124: goto_symex$$return_value$$sat_i32=713 (00000000 00000000 00000010 11001001)
+↵
+  667: return_value_sat_i32=713 (00000000 00000000 00000010 11001001)
+
+↳ core/mw_core.c:667 clamp_i32(713, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=713 (00000000 00000000 00000010 11001001)
+↵
+  667: return_value_clamp_i32=713 (00000000 00000000 00000010 11001001)
+  667: st.ai_trust_pm=713 (00000000 00000000 00000010 11001001)
+↵
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 3758326287u)
+  146: goto_symex$$return_value$$reached=0u (00000000 00000000 00000000 00000000)
+↵
+  682: return_value_reached=0u (00000000 00000000 00000000 00000000)
+  681: h=8388610u (00000000 10000000 00000000 00000010)
+  681: h=2u (00000000 00000000 00000000 00000010)
+
+↳ core/mw_core.c:682 reached(2214658573u, 2149581568u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-4161, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-4161 (11111111 11111111 11101111 10111111)
+↵
+  683: return_value_clamp_i32=-4161 (11111111 11111111 11101111 10111111)
+
+↳ core/mw_core.c:683 abs_sat(959)
+
+↳ core/mw_core.c:129 sat_i32(959l)
+
+↳ core/mw_core.c:124 clamp_i64(959l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=959l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 10111111)
+↵
+  124: return_value_clamp_i64=959l (00000000 00000000 00000000 00000000 00000000 00000000 00000011 10111111)
+  124: goto_symex$$return_value$$sat_i32=959 (00000000 00000000 00000011 10111111)
+↵
+  129: return_value_sat_i32=959 (00000000 00000000 00000011 10111111)
+  129: goto_symex$$return_value$$abs_sat=959 (00000000 00000000 00000011 10111111)
+↵
+  683: miss=959 (00000000 00000000 00000011 10111111)
+
+↳ core/mw_core.c:684 clamp_i32(58, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=58 (00000000 00000000 00000000 00111010)
+↵
+  684: return_value_clamp_i32$0=58 (00000000 00000000 00000000 00111010)
+  684: lim=174 (00000000 00000000 00000000 10101110)
+  685: lim=174 (00000000 00000000 00000000 10101110)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(688l)
+
+↳ core/mw_core.c:124 clamp_i64(688l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=688l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 10110000)
+↵
+  124: return_value_clamp_i64=688l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 10110000)
+  124: goto_symex$$return_value$$sat_i32=688 (00000000 00000000 00000010 10110000)
+↵
+  667: return_value_sat_i32=688 (00000000 00000000 00000010 10110000)
+
+↳ core/mw_core.c:667 clamp_i32(688, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=688 (00000000 00000000 00000010 10110000)
+↵
+  667: return_value_clamp_i32=688 (00000000 00000000 00000010 10110000)
+  667: st.ai_trust_pm=688 (00000000 00000000 00000010 10110000)
+↵
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 1275142671u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-19401, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-19401 (11111111 11111111 10110100 00110111)
+↵
+  683: return_value_clamp_i32=-19401 (11111111 11111111 10110100 00110111)
+
+↳ core/mw_core.c:683 abs_sat(16199)
+
+↳ core/mw_core.c:129 sat_i32(16199l)
+
+↳ core/mw_core.c:124 clamp_i64(16199l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=16199l (00000000 00000000 00000000 00000000 00000000 00000000 00111111 01000111)
+↵
+  124: return_value_clamp_i64=16199l (00000000 00000000 00000000 00000000 00000000 00000000 00111111 01000111)
+  124: goto_symex$$return_value$$sat_i32=16199 (00000000 00000000 00111111 01000111)
+↵
+  129: return_value_sat_i32=16199 (00000000 00000000 00111111 01000111)
+  129: goto_symex$$return_value$$abs_sat=16199 (00000000 00000000 00111111 01000111)
+↵
+  683: miss=16199 (00000000 00000000 00111111 01000111)
+
+↳ core/mw_core.c:684 clamp_i32(4864, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=4864 (00000000 00000000 00010011 00000000)
+↵
+  684: return_value_clamp_i32$0=4864 (00000000 00000000 00010011 00000000)
+  684: lim=14592 (00000000 00000000 00111001 00000000)
+  685: lim=600 (00000000 00000000 00000010 01011000)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(663l)
+
+↳ core/mw_core.c:124 clamp_i64(663l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=663l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 10010111)
+↵
+  124: return_value_clamp_i64=663l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 10010111)
+  124: goto_symex$$return_value$$sat_i32=663 (00000000 00000000 00000010 10010111)
+↵
+  667: return_value_sat_i32=663 (00000000 00000000 00000010 10010111)
+
+↳ core/mw_core.c:667 clamp_i32(663, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=663 (00000000 00000000 00000010 10010111)
+↵
+  667: return_value_clamp_i32=663 (00000000 00000000 00000010 10010111)
+  667: st.ai_trust_pm=663 (00000000 00000000 00000010 10010111)
+↵
+  681: h=5u (00000000 00000000 00000000 00000101)
+  681: h=0u (00000000 00000000 00000000 00000000)
+  681: h=2u (00000000 00000000 00000000 00000010)
+
+↳ core/mw_core.c:682 reached(2214658573u, 2147721999u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(1051685, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=20000 (00000000 00000000 01001110 00100000)
+↵
+  683: return_value_clamp_i32=20000 (00000000 00000000 01001110 00100000)
+
+↳ core/mw_core.c:683 abs_sat(-23202)
+
+↳ core/mw_core.c:129 sat_i32(23202l)
+
+↳ core/mw_core.c:124 clamp_i64(23202l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=23202l (00000000 00000000 00000000 00000000 00000000 00000000 01011010 10100010)
+↵
+  124: return_value_clamp_i64=23202l (00000000 00000000 00000000 00000000 00000000 00000000 01011010 10100010)
+  124: goto_symex$$return_value$$sat_i32=23202 (00000000 00000000 01011010 10100010)
+↵
+  129: return_value_sat_i32=23202 (00000000 00000000 01011010 10100010)
+  129: goto_symex$$return_value$$abs_sat=23202 (00000000 00000000 01011010 10100010)
+↵
+  683: miss=23202 (00000000 00000000 01011010 10100010)
+
+↳ core/mw_core.c:684 clamp_i32(143, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=143 (00000000 00000000 00000000 10001111)
+↵
+  684: return_value_clamp_i32$0=143 (00000000 00000000 00000000 10001111)
+  684: lim=429 (00000000 00000000 00000001 10101101)
+  685: lim=300 (00000000 00000000 00000001 00101100)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(638l)
+
+↳ core/mw_core.c:124 clamp_i64(638l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=638l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 01111110)
+↵
+  124: return_value_clamp_i64=638l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 01111110)
+  124: goto_symex$$return_value$$sat_i32=638 (00000000 00000000 00000010 01111110)
+↵
+  667: return_value_sat_i32=638 (00000000 00000000 00000010 01111110)
+
+↳ core/mw_core.c:667 clamp_i32(638, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=638 (00000000 00000000 00000010 01111110)
+↵
+  667: return_value_clamp_i32=638 (00000000 00000000 00000010 01111110)
+  667: st.ai_trust_pm=638 (00000000 00000000 00000010 01111110)
+↵
+  681: h=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:682 reached(2214658573u, 2147721999u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-2918, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-2918 (11111111 11111111 11110100 10011010)
+↵
+  683: return_value_clamp_i32=-2918 (11111111 11111111 11110100 10011010)
+
+↳ core/mw_core.c:683 abs_sat(-284)
+
+↳ core/mw_core.c:129 sat_i32(284l)
+
+↳ core/mw_core.c:124 clamp_i64(284l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=284l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 00011100)
+↵
+  124: return_value_clamp_i64=284l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 00011100)
+  124: goto_symex$$return_value$$sat_i32=284 (00000000 00000000 00000001 00011100)
+↵
+  129: return_value_sat_i32=284 (00000000 00000000 00000001 00011100)
+  129: goto_symex$$return_value$$abs_sat=284 (00000000 00000000 00000001 00011100)
+↵
+  683: miss=284 (00000000 00000000 00000001 00011100)
+
+↳ core/mw_core.c:684 clamp_i32(2805, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=2805 (00000000 00000000 00001010 11110101)
+↵
+  684: return_value_clamp_i32$0=2805 (00000000 00000000 00001010 11110101)
+  684: lim=8415 (00000000 00000000 00100000 11011111)
+  685: lim=150 (00000000 00000000 00000000 10010110)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(613l)
+
+↳ core/mw_core.c:124 clamp_i64(613l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=613l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 01100101)
+↵
+  124: return_value_clamp_i64=613l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 01100101)
+  124: goto_symex$$return_value$$sat_i32=613 (00000000 00000000 00000010 01100101)
+↵
+  667: return_value_sat_i32=613 (00000000 00000000 00000010 01100101)
+
+↳ core/mw_core.c:667 clamp_i32(613, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=613 (00000000 00000000 00000010 01100101)
+↵
+  667: return_value_clamp_i32=613 (00000000 00000000 00000010 01100101)
+  667: st.ai_trust_pm=613 (00000000 00000000 00000010 01100101)
+↵
+  681: h=2u (00000000 00000000 00000000 00000010)
+
+↳ core/mw_core.c:682 reached(2214658573u, 1476633359u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-3184, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-3184 (11111111 11111111 11110011 10010000)
+↵
+  683: return_value_clamp_i32=-3184 (11111111 11111111 11110011 10010000)
+
+↳ core/mw_core.c:683 abs_sat(-18)
+
+↳ core/mw_core.c:129 sat_i32(18l)
+
+↳ core/mw_core.c:124 clamp_i64(18l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=18l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010010)
+↵
+  124: return_value_clamp_i64=18l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010010)
+  124: goto_symex$$return_value$$sat_i32=18 (00000000 00000000 00000000 00010010)
+↵
+  129: return_value_sat_i32=18 (00000000 00000000 00000000 00010010)
+  129: goto_symex$$return_value$$abs_sat=18 (00000000 00000000 00000000 00010010)
+↵
+  683: miss=18 (00000000 00000000 00000000 00010010)
+
+↳ core/mw_core.c:684 clamp_i32(1073763712, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=10000 (00000000 00000000 00100111 00010000)
+↵
+  684: return_value_clamp_i32$0=10000 (00000000 00000000 00100111 00010000)
+  684: lim=30000 (00000000 00000000 01110101 00110000)
+  685: lim=300 (00000000 00000000 00000001 00101100)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, 2)
+
+↳ core/mw_core.c:667 sat_i32(615l)
+
+↳ core/mw_core.c:124 clamp_i64(615l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=615l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 01100111)
+↵
+  124: return_value_clamp_i64=615l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 01100111)
+  124: goto_symex$$return_value$$sat_i32=615 (00000000 00000000 00000010 01100111)
+↵
+  667: return_value_sat_i32=615 (00000000 00000000 00000010 01100111)
+
+↳ core/mw_core.c:667 clamp_i32(615, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=615 (00000000 00000000 00000010 01100111)
+↵
+  667: return_value_clamp_i32=615 (00000000 00000000 00000010 01100111)
+  667: st.ai_trust_pm=615 (00000000 00000000 00000010 01100111)
+↵
+  681: h=2u (00000000 00000000 00000000 00000010)
+
+↳ core/mw_core.c:682 reached(2214658573u, 238350u)
+  146: goto_symex$$return_value$$reached=0u (00000000 00000000 00000000 00000000)
+↵
+  682: return_value_reached=0u (00000000 00000000 00000000 00000000)
+  681: h=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:682 reached(2214658573u, 3221471245u)
+  146: goto_symex$$return_value$$reached=0u (00000000 00000000 00000000 00000000)
+↵
+  682: return_value_reached=0u (00000000 00000000 00000000 00000000)
+  681: h=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:682 reached(2214658573u, 1543742222u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(14356, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=14356 (00000000 00000000 00111000 00010100)
+↵
+  683: return_value_clamp_i32=14356 (00000000 00000000 00111000 00010100)
+
+↳ core/mw_core.c:683 abs_sat(-17558)
+
+↳ core/mw_core.c:129 sat_i32(17558l)
+
+↳ core/mw_core.c:124 clamp_i64(17558l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=17558l (00000000 00000000 00000000 00000000 00000000 00000000 01000100 10010110)
+↵
+  124: return_value_clamp_i64=17558l (00000000 00000000 00000000 00000000 00000000 00000000 01000100 10010110)
+  124: goto_symex$$return_value$$sat_i32=17558 (00000000 00000000 01000100 10010110)
+↵
+  129: return_value_sat_i32=17558 (00000000 00000000 01000100 10010110)
+  129: goto_symex$$return_value$$abs_sat=17558 (00000000 00000000 01000100 10010110)
+↵
+  683: miss=17558 (00000000 00000000 01000100 10010110)
+
+↳ core/mw_core.c:684 clamp_i32(6, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=6 (00000000 00000000 00000000 00000110)
+↵
+  684: return_value_clamp_i32$0=6 (00000000 00000000 00000000 00000110)
+  684: lim=18 (00000000 00000000 00000000 00010010)
+  685: lim=18 (00000000 00000000 00000000 00010010)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(590l)
+
+↳ core/mw_core.c:124 clamp_i64(590l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=590l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 01001110)
+↵
+  124: return_value_clamp_i64=590l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 01001110)
+  124: goto_symex$$return_value$$sat_i32=590 (00000000 00000000 00000010 01001110)
+↵
+  667: return_value_sat_i32=590 (00000000 00000000 00000010 01001110)
+
+↳ core/mw_core.c:667 clamp_i32(590, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=590 (00000000 00000000 00000010 01001110)
+↵
+  667: return_value_clamp_i32=590 (00000000 00000000 00000010 01001110)
+  667: st.ai_trust_pm=590 (00000000 00000000 00000010 01001110)
+↵
+  681: h=2u (00000000 00000000 00000000 00000010)
+
+↳ core/mw_core.c:682 reached(2214658573u, 2147722004u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-11327, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-11327 (11111111 11111111 11010011 11000001)
+↵
+  683: return_value_clamp_i32=-11327 (11111111 11111111 11010011 11000001)
+
+↳ core/mw_core.c:683 abs_sat(8125)
+
+↳ core/mw_core.c:129 sat_i32(8125l)
+
+↳ core/mw_core.c:124 clamp_i64(8125l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=8125l (00000000 00000000 00000000 00000000 00000000 00000000 00011111 10111101)
+↵
+  124: return_value_clamp_i64=8125l (00000000 00000000 00000000 00000000 00000000 00000000 00011111 10111101)
+  124: goto_symex$$return_value$$sat_i32=8125 (00000000 00000000 00011111 10111101)
+↵
+  129: return_value_sat_i32=8125 (00000000 00000000 00011111 10111101)
+  129: goto_symex$$return_value$$abs_sat=8125 (00000000 00000000 00011111 10111101)
+↵
+  683: miss=8125 (00000000 00000000 00011111 10111101)
+
+↳ core/mw_core.c:684 clamp_i32(4779, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=4779 (00000000 00000000 00010010 10101011)
+↵
+  684: return_value_clamp_i32$0=4779 (00000000 00000000 00010010 10101011)
+  684: lim=14337 (00000000 00000000 00111000 00000001)
+  685: lim=300 (00000000 00000000 00000001 00101100)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(565l)
+
+↳ core/mw_core.c:124 clamp_i64(565l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=565l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 00110101)
+↵
+  124: return_value_clamp_i64=565l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 00110101)
+  124: goto_symex$$return_value$$sat_i32=565 (00000000 00000000 00000010 00110101)
+↵
+  667: return_value_sat_i32=565 (00000000 00000000 00000010 00110101)
+
+↳ core/mw_core.c:667 clamp_i32(565, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=565 (00000000 00000000 00000010 00110101)
+↵
+  667: return_value_clamp_i32=565 (00000000 00000000 00000010 00110101)
+  667: st.ai_trust_pm=565 (00000000 00000000 00000010 00110101)
+↵
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 1073980175u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-3328, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-3328 (11111111 11111111 11110011 00000000)
+↵
+  683: return_value_clamp_i32=-3328 (11111111 11111111 11110011 00000000)
+
+↳ core/mw_core.c:683 abs_sat(126)
+
+↳ core/mw_core.c:129 sat_i32(126l)
+
+↳ core/mw_core.c:124 clamp_i64(126l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=126l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 01111110)
+↵
+  124: return_value_clamp_i64=126l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 01111110)
+  124: goto_symex$$return_value$$sat_i32=126 (00000000 00000000 00000000 01111110)
+↵
+  129: return_value_sat_i32=126 (00000000 00000000 00000000 01111110)
+  129: goto_symex$$return_value$$abs_sat=126 (00000000 00000000 00000000 01111110)
+↵
+  683: miss=126 (00000000 00000000 00000000 01111110)
+
+↳ core/mw_core.c:684 clamp_i32(100, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=100 (00000000 00000000 00000000 01100100)
+↵
+  684: return_value_clamp_i32$0=100 (00000000 00000000 00000000 01100100)
+  684: lim=300 (00000000 00000000 00000001 00101100)
+  685: lim=300 (00000000 00000000 00000001 00101100)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, 2)
+
+↳ core/mw_core.c:667 sat_i32(567l)
+
+↳ core/mw_core.c:124 clamp_i64(567l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=567l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 00110111)
+↵
+  124: return_value_clamp_i64=567l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 00110111)
+  124: goto_symex$$return_value$$sat_i32=567 (00000000 00000000 00000010 00110111)
+↵
+  667: return_value_sat_i32=567 (00000000 00000000 00000010 00110111)
+
+↳ core/mw_core.c:667 clamp_i32(567, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=567 (00000000 00000000 00000010 00110111)
+↵
+  667: return_value_clamp_i32=567 (00000000 00000000 00000010 00110111)
+  667: st.ai_trust_pm=567 (00000000 00000000 00000010 00110111)
+↵
+  681: h=0u (00000000 00000000 00000000 00000000)
+  681: h=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:682 reached(2214658573u, 1073849217u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-2147483648, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-20000 (11111111 11111111 10110001 11100000)
+↵
+  683: return_value_clamp_i32=-20000 (11111111 11111111 10110001 11100000)
+
+↳ core/mw_core.c:683 abs_sat(16798)
+
+↳ core/mw_core.c:129 sat_i32(16798l)
+
+↳ core/mw_core.c:124 clamp_i64(16798l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=16798l (00000000 00000000 00000000 00000000 00000000 00000000 01000001 10011110)
+↵
+  124: return_value_clamp_i64=16798l (00000000 00000000 00000000 00000000 00000000 00000000 01000001 10011110)
+  124: goto_symex$$return_value$$sat_i32=16798 (00000000 00000000 01000001 10011110)
+↵
+  129: return_value_sat_i32=16798 (00000000 00000000 01000001 10011110)
+  129: goto_symex$$return_value$$abs_sat=16798 (00000000 00000000 01000001 10011110)
+↵
+  683: miss=16798 (00000000 00000000 01000001 10011110)
+
+↳ core/mw_core.c:684 clamp_i32(342, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=342 (00000000 00000000 00000001 01010110)
+↵
+  684: return_value_clamp_i32$0=342 (00000000 00000000 00000001 01010110)
+  684: lim=1026 (00000000 00000000 00000100 00000010)
+  685: lim=150 (00000000 00000000 00000000 10010110)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(542l)
+
+↳ core/mw_core.c:124 clamp_i64(542l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=542l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 00011110)
+↵
+  124: return_value_clamp_i64=542l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 00011110)
+  124: goto_symex$$return_value$$sat_i32=542 (00000000 00000000 00000010 00011110)
+↵
+  667: return_value_sat_i32=542 (00000000 00000000 00000010 00011110)
+
+↳ core/mw_core.c:667 clamp_i32(542, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=542 (00000000 00000000 00000010 00011110)
+↵
+  667: return_value_clamp_i32=542 (00000000 00000000 00000010 00011110)
+  667: st.ai_trust_pm=542 (00000000 00000000 00000010 00011110)
+↵
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 2147590415u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-1152, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-1152 (11111111 11111111 11111011 10000000)
+↵
+  683: return_value_clamp_i32=-1152 (11111111 11111111 11111011 10000000)
+
+↳ core/mw_core.c:683 abs_sat(-2050)
+
+↳ core/mw_core.c:129 sat_i32(2050l)
+
+↳ core/mw_core.c:124 clamp_i64(2050l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=2050l (00000000 00000000 00000000 00000000 00000000 00000000 00001000 00000010)
+↵
+  124: return_value_clamp_i64=2050l (00000000 00000000 00000000 00000000 00000000 00000000 00001000 00000010)
+  124: goto_symex$$return_value$$sat_i32=2050 (00000000 00000000 00001000 00000010)
+↵
+  129: return_value_sat_i32=2050 (00000000 00000000 00001000 00000010)
+  129: goto_symex$$return_value$$abs_sat=2050 (00000000 00000000 00001000 00000010)
+↵
+  683: miss=2050 (00000000 00000000 00001000 00000010)
+
+↳ core/mw_core.c:684 clamp_i32(102, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=102 (00000000 00000000 00000000 01100110)
+↵
+  684: return_value_clamp_i32$0=102 (00000000 00000000 00000000 01100110)
+  684: lim=306 (00000000 00000000 00000001 00110010)
+  685: lim=306 (00000000 00000000 00000001 00110010)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(517l)
+
+↳ core/mw_core.c:124 clamp_i64(517l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=517l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 00000101)
+↵
+  124: return_value_clamp_i64=517l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 00000101)
+  124: goto_symex$$return_value$$sat_i32=517 (00000000 00000000 00000010 00000101)
+↵
+  667: return_value_sat_i32=517 (00000000 00000000 00000010 00000101)
+
+↳ core/mw_core.c:667 clamp_i32(517, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=517 (00000000 00000000 00000010 00000101)
+↵
+  667: return_value_clamp_i32=517 (00000000 00000000 00000010 00000101)
+  667: st.ai_trust_pm=517 (00000000 00000000 00000010 00000101)
+↵
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 2162663951u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(16048, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=16048 (00000000 00000000 00111110 10110000)
+↵
+  683: return_value_clamp_i32=16048 (00000000 00000000 00111110 10110000)
+
+↳ core/mw_core.c:683 abs_sat(-19250)
+
+↳ core/mw_core.c:129 sat_i32(19250l)
+
+↳ core/mw_core.c:124 clamp_i64(19250l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=19250l (00000000 00000000 00000000 00000000 00000000 00000000 01001011 00110010)
+↵
+  124: return_value_clamp_i64=19250l (00000000 00000000 00000000 00000000 00000000 00000000 01001011 00110010)
+  124: goto_symex$$return_value$$sat_i32=19250 (00000000 00000000 01001011 00110010)
+↵
+  129: return_value_sat_i32=19250 (00000000 00000000 01001011 00110010)
+  129: goto_symex$$return_value$$abs_sat=19250 (00000000 00000000 01001011 00110010)
+↵
+  683: miss=19250 (00000000 00000000 01001011 00110010)
+
+↳ core/mw_core.c:684 clamp_i32(101, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=101 (00000000 00000000 00000000 01100101)
+↵
+  684: return_value_clamp_i32$0=101 (00000000 00000000 00000000 01100101)
+  684: lim=303 (00000000 00000000 00000001 00101111)
+  685: lim=303 (00000000 00000000 00000001 00101111)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(492l)
+
+↳ core/mw_core.c:124 clamp_i64(492l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=492l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 11101100)
+↵
+  124: return_value_clamp_i64=492l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 11101100)
+  124: goto_symex$$return_value$$sat_i32=492 (00000000 00000000 00000001 11101100)
+↵
+  667: return_value_sat_i32=492 (00000000 00000000 00000001 11101100)
+
+↳ core/mw_core.c:667 clamp_i32(492, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=492 (00000000 00000000 00000001 11101100)
+↵
+  667: return_value_clamp_i32=492 (00000000 00000000 00000001 11101100)
+  667: st.ai_trust_pm=492 (00000000 00000000 00000001 11101100)
+↵
+  681: h=2u (00000000 00000000 00000000 00000010)
+
+↳ core/mw_core.c:682 reached(2214658573u, 1558684687u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(17832, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=17832 (00000000 00000000 01000101 10101000)
+↵
+  683: return_value_clamp_i32=17832 (00000000 00000000 01000101 10101000)
+
+↳ core/mw_core.c:683 abs_sat(-21034)
+
+↳ core/mw_core.c:129 sat_i32(21034l)
+
+↳ core/mw_core.c:124 clamp_i64(21034l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=21034l (00000000 00000000 00000000 00000000 00000000 00000000 01010010 00101010)
+↵
+  124: return_value_clamp_i64=21034l (00000000 00000000 00000000 00000000 00000000 00000000 01010010 00101010)
+  124: goto_symex$$return_value$$sat_i32=21034 (00000000 00000000 01010010 00101010)
+↵
+  129: return_value_sat_i32=21034 (00000000 00000000 01010010 00101010)
+  129: goto_symex$$return_value$$abs_sat=21034 (00000000 00000000 01010010 00101010)
+↵
+  683: miss=21034 (00000000 00000000 01010010 00101010)
+
+↳ core/mw_core.c:684 clamp_i32(4227, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=4227 (00000000 00000000 00010000 10000011)
+↵
+  684: return_value_clamp_i32$0=4227 (00000000 00000000 00010000 10000011)
+  684: lim=12681 (00000000 00000000 00110001 10001001)
+  685: lim=300 (00000000 00000000 00000001 00101100)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(467l)
+
+↳ core/mw_core.c:124 clamp_i64(467l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=467l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 11010011)
+↵
+  124: return_value_clamp_i64=467l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 11010011)
+  124: goto_symex$$return_value$$sat_i32=467 (00000000 00000000 00000001 11010011)
+↵
+  667: return_value_sat_i32=467 (00000000 00000000 00000001 11010011)
+
+↳ core/mw_core.c:667 clamp_i32(467, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=467 (00000000 00000000 00000001 11010011)
+↵
+  667: return_value_clamp_i32=467 (00000000 00000000 00000001 11010011)
+  667: st.ai_trust_pm=467 (00000000 00000000 00000001 11010011)
+↵
+  681: h=2u (00000000 00000000 00000000 00000010)
+
+↳ core/mw_core.c:682 reached(2214658573u, 2162663438u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-3187, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-3187 (11111111 11111111 11110011 10001101)
+↵
+  683: return_value_clamp_i32=-3187 (11111111 11111111 11110011 10001101)
+
+↳ core/mw_core.c:683 abs_sat(-15)
+
+↳ core/mw_core.c:129 sat_i32(15l)
+
+↳ core/mw_core.c:124 clamp_i64(15l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=15l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00001111)
+↵
+  124: return_value_clamp_i64=15l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00001111)
+  124: goto_symex$$return_value$$sat_i32=15 (00000000 00000000 00000000 00001111)
+↵
+  129: return_value_sat_i32=15 (00000000 00000000 00000000 00001111)
+  129: goto_symex$$return_value$$abs_sat=15 (00000000 00000000 00000000 00001111)
+↵
+  683: miss=15 (00000000 00000000 00000000 00001111)
+
+↳ core/mw_core.c:684 clamp_i32(78, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=78 (00000000 00000000 00000000 01001110)
+↵
+  684: return_value_clamp_i32$0=78 (00000000 00000000 00000000 01001110)
+  684: lim=234 (00000000 00000000 00000000 11101010)
+  685: lim=234 (00000000 00000000 00000000 11101010)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, 2)
+
+↳ core/mw_core.c:667 sat_i32(469l)
+
+↳ core/mw_core.c:124 clamp_i64(469l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=469l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 11010101)
+↵
+  124: return_value_clamp_i64=469l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 11010101)
+  124: goto_symex$$return_value$$sat_i32=469 (00000000 00000000 00000001 11010101)
+↵
+  667: return_value_sat_i32=469 (00000000 00000000 00000001 11010101)
+
+↳ core/mw_core.c:667 clamp_i32(469, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=469 (00000000 00000000 00000001 11010101)
+↵
+  667: return_value_clamp_i32=469 (00000000 00000000 00000001 11010101)
+  667: st.ai_trust_pm=469 (00000000 00000000 00000001 11010101)
+↵
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 67347215u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(3647, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=3647 (00000000 00000000 00001110 00111111)
+↵
+  683: return_value_clamp_i32=3647 (00000000 00000000 00001110 00111111)
+
+↳ core/mw_core.c:683 abs_sat(-6849)
+
+↳ core/mw_core.c:129 sat_i32(6849l)
+
+↳ core/mw_core.c:124 clamp_i64(6849l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=6849l (00000000 00000000 00000000 00000000 00000000 00000000 00011010 11000001)
+↵
+  124: return_value_clamp_i64=6849l (00000000 00000000 00000000 00000000 00000000 00000000 00011010 11000001)
+  124: goto_symex$$return_value$$sat_i32=6849 (00000000 00000000 00011010 11000001)
+↵
+  129: return_value_sat_i32=6849 (00000000 00000000 00011010 11000001)
+  129: goto_symex$$return_value$$abs_sat=6849 (00000000 00000000 00011010 11000001)
+↵
+  683: miss=6849 (00000000 00000000 00011010 11000001)
+
+↳ core/mw_core.c:684 clamp_i32(8, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=8 (00000000 00000000 00000000 00001000)
+↵
+  684: return_value_clamp_i32$0=8 (00000000 00000000 00000000 00001000)
+  684: lim=24 (00000000 00000000 00000000 00011000)
+  685: lim=24 (00000000 00000000 00000000 00011000)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(444l)
+
+↳ core/mw_core.c:124 clamp_i64(444l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=444l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 10111100)
+↵
+  124: return_value_clamp_i64=444l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 10111100)
+  124: goto_symex$$return_value$$sat_i32=444 (00000000 00000000 00000001 10111100)
+↵
+  667: return_value_sat_i32=444 (00000000 00000000 00000001 10111100)
+
+↳ core/mw_core.c:667 clamp_i32(444, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=444 (00000000 00000000 00000001 10111100)
+↵
+  667: return_value_clamp_i32=444 (00000000 00000000 00000001 10111100)
+  667: st.ai_trust_pm=444 (00000000 00000000 00000001 10111100)
+↵
+  681: h=524289u (00000000 00001000 00000000 00000001)
+  681: h=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:682 reached(2214658573u, 536871951u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-3200, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-3200 (11111111 11111111 11110011 10000000)
+↵
+  683: return_value_clamp_i32=-3200 (11111111 11111111 11110011 10000000)
+
+↳ core/mw_core.c:683 abs_sat(-2)
+
+↳ core/mw_core.c:129 sat_i32(2l)
+
+↳ core/mw_core.c:124 clamp_i64(2l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=2l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000010)
+↵
+  124: return_value_clamp_i64=2l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000010)
+  124: goto_symex$$return_value$$sat_i32=2 (00000000 00000000 00000000 00000010)
+↵
+  129: return_value_sat_i32=2 (00000000 00000000 00000000 00000010)
+  129: goto_symex$$return_value$$abs_sat=2 (00000000 00000000 00000000 00000010)
+↵
+  683: miss=2 (00000000 00000000 00000000 00000010)
+
+↳ core/mw_core.c:684 clamp_i32(33, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=33 (00000000 00000000 00000000 00100001)
+↵
+  684: return_value_clamp_i32$0=33 (00000000 00000000 00000000 00100001)
+  684: lim=99 (00000000 00000000 00000000 01100011)
+  685: lim=99 (00000000 00000000 00000000 01100011)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, 2)
+
+↳ core/mw_core.c:667 sat_i32(446l)
+
+↳ core/mw_core.c:124 clamp_i64(446l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=446l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 10111110)
+↵
+  124: return_value_clamp_i64=446l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 10111110)
+  124: goto_symex$$return_value$$sat_i32=446 (00000000 00000000 00000001 10111110)
+↵
+  667: return_value_sat_i32=446 (00000000 00000000 00000001 10111110)
+
+↳ core/mw_core.c:667 clamp_i32(446, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=446 (00000000 00000000 00000001 10111110)
+↵
+  667: return_value_clamp_i32=446 (00000000 00000000 00000001 10111110)
+  667: st.ai_trust_pm=446 (00000000 00000000 00000001 10111110)
+↵
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 4228096784u)
+  146: goto_symex$$return_value$$reached=0u (00000000 00000000 00000000 00000000)
+↵
+  682: return_value_reached=0u (00000000 00000000 00000000 00000000)
+  681: h=33554433u (00000010 00000000 00000000 00000001)
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 604088335u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-2564, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-2564 (11111111 11111111 11110101 11111100)
+↵
+  683: return_value_clamp_i32=-2564 (11111111 11111111 11110101 11111100)
+
+↳ core/mw_core.c:683 abs_sat(-638)
+
+↳ core/mw_core.c:129 sat_i32(638l)
+
+↳ core/mw_core.c:124 clamp_i64(638l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=638l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 01111110)
+↵
+  124: return_value_clamp_i64=638l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 01111110)
+  124: goto_symex$$return_value$$sat_i32=638 (00000000 00000000 00000010 01111110)
+↵
+  129: return_value_sat_i32=638 (00000000 00000000 00000010 01111110)
+  129: goto_symex$$return_value$$abs_sat=638 (00000000 00000000 00000010 01111110)
+↵
+  683: miss=638 (00000000 00000000 00000010 01111110)
+
+↳ core/mw_core.c:684 clamp_i32(6427, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=6427 (00000000 00000000 00011001 00011011)
+↵
+  684: return_value_clamp_i32$0=6427 (00000000 00000000 00011001 00011011)
+  684: lim=19281 (00000000 00000000 01001011 01010001)
+  685: lim=600 (00000000 00000000 00000010 01011000)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(421l)
+
+↳ core/mw_core.c:124 clamp_i64(421l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=421l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 10100101)
+↵
+  124: return_value_clamp_i64=421l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 10100101)
+  124: goto_symex$$return_value$$sat_i32=421 (00000000 00000000 00000001 10100101)
+↵
+  667: return_value_sat_i32=421 (00000000 00000000 00000001 10100101)
+
+↳ core/mw_core.c:667 clamp_i32(421, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=421 (00000000 00000000 00000001 10100101)
+↵
+  667: return_value_clamp_i32=421 (00000000 00000000 00000001 10100101)
+  667: st.ai_trust_pm=421 (00000000 00000000 00000001 10100101)
+↵
+  681: h=16384u (00000000 00000000 01000000 00000000)
+  681: h=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:682 reached(2214658573u, 2147745792u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-3202, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-3202 (11111111 11111111 11110011 01111110)
+↵
+  683: return_value_clamp_i32=-3202 (11111111 11111111 11110011 01111110)
+
+↳ core/mw_core.c:683 abs_sat(0)
+
+↳ core/mw_core.c:129 sat_i32(0l)
+
+↳ core/mw_core.c:124 clamp_i64(0l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+↵
+  124: return_value_clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  124: goto_symex$$return_value$$sat_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  129: return_value_sat_i32=0 (00000000 00000000 00000000 00000000)
+  129: goto_symex$$return_value$$abs_sat=0 (00000000 00000000 00000000 00000000)
+↵
+  683: miss=0 (00000000 00000000 00000000 00000000)
+
+↳ core/mw_core.c:684 clamp_i32(-2147481040, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  684: return_value_clamp_i32$0=0 (00000000 00000000 00000000 00000000)
+  684: lim=0 (00000000 00000000 00000000 00000000)
+  685: lim=0 (00000000 00000000 00000000 00000000)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, 2)
+
+↳ core/mw_core.c:667 sat_i32(423l)
+
+↳ core/mw_core.c:124 clamp_i64(423l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=423l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 10100111)
+↵
+  124: return_value_clamp_i64=423l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 10100111)
+  124: goto_symex$$return_value$$sat_i32=423 (00000000 00000000 00000001 10100111)
+↵
+  667: return_value_sat_i32=423 (00000000 00000000 00000001 10100111)
+
+↳ core/mw_core.c:667 clamp_i32(423, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=423 (00000000 00000000 00000001 10100111)
+↵
+  667: return_value_clamp_i32=423 (00000000 00000000 00000001 10100111)
+  667: st.ai_trust_pm=423 (00000000 00000000 00000001 10100111)
+↵
+  681: h=257u (00000000 00000000 00000001 00000001)
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 3706167840u)
+  146: goto_symex$$return_value$$reached=0u (00000000 00000000 00000000 00000000)
+↵
+  682: return_value_reached=0u (00000000 00000000 00000000 00000000)
+  681: h=2u (00000000 00000000 00000000 00000010)
+
+↳ core/mw_core.c:682 reached(2214658573u, 2162663968u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(2687, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=2687 (00000000 00000000 00001010 01111111)
+↵
+  683: return_value_clamp_i32=2687 (00000000 00000000 00001010 01111111)
+
+↳ core/mw_core.c:683 abs_sat(-5889)
+
+↳ core/mw_core.c:129 sat_i32(5889l)
+
+↳ core/mw_core.c:124 clamp_i64(5889l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=5889l (00000000 00000000 00000000 00000000 00000000 00000000 00010111 00000001)
+↵
+  124: return_value_clamp_i64=5889l (00000000 00000000 00000000 00000000 00000000 00000000 00010111 00000001)
+  124: goto_symex$$return_value$$sat_i32=5889 (00000000 00000000 00010111 00000001)
+↵
+  129: return_value_sat_i32=5889 (00000000 00000000 00010111 00000001)
+  129: goto_symex$$return_value$$abs_sat=5889 (00000000 00000000 00010111 00000001)
+↵
+  683: miss=5889 (00000000 00000000 00010111 00000001)
+
+↳ core/mw_core.c:684 clamp_i32(87, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=87 (00000000 00000000 00000000 01010111)
+↵
+  684: return_value_clamp_i32$0=87 (00000000 00000000 00000000 01010111)
+  684: lim=261 (00000000 00000000 00000001 00000101)
+  685: lim=261 (00000000 00000000 00000001 00000101)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(398l)
+
+↳ core/mw_core.c:124 clamp_i64(398l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=398l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 10001110)
+↵
+  124: return_value_clamp_i64=398l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 10001110)
+  124: goto_symex$$return_value$$sat_i32=398 (00000000 00000000 00000001 10001110)
+↵
+  667: return_value_sat_i32=398 (00000000 00000000 00000001 10001110)
+
+↳ core/mw_core.c:667 clamp_i32(398, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=398 (00000000 00000000 00000001 10001110)
+↵
+  667: return_value_clamp_i32=398 (00000000 00000000 00000001 10001110)
+  667: st.ai_trust_pm=398 (00000000 00000000 00000001 10001110)
+↵
+  681: h=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:682 reached(2214658573u, 4093673472u)
+  146: goto_symex$$return_value$$reached=0u (00000000 00000000 00000000 00000000)
+↵
+  682: return_value_reached=0u (00000000 00000000 00000000 00000000)
+  681: h=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:682 reached(2214658573u, 2147492385u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-11358, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-11358 (11111111 11111111 11010011 10100010)
+↵
+  683: return_value_clamp_i32=-11358 (11111111 11111111 11010011 10100010)
+
+↳ core/mw_core.c:683 abs_sat(8156)
+
+↳ core/mw_core.c:129 sat_i32(8156l)
+
+↳ core/mw_core.c:124 clamp_i64(8156l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=8156l (00000000 00000000 00000000 00000000 00000000 00000000 00011111 11011100)
+↵
+  124: return_value_clamp_i64=8156l (00000000 00000000 00000000 00000000 00000000 00000000 00011111 11011100)
+  124: goto_symex$$return_value$$sat_i32=8156 (00000000 00000000 00011111 11011100)
+↵
+  129: return_value_sat_i32=8156 (00000000 00000000 00011111 11011100)
+  129: goto_symex$$return_value$$abs_sat=8156 (00000000 00000000 00011111 11011100)
+↵
+  683: miss=8156 (00000000 00000000 00011111 11011100)
+
+↳ core/mw_core.c:684 clamp_i32(43, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=43 (00000000 00000000 00000000 00101011)
+↵
+  684: return_value_clamp_i32$0=43 (00000000 00000000 00000000 00101011)
+  684: lim=129 (00000000 00000000 00000000 10000001)
+  685: lim=129 (00000000 00000000 00000000 10000001)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(373l)
+
+↳ core/mw_core.c:124 clamp_i64(373l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=373l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 01110101)
+↵
+  124: return_value_clamp_i64=373l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 01110101)
+  124: goto_symex$$return_value$$sat_i32=373 (00000000 00000000 00000001 01110101)
+↵
+  667: return_value_sat_i32=373 (00000000 00000000 00000001 01110101)
+
+↳ core/mw_core.c:667 clamp_i32(373, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=373 (00000000 00000000 00000001 01110101)
+↵
+  667: return_value_clamp_i32=373 (00000000 00000000 00000001 01110101)
+  667: st.ai_trust_pm=373 (00000000 00000000 00000001 01110101)
+↵
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 1592305152u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-19879, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-19879 (11111111 11111111 10110010 01011001)
+↵
+  683: return_value_clamp_i32=-19879 (11111111 11111111 10110010 01011001)
+
+↳ core/mw_core.c:683 abs_sat(16677)
+
+↳ core/mw_core.c:129 sat_i32(16677l)
+
+↳ core/mw_core.c:124 clamp_i64(16677l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=16677l (00000000 00000000 00000000 00000000 00000000 00000000 01000001 00100101)
+↵
+  124: return_value_clamp_i64=16677l (00000000 00000000 00000000 00000000 00000000 00000000 01000001 00100101)
+  124: goto_symex$$return_value$$sat_i32=16677 (00000000 00000000 01000001 00100101)
+↵
+  129: return_value_sat_i32=16677 (00000000 00000000 01000001 00100101)
+  129: goto_symex$$return_value$$abs_sat=16677 (00000000 00000000 01000001 00100101)
+↵
+  683: miss=16677 (00000000 00000000 01000001 00100101)
+
+↳ core/mw_core.c:684 clamp_i32(-2147474524, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  684: return_value_clamp_i32$0=0 (00000000 00000000 00000000 00000000)
+  684: lim=0 (00000000 00000000 00000000 00000000)
+  685: lim=0 (00000000 00000000 00000000 00000000)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(348l)
+
+↳ core/mw_core.c:124 clamp_i64(348l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=348l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 01011100)
+↵
+  124: return_value_clamp_i64=348l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 01011100)
+  124: goto_symex$$return_value$$sat_i32=348 (00000000 00000000 00000001 01011100)
+↵
+  667: return_value_sat_i32=348 (00000000 00000000 00000001 01011100)
+
+↳ core/mw_core.c:667 clamp_i32(348, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=348 (00000000 00000000 00000001 01011100)
+↵
+  667: return_value_clamp_i32=348 (00000000 00000000 00000001 01011100)
+  667: st.ai_trust_pm=348 (00000000 00000000 00000001 01011100)
+↵
+  681: h=134217731u (00001000 00000000 00000000 00000011)
+  681: h=1024u (00000000 00000000 00000100 00000000)
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 1088922144u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(268437980, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=20000 (00000000 00000000 01001110 00100000)
+↵
+  683: return_value_clamp_i32=20000 (00000000 00000000 01001110 00100000)
+
+↳ core/mw_core.c:683 abs_sat(-23202)
+
+↳ core/mw_core.c:129 sat_i32(23202l)
+
+↳ core/mw_core.c:124 clamp_i64(23202l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=23202l (00000000 00000000 00000000 00000000 00000000 00000000 01011010 10100010)
+↵
+  124: return_value_clamp_i64=23202l (00000000 00000000 00000000 00000000 00000000 00000000 01011010 10100010)
+  124: goto_symex$$return_value$$sat_i32=23202 (00000000 00000000 01011010 10100010)
+↵
+  129: return_value_sat_i32=23202 (00000000 00000000 01011010 10100010)
+  129: goto_symex$$return_value$$abs_sat=23202 (00000000 00000000 01011010 10100010)
+↵
+  683: miss=23202 (00000000 00000000 01011010 10100010)
+
+↳ core/mw_core.c:684 clamp_i32(96, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=96 (00000000 00000000 00000000 01100000)
+↵
+  684: return_value_clamp_i32$0=96 (00000000 00000000 00000000 01100000)
+  684: lim=288 (00000000 00000000 00000001 00100000)
+  685: lim=288 (00000000 00000000 00000001 00100000)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, -25)
+
+↳ core/mw_core.c:667 sat_i32(323l)
+
+↳ core/mw_core.c:124 clamp_i64(323l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=323l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 01000011)
+↵
+  124: return_value_clamp_i64=323l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 01000011)
+  124: goto_symex$$return_value$$sat_i32=323 (00000000 00000000 00000001 01000011)
+↵
+  667: return_value_sat_i32=323 (00000000 00000000 00000001 01000011)
+
+↳ core/mw_core.c:667 clamp_i32(323, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=323 (00000000 00000000 00000001 01000011)
+↵
+  667: return_value_clamp_i32=323 (00000000 00000000 00000001 01000011)
+  667: st.ai_trust_pm=323 (00000000 00000000 00000001 01000011)
+↵
+  681: h=0u (00000000 00000000 00000000 00000000)
+  681: h=33554435u (00000010 00000000 00000000 00000011)
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 3538403233u)
+  146: goto_symex$$return_value$$reached=0u (00000000 00000000 00000000 00000000)
+↵
+  682: return_value_reached=0u (00000000 00000000 00000000 00000000)
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 3873940480u)
+  146: goto_symex$$return_value$$reached=0u (00000000 00000000 00000000 00000000)
+↵
+  682: return_value_reached=0u (00000000 00000000 00000000 00000000)
+  681: h=2u (00000000 00000000 00000000 00000010)
+
+↳ core/mw_core.c:682 reached(2214658573u, 3288340256u)
+  146: goto_symex$$return_value$$reached=0u (00000000 00000000 00000000 00000000)
+↵
+  682: return_value_reached=0u (00000000 00000000 00000000 00000000)
+  681: h=3u (00000000 00000000 00000000 00000011)
+
+↳ core/mw_core.c:682 reached(2214658573u, 1744863268u)
+  146: goto_symex$$return_value$$reached=1u (00000000 00000000 00000000 00000001)
+↵
+  682: return_value_reached=1u (00000000 00000000 00000000 00000001)
+
+↳ core/mw_core.c:683 clamp_i32(-3741, -20000, 20000)
+  114: goto_symex$$return_value$$clamp_i32=-3741 (11111111 11111111 11110001 01100011)
+↵
+  683: return_value_clamp_i32=-3741 (11111111 11111111 11110001 01100011)
+
+↳ core/mw_core.c:683 abs_sat(539)
+
+↳ core/mw_core.c:129 sat_i32(539l)
+
+↳ core/mw_core.c:124 clamp_i64(539l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=539l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 00011011)
+↵
+  124: return_value_clamp_i64=539l (00000000 00000000 00000000 00000000 00000000 00000000 00000010 00011011)
+  124: goto_symex$$return_value$$sat_i32=539 (00000000 00000000 00000010 00011011)
+↵
+  129: return_value_sat_i32=539 (00000000 00000000 00000010 00011011)
+  129: goto_symex$$return_value$$abs_sat=539 (00000000 00000000 00000010 00011011)
+↵
+  683: miss=539 (00000000 00000000 00000010 00011011)
+
+↳ core/mw_core.c:684 clamp_i32(344, 0, 10000)
+  114: goto_symex$$return_value$$clamp_i32=344 (00000000 00000000 00000001 01011000)
+↵
+  684: return_value_clamp_i32$0=344 (00000000 00000000 00000001 01011000)
+  684: lim=1032 (00000000 00000000 00000100 00001000)
+  685: lim=600 (00000000 00000000 00000010 01011000)
+
+↳ core/mw_core.c:686 trust_add(&st!0@1, 2)
+
+↳ core/mw_core.c:667 sat_i32(325l)
+
+↳ core/mw_core.c:124 clamp_i64(325l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=325l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 01000101)
+↵
+  124: return_value_clamp_i64=325l (00000000 00000000 00000000 00000000 00000000 00000000 00000001 01000101)
+  124: goto_symex$$return_value$$sat_i32=325 (00000000 00000000 00000001 01000101)
+↵
+  667: return_value_sat_i32=325 (00000000 00000000 00000001 01000101)
+
+↳ core/mw_core.c:667 clamp_i32(325, 0, 1000)
+  114: goto_symex$$return_value$$clamp_i32=325 (00000000 00000000 00000001 01000101)
+↵
+  667: return_value_clamp_i32=325 (00000000 00000000 00000001 01000101)
+  667: st.ai_trust_pm=325 (00000000 00000000 00000001 01000101)
+↵
+  681: h=515u (00000000 00000000 00000010 00000011)
+  681: h=524291u (00000000 00001000 00000000 00000011)
+↵
+
+↳ core/mw_core.c:732 pred_store(&st!0@1, &in!0@1)
+↵
+  756: goto_symex$$return_value$$ai_authority=2u (00000000 00000000 00000000 00000010)
+↵
+  930: auth=2u (00000000 00000000 00000000 00000010)
+
+↳ core/mw_core.c:932 mw_lat_accel_mm_s2(0, -370480, -16384)
+
+↳ core/mw_core.c:311 clamp_i64(0l, -60000l, 60000l)
+  119: goto_symex$$return_value$$clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+↵
+  311: return_value_clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  311: v=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  312: v2=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  313: steer=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  314: road=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+↳ core/mw_core.c:315 sat_i32(0l)
+
+↳ core/mw_core.c:124 clamp_i64(0l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+↵
+  124: return_value_clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  124: goto_symex$$return_value$$sat_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  315: return_value_sat_i32=0 (00000000 00000000 00000000 00000000)
+  315: goto_symex$$return_value$$mw_lat_accel_mm_s2=0 (00000000 00000000 00000000 00000000)
+↵
+  932: return_value_mw_lat_accel_mm_s2=0 (00000000 00000000 00000000 00000000)
+
+↳ core/mw_core.c:932 abs_sat(0)
+
+↳ core/mw_core.c:129 sat_i32(0l)
+
+↳ core/mw_core.c:124 clamp_i64(0l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+↵
+  124: return_value_clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  124: goto_symex$$return_value$$sat_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  129: return_value_sat_i32=0 (00000000 00000000 00000000 00000000)
+  129: goto_symex$$return_value$$abs_sat=0 (00000000 00000000 00000000 00000000)
+↵
+  932: return_value_abs_sat=0 (00000000 00000000 00000000 00000000)
+  941: st.lc_target_lane=-1 (11111111 11111111 11111111 11111111)
+
+↳ core/mw_core.c:943 shoulder_reachable(&w!0@1)
+  200: goto_symex$$return_value$$shoulder_reachable=0u (00000000 00000000 00000000 00000000)
+↵
+  943: return_value_shoulder_reachable=0u (00000000 00000000 00000000 00000000)
+  945: st.phase_t0=2214658573u (10000100 00000001 00000010 00001101)
+  984: goto_symex$$return_value$$rmf_logic=2u (00000000 00000000 00000000 00000010)
+↵
+  1112: auth=2u (00000000 00000000 00000000 00000010)
+  1118: rw=-370480 (11111111 11111010 01011000 11010000)
+
+↳ core/mw_core.c:1119 rmf_accel(&in!0@1, &w!0@1, &st!0@1, 2u)
+
+↳ core/mw_core.c:1024 clamp_i32(32, -4000, 0)
+↵
+↵
+
+↳ core/mw_core.c:1129 aeb_decel(&in!0@1, &w!0@1)
+
+↳ core/mw_core.c:448 tgt_view(in!0@1.targets, &w!0@1, &t!0@1)
+
+↳ core/mw_core.c:367 clamp_i64(-985162418063561l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ core/mw_core.c:369 clamp_i32(-2147465847, -20000, 20000)
+↵
+
+↳ core/mw_core.c:370 clamp_i32(10179, 0, 60000)
+↵
+
+↳ core/mw_core.c:371 clamp_i32(29924, 0, 30000)
+↵
+↵
+
+↳ core/mw_core.c:449 clamp_i32(0, 0, 4000)
+↵
+
+↳ core/mw_core.c:448 tgt_view(in!0@1.targets + 1l, &w!0@1, &t!0@1)
+
+↳ core/mw_core.c:367 clamp_i64(-985163719030224l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ core/mw_core.c:369 clamp_i32(-19136, -20000, 20000)
+↵
+
+↳ core/mw_core.c:370 clamp_i32(47931, 0, 60000)
+↵
+
+↳ core/mw_core.c:371 clamp_i32(16118, 0, 30000)
+↵
+↵
+
+↳ core/mw_core.c:449 clamp_i32(0, 0, 4000)
+↵
+
+↳ core/mw_core.c:448 tgt_view(in!0@1.targets + 2l, &w!0@1, &t!0@1)
+
+↳ core/mw_core.c:367 clamp_i64(-703687596513102l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ core/mw_core.c:369 clamp_i32(-26498, -20000, 20000)
+↵
+
+↳ core/mw_core.c:370 clamp_i32(33335, 0, 60000)
+↵
+
+↳ core/mw_core.c:371 clamp_i32(26129, 0, 30000)
+↵
+↵
+
+↳ core/mw_core.c:449 clamp_i32(0, 0, 4000)
+↵
+
+↳ core/mw_core.c:448 tgt_view(in!0@1.targets + 3l, &w!0@1, &t!0@1)
+
+↳ core/mw_core.c:367 clamp_i64(-985162573223758l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ core/mw_core.c:369 clamp_i32(-14248, -20000, 20000)
+↵
+
+↳ core/mw_core.c:370 clamp_i32(8600, 0, 60000)
+↵
+
+↳ core/mw_core.c:371 clamp_i32(1074292338, 0, 30000)
+↵
+↵
+
+↳ core/mw_core.c:449 clamp_i32(0, 0, 4000)
+↵
+
+↳ core/mw_core.c:448 tgt_view(in!0@1.targets + 4l, &w!0@1, &t!0@1)
+
+↳ core/mw_core.c:367 clamp_i64(-987361542216563l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ core/mw_core.c:369 clamp_i32(-8153, -20000, 20000)
+↵
+
+↳ core/mw_core.c:370 clamp_i32(41042, 0, 60000)
+↵
+
+↳ core/mw_core.c:371 clamp_i32(29930, 0, 30000)
+↵
+↵
+
+↳ core/mw_core.c:449 clamp_i32(0, 0, 4000)
+↵
+
+↳ core/mw_core.c:448 tgt_view(in!0@1.targets + 5l, &w!0@1, &t!0@1)
+
+↳ core/mw_core.c:367 clamp_i64(-987361471416272l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ core/mw_core.c:369 clamp_i32(-3817, -20000, 20000)
+↵
+
+↳ core/mw_core.c:370 clamp_i32(27205, 0, 60000)
+↵
+
+↳ core/mw_core.c:371 clamp_i32(28069, 0, 30000)
+↵
+↵
+
+↳ core/mw_core.c:449 clamp_i32(0, 0, 4000)
+↵
+
+↳ core/mw_core.c:448 tgt_view(in!0@1.targets + 6l, &w!0@1, &t!0@1)
+
+↳ core/mw_core.c:367 clamp_i64(-580542294202118l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ core/mw_core.c:369 clamp_i32(-14831, -20000, 20000)
+↵
+
+↳ core/mw_core.c:370 clamp_i32(20529, 0, 60000)
+↵
+
+↳ core/mw_core.c:371 clamp_i32(28069, 0, 30000)
+↵
+↵
+
+↳ core/mw_core.c:449 clamp_i32(0, 0, 4000)
+↵
+
+↳ core/mw_core.c:448 tgt_view(in!0@1.targets + 7l, &w!0@1, &t!0@1)
+
+↳ core/mw_core.c:367 clamp_i64(-985162573363872l, -1125899906842624l, 1125899906842624l)
+↵
+
+↳ core/mw_core.c:369 clamp_i32(-14175, -20000, 20000)
+↵
+
+↳ core/mw_core.c:370 clamp_i32(51059, 0, 60000)
+↵
+
+↳ core/mw_core.c:371 clamp_i32(29874, 0, 30000)
+↵
+↵
+
+↳ core/mw_core.c:449 clamp_i32(0, 0, 4000)
+↵
+↵
+
+↳ core/mw_core.c:1136 clamp_i32(0, -4000, 3000)
+↵
+
+↳ core/mw_core.c:1138 clamp_i32(-371006, -600000, 600000)
+  114: goto_symex$$return_value$$clamp_i32=-371006 (11111111 11111010 01010110 11000010)
+↵
+  1138: last=-371006 (11111111 11111010 01010110 11000010)
+
+↳ core/mw_core.c:1139 clamp_i32(-370480, -371706, -370306)
+  114: goto_symex$$return_value$$clamp_i32=-370480 (11111111 11111010 01011000 11010000)
+↵
+  1139: rw=-370480 (11111111 11111010 01011000 11010000)
+
+↳ core/mw_core.c:1140 clamp_i32(-370480, -600000, 600000)
+  114: goto_symex$$return_value$$clamp_i32=-370480 (11111111 11111010 01011000 11010000)
+↵
+  1140: rw=-370480 (11111111 11111010 01011000 11010000)
+
+↳ core/mw_core.c:1141 mw_lat_accel_mm_s2(0, -370480, -16384)
+
+↳ core/mw_core.c:311 clamp_i64(0l, -60000l, 60000l)
+  119: goto_symex$$return_value$$clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+↵
+  311: return_value_clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  311: v=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  312: v2=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  313: steer=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  314: road=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+↳ core/mw_core.c:315 sat_i32(0l)
+
+↳ core/mw_core.c:124 clamp_i64(0l, -2147483648l, 2147483647l)
+  119: goto_symex$$return_value$$clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+↵
+  124: return_value_clamp_i64=0l (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+  124: goto_symex$$return_value$$sat_i32=0 (00000000 00000000 00000000 00000000)
+↵
+  315: return_value_sat_i32=0 (00000000 00000000 00000000 00000000)
+  315: goto_symex$$return_value$$mw_lat_accel_mm_s2=0 (00000000 00000000 00000000 00000000)
+↵
+  1141: lat=0 (00000000 00000000 00000000 00000000)
+
+↳ core/mw_core.c:1142 elapsed_ms(2214658573u, 2080366849u)
+  140: d=134291724u (00001000 00000001 00100001 00001100)
+  141: goto_symex$$return_value$$elapsed_ms=134291724u (00001000 00000001 00100001 00001100)
+↵
+  1142: el=134291724u (00001000 00000001 00100001 00001100)
+  1150: rear=0 (00000000 00000000 00000000 00000000)
+  1166: out.phase=6u (00000000 00000000 00000000 00000110)
+
+↳ core/mw_core.c:1193 is_rmf(6u)
+↵
+↵
+
+↳ mwp_check_step(&pre!0@1, &in!0@1, &st!0@1, &out!0@1)
+
+↳ proofs/mw_proof.c:175 mwp_driver_ok(&in!0@1)
+
+↳ proofs/mw_proof.c:76 mw_validate_driver_prop(&in!0@1.driver)
+↵
+↵
+
+↳ proofs/mw_proof.c:180 mwp_clamp_i32(0, -9000, 9000)
+↵
+
+↳ proofs/mw_proof.c:182 mwp_is_rmf(3u)
+↵
+
+↳ proofs/mw_proof.c:183 mwp_is_rmf(6u)
+↵
+
+↳ proofs/mw_proof.c:185 mwp_elapsed(2214658573u, 0u)
+↵
+
+↳ proofs/mw_proof.c:186 mwp_elapsed(2214658573u, 2080366849u)
+↵
+
+↳ proofs/mw_proof.c:206 mwp_rate_limit(-370480, 0)
+
+↳ proofs/mw_proof.c:89 mwp_clamp_i32(0, -600000, 600000)
+↵
+
+↳ proofs/mw_proof.c:90 mwp_clamp_i32(0, 8393636, 8395036)
+↵
+
+↳ proofs/mw_proof.c:91 mwp_clamp_i32(0, -600000, 600000)
+↵
+↵
+
+↳ proofs/mw_proof.c:212 mwp_clamp_i32(0, 0, 60000)
+↵
+
+↳ proofs/mw_proof.c:212 mwp_clamp_i32(-16384, -20000, 20000)
+↵
+
+↳ proofs/mw_proof.c:212 mw_lat_accel_mm_s2(0, -370480, 0)
+
+↳ core/mw_core.c:311 clamp_i64(0l, -60000l, 60000l)
+↵
+
+↳ core/mw_core.c:315 sat_i32(1l)
+
+↳ core/mw_core.c:124 clamp_i64(0l, -2147483648l, 2147483647l)
+↵
+↵
+↵
+
+↳ proofs/mw_proof.c:228 mwp_phase_edge_ok(3u, 6u)
+  58: ok=0 (00000000 00000000 00000000 00000000)
+  68: goto_symex$$return_value$$mwp_phase_edge_ok=0 (00000000 00000000 00000000 00000000)
+↵
+  228: return_value_mwp_phase_edge_ok=0 (00000000 00000000 00000000 00000000)
+
+Violated property:
+  file proofs/mw_proof.c function mwp_check_step line 228 thread 0
+  P3b every phase change is an edge of the documented graph
+  return_value_mwp_phase_edge_ok != 0
+
+
+
+** 1 of 1 failed (2 iterations)
+VERIFICATION FAILED

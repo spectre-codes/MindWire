@@ -55,7 +55,11 @@ int mwp_phase_edge_ok(uint32_t from, uint32_t to)
          * once) the same tick moves on to RMF_STOPPING. Found by proofs/selftest.c, see PROOFS.md. */
         ok = (to == MW_PH_NORMAL) || (to == MW_PH_RMF_HOLD) || (to == MW_PH_RMF_STOPPING);
     } else if (from == MW_PH_RMF_HOLD) {
-        ok = (to == MW_PH_NORMAL) || (to == MW_PH_RMF_LANE_CHANGE) || (to == MW_PH_RMF_STOPPING);
+        /* RMF_HOLD -> RMF_STOPPED passes through RMF_STOPPING in the same tick (no shoulder when lane
+         * changes become legal, car already below MW_RMF_STOP_SPEED_MM_S). Found by CBMC (P3b
+         * counterexample, see PROOFS.md); P3k pins the exact conditions. */
+        ok = (to == MW_PH_NORMAL) || (to == MW_PH_RMF_LANE_CHANGE) || (to == MW_PH_RMF_STOPPING) ||
+             (to == MW_PH_RMF_STOPPED);
     } else if (from == MW_PH_RMF_LANE_CHANGE) {
         ok = (to == MW_PH_NORMAL) || (to == MW_PH_RMF_HOLD) || (to == MW_PH_RMF_STOPPING);
     } else if (from == MW_PH_RMF_STOPPING) {
@@ -226,6 +230,11 @@ void mwp_check_step(const mw_core_state_t *pre, const mw_core_in_t *in,
                 ((out->phase == MW_PH_RMF_HOLD) || (out->phase == MW_PH_RMF_STOPPING))),
                "P3a DRIVER -> other only from the ASK2 check-in after Q2 failed, >= 5 s after the first warning");
     MWP_ASSERT(mwp_phase_edge_ok(pre->phase, out->phase), "P3b every phase change is an edge of the documented graph");
+    MWP_ASSERT(!((pre->phase == MW_PH_RMF_HOLD) && (out->phase == MW_PH_RMF_STOPPED)) ||
+               (((ev & MW_EV_LC_ALLOWED) != 0u) && ((ev & MW_EV_STOPPED) != 0u) &&
+                (mwp_clamp_i32(in->ego.speed_mm_s, 0, MW_SPEED_MAX_MM_S) < MW_RMF_STOP_SPEED_MM_S) &&
+                (el_post >= MW_R79_RMF_LC_DELAY_MS)),
+               "P3k RMF_HOLD -> RMF_STOPPED in one tick only at the 5 s mark (LC_ALLOWED), already stopped");
     MWP_ASSERT(((ev & MW_EV_RMF_START) != 0u) == ((pre->phase <= MW_PH_ASK2) && post_rmf),
                "P3c RMF_START is raised exactly when the intervention starts");
     MWP_ASSERT(((ev & MW_EV_RMF_START) == 0u) || (post->rmf_t0 == in->tick),
@@ -344,6 +353,14 @@ void mwp_ghost_init(mwp_ghost_t *g, uint32_t t)
     g->drv_run = 0u;
 }
 
+/* Ghost counters saturate at 2^62 ms (about 146 million years), so +1 never wraps and J stays
+ * inductive; a saturated counter is far above every bound the properties compare it with. */
+#define MWP_GHOST_SAT     ((uint64_t)1 << 62)
+static uint64_t mwp_inc(uint64_t x)
+{
+    return (x >= MWP_GHOST_SAT) ? MWP_GHOST_SAT : (x + 1u);
+}
+
 void mwp_ghost_step(const mwp_ghost_t *g, const mw_core_in_t *in, const mw_core_out_t *out, mwp_ghost_t *g2)
 {
     const uint32_t ev = out->events;
@@ -351,7 +368,7 @@ void mwp_ghost_step(const mwp_ghost_t *g, const mw_core_in_t *in, const mw_core_
                    (in->driver.hand_wheel_rate_mrad_s <= MWP_CORE_JERK_MRAD_S);
     *g2 = *g;
     g2->t = in->tick;
-    g2->drv_run = ok ? (g->drv_run + 1u) : 0u;
+    g2->drv_run = ok ? mwp_inc(g->drv_run) : 0u;
     if ((ev & MW_EV_Q1_START) != 0u) {
         g2->warned = 1u;
         g2->q1_fail = 0u;
@@ -359,7 +376,7 @@ void mwp_ghost_step(const mwp_ghost_t *g, const mw_core_in_t *in, const mw_core_
         g2->q2_fail = 0u;
         g2->since_warn = 0u;
     } else {
-        g2->since_warn = g->since_warn + 1u;
+        g2->since_warn = mwp_inc(g->since_warn);
     }
     if ((ev & MW_EV_Q1_FAIL) != 0u) {
         g2->q1_fail = 1u;
@@ -374,13 +391,13 @@ void mwp_ghost_step(const mwp_ghost_t *g, const mw_core_in_t *in, const mw_core_
         g2->rmf = 1u;
         g2->since_rmf = 0u;
     } else {
-        g2->since_rmf = g->since_rmf + 1u;
+        g2->since_rmf = mwp_inc(g->since_rmf);
     }
 }
 
 /* J: the history invariant. ASK phases keep the first-warning tick in rmf_t0 and the ghost flags of
  * this question sequence; RMF phases keep the RMF_START tick; the gesture timer never exceeds the run
- * of valid jerk-free driver ticks. 64-bit ghost counters are bounded so that +1 cannot wrap. */
+ * of valid jerk-free driver ticks. */
 #define MWP_LO32(x)       ((uint32_t)((x) & 0xFFFFFFFFu))
 #define MWP_ASKING(st)    (((st)->phase == MW_PH_ASK1) || ((st)->phase == MW_PH_ASK2))
 #define MWP_QS(st)        ((st)->q_started & (MWP_CORE_QS_DONE | MWP_CORE_QS_Q2))
@@ -389,9 +406,10 @@ void mwp_ghost_step(const mwp_ghost_t *g, const mw_core_in_t *in, const mw_core_
 #define MWP_CHECKIN(st)   (((st)->phase == MW_PH_ASK2) && (MWP_QS(st) == (MWP_CORE_QS_DONE | MWP_CORE_QS_Q2)))
 #define MWP_J_PARTS(X) \
     X(mwp_state_sane(st), "J0 S holds") \
-    X((g->since_warn < ((uint64_t)1 << 62)) && (g->since_rmf < ((uint64_t)1 << 62)) && \
-      (g->drv_run < ((uint64_t)1 << 62)), "J1 ghost counters bounded") \
-    X(!MWP_ASKING(st) || ((g->warned != 0u) && (st->rmf_t0 == (uint32_t)(g->t - MWP_LO32(g->since_warn)))), \
+    X((g->since_warn <= MWP_GHOST_SAT) && (g->since_rmf <= MWP_GHOST_SAT) && (g->drv_run <= MWP_GHOST_SAT), \
+      "J1 ghost counters within their saturation bound") \
+    X(!MWP_ASKING(st) || ((g->warned != 0u) && ((g->since_warn >= MWP_GHOST_SAT) || \
+                                                (st->rmf_t0 == (uint32_t)(g->t - MWP_LO32(g->since_warn))))), \
       "J2 while asking, rmf_t0 is the tick of the first warning") \
     X((st->phase != MW_PH_ASK1) || ((g->q2_start == 0u) && (g->q2_fail == 0u)), \
       "J3 in ASK1 no Q2 has started in this sequence") \
@@ -399,7 +417,8 @@ void mwp_ghost_step(const mwp_ghost_t *g, const mw_core_in_t *in, const mw_core_
     X(!MWP_PAUSE(st) || ((g->q2_start == 0u) && (g->q2_fail == 0u)), "J5 in the pause, Q2 has not started") \
     X(!MWP_Q2RUN(st) || ((g->q2_start != 0u) && (g->q2_fail == 0u)), "J6 while Q2 runs, Q2 has started and not failed") \
     X(!MWP_CHECKIN(st) || ((g->q2_start != 0u) && (g->q2_fail != 0u)), "J7 in the check-in, Q2 failed") \
-    X(!mwp_is_rmf(st->phase) || ((g->rmf != 0u) && (st->rmf_t0 == (uint32_t)(g->t - MWP_LO32(g->since_rmf)))), \
+    X(!mwp_is_rmf(st->phase) || ((g->rmf != 0u) && ((g->since_rmf >= MWP_GHOST_SAT) || \
+                                                    (st->rmf_t0 == (uint32_t)(g->t - MWP_LO32(g->since_rmf))))), \
       "J8 during an intervention, rmf_t0 is the tick of RMF_START") \
     X(!(mwp_is_rmf(st->phase) || MWP_CHECKIN(st)) || ((uint64_t)st->purposeful_ms <= g->drv_run), \
       "J9 in the check-in and the intervention, the gesture timer <= the run of valid jerk-free driver ticks")

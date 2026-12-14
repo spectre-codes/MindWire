@@ -86,9 +86,9 @@ typedef struct mwp_ghost {
     uint32_t q2_start;
     uint32_t q2_fail;
     uint32_t rmf;          /* an RMF_START happened */
-    uint64_t since_warn;   /* true ms since the last Q1_START (not wrapped) */
-    uint64_t since_rmf;    /* true ms since the last RMF_START */
-    uint64_t drv_run;      /* consecutive ticks with valid, jerk-free driver input, ending now */
+    uint64_t since_warn;   /* true ms since the last Q1_START (not wrapped; saturates at 2^62) */
+    uint64_t since_rmf;    /* true ms since the last RMF_START (saturates at 2^62) */
+    uint64_t drv_run;      /* consecutive ticks with valid, jerk-free driver input, ending now (sat.) */
 } mwp_ghost_t;
 
 void mwp_ghost_init(mwp_ghost_t *g, uint32_t t);

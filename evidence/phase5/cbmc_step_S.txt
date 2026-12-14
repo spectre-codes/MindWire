@@ -1,0 +1,462 @@
+# MINDWIRE Phase 5 item 2: CBMC run 'step_S'
+# date: 2026-12-14T17:38:29Z; container mw-verify-tools; cbmc 5.95.1 (cbmc-5.95.1)
+# core/mw_core.c md5: ec9b3c04abb2ff1189f2676514cbbc2c
+# cmd: cbmc proofs/harness_step.c proofs/mw_proof.c core/mw_core.c -Iinclude -Iproofs -DMWP_CBMC --bounds-check --pointer-check --signed-overflow-check --undefined-shift-check --conversion-check --div-by-zero-check --unwind 66 --unwinding-assertions --slice-formula --property main.assertion.1 --property mwp_state_sane_assert.assertion.1 --property mwp_state_sane_assert.assertion.2 --property mwp_state_sane_assert.assertion.3 --property mwp_state_sane_assert.assertion.4 --property mwp_state_sane_assert.assertion.5 --property mwp_state_sane_assert.assertion.6 --property mwp_state_sane_assert.assertion.7 --property mwp_state_sane_assert.assertion.8 --property mwp_state_sane_assert.assertion.9
+CBMC version 5.95.1 (cbmc-5.95.1) 64-bit x86_64 linux
+Parsing proofs/harness_step.c
+Parsing proofs/mw_proof.c
+Parsing core/mw_core.c
+Converting
+Type-checking harness_step
+Type-checking mw_core
+Type-checking mw_proof
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 8 object bits, 56 offset bits (default)
+Starting Bounded Model Checking
+Unwinding loop mw_core_init.0 iteration 1 file core/mw_core.c line 1062 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 2 file core/mw_core.c line 1062 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 3 file core/mw_core.c line 1062 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 4 file core/mw_core.c line 1062 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 5 file core/mw_core.c line 1062 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 6 file core/mw_core.c line 1062 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 7 file core/mw_core.c line 1062 function mw_core_init thread 0
+Unwinding loop mw_core_init.0 iteration 8 file core/mw_core.c line 1062 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 1 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 2 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 3 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 4 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 5 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 6 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 7 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 8 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 9 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 10 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 11 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 12 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 13 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 14 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 15 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 16 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 17 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 18 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 19 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 20 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 21 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 22 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 23 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 24 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 25 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 26 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 27 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 28 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 29 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 30 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 31 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 32 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 33 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 34 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 35 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 36 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 37 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 38 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 39 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 40 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 41 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 42 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 43 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 44 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 45 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 46 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 47 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 48 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 49 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 50 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 51 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 52 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 53 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 54 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 55 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 56 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 57 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 58 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 59 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 60 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 61 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 62 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 63 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop mw_core_init.1 iteration 64 file core/mw_core.c line 1065 function mw_core_init thread 0
+Unwinding loop pred_clear.0 iteration 1 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 2 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 3 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 4 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 5 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 6 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 7 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 8 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 9 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 10 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 11 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 12 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 13 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 14 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 15 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 16 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 17 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 18 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 19 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 20 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 21 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 22 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 23 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 24 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 25 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 26 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 27 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 28 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 29 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 30 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 31 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 32 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 33 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 34 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 35 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 36 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 37 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 38 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 39 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 40 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 41 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 42 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 43 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 44 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 45 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 46 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 47 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 48 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 49 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 50 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 51 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 52 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 53 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 54 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 55 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 56 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 57 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 58 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 59 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 60 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 61 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 62 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 63 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 64 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 1 file core/mw_core.c line 267 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 2 file core/mw_core.c line 267 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 3 file core/mw_core.c line 267 function mw_validate_rescue_prop thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 1 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 2 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 3 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 4 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 5 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 6 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 7 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop lane_busy_alongside.0 iteration 8 file core/mw_core.c line 387 function lane_busy_alongside thread 0
+Unwinding loop pred_clear.0 iteration 1 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 2 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 3 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 4 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 5 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 6 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 7 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 8 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 9 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 10 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 11 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 12 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 13 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 14 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 15 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 16 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 17 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 18 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 19 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 20 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 21 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 22 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 23 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 24 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 25 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 26 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 27 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 28 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 29 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 30 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 31 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 32 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 33 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 34 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 35 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 36 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 37 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 38 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 39 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 40 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 41 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 42 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 43 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 44 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 45 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 46 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 47 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 48 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 49 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 50 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 51 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 52 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 53 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 54 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 55 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 56 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 57 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 58 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 59 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 60 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 61 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 62 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 63 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 64 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_check.0 iteration 1 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 2 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 3 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 4 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 5 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 6 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 7 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 8 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 9 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 10 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 11 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 12 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 13 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 14 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 15 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 16 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 17 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 18 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 19 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 20 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 21 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 22 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 23 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 24 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 25 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 26 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 27 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 28 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 29 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 30 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 31 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 32 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 33 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 34 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 35 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 36 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 37 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 38 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 39 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 40 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 41 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 42 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 43 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 44 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 45 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 46 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 47 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 48 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 49 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 50 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 51 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 52 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 53 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 54 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 55 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 56 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 57 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 58 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 59 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 60 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 61 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 62 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 63 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_check.0 iteration 64 file core/mw_core.c line 680 function pred_check thread 0
+Unwinding loop pred_store.0 iteration 1 file core/mw_core.c line 707 function pred_store thread 0
+Unwinding loop pred_store.0 iteration 2 file core/mw_core.c line 707 function pred_store thread 0
+Unwinding loop pred_store.0 iteration 3 file core/mw_core.c line 707 function pred_store thread 0
+Unwinding loop pred_clear.0 iteration 1 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 2 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 3 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 4 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 5 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 6 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 7 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 8 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 9 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 10 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 11 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 12 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 13 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 14 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 15 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 16 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 17 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 18 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 19 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 20 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 21 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 22 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 23 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 24 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 25 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 26 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 27 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 28 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 29 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 30 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 31 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 32 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 33 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 34 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 35 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 36 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 37 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 38 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 39 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 40 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 41 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 42 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 43 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 44 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 45 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 46 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 47 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 48 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 49 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 50 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 51 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 52 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 53 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 54 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 55 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 56 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 57 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 58 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 59 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 60 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 61 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 62 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 63 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop pred_clear.0 iteration 64 file core/mw_core.c line 659 function pred_clear thread 0
+Unwinding loop lane_check.0 iteration 1 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 2 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 3 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 4 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 5 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 6 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 7 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 8 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 1 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 2 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 3 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 4 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 5 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 6 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 7 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 8 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop aeb_decel.0 iteration 1 file core/mw_core.c line 447 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 2 file core/mw_core.c line 447 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 3 file core/mw_core.c line 447 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 4 file core/mw_core.c line 447 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 5 file core/mw_core.c line 447 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 6 file core/mw_core.c line 447 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 7 file core/mw_core.c line 447 function aeb_decel thread 0
+Unwinding loop aeb_decel.0 iteration 8 file core/mw_core.c line 447 function aeb_decel thread 0
+Unwinding loop lane_check.0 iteration 1 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 2 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 3 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 4 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 5 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 6 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 7 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop lane_check.0 iteration 8 file core/mw_core.c line 413 function lane_check thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 1 file core/mw_core.c line 267 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 2 file core/mw_core.c line 267 function mw_validate_rescue_prop thread 0
+Unwinding loop mw_validate_rescue_prop.0 iteration 3 file core/mw_core.c line 267 function mw_validate_rescue_prop thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 1 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 2 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 3 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 4 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 5 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 6 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 7 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
+Unwinding loop mwp_aeb_threat.0 iteration 8 file proofs/mw_proof.c line 106 function mwp_aeb_threat thread 0
+Runtime Symex: 1.84749s
+size of program expression: 53395 steps
+slicing removed 16448 assignments
+Generated 10 VCC(s), 9 remaining after simplification
+Runtime Postprocess Equation: 0.0240532s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.951835s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 2.673e-06s
+Solving with MiniSAT 2.2.1 with simplifier
+1463724 variables, 6249405 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 15.3248s
+Runtime decision procedure: 16.2774s
+
+** Results:
+proofs/harness_step.c function main
+[main.assertion.1] line 29 S-base: S holds after mw_core_init for every seed: SUCCESS
+
+proofs/mw_proof.c function mwp_state_sane_assert
+[mwp_state_sane_assert.assertion.1] line 165 S-ind: S1 phase is one of the 7 defined phases: SUCCESS
+[mwp_state_sane_assert.assertion.2] line 165 S-ind: S2 authority is DRIVER exactly in NORMAL/ASK1/ASK2, else RESCUE or FALLBACK: SUCCESS
+[mwp_state_sane_assert.assertion.3] line 165 S-ind: S3 q_side is NONE, LEFT or RIGHT: SUCCESS
+[mwp_state_sane_assert.assertion.4] line 165 S-ind: S4 last road-wheel command within +/-MW_ROAD_WHEEL_MAX_URAD: SUCCESS
+[mwp_state_sane_assert.assertion.5] line 165 S-ind: S5 lc_active is 0/1 and is 1 exactly in RMF_LANE_CHANGE: SUCCESS
+[mwp_state_sane_assert.assertion.6] line 165 S-ind: S6 lc_target_lane is UNSET, the shoulder or a lane index 0..5: SUCCESS
+[mwp_state_sane_assert.assertion.7] line 165 S-ind: S7 during a lane change the target is the shoulder or lane 0..4 (one lane right of the ego): SUCCESS
+[mwp_state_sane_assert.assertion.8] line 165 S-ind: S8 ai_trust_pm within 0..1000: SUCCESS
+[mwp_state_sane_assert.assertion.9] line 165 S-ind: S9 in the ASK2 check-in, Q2's recorded result is a failure: SUCCESS
+
+** 0 of 10 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+# time: 18.67 s wall, 923212 KB max RSS, exit 0
