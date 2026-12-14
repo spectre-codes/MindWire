@@ -1,0 +1,7 @@
+# make repro-handback-slow on unmodified code (commit 7cd8d6f), 2026-12-14T20:28:21Z
+A no twitch,   slow gesture right (control)                RMF at 5000 ms; gesture  -100 mrad/s,  -200 mrad after 2000 ms: handback 600 ms after the gesture started
+B twitch +80,  slow gesture right (F2)                     RMF at 5000 ms; gesture  -100 mrad/s,  -200 mrad after 2000 ms: NO handback (authority 3, gesture timer 3001 ms, anchor 0 mrad)
+C twitch +80,  fast gesture right (control)                RMF at 5000 ms; gesture  -200 mrad/s,  -400 mrad after 2000 ms: handback 300 ms after the gesture started
+D twitch +80,  slow gesture left (control)                 RMF at 5000 ms; gesture  +100 mrad/s,  +200 mrad after 2000 ms: handback 600 ms after the gesture started
+F2 REPRODUCED: the same slow 200 mrad gesture that hands back from rest (A) never hands back after a 1 ms twitch the other way (B)
+exit 0

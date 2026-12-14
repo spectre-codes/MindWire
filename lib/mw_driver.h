@@ -34,6 +34,7 @@
 
 #define MW_DRV_RATE_WIN_MS   40u       /* rate = change over this window */
 #define MW_DRV_PROP_MS       10u       /* proposal period */
+#define MW_DRV_AHEAD_MAX     50u       /* a sample stamped up to this many ticks ahead is age 0 (F1) */
 
 #ifdef MW_HAS_MIND_NET
 #define MW_DRV_NET_SAMPLE_MS  (1000u / MW_MIND_SAMPLE_HZ)   /* 50 ms */

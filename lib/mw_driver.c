@@ -125,11 +125,29 @@ static int32_t mind_net_fuse(mw_drv_t *d, uint32_t tick, const mw_plant_state_t 
 }
 #endif
 
+/* Age of the held sample at this tick, from the signed (serial-number) difference tick - sample_tick.
+ * driver_detd stamps a sample with the newest plant tick, then steps the ticks it missed after a late
+ * wake-up, so the sample can be a few ticks AHEAD of the tick being stepped. That sample is fresh:
+ * age 0, the same rule as arbiterd's RX_AHEAD_MAX. Before this rule the unsigned difference wrapped
+ * to a huge age and the proposal lost INPUT_VALID (finding F1, docs/PHASE5_NOTES.md). A sample more
+ * than MW_DRV_AHEAD_MAX ahead is from another world: no usable sample (reported 1,000,000 ms, as before). */
+static uint32_t sample_age(const mw_drv_t *d, uint32_t tick)
+{
+    const uint32_t a = tick - d->sample_tick;              /* mod 2^32 */
+    if (d->have_sample == 0u) {
+        return MW_AGE_NONE;
+    }
+    if (a < 0x80000000u) {
+        return a;                                          /* at or after the stamp */
+    }
+    return ((0u - a) <= MW_DRV_AHEAD_MAX) ? 0u : MW_AGE_NONE;   /* ahead by (0 - a) ticks */
+}
+
 int mw_drv_step(mw_drv_t *d, uint32_t tick, uint64_t t_ns, const mw_plant_state_t *ps,
                 uint32_t cue, uint32_t phase, uint32_t events, uint32_t *probe_started)
 {
     const uint32_t synthetic = (d->synth.mode != MW_SYN_LIVE) ? 1u : 0u;
-    const uint32_t age = (d->have_sample != 0u) ? (tick - d->sample_tick) : MW_AGE_NONE;
+    const uint32_t age = sample_age(d, tick);
     uint32_t fresh = ((d->have_sample != 0u) && (age <= MW_DRIVER_STALE_MS)) ? 1u : 0u;
     const uint32_t k = tick % MW_DRV_RATE_WIN_MS;
     mw_driver_prop_t *p = &d->prop;

@@ -1,0 +1,18 @@
+# make repro-drv-stale with the F1 fix (branch fix-f1-f2, lib/mw_driver.c md5 b920438e8ea0ddc951ca420b8d7df887), 2026-12-14T20:30:27Z
+part 1: lib/mw_driver alone
+  step(2760) builds a proposal                                       yes
+    proposal: flags 269 (INPUT_VALID set), sample_age_ms 0
+  a 1-tick-old sample is reported NOT valid                          NO
+  sample_age_ms saturated at 1,000,000 (2760 - 2761 wrapped)         NO
+  flags = 268 (the live value: PHONE|FACE|EYES, no INPUT_VALID)      NO
+part 2: lib/mw_sim (host reference), highway_truck seed 445397931, wheel moving the whole time
+    arm A (untouched):   DRIVER_STALE x0 (first tick 0), first Q1_START 0
+    arm B (one sample stamped 2761 at tick 2760): DRIVER_STALE x0 (first tick 0), first Q1_START 0
+    arm B DRIVER_STALE values [0,0,0,0,...]
+  arm A: no DRIVER_STALE, no question to T_END                       yes
+  arm B: DRIVER_STALE at exactly the injected proposal tick          NO
+  arm B: Q1_START in the same tick (a question while steering)       NO
+  arm B values = [0,1000000,1,268], the live signature               NO
+NOT REPRODUCED: 6 expectation(s) not met
+make: *** [Makefile:101: repro-drv-stale] Error 1
+exit 2

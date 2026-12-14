@@ -90,7 +90,9 @@ $(B)/host/mw-verify: tools/mw-verify/mw_verify.c $(OBJS)
 verify: $(B)/host/mw-verify
 
 # Phase 5 (new target): reproducer for finding F1 in docs/PHASE5_NOTES.md (a wheel sample stamped ahead
-# of the stepped tick -> DRIVER_STALE + Q1_START while steering). Uses the unmodified lib/ + core objects.
+# of the stepped tick -> DRIVER_STALE + Q1_START while steering). Exit 0 = the defect reproduced. F1 is fixed
+# (fix pass, lib/mw_driver.c sample_age()), so on today's objects it prints NOT REPRODUCED and exits 1; kept
+# for the record. The regression test is tests/test_f1_sample_ahead.c, in host-test.
 .PHONY: repro-drv-stale
 $(B)/host/repro_drv_future_sample: tools/repro/drv_future_sample.c $(OBJS)
 	$(CC_HOST) $(STD_PURE) $(TWARN) $(OPT) $(INC) $^ -lm -o $@
@@ -106,7 +108,8 @@ $(B)/host/test_phase3: tests/test_phase3.c $(OBJS) $(wildcard qnx/common/*.h)
 
 host-test: $(B)/host/test_contracts $(B)/host/test_core $(B)/host/test_plant $(B)/host/test_ndjson \
            $(B)/host/test_sim $(B)/host/test_phase3 $(B)/host/mw_hostsim \
-           $(B)/host/test_verify $(B)/host/mw-verify $(B)/host/test_nn $(B)/host/test_surgical_profile
+           $(B)/host/test_verify $(B)/host/mw-verify $(B)/host/test_nn $(B)/host/test_surgical_profile \
+           $(B)/host/test_f1_sample_ahead
 	./$(B)/host/test_contracts
 	./$(B)/host/test_core 3000000
 	./$(B)/host/test_plant
@@ -116,6 +119,7 @@ host-test: $(B)/host/test_contracts $(B)/host/test_core $(B)/host/test_plant $(B
 	./$(B)/host/test_verify
 	./$(B)/host/test_nn
 	./$(B)/host/test_surgical_profile
+	./$(B)/host/test_f1_sample_ahead
 
 ubsan-test:
 	@mkdir -p $(B)/host

@@ -1,0 +1,16 @@
+# tests/test_f1_sample_ahead.c linked against the UNFIXED lib/mw_driver.c (HEAD 7cd8d6f), 2026-12-14T20:30:13Z
+FAIL tests/test_f1_sample_ahead.c:56: stamp 2761, step 2760: INPUT_VALID set (flags 268)
+FAIL tests/test_f1_sample_ahead.c:57: stamp 2761, step 2760: sample age 0 (got 1000000)
+FAIL tests/test_f1_sample_ahead.c:58: flags = 269, the live 268 plus INPUT_VALID (got 268)
+FAIL tests/test_f1_sample_ahead.c:63: 50 ticks ahead: age 0, valid
+FAIL tests/test_f1_sample_ahead.c:68: 21 ticks ahead across the tick wrap: age 0
+FAIL tests/test_f1_sample_ahead.c:107: catch-up n = 2..20, 10 grid phases: 209 proposals, 190 without valid input
+  part 1: catch-up patterns gave 209 proposals, 190 invalid
+  part 2: arm A (untouched) DRIVER_STALE x0, Q1 0; arm B (stamp 2761 at tick 2760) DRIVER_STALE x1, Q1 2760
+          run hash A 0a7da10e4c39c987, B 409719542cfb02e0
+FAIL tests/test_f1_sample_ahead.c:186: arm B: no DRIVER_STALE, no question to T_END (F1 raised both at 2760)
+          sample_age_ms differs on 20 ticks (2760..2779), always by exactly 1 ms: NO
+FAIL tests/test_f1_sample_ahead.c:189: arm B equals arm A byte for byte on every tick (core output, command, events, proposal apart from its sample age)
+FAIL tests/test_f1_sample_ahead.c:191: the sample ages differ only for the one proposal after the stamp (2770: 9 ms, not 10)
+f1 sample-ahead tests: 17 checks, 9 failed
+exit 1
