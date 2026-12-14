@@ -1,0 +1,31 @@
+2026-12-14T17:37:02Z step_P1: VERIFICATION SUCCESSFUL | properties 3, failed 0 | ** 0 of 3 failed (1 iterations) | 5.84 s wall, 826324 KB max RSS, exit 0
+2026-12-14T17:37:09Z step_P6P7: VERIFICATION SUCCESSFUL | properties 4, failed 0 | ** 0 of 4 failed (1 iterations) | 6.03 s wall, 917140 KB max RSS, exit 0
+2026-12-14T17:38:29Z step_O: VERIFICATION SUCCESSFUL | properties 10, failed 0 | ** 0 of 10 failed (1 iterations) | 80.34 s wall, 1003844 KB max RSS, exit 0
+2026-12-14T17:38:48Z step_S: VERIFICATION SUCCESSFUL | properties 10, failed 0 | ** 0 of 10 failed (1 iterations) | 18.67 s wall, 923212 KB max RSS, exit 0
+2026-12-14T17:40:00Z step_P3: VERIFICATION FAILED | properties 10, failed 1 | ** 1 of 10 failed (2 iterations) | 72.10 s wall, 894508 KB max RSS, exit 10
+2026-12-14T17:40:12Z step_P4: VERIFICATION SUCCESSFUL | properties 5, failed 0 | ** 0 of 5 failed (1 iterations) | 11.62 s wall, 893932 KB max RSS, exit 0
+2026-12-14T17:40:20Z step_P2: VERIFICATION SUCCESSFUL | properties 6, failed 0 | ** 0 of 6 failed (1 iterations) | 8.21 s wall, 895976 KB max RSS, exit 0
+2026-12-14T17:50:47Z induct_H: VERIFICATION SUCCESSFUL | properties 9, failed 0 | ** 0 of 9 failed (1 iterations) | 87.76 s wall, 893068 KB max RSS, exit 0
+2026-12-14T17:55:58Z induct_J: VERIFICATION FAILED | properties 11, failed 1 | ** 1 of 11 failed (2 iterations) | 310.41 s wall, 939960 KB max RSS, exit 10
+2026-12-14T17:57:04Z induct_H: VERIFICATION SUCCESSFUL | properties 9, failed 0 | ** 0 of 9 failed (1 iterations) | 17.15 s wall, 912860 KB max RSS, exit 0
+2026-12-14T18:00:25Z induct_J: VERIFICATION SUCCESSFUL | properties 11, failed 0 | ** 0 of 11 failed (1 iterations) | 201.29 s wall, 910124 KB max RSS, exit 0
+2026-12-14T18:00:57Z validators: VERIFICATION SUCCESSFUL | properties 2861, failed 0 | ** 0 of 2861 failed (1 iterations) | 4.23 s wall, 140332 KB max RSS, exit 0
+2026-12-14T18:25:35Z step_P2g: NO VERDICT (timeout or out of memory) | properties 0, failed 0 | ** 0 of 1 failed (1 iterations) | 330.02 s wall, 3142412 KB max RSS, exit 6
+2026-12-14T18:26:53Z step_P3: VERIFICATION SUCCESSFUL | properties 11, failed 0 | ** 0 of 11 failed (1 iterations) | 8.25 s wall, 894532 KB max RSS, exit 0
+2026-12-14T18:26:59Z step_P5ad: VERIFICATION SUCCESSFUL | properties 4, failed 0 | ** 0 of 4 failed (1 iterations) | 5.40 s wall, 815852 KB max RSS, exit 0
+2026-12-14T18:27:09Z step_P5fh: VERIFICATION SUCCESSFUL | properties 3, failed 0 | ** 0 of 3 failed (1 iterations) | 10.04 s wall, 1004244 KB max RSS, exit 0
+2026-12-14T18:29:49Z mutant_m1_rate_limit_step: VERIFICATION FAILED | properties 1, failed 1 | ** 1 of 1 failed (2 iterations) | 159.72 s wall, 908708 KB max RSS, exit 10
+2026-12-14T18:32:08Z mutant_m3_lc_delay_4s_step: VERIFICATION FAILED | properties 1, failed 1 | ** 1 of 1 failed (2 iterations) | 139.32 s wall, 940768 KB max RSS, exit 10
+2026-12-14T18:32:59Z mutant_m4_warn_to_rmf_4s_step: VERIFICATION FAILED | properties 1, failed 1 | ** 1 of 1 failed (2 iterations) | 50.04 s wall, 889088 KB max RSS, exit 10
+2026-12-14T18:35:33Z mutant_m7_handback_30ms_step: VERIFICATION FAILED | properties 1, failed 1 | ** 1 of 1 failed (2 iterations) | 154.55 s wall, 1010104 KB max RSS, exit 10
+2026-12-14T18:35:34Z mutant_m5_validator_range_validators: VERIFICATION FAILED | properties 2, failed 1 | ** 1 of 2 failed (2 iterations) | 0.20 s wall, 33488 KB max RSS, exit 10
+2026-12-14T18:39:02Z mutant_m3_lc_delay_4s_induct: VERIFICATION FAILED | properties 1, failed 1 | ** 1 of 1 failed (2 iterations) | 208.29 s wall, 1034180 KB max RSS, exit 10
+2026-12-14T18:40:18Z mutant_m4_warn_to_rmf_4s_induct: VERIFICATION FAILED | properties 1, failed 1 | ** 1 of 1 failed (2 iterations) | 75.36 s wall, 887224 KB max RSS, exit 10
+2026-12-14T18:40:37Z mutant_m8_warn_clock_induct: VERIFICATION SUCCESSFUL | properties 1, failed 0 | ** 0 of 1 failed (1 iterations) | 18.63 s wall, 887996 KB max RSS, exit 0
+2026-12-14T18:40:50Z trace_k1: VERIFICATION SUCCESSFUL | properties 20, failed 0 | ** 0 of 20 failed (1 iterations) | 13.60 s wall, 631000 KB max RSS, exit 0
+2026-12-14T18:41:06Z trace_k2: VERIFICATION SUCCESSFUL | properties 20, failed 0 | ** 0 of 20 failed (1 iterations) | 15.50 s wall, 1308468 KB max RSS, exit 0
+2026-12-14T18:41:36Z trace_k3: VERIFICATION SUCCESSFUL | properties 20, failed 0 | ** 0 of 20 failed (1 iterations) | 29.89 s wall, 2133600 KB max RSS, exit 0
+2026-12-14T18:42:17Z trace_k4: VERIFICATION SUCCESSFUL | properties 20, failed 0 | ** 0 of 20 failed (1 iterations) | 40.91 s wall, 3091456 KB max RSS, exit 0
+2026-12-14T18:52:18Z trace_k5: NO VERDICT (timeout or out of memory) | properties 0, failed 0 | 600.53 s wall, 4105284 KB max RSS, exit 124
+trace-sweep : deepest K with VERIFICATION SUCCESSFUL = 4
+2026-12-14T19:07:18Z nonint1: NO VERDICT (timeout or out of memory) | properties 0, failed 0 | 900.15 s wall, 2309772 KB max RSS, exit 124

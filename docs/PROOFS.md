@@ -13,7 +13,8 @@ What was checked, how, with which bounds, and what was not.
 | P8 (validators) | **verified for any proposal bytes and any `n_lanes`** |
 | History properties H1-H4 (question order, RMF only after Q1 fail + Q2 fail + >= 5 s, lane change >= 5 s after RMF start, handback after >= 300 ms of input) | **verified by induction with the invariant J**: any execution from `mw_core_init` with tick += 1, any length, any inputs |
 | P2g (RESCUE only while its proposal adds <= 1 m/s^2 lateral acceleration), P5e (AEB active exactly when a collision is predicted) | **no verdict within the 60 min budget** (64-bit nonlinear arithmetic) |
-| Non-interference P2-N1 / N2 / N3 | see the P2 section |
+| Non-interference P2-N1 | **no verdict** within the 15 min cap |
+| Non-interference P2-N2, P2-N3 | **not run** |
 | Memory safety / UB of one step (`step_ub`) | **not run**: no UB claim is made |
 | TRACE depth K, mutants | see the sections below |
 | P4 as worded in `mw_core.h` | **does not hold unconditionally**: finding F2 (a slow handback gesture after a stale twitch). The P4 lemmas hold; F2 is the case they exclude. |
@@ -104,7 +105,7 @@ The conjuncts:
 | P2a-c | authority is exactly one of DRIVER/RESCUE/FALLBACK, equals the stored one, DRIVER exactly in NORMAL/ASK1/ASK2 (P2) | STEP `step_P2` | one step \| S | **SUCCESS** | 8.2 s | S | - |
 | P2d-f | RESCUE only with a valid, fresh (<= 50 ms) proposal from a live rescue_aid; then the command IS that proposal's angle, rate-limited; trust >= 300 (P2) | STEP `step_P2` | one step \| S | **SUCCESS** (P2a-f: 6/6) | 8.2 s | S | - |
 | P2g | RESCUE only while the proposal adds <= 1 m/s^2 lateral acceleration (code-level) | STEP `step_P2g` | one step \| S | **no verdict within the 60 min budget (64-bit nonlinear arithmetic)** | - | S | none |
-| P2-N1 | under DRIVER the rescue side cannot change the authority or the command (P2, non-interference) | NONINT mode 1 | one step \| S, two runs | see the P2 section | - | S | - |
+| P2-N1 | under DRIVER the rescue side cannot change the authority or the command (P2, non-interference) | NONINT mode 1 | one step \| S, two runs | **no verdict** within the 15 min cap (exit 124, 2.3 GB) | 900 s (cap) | S | - |
 | P2-N2, N3 | under RESCUE / FALLBACK the other source cannot change the command | NONINT modes 2, 3 | - | **not run** | - | - | - |
 | P3a | DRIVER -> other only from the ASK2 check-in after Q2 failed, >= 5 s after the first warning (P3) | STEP `step_P3` | one step \| S | **SUCCESS** | 8.3 s | S | m4 (P3a) |
 | P3b-k | documented phase graph; RMF_START exactly at the start; the intervention clock starts there and never restarts; Q1 only from NORMAL and it starts the first-warning clock; Q2 only after the pause; results only while a question runs; HOLD -> STOPPED only at the 5 s mark when already stopped (P3) | STEP `step_P3` | one step \| S | **SUCCESS** (P3a-k: 11/11) | 8.3 s | S | - |
@@ -142,8 +143,9 @@ The conjuncts:
 - **P2e (verified):** under RESCUE the output is exactly the rescue proposal's angle through the P1 limiter.
 - **P2a-c (verified):** DRIVER exactly in NORMAL/ASK1/ASK2, otherwise RESCUE or FALLBACK.
 - **Non-interference by self-composition** (two runs, a miter). This kind of query is hard for MiniSat: the two runs contain two copies of the same 64-bit divide on the steering path.
-  - Mode 1 (DRIVER): see below.
-  - Modes 2 and 3: not run.
+  - Mode 1 (DRIVER; the rescue side varies): **no verdict** within the 15 min cap (`cbmc_nonint1.txt`: 900.15 s, exit 124 = timeout, 2.3 GB RSS, so time, not memory). An earlier attempt (`cbmc_nonint1_minisat_stopped.txt`) was stopped by hand without a verdict.
+  - Modes 2 (RESCUE; the driver side varies) and 3 (FALLBACK; both vary): **not run**.
+  - So P2's "commands from the authority's source only" rests on the one-step functional properties P2a-f, which are verified. P2e pins the RESCUE output to the rescue proposal, and P1 bounds every command. The non-interference form ("the other source cannot influence the output") is unverified for all three authorities.
 
 ## P4: handback, and finding F2
 - **Lemmas P4b-P4e (verified, one step from any S state):**
@@ -164,10 +166,20 @@ The conjuncts:
 - **Does the core need a fix?** Yes, before P4 is claimed unconditionally in the README or video. Otherwise P4's wording must be narrowed to "a gesture that starts from rest or reverses faster than 120 mrad/s". Fix candidates: restart the gesture when the rate opposes the stored direction for N ms even inside the dead band, or expire a gesture whose deflection has not grown for N ms. **Not fixed: `core/` is frozen.** The Phase 4 surgical finding (the timer runs while the hand is still) is the other face of the same dead band.
 
 ## Memory safety and absence of UB (`step_ub`)
-**Not run.** The `step_ub` group (every automatic check in `core/mw_core.c`: bounds, pointer, signed overflow, shift, conversion, div-by-zero, unwinding, for one step from any S state) was lost to the environment failure above, and it was not in the wrap-up plan. The group runs above check only their selected assertions. **So no claim of memory safety or absence of UB is made here.** `make proofs` runs it (`proofs/run.sh step ub`). Other evidence, not a proof: `make ubsan-test` (`tests/test_core.c` built with `-fsanitize=undefined,bounds-strict -fsanitize-trap=all`, 3M random ticks), and the 12M-tick native self-test.
+**Not run to a verdict.** The `step_ub` group (every automatic check in `core/mw_core.c`: bounds, pointer, signed overflow, shift, conversion, div-by-zero, unwinding, for one step from any S state) was lost to the environment failure above, and it was not in the wrap-up plan. The group runs above check only their selected assertions. **So no claim of memory safety or absence of UB is made here.** `make proofs` runs it (`proofs/run.sh step ub`). Other evidence, not a proof: `make ubsan-test` (`tests/test_core.c` built with `-fsanitize=undefined,bounds-strict -fsanitize-trap=all`, 3M random ticks), and the 12M-tick native self-test.
 
 ## TRACE harness (item 2b): depth reached
-See the results below. For scale: from `mw_core_init` the earliest Q1 result is at tick 101, the earliest Q2 start at 601, and the earliest RMF at 5,001. So within any depth CBMC reaches here, only NORMAL and ASK1 occur, and the history properties beyond Q1 hold vacuously within K. The INDUCT results above are what cover the deep phases.
+`proofs/run.sh trace-sweep 600`: K = 1, 2, 3, ..., each run capped at 10 min, `--memory=4g`, stopped at the first run without a verdict. Each run checks 20 properties on every step: H1a-d, H2, H2b, H3, H4, H4b, J-base and the 10 J-ind conjuncts. The first tick and the init seed are free, and every input field is free on every step.
+
+| K | Result | Wall time | Max RSS | Evidence |
+|---|---|---|---|---|
+| 1 | **SUCCESS** (20/20) | 13.6 s | 0.63 GB | `cbmc_trace_k1.txt` |
+| 2 | **SUCCESS** (20/20) | 15.5 s | 1.31 GB | `cbmc_trace_k2.txt` |
+| 3 | **SUCCESS** (20/20) | 29.9 s | 2.13 GB | `cbmc_trace_k3.txt` |
+| 4 | **SUCCESS** (20/20) | 40.9 s | 3.09 GB | `cbmc_trace_k4.txt` |
+| 5 | **no verdict**: 10 min cap (exit 124), RSS 4.1 GB at the 4 GB container limit | 600.5 s | 4.10 GB | `cbmc_trace_k5.txt` |
+
+**K reached: 4** (bounded model checking, depth 4 from `mw_core_init`). Memory, not time, is the limit: RSS grows by about 0.8-1 GB per step, so the 4 GB cap ends the sweep at K=5. For scale: from `mw_core_init` the earliest Q1 result is at tick 101, the earliest Q2 start at 601, and the earliest RMF at 5,001. So within any depth CBMC reaches here, only NORMAL and ASK1 occur, and the history properties beyond Q1 hold vacuously within K. The INDUCT results above are what cover the deep phases.
 
 ## Mutation sanity (item 2c)
 Only properties that pass on the real core, at most 8 runs, each a copy under `proofs/mutants/gen/` (diffs: `proofs/mutants/gen/<id>.diff`, regenerated by `mutate.py`). Each run checks only the named property (`--property`), with `--trace --compact-trace`. Evidence: `evidence/phase5/cbmc_mutant_<id>_<harness>.txt`.
@@ -198,6 +210,7 @@ Only properties that pass on the real core, at most 8 runs, each a copy under `p
 | `cbmc_nonint1_minisat_stopped.txt` | non-interference mode 1, first attempt (started 18:00:57Z, parallel to other runs); stopped by hand without a verdict when the plan changed |
 | `cbmc_step_P2g_z3_aborted.txt` | one 330 s attempt of P2g with CBMC's Z3 back end (an image layer since removed); ended `VERIFICATION ERROR` (exit 6), no verdict |
 | (no file) | P2g was also inside the 25 min monolithic run |
+| `cbmc_step_ub_stopped.txt` | `step_ub`, started by mistake at the end of the wrap-up queue (outside the plan) and stopped by hand after about 2.5 min without a verdict |
 
 ## Limits (stated, not hidden)
 - The results are about the C semantics CBMC gives `core/mw_core.c` on x86_64 LP64. They are not about qcc's object code, the wrapper (`lib/mw_arbiter`, `qnx/arbiterd`), the sensors, the plant or the rescue AI. A wrapper that breaks tick += 1 keeps every one-step result, but the history results assume tick += 1.

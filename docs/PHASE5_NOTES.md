@@ -179,8 +179,8 @@ scripts/live_summary.py evidence/phase4_live_<stamp>.txt evidence/phase3_<run>.t
 | STEP | P2g (RESCUE lateral-accel bound), P5e (AEB <=> predicted collision) | **no verdict within the 60 min budget (64-bit nonlinear arithmetic)**. Attempts: both inside the 25 min monolithic run (no verdict). P2g: one 330 s Z3 attempt (VERIFICATION ERROR). P5e: never run alone, because its group run was lost to the environment failure below. Not re-run per the wrap-up plan. The cause is presumed, not measured |
 | VALIDATORS (P8) | exact-size heap objects, any bytes, any `n_lanes` | **SUCCESS**: 13 properties (P8a-d both validators + 3 helper checks), 4.2 s |
 | INDUCT (history) | base: J after init; step: one step from any J state with tick += 1 | **SUCCESS**: H1-H4 (9) in 17.2 s, J-base + J-ind (11) in 201.3 s, so H1-H4 hold on every execution from init by induction |
-| TRACE (2b) | BMC from init, depth K, H1-H4 + J on every step, 10 min cap per K | pending (next commit) |
-| NONINT mode 1 (P2) | DRIVER: the rescue side cannot change authority or command | pending (next commit) (modes 2-3 **not run**) |
+| TRACE (2b) | BMC from init, depth K, H1-H4 + J (20 properties) on every step, 10 min cap per K, 4 GB | **K reached = 4**: K=1-4 SUCCESS in 13.6 / 15.5 / 29.9 / 40.9 s (RSS 0.6 -> 3.1 GB). K=5: no verdict (10 min cap, exit 124, 4.1 GB). Within 4 steps only NORMAL/ASK1 occur, so the deep phases rest on the induction |
+| NONINT mode 1 (P2) | DRIVER: the rescue side cannot change authority or command | **no verdict** within the 15 min cap (900 s, exit 124, 2.3 GB). Modes 2-3 **not run** |
 | STEP `step_ub` | automatic memory/UB checks of the core, one step | **not run**: lost to the environment failure below and not in the wrap-up plan. **No UB claim** |
 | Mutants (2c) | 8 copies under `proofs/mutants/gen/`, each run only against a property that passes on the real core | **7 of 8 caught**: m1 P1b, m3 P6a and H3, m4 P3a and H2, m5 P8b, m7 P4a (counterexamples in 0.2-208 s). **m8 survived** its H2 run (see Findings) |
 | native self-test | the same property/invariant code under gcc, 4 x 3M random ticks (not a proof) | 0 failures, every phase reached |
