@@ -3,6 +3,7 @@
 Scope rules for this phase:
 - Phase 5 adds files in `proofs/`, `fuzz/`, `tools/`, `scripts/`, `docs/`, `evidence/` and `site/`, plus new Makefile targets.
 - `core/`, `include/`, `lib/`, `qnx/` logic, `host/web/` and `host/bridge/` are frozen. A defect found in frozen code is written up here with a reproducer and is not fixed.
+- Exception: the **fix pass** (Dec 15, last section) was the one pass allowed to edit `lib/` and `core/`, for F1 and F2 only.
 - All timing figures are QEMU/KVM measurements (4 vCPU on the dev host, host jitter included), never bare-metal WCET.
 
 ## Item 1: live QEMU session with the Phase 4 binaries
@@ -103,7 +104,8 @@ The exceptions are F1's check, and "first question within 15 s of the freeze" in
 - The worst gaps exceed Phase 3's (5.6 ms) and are reported as measured. No cause was established. During run 1 the host also compiled (`make qnx-tools`, the reproducer); during runs 2 and 3 it was only lightly loaded from this session.
 - The freeze timeline matched the host reference to the millisecond whenever F1 did not interfere: run 2's freeze world gave Q1 13.1 s, RMF 18.1 s and stopped 43.1 s after the freeze, equal to `mw_hostsim`.
 
-### Finding F1: a wheel sample stamped ahead of the stepped tick raises DRIVER_STALE + Q1 while the driver steers (frozen code, not fixed)
+### Finding F1: a wheel sample stamped ahead of the stepped tick raises DRIVER_STALE + Q1 while the driver steers (FIXED in the fix pass, Dec 15)
+**Fixed** in `lib/mw_driver.c` (candidate 2 below, with arbiterd's 50-tick window). Live after the fix: 0 F1 events in 6 worlds. See "Fix pass: F1 + F2". The text below is the Dec 14 write-up, unchanged.
 - **Where.**
   - `qnx/driver_detd/driver_detd.c`, `handle_line()`: `mw_drv_wheel(&G.drv, G.ps.tick, ...)` stamps the sample with the newest plant tick T.
   - `loop()`: after a late wake-up it catches up with `mw_drv_step(t)` for t = T-n+1 .. T (`STEP_CATCHUP` 20).
@@ -181,12 +183,12 @@ scripts/live_summary.py evidence/phase4_live_<stamp>.txt evidence/phase3_<run>.t
 | INDUCT (history) | base: J after init; step: one step from any J state with tick += 1 | **SUCCESS**: H1-H4 (9) in 17.2 s, J-base + J-ind (11) in 201.3 s, so H1-H4 hold on every execution from init by induction |
 | TRACE (2b) | BMC from init, depth K, H1-H4 + J (20 properties) on every step, 10 min cap per K, 4 GB | **K reached = 4**: K=1-4 SUCCESS in 13.6 / 15.5 / 29.9 / 40.9 s (RSS 0.6 -> 3.1 GB). K=5: no verdict (10 min cap, exit 124, 4.1 GB). Within 4 steps only NORMAL/ASK1 occur, so the deep phases rest on the induction |
 | NONINT mode 1 (P2) | DRIVER: the rescue side cannot change authority or command | **no verdict** within the 15 min cap (900 s, exit 124, 2.3 GB). Modes 2-3 **not run** |
-| STEP `step_ub` | automatic memory/UB checks of the core, one step | **not run**: lost to the environment failure below and not in the wrap-up plan. **No UB claim** |
+| STEP `step_ub` | automatic memory/UB checks of the core, one step | **not run** on Dec 14 (lost to the environment failure below). **Run in the fix pass on the fixed core: SUCCESS, 2,674/2,674** (see "Fix pass") |
 | Mutants (2c) | 8 copies under `proofs/mutants/gen/`, each run only against a property that passes on the real core | **7 of 8 caught**: m1 P1b, m3 P6a and H3, m4 P3a and H2, m5 P8b, m7 P4a (counterexamples in 0.2-208 s). **m8 survived** its H2 run (see Findings) |
 | native self-test | the same property/invariant code under gcc, 4 x 3M random ticks (not a proof) | 0 failures, every phase reached |
 
 ### Findings
-- **F2 (frozen core, not fixed): a slow handback gesture can be absorbed by a stale gesture timer.**
+- **F2 (FIXED in the fix pass, Dec 15; was: frozen core, not fixed): a slow handback gesture can be absorbed by a stale gesture timer.**
   - Reproducer: `make repro-handback-slow`.
   - A 200 mrad gesture at 100 mrad/s hands back 600 ms after it starts from rest, but never (2,000 ms) after a 1 ms +80 mrad/s twitch the other way.
   - Impact: safety-relevant, low severity. No unsafe command results; the driver's override is delayed for slow gestures, not blocked for normal ones (> 120 mrad/s).
@@ -219,3 +221,147 @@ scripts/live_summary.py evidence/phase4_live_<stamp>.txt evidence/phase3_<run>.t
 | `proofs/mutants/mutate.py` | mutant copies of the core in `proofs/mutants/gen/` (git-ignored, regenerated) |
 | `tools/repro/handback_slow_gesture.c`, `make repro-handback-slow` | F2 reproducer |
 | `make proofs`, `proofs-trace K=`, `proofs-mutants`, `proofs-selftest` | new Makefile targets |
+
+## Fix pass: F1 + F2 (Dec 15)
+The one pass allowed to edit `lib/` and `core/`. Work on branch `fix-f1-f2`; `main` moves only by fast-forward, and only when every gate is green.
+
+### Gates
+| Gate | Result | Evidence |
+|---|---|---|
+| A. F1 fix + test | `tests/test_f1_sample_ahead.c` 17/17; the same test against the unfixed object: 9/17 fail | `evidence/phase5/fix_f1_test_on_unfixed.txt`, `fix_f1_repro_{before,after}.txt` |
+| B. F2 fix + test | `tests/test_f2_handback.c` 28/28; against the unfixed core: 543 of 568 checks fail | `evidence/phase5/fix_f2_test_on_unfixed.txt`, `fix_f2_repro_{before,after}.txt` |
+| C. `make host-test` | 11 suites, 0 failures (the 9 earlier suites unchanged in every count) | `evidence/phase5/fix/host_test.log`, `evidence/phase5/fix_host_test_diff.txt` |
+| C. `make ubsan-test` | exit 0 (core 15,257 checks, ndjson 62) | `evidence/phase5/fix/ubsan_test.log` |
+| C. `make -B qnx` | x86_64 + aarch64le daemons, tools, `mindwire_policy.bin`: exit 0, 0 warnings | `evidence/phase5/fix/make_qnx.log` |
+| C. CBMC, every run that passed before | all SUCCESS on the fixed core; P4 is now 6/6 with the new P4f | `evidence/phase5/fix/cbmc_*.txt`, `docs/PROOFS.md` "Re-verification after the fix pass" |
+| C. 8 mutants | 7 caught, m8 survives its H2 run: the same verdicts as Dec 14 | `evidence/phase5/fix/cbmc_mutant_*.txt` |
+| C. `step_ub`, alone | **VERIFICATION SUCCESSFUL**: 0 of 2,674 automatic memory-safety/UB checks failed, one step from any S state; 1,618 s, 2.67 GB, `--memory=5g`, nothing else running | `evidence/phase5/fix/cbmc_step_ub.txt` |
+| D. live, no policy | **0 failed checks** (87/87) | `evidence/phase3_20261215_013852.txt` (+ `_telemetry.ndjson`, `_evidence.pub`) |
+| D. live, `MW_SECPOL=1` | **0 failed checks** (95/95) | `evidence/phase3_20261215_014210_secpol.txt` (+ `_telemetry.ndjson`, `_evidence.pub`) |
+
+### A. F1: the change
+- `lib/mw_driver.c`: a new `sample_age()` replaces `age = tick - d->sample_tick` (uint32, wrapped).
+  - It uses the signed (serial-number) difference: at or after the stamp, age as before.
+  - 1..`MW_DRV_AHEAD_MAX` (50, in `lib/mw_driver.h`) ticks ahead: age 0, the same window as arbiterd's `RX_AHEAD_MAX`. driver_detd's catch-up (at most 20 steps) puts a sample at most 19 ticks ahead.
+  - Further ahead: another world, `MW_AGE_NONE`. The proposal comes out exactly as before (no INPUT_VALID, sample age 1,000,000).
+- Nothing else changed: same flags, same score path, no change in `qnx/`.
+- **Test** (`tests/test_f1_sample_ahead.c`, in `make host-test`):
+  - the live case (stamp 2761, step 2760): flags 269, age 0;
+  - the 50/51-tick edge, and across the 2^32 wrap;
+  - ordinary ages 0/200/201/2,000,000 ms and "no sample yet", unchanged;
+  - every driver_detd catch-up pattern (n = 2..20 x 10 grid phases): 209 proposals, 0 without valid input;
+  - in the smoke's host world (`lib/mw_sim`, seed 445397931), one sample stamped one tick ahead: no DRIVER_STALE, no question, and the core output, actuator command, events and accepted proposal are byte-identical to the untouched run on all 3,500 ticks. The one honest difference is the 2770 proposal's sample age (9 ms instead of 10).
+- **Reproducer** `make repro-drv-stale`: REPRODUCED (exit 0) before, NOT REPRODUCED (exit 1) after. Kept for the record.
+
+### B. F2: the change
+- `core/mw_core.c`, `purposeful_step()`, 7 lines:
+  - motion of >= 60 mrad/s against the stored direction, while the wheel is at or behind the gesture's start (deflection <= 0), starts a new gesture that way;
+  - the reset (lost input, jerk, reversal > 120 mrad/s) and the handback condition are unchanged;
+  - no new state, integer only, `-Wpadded -Wconversion -Wsign-conversion -mgeneral-regs-only` clean.
+- Core md5: `ec9b3c04abb2ff1189f2676514cbbc2c` → **`7b78cd18fb85b5f827970d12370f9f9f`** (also in `docs/PROOFS.md`).
+- **Test** (`tests/test_f2_handback.c`, in `make host-test`):
+  - the reproducer's cases A 600 / **B 600** (was: none) / C 300 / D 600 ms;
+  - 720 slow gestures after a twitch the other way: **720/720** hand back (unfixed core: 180/720, only the 121 and 200 mrad/s ones);
+  - 142 inputs that must never hand back (tremor, oscillation, jerks, single and double twitches): 142/142 on both cores;
+  - residuals R1-R3, identical on both cores, pinned and described in `docs/PROOFS.md`.
+- **No existing assertion changed.** `test_surgical_profile` stays 45/45; its reclaim is still 307 ms after the gesture began. Its "move the other way first" workaround is still in the test, and the scenario's printed timings are unchanged. `test_core`'s 3M-tick random run keeps 24 interventions, 25 handbacks and 23 stops; its phase totals move by <= 29 ticks.
+- **Proof library:** P4c's precondition excludes the restart, and a new lemma, P4f (restart), is added. Both were re-verified (`step_P4` 6/6, `induct_J` 11/11 for J9).
+- **Native self-test** (4 x 3M ticks): 0 failures. Handbacks per seed rose from 56-61 to 69-74, because its `R_SLOW` regime (+/-90 mrad/s, alternating) is an F2-class input.
+- **Reproducer** `make repro-handback-slow`: REPRODUCED (exit 0) before, NOT reproduced (exit 1) after. Kept for the record.
+
+### C. Re-verification
+- `proofs/run.sh reverify` (new; `make proofs-reverify`) runs, in one container:
+  - every run that had a SUCCESS verdict before;
+  - TRACE K = 1..4;
+  - the 8-run mutation table.
+- `step_ub` ran after it, alone (`make proofs-ub`, 60 min cap).
+- **Proof container settings (Track A's Phase 5 targets).** The bind mount is now `:z` (it was `:Z`) and the default is `--memory=5g` (it was 4500m). With `:Z`, a second container had once cut the first off mid-run.
+- Every result and number is in `docs/PROOFS.md`, "Re-verification after the fix pass".
+
+### D. Live (QEMU/KVM; timing is QEMU, not WCET)
+QEMU was restarted by the user with no policy (`secpol -Q`: `policy id:0`). Run 1 had no policy, then run 2 used `MW_SECPOL=1`; the policy stays in RAM until the next restart. Combined summary: `evidence/phase5/fix/live_summary.txt` (`scripts/live_summary.py`). CBMC (one single-threaded container) ran on the host during both runs.
+
+| | Run 1, no policy | Run 2, policy |
+|---|---|---|
+| CHECK lines | 87, **0 FAIL** | 95, **0 FAIL** |
+| "no question while the driver is still driving" | PASS in freeze, rescue_kill, cpu_hog | PASS in all three |
+| freeze timeline after the freeze (mw_hostsim, same world: 13.1 / 18.1 / 43.1 s) | Q1 13.1 s, RMF 18.1 s, stopped 43.1 s | 13.1 / 18.1 / 43.1 s |
+| mw-verify (host and QNX on the target) | PASS 29/29 from genesis; hash/sig/prev_hash flips FAIL; QNX sig tamper FAIL | the same |
+| arbiterd signed = capture records | 29 = 29 | 29 = 29 |
+| probes 1/6 | EACCES | EPERM |
+| plantd 1 kHz worst / p99 / > 2 ms | 24.326 / 1.130 ms / 4 | 2.064 / 1.110 ms / 5 |
+| arbiterd worst / p99 / > 2 ms; stamped ahead | 12.623 / 1.130 ms / 4; 0 | 2.050 / 1.110 ms / 6; 0 |
+| driver_detd worst / > 2 ms | 2.449 ms / 14 | 26.199 ms / 12 |
+| cpu_hog | 1,000 ticks/s over 46.1 s, 0 late; longest state gap 19 ms | 1,000/s over 46.0 s, 0 late |
+| AI_GONE after the kill tick | 3 ms | 9 ms |
+
+**F1 before/after** (`scripts/f1_count.py`, DRIVER_STALE event lines with values `[0,1000000,1,…]`; `evidence/phase5/fix/f1_counts.txt`):
+| Captures | DRIVER_STALE | of which F1 | Q1_START |
+|---|---|---|---|
+| Dec 11, 10 captures (pre-fix) | 5 | 5 | 25 |
+| Dec 14, 3 runs / 9 worlds (pre-fix) | 11 | 11 | 15 |
+| **Dec 15, 2 runs / 6 worlds (fixed)** | **0** | **0** | **6** (one per world, the freeze's Q1) |
+
+Fewer evidence records per run (29, against 39/34 on Dec 14) is the same effect: F1's extra DRIVER_STALE + Q1 events are gone.
+
+### E. slog2 chain head (optional)
+Done, inside its 45 min box. Commit `6f0b5f4`; this is the only `qnx/` change in the fix pass.
+- **What arbiterd writes.** The evidence thread writes one slog2 line every 1 s, and one after it stops signing. Buffer set `mw_evidence`, buffer `head`; read it with `slog2info -b mw_evidence`. The line:
+  `evhead tick|shutdown index=<last signed index> hash=<first 16 hex of that record's hash> records=<count> pubkey_fp=<first 16 hex of SHA-512(public key)>`
+  - It registers once the key exists, before the uid drop.
+  - If slog2 refused the registration, arbiterd would log that once and sign evidence as before. Under the policy, registration worked.
+- **Live, QEMU, policy pushed** (`MW_SECPOL=1 MW_RUNS=freeze`; `evidence/phase3_20261215_023917_secpol.txt`, console `evidence/phase5/fix/smoke_E_freeze_secpol_console.log`): **67/67 CHECK PASS**.
+  - Read while arbiterd was running: `evhead tick index=8 hash=5a621ec76411fb81 records=9 pubkey_fp=74f7dc06edaf06f3`.
+  - After shutdown: 58 one-second heads and `evhead shutdown index=8 … records=9`, equal to arbiterd's "9 evidence records signed" and to the capture (index 0..8).
+  - `pubkey_fp` = SHA-512 of the published `evidence.pub`, first 16 hex digits.
+  - `scripts/check_evhead.py`: every logged head is a record of the capture with the same hash prefix. PASS.
+  - A copy cut 3 records short FAILS on the 1 s heads alone: "evhead tick index 6 is not in the capture (it ends at index 5): cut off at the tail".
+- **D's freeze check, re-run after E:** "no question while the driver is still driving" PASS; F1 0; Q1 13.1 s, RMF 18.1 s, stopped 43.1 s after the freeze (= mw_hostsim).
+- **How it narrows the "tail cut off" limit** (Item 1 limits):
+  - Before, the tail check rested on two numbers arbiterd reports at the end: the shutdown log line and the devctl count. A crash or SIGKILL before the shutdown line left only the devctl, and only while arbiterd still ran.
+  - Now the target also keeps a timestamped record of the head, written every second while arbiterd runs. It survives a SIGKILL, and it is read outside the 7002 stream. A capture cut at the tail is detected whenever the cut removes any record signed more than about 1 s before the last head line.
+  - What remains open:
+    - records signed in the last second before a crash, if there is no shutdown line;
+    - slog2 lives in RAM on the same target, so it does not survive a reboot, and a compromised target could lie consistently (the same trust domain as arbiterd's log; see "Key trust").
+    - The 16-hex prefixes identify a record; they are not a second signature.
+
+### F. War story: two defects from two directions
+- **F1, found live on QNX.**
+  - Dec 11: one DRIVER_STALE right after a QEMU boot. It was blamed on arbiterd's receive stamp, and an "ahead = age 0" rule (`RX_AHEAD_MAX`) was added there. The live check "no question while the driver is still driving" then passed by chance.
+  - Dec 14: the check failed in all three Phase 4 runs. The event values gave the signature away: `driver_age 0` (the proposal was fresh) and `sample_age 1,000,000` (its own sample "a million ms old").
+  - The cause was in driver_detd, not arbiterd: it stamps a sample with the newest plant tick, then steps the missed ticks after a late wake-up. `mw_drv_step()`'s unsigned age wrapped.
+  - Reproducer: `make repro-drv-stale`, on the host, with the unmodified lib (11 F1 events in 9 live worlds; 16 in all 13 captures).
+  - Fix (today): the same signed-difference rule arbiterd already had, in `lib/mw_driver.c`. Re-verified by 17 new host checks, all 11 earlier host suites, and two live runs with 0 failed checks and **0 F1 events (was 11)**.
+- **F2, found by CBMC.**
+  - Dec 14: writing P4's liveness lemmas for CBMC needed a precise statement of when a gesture "continues". The statement exposed the case the lemmas had to exclude: a slow gesture the other way after a stale twitch.
+  - Reproducer: `make repro-handback-slow`. After a 1 ms twitch, a 200 mrad gesture at 100 mrad/s never handed back; from rest it did after 600 ms.
+  - Fix (today): 7 lines in `purposeful_step()`, plus one new lemma (P4f) and a narrowed P4c.
+  - Re-verified:
+    - 720/720 slow gestures after twitches now hand back (was 180/720);
+    - 142/142 tremor, oscillation, jerk and twitch inputs still never hand back;
+    - every CBMC run that passed before passes again on the new core, and the mutants give the same verdicts;
+    - the native self-test runs 12M random ticks with 0 failures.
+
+### After the merge
+Pending at the merge commit: `make hostsim` and the `freeze.ndjson` re-capture follow.
+
+### New files and targets (fix pass)
+| File / target | What |
+|---|---|
+| `tests/test_f1_sample_ahead.c`, `tests/test_f2_handback.c` | regression tests for F1 / F2, in `make host-test` |
+| `scripts/f1_count.py` | DRIVER_STALE / F1-signature / Q1 counts per capture |
+| `proofs/run.sh reverify`, `make proofs-reverify`, `make proofs-ub` | fix-pass re-verification; `step_ub` alone |
+| `evidence/phase5/fix/` | every fix-pass log and CBMC run |
+| `qnx/arbiterd/arbiterd.c` (slog2 chain head), `scripts/check_evhead.py`, smoke steps 6e/8e | item E |
+
+### Commits
+| Commit | Sub-step |
+|---|---|
+| `9ddde7e` | A: F1 fix, `tests/test_f1_sample_ahead.c`, before/after evidence |
+| `bac2878` | B: F2 fix, `tests/test_f2_handback.c`, P4c/P4f, self-test, host-test diff |
+| `2cc3975` | D: live smoke, no policy and `MW_SECPOL=1`; `scripts/f1_count.py` |
+| `946df25` | C: host gates, `proofs/run.sh reverify`, `:z` + 5g proof container, PROOFS.md P4/F2 |
+| `51576b1` | C: CBMC reverify evidence (groups, induct, TRACE 1-4, mutants) |
+| `662772f` | C: `step_ub` alone, PROOFS.md re-verification and UB sections, HANDOFF |
+| `6f0b5f4` | E: slog2 chain head, `scripts/check_evhead.py`, live freeze check |
+| (this commit) | PHASE5_NOTES fix-pass section |
