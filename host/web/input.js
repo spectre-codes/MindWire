@@ -14,11 +14,11 @@ const SEND_HZ = 60;
 const SEND_INTERVAL_MS = 1000 / SEND_HZ;
 
 // Absolute mouse steering constants (default mode)
-const MAX_MRAD = 150;
-const DEADZONE = 0.04;
-const CURVE_EXP = 1.6;
-const LOWPASS_TAU_MS = 50;
-const RATE_LIMIT_MRAD_S = 1500;
+const MAX_MRAD = 300;
+const DEADZONE = 0.02;
+const CURVE_EXP = 1.0;
+const LOWPASS_TAU_MS = 40;
+const RATE_LIMIT_MRAD_S = 2000;
 const MAX_DT_S = 0.1;
 
 // Legacy pointer-lock constants (?mouse=lock)
@@ -114,7 +114,7 @@ export class MouseSteeringInput {
       if (this.mode === 'lock' && this.active) {
         this.unlock();
       } else if (this.active) {
-        this._deactivate();
+        this._deactivate('steering disabled');
       } else if (this.onStateChange) {
         this.onStateChange({ active: false, wheelMrad: null, paused: this.isPaused() });
       }
@@ -142,7 +142,7 @@ export class MouseSteeringInput {
     if (document.pointerLockElement === this.targetEl && typeof document.exitPointerLock === 'function') {
       document.exitPointerLock();
     } else if (this.active) {
-      this._deactivate();
+      this._deactivate('unlock');
     }
   }
 
@@ -243,11 +243,12 @@ export class MouseSteeringInput {
 
   _syncActive() {
     if (this.mode !== 'absolute') return;
-    const shouldBeActive = this.enabled && this._windowFocused && this._cursorInCanvas;
+    // Never pause while the window has focus: cursor position (in or out of the window) does not matter.
+    const shouldBeActive = this.enabled && this._windowFocused;
     if (shouldBeActive && !this.active) {
       this._activate();
     } else if (!shouldBeActive && this.active) {
-      this._deactivate();
+      this._deactivate(this.enabled ? 'window lost focus' : 'steering disabled');
     }
   }
 
@@ -266,14 +267,14 @@ export class MouseSteeringInput {
     if (locked && this.enabled) {
       this._activate();
     } else if (this.active) {
-      this._deactivate();
+      this._deactivate('pointer lock released');
     } else {
       this._syncButton();
     }
   }
 
   _handlePointerLockError() {
-    this._deactivate();
+    this._deactivate('pointer lock error');
   }
 
   _handleWindowFocus() {
@@ -284,7 +285,7 @@ export class MouseSteeringInput {
   _handleWindowBlur() {
     this._windowFocused = false;
     if (this.active) {
-      this._deactivate();
+      this._deactivate('window blur');
     }
   }
 
@@ -292,7 +293,7 @@ export class MouseSteeringInput {
     if (document.hidden) {
       this._windowFocused = false;
       if (this.active) {
-        this._deactivate();
+        this._deactivate('tab hidden');
       }
     }
   }
@@ -343,11 +344,12 @@ export class MouseSteeringInput {
     }
   }
 
-  _deactivate() {
+  _deactivate(reason = 'unspecified') {
     if (!this.active) {
       this._syncButton();
       return;
     }
+    console.log(`[input] steering paused: ${reason}`);
     this.active = false;
     this._stopLoop();
     this._syncButton();
