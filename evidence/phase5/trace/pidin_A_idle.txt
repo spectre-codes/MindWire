@@ -1,0 +1,68 @@
+$ pidin   (A_idle, after startup, inside the trace; MINDWIRE threads, then their runmasks)
+     pid tid name                         prio STATE          Blocked                     
+11112469   1 system/bin/tracelogger        17r RECEIVE        1                           
+11112469   2 system/bin/tracelogger        17r SIGWAITINFO                                
+11112469   3 system/bin/tracelogger        17r TRACEBUFFER                                
+11112469   4 system/bin/tracelogger        17r TRACEBUFFER                                
+11112469   5 system/bin/tracelogger        17r TRACEBUFFER                                
+11112469   6 system/bin/tracelogger        17r TRACEBUFFER                                
+11149334   1 tmp/mindwire/bin/supervisord  18f NANOSLEEP                                  
+11149334   2 tmp/mindwire/bin/supervisord  18f RECEIVE        1                           
+11157524   1 tmp/mindwire/bin/plantd       64f RECEIVE        3                           
+11157524   2 tmp/mindwire/bin/plantd       65f RECEIVE        1                           
+11157524   3 tmp/mindwire/bin/plantd       20f RECEIVE        2                           
+11165698   1 tmp/mindwire/bin/arbiterd     65f RECEIVE        3                           
+11165698   2 tmp/mindwire/bin/arbiterd     20f RECEIVE        1                           
+11165698   3 tmp/mindwire/bin/arbiterd     20f RECEIVE        1                           
+11165698   4 tmp/mindwire/bin/arbiterd     20f RECEIVE        1                           
+11165698   5 tmp/mindwire/bin/arbiterd     20f RECEIVE        2                           
+11165698   6 tmp/mindwire/bin/arbiterd     12f NANOSLEEP                                  
+11173912   1 tmp/mindwire/bin/driver_detd  19f RECEIVE        1                           
+11173913   1 tmp/mindwire/bin/rescue_aid   16s RECEIVE        1                           
+11173914   1 tmp/mindwire/bin/telemetryd   15f RECEIVE        1                           
+$ pidin -p plantd -F '%a %b %N %p %J %i'
+     pid tid name               prio STATE          
+11157524   1 plantd              64f RECEIVE        
+	Runmask     : 0x00000001
+11157524   2 plantd              65f RECEIVE        
+	Runmask     : 0x00000001
+11157524   3 plantd              20f RECEIVE        
+	Runmask     : 0x00000002
+
+$ pidin -p arbiterd -F '%a %b %N %p %J %i'
+     pid tid name               prio STATE          
+11165698   1 arbiterd            65f RECEIVE        
+	Runmask     : 0x00000001
+11165698   2 arbiterd            20f RECEIVE        
+	Runmask     : 0x00000002
+11165698   3 arbiterd            20f RECEIVE        
+	Runmask     : 0x00000002
+11165698   4 arbiterd            20f RECEIVE        
+	Runmask     : 0x00000002
+11165698   5 arbiterd            20f RECEIVE        
+	Runmask     : 0x00000002
+11165698   6 arbiterd            12f NANOSLEEP      
+	Runmask     : 0x00000002
+
+$ pidin -p driver_detd -F '%a %b %N %p %J %i'
+     pid tid name               prio STATE          
+11173912   1 driver_detd         19f RECEIVE        
+	Runmask     : 0x00000004
+
+$ pidin -p rescue_aid -F '%a %b %N %p %J %i'
+     pid tid name               prio STATE          
+11173913   1 rescue_aid          16s RECEIVE        
+	Runmask     : 0x00000008
+
+$ pidin -p telemetryd -F '%a %b %N %p %J %i'
+     pid tid name               prio STATE          
+11173914   1 telemetryd          15f RECEIVE        
+	Runmask     : 0x00000002
+
+$ pidin -p supervisord -F '%a %b %N %p %J %i'
+     pid tid name               prio STATE          
+11149334   1 supervisord         18f NANOSLEEP      
+	Runmask     : 0x00000002
+11149334   2 supervisord         18f RECEIVE        
+	Runmask     : 0x00000002
+

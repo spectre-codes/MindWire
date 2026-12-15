@@ -1,0 +1,22 @@
+$ traceprinter -f trace_A_idle.kev | (header: the lines before the first event, as printed)
+TRACEPRINTER version 1.02
+TRACEPARSER LIBRARY version 1.02
+ -- HEADER FILE INFORMATION -- 
+            TRACE_DATE:: Tue Dec 15 05:46:30 2026
+       TRACE_VER_MAJOR:: 2
+       TRACE_VER_MINOR:: 01
+   TRACE_LITTLE_ENDIAN:: TRUE
+        TRACE_ENCODING:: 16 byte events
+       TRACE_BOOT_DATE:: Mon Dec 14 22:03:06 2026
+  TRACE_CYCLES_PER_SEC:: 3686294952
+         TRACE_CPU_NUM:: 4
+         TRACE_SYSNAME:: QNX
+        TRACE_NODENAME:: noname
+     TRACE_SYS_RELEASE:: 8.0.0
+     TRACE_SYS_VERSION:: 2026/10/30-09:10:05EDT
+         TRACE_MACHINE:: x86pc
+  TRACE_KERNEL_VERSION:: 2.8.0
+     TRACE_SYSPAGE_LEN:: 2464
+       TRACE_FILE_NAME:: /dev/shmem/trace_A_idle.kev
+TRACE_TRACELOGGER_ARGS:: tracelogger -w -n 0 -s 30 -k 64 -b 2048 -f /dev/shmem/trace_A_idle.kev
+ -- KERNEL EVENTS -- 

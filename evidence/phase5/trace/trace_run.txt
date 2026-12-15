@@ -1,0 +1,24 @@
+== MINDWIRE item 4D kernel traces  2026-12-15T10:53:30+05:00  30 s per mode  git cca9c92
+target info -> evidence/phase5/trace/target_info.txt: QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64; clock period        1000000 ns
+== A_idle: on -p 17 tracelogger -w -s 30, then supervisord (threads pinned inside the trace), then one 'freeze' world
+wrote and freed 400 MB in /dev/shmem before the trace (guest RAM touched once)
+RUN run=0 kind=freeze delay_s=None hold_s=None freeze_tick=1000 q_before_freeze=0 q1_s=16.235 rmf_s=21.235 stop_s=46.297 shoulder=True crash=False lc_approved=2 fault_tick=None fault_after_stop=False 
+-rw-r--r--  2 root root 276508552 2026-12-15 05:54 /dev/shmem/trace_A_idle.kev
+[28290.241] plantd[11157524]: 1 kHz loop: 59999 gaps, worst 2.540 ms, p99 1.050 ms, >2 ms 1, negative 0; grants 4 revokes 0
+[28290.264] arbiterd[11165698]: 1 kHz loop: 59999 gaps, worst 2.539 ms, p99 1.040 ms, >2 ms 1, negative 0; plant read fails 0, rack errors 0, events dropped 0; stamped ahead 0 (max 0 ticks)
+[28290.288] driver_detd[11173912]: 1 kHz loop: worst gap 2.316 ms, >2 ms 2; lines dropped 0, proposals refused 0
+traceprinter exit 0 -> build/trace/trace_A_idle.txt (18573022 lines)
+== B_cpu_hog: on -p 17 tracelogger -w -s 30, then supervisord (threads pinned inside the trace), then one 'cpu_hog' world
+wrote and freed 400 MB in /dev/shmem before the trace (guest RAM touched once)
+RUN run=0 kind=cpu_hog delay_s=None hold_s=None freeze_tick=1001 q_before_freeze=0 q1_s=16.237 rmf_s=21.237 stop_s=46.274 shoulder=True crash=False lc_approved=2 fault_tick=None fault_after_stop=False
+-rw-r--r--  2 root root 186922206 2026-12-15 05:55 /dev/shmem/trace_B_cpu_hog.kev
+[28419.227] plantd[14389268]: 1 kHz loop: 109999 gaps, worst 1.978 ms, p99 1.080 ms, >2 ms 0, negative 0; grants 4 revokes 0
+[28419.243] arbiterd[14405655]: 1 kHz loop: 109999 gaps, worst 7.307 ms, p99 1.080 ms, >2 ms 1, negative 0; plant read fails 0, rack errors 0, events dropped 0; stamped ahead 0 (max 0 ticks)
+[28419.269] driver_detd[14405656]: 1 kHz loop: worst gap 10.864 ms, >2 ms 6; lines dropped 0, proposals refused 0
+traceprinter exit 0 -> build/trace/trace_B_cpu_hog.txt (12702910 lines)
+3666be6758fb40562c104e0f4318938b3003d91bf615d8c24520bfb32974babd  trace_A_idle.kev
+8f26bccca47386751177b37204437ee0011601c6452da89e723fc41becc70a59  trace_B_cpu_hog.kev
+cbb5c53dfb67699cf263fd38a879644f6bf6a43ed3853400ee1982ce3a589b24  trace_A_idle.kev.xz
+f102f2f04bed6e97beca4569a6f6855f0ab3b42e0e41596ae06930240c8215b1  trace_B_cpu_hog.kev.xz
+analysis exit 0 -> evidence/phase5/trace/trace_analysis.txt
+== saved: evidence/phase5/trace/trace_run.txt

@@ -1,0 +1,24 @@
+$ uname -a
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+$ secpol -Q
+policy id:0
+$ pidin info
+CPU:X86_64 Release:8.0.0  FreeMem:839MB/1023MB BootTime:Dec 14 22:03:06 UTC 2026
+Processes: 21, Threads: 143
+Processor1: 787118 Intel 686 F6M197S2 3686MHz FPU 
+Processor2: 787118 Intel 686 F6M197S2 3686MHz FPU 
+Processor3: 787118 Intel 686 F6M197S2 3686MHz FPU 
+Processor4: 787118 Intel 686 F6M197S2 3686MHz FPU 
+$ /tmp/mindwire/bin/gate0_tick 2 65 0x1   (ClockPeriod(CLOCK_REALTIME) and a 2 s 1 kHz pulse loop on CPU 0, nothing else running)
+gate0_tick: QNX 1 kHz pulse loop, 2 s, SCHED_FIFO 65, cpu mask 0x1
+clock period        1000000 ns
+cycles per second   3686294952
+gaps measured       2000
+p50 gap   <=    1.000 ms
+p99 gap   <=    1.010 ms
+p99.9 gap <=    1.040 ms
+worst gap       1.041 ms
+gaps > 1.5 ms       0
+gaps > 2.0 ms       0
+negative deltas     0
+note: QEMU/KVM timing includes host jitter; this is not bare-metal WCET.

@@ -1,0 +1,40 @@
+ 21150.401 t:0x5efb37ca0f03 CPU:00 COMM            :SND_MESSAGE        rcvid:0x00000004 pid:14389268
+ 21150.402 t:0x5efb37ca112d CPU:00 THREAD          :THREPLY            pid:14405655 tid:1 priority:65 policy:1
+ 21150.403 t:0x5efb37ca1f9f CPU:00 COMM            :REPLY_MESSAGE      tid:1 pid:14405655
+ 21150.403 t:0x5efb37ca206b CPU:00 THREAD          :THREADY            pid:14405655 tid:1 priority:65 policy:1
+ 21150.403 t:0x5efb37ca2685 CPU:00 THREAD          :THRUNNING          pid:14405655 tid:1 priority:65 policy:1
+ 21150.419 t:0x5efb37cb04d5 CPU:00 COMM            :SND_MESSAGE        rcvid:0x0000000d pid:65544
+ 21150.419 t:0x5efb37cb0fd1 CPU:00 THREAD          :THREPLY            pid:14405655 tid:1 priority:65 policy:1
+ 21150.420 t:0x5efb37cb13a9 CPU:00 THREAD          :THRUNNING          pid:65544 tid:13 priority:65 policy:2
+ 21150.420 t:0x5efb37cb20e5 CPU:00 COMM            :REC_MESSAGE        rcvid:0x0000000d pid:65544
+ 21150.424 t:0x5efb37cb587b CPU:00 KER_CALL        :SYNC_MUTEX_LOCK/80
+ 21150.426 t:0x5efb37cb6bb9 CPU:00 THREAD          :THMUTEX            pid:65544 tid:13 priority:65 policy:2
+ 21151.393 t:0x5efb3801d921 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+ 21151.402 t:0x5efb38025c27 CPU:00 SYSTEM          :TIMER              pid:14405655 tid:0 timer_id:0 flags:0x00000051 ACTIVE TARGET_PROCESS PRECISE
+ 21151.402 t:0x5efb38025dd3 CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010001 pid:14405655
+ 21152.393 t:0x5efb383a1331 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+ 21152.399 t:0x5efb383a6c0d CPU:00 SYSTEM          :TIMER              pid:14405655 tid:0 timer_id:0 flags:0x00000051 ACTIVE TARGET_PROCESS PRECISE
+ 21152.399 t:0x5efb383a6f09 CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010001 pid:14405655
+ 21153.393 t:0x5efb3872541d CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+ 21153.401 t:0x5efb3872c3e7 CPU:00 SYSTEM          :TIMER              pid:14405655 tid:0 timer_id:0 flags:0x00000051 ACTIVE TARGET_PROCESS PRECISE
+ 21153.401 t:0x5efb3872c6e1 CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010001 pid:14405655
+ 21153.494 t:0x5efb3877fbbd CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x101(257)
+ 21154.393 t:0x5efb38aa94c1 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+ 21154.400 t:0x5efb38aaf751 CPU:00 SYSTEM          :TIMER              pid:14405655 tid:0 timer_id:0 flags:0x00000051 ACTIVE TARGET_PROCESS PRECISE
+ 21154.400 t:0x5efb38aaf97b CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010001 pid:14405655
+ 21155.393 t:0x5efb38e2d18b CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0x80010000(2147549184)
+ 21155.400 t:0x5efb38e33279 CPU:00 SYSTEM          :TIMER              pid:14405655 tid:0 timer_id:0 flags:0x00000051 ACTIVE TARGET_PROCESS PRECISE
+ 21155.400 t:0x5efb38e334fb CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010001 pid:14405655
+ 21155.562 t:0x5efb38ec4e57 CPU:00 INTERRUPT       :INT_DELIVER       intr_id:0xe(14)
+ 21155.562 t:0x5efb38ec4fe3 CPU:00 THREAD          :THREADY            pid:65544 tid:3 priority:254 policy:8
+ 21155.568 t:0x5efb38ecad99 CPU:00 THREAD          :THRUNNING          pid:65544 tid:3 priority:254 policy:8
+ 21155.569 t:0x5efb38ecb33f CPU:00 COMM            :SND_PULSE_EXE      scoid:0x00010001 pid:65544
+ 21155.569 t:0x5efb38ecb4c9 CPU:00 THREAD          :THREADY            pid:65544 tid:2 priority:21 policy:2
+ 21155.569 t:0x5efb38ecb6ed CPU:00 THREAD          :THINTR             pid:65544 tid:3 priority:254 policy:8
+ 21155.569 t:0x5efb38ecb821 CPU:00 THREAD          :THRUNNING          pid:65544 tid:2 priority:21 policy:2
+ 21155.569 t:0x5efb38ecc04f CPU:00 COMM            :REC_PULSE          scoid:0x00010001 pid:65544
+ 21155.598 t:0x5efb38ee56fd CPU:00 THREAD          :THMUTEX            pid:65544 tid:16 priority:65 policy:2
+ 21155.598 t:0x5efb38ee6021 CPU:00 KER_CALL        :SYNC_MUTEX_UNLOCK/81
+ 21155.599 t:0x5efb38ee6445 CPU:00 THREAD          :THREADY            pid:65544 tid:16 priority:65 policy:2
+ 21155.599 t:0x5efb38ee6769 CPU:00 KER_EXIT        :SYNC_MUTEX_UNLOCK/81 ret_val:0 empty:0x00000000
+ 21155.599 t:0x5efb38ee6975 CPU:00 THREAD          :THREADY            pid:65544 tid:2 priority:21 policy:2

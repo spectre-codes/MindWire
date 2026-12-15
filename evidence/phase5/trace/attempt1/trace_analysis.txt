@@ -1,0 +1,80 @@
+=== build/trace/trace_A_idle.txt
+events 7385721, CPUs 4, cycles/s 3686294952, span 30000.3 ms; out-of-order stamps (t < previous): 0
+events by class: THREAD 2541634, KER_CALL 1734468, KER_EXIT 1734429, COMM 809718, SYSTEM 422852, INTERRUPT 90733, CONTROL 50720, PROCESS 1167
+steady window: 2157.2 .. 30000.3 ms after the first event (27843.1 ms)
+
+per-thread time in the steady window (27843 ms): run / ready (ms and % of the window), runs, longest single READY wait; prio and CPU as seen in RUNNING events
+process       tid role                    prio cpus          run ms  run %  ready ms ready %    runs max ready ms
+plantd          1 plantd control (1 kHz)    64 0,1,2,3         64.5   0.23     293.0   1.052   27644        0.138
+plantd          2                           65 0,3             94.2   0.34       0.0   0.000   27348        0.001
+plantd          3 plantd grant pool         20 1                0.0   0.00       0.0   0.000       2        0.005
+arbiterd        1 arbiterd control (1 kHz)    65 0,1,2,3        150.1   0.54      80.0   0.287   54983        0.025
+arbiterd        2 arbiterd IPC pool         20 1,2,3           45.7   0.16     139.7   0.502    4114       21.593
+arbiterd        3 arbiterd IPC pool         20 1,2,3           39.8   0.14     120.4   0.433    5123       22.599
+arbiterd        4 arbiterd IPC pool         20 0,1,2,3         37.0   0.13      61.6   0.221    4501        3.378
+arbiterd        5 arbiterd IPC pool         20 1               38.4   0.14       0.2   0.001   14005        0.016
+arbiterd        6                           12 0,1,2,3         29.3   0.11     177.9   0.639    9295        0.461
+rescue_aid      1 rescue_aid                10 0,1,2,3         58.0   0.21     283.3   1.017   10311        6.675
+driver_detd     1                           19 0,1,2,3        263.8   0.95     172.8   0.621   62822        0.673
+telemetryd      1                           15 0,1,2,3        164.1   0.59     113.7   0.408   60802        0.232
+supervisord     1                           18 0,1,2,3         10.1   0.04       6.6   0.024    2681        0.139
+supervisord     2                           18 0,1              5.6   0.02       0.0   0.000    1395        0.018
+
+longest stretch without any event, per CPU, in the steady window:
+  CPU 0: 46.995 ms at 16893.4 ms; events in window 2109085
+  CPU 1: 27.583 ms at 19330.2 ms; events in window 2112472
+  CPU 2: 8.532 ms at 20383.3 ms; events in window 1655603
+  CPU 3: 9.337 ms at 19347.3 ms; events in window 557575
+
+1 kHz loops: wake = RUNNING after RECEIVE (timer pulse); gaps between consecutive wakes in the steady window
+  plantd (pid 4464660 tid 1): wakes 27632 (992.4/s), gap p50 1.000 ms, p99 1.129 ms, worst 47.096 ms, > 2 ms: 17
+    #1 gap 47.096 ms ending at 16940.4 ms on CPU 0: pulse/left RECEIVE 47.067 ms after the previous wake; READY 0.029 ms; longest silence on CPU 0 in the gap 46.995 ms (at 0.051); events on CPU 0 in the gap 66 (interrupts 2) -> no events on CPU 0 for 46.995 ms while 'proc_pool_thread' was current: a guest thread was current and the vCPU logged nothing (not run by the host = steal, or a stretch with no kernel entry); ran on CPU 0 while READY: tracelogger/3 0.029 ms, plantd/2 0.015 ms, arbiterd/1 0.011 ms
+    #2 gap 22.021 ms ending at 26058.3 ms on CPU 0: pulse/left RECEIVE 22.004 ms after the previous wake; READY 0.017 ms; longest silence on CPU 0 in the gap 21.957 ms (at 0.032); events on CPU 0 in the gap 70 (interrupts 2) -> no events on CPU 0 for 21.957 ms while 'proc_pool_thread' was current: a guest thread was current and the vCPU logged nothing (not run by the host = steal, or a stretch with no kernel entry); ran on CPU 0 while READY: tracelogger/3 0.017 ms, arbiterd/1 0.009 ms, plantd/2 0.007 ms
+    #3 gap 18.914 ms ending at 18085.2 ms on CPU 0: pulse/left RECEIVE 18.898 ms after the previous wake; READY 0.016 ms; longest silence on CPU 0 in the gap 18.880 ms (at 0.003); events on CPU 0 in the gap 43 (interrupts 2) -> no events on CPU 0 for 18.880 ms while 'proc_pool_thread' was current: a guest thread was current and the vCPU logged nothing (not run by the host = steal, or a stretch with no kernel entry); ran on CPU 0 while READY: tracelogger/3 0.016 ms, arbiterd/1 0.008 ms, plantd/2 0.006 ms
+  arbiterd (pid 4481047 tid 1): wakes 27632 (992.4/s), gap p50 1.000 ms, p99 1.120 ms, worst 47.099 ms, > 2 ms: 17
+    #1 gap 47.099 ms ending at 16940.4 ms on CPU 0: pulse/left RECEIVE 47.094 ms after the previous wake; READY 0.005 ms; longest silence on CPU 0 in the gap 46.995 ms (at 0.080); events on CPU 0 in the gap 69 (interrupts 2) -> no events on CPU 0 for 46.995 ms while 'proc_pool_thread' was current: a guest thread was current and the vCPU logged nothing (not run by the host = steal, or a stretch with no kernel entry); ran on CPU 0 while READY: tracelogger/3 0.005 ms, procnto-smp-instr/9 0.005 ms
+    #2 gap 22.047 ms ending at 26058.3 ms on CPU 0: pulse/left RECEIVE 22.045 ms after the previous wake; READY 0.002 ms; longest silence on CPU 0 in the gap 21.957 ms (at 0.074); events on CPU 0 in the gap 69 (interrupts 2) -> no events on CPU 0 for 21.957 ms while 'proc_pool_thread' was current: a guest thread was current and the vCPU logged nothing (not run by the host = steal, or a stretch with no kernel entry); ran on CPU 0 while READY: tracelogger/3 0.002 ms, procnto-smp-instr/9 0.002 ms
+    #3 gap 18.908 ms ending at 18085.1 ms on CPU 0: pulse/left RECEIVE 18.905 ms after the previous wake; READY 0.003 ms; longest silence on CPU 0 in the gap 18.880 ms (at 0.011); events on CPU 0 in the gap 42 (interrupts 2) -> no events on CPU 0 for 18.880 ms while 'proc_pool_thread' was current: a guest thread was current and the vCPU logged nothing (not run by the host = steal, or a stretch with no kernel entry); ran on CPU 0 while READY: tracelogger/3 0.003 ms, procnto-smp-instr/9 0.003 ms
+
+=== build/trace/trace_B_cpu_hog.txt
+events 1152893, CPUs 4, cycles/s 3686294952, span 50696.5 ms; out-of-order stamps (t < previous): 0
+events by class: THREAD 342578, KER_CALL 312807, KER_EXIT 312758, COMM 94090, SYSTEM 75505, CONTROL 7626, INTERRUPT 7079, PROCESS 450
+steady window: 2119.4 .. 50696.5 ms after the first event (48577.2 ms)
+
+per-thread time in the steady window (48577 ms): run / ready (ms and % of the window), runs, longest single READY wait; prio and CPU as seen in RUNNING events
+process       tid role                    prio cpus          run ms  run %  ready ms ready %    runs max ready ms
+plantd          1 plantd control (1 kHz)    64 0,1,2,3          1.1   0.00       3.0   0.006    1098        0.016
+plantd          3 plantd grant pool         20 1                0.0   0.00       0.0   0.000       0        0.000
+arbiterd        1 arbiterd control (1 kHz)    65 0,1,2,3          2.1   0.00       1.1   0.002    1097        0.005
+arbiterd        2 arbiterd IPC pool         20 1,2,3            0.0   0.00   46716.1  96.169       3    42411.120
+arbiterd        3 arbiterd IPC pool         20 1,3              0.4   0.00   47955.5  98.720     137    42789.167
+arbiterd        4 arbiterd IPC pool         20 1,2,3            0.1   0.00   47808.2  98.417      37    42810.136
+arbiterd        5 arbiterd IPC pool         20 1,3              0.5   0.00   45918.2  94.526     303    45918.158
+arbiterd        6                           12 1                0.0   0.00   48577.2 100.000       0        0.000
+rescue_aid      1 rescue_aid                16 0,1,2,3          2.9   0.01     612.4   1.261    1787       20.967
+driver_detd     1                           19 0,1,2,3          3.4   0.01   47420.9  97.620    1465    42894.165
+telemetryd      1                           15 0,1,2,3          1.9   0.00   46326.0  95.366    1364    42474.162
+supervisord     1                           18 0,1,2,3          0.1   0.00   45609.2  93.890      58    45609.161
+supervisord     2                           18 0,1              0.1   0.00       0.0   0.000      30        0.000
+hogd            2                           14 0,1,2         1087.2   2.24   47490.0  97.762    1162    47479.181
+hogd            3                           14 1,3            595.0   1.22   47982.1  98.775     412    47974.181
+hogd            4                           14 2              905.9   1.86   47671.2  98.135     959    47660.181
+hogd            5                           14 3            48563.7  99.97      13.5   0.028    1951        0.049
+hogd threads: 5, run ms total 51152
+
+longest stretch without any event, per CPU, in the steady window:
+  CPU 0: 47479.078 ms at 3217.4 ms; events in window 25451
+  CPU 1: 47974.164 ms at 2722.4 ms; events in window 25978
+  CPU 2: 47660.077 ms at 3036.4 ms; events in window 26623
+  CPU 3: 42390.111 ms at 8306.4 ms; events in window 29123
+
+1 kHz loops: wake = RUNNING after RECEIVE (timer pulse); gaps between consecutive wakes in the steady window
+  plantd (pid 7565332 tid 1): wakes 1097 (22.6/s), gap p50 1.000 ms, p99 1.006 ms, worst 1.047 ms, > 2 ms: 0
+    #1 gap 1.047 ms ending at 2199.4 ms on CPU 0: pulse/left RECEIVE 1.044 ms after the previous wake; READY 0.003 ms; longest silence on CPU 0 in the gap 1.040 ms (at 0.001); events on CPU 0 in the gap 21 (interrupts 1) -> on time (within 0.1 ms of the period); ran on CPU 0 while READY: arbiterd/1 0.002 ms, procnto-smp-instr/9 0.001 ms
+    #2 gap 1.034 ms ending at 2624.4 ms on CPU 0: pulse/left RECEIVE 1.018 ms after the previous wake; READY 0.016 ms; longest silence on CPU 0 in the gap 0.997 ms (at 0.002); events on CPU 0 in the gap 21 (interrupts 1) -> on time (within 0.1 ms of the period); ran on CPU 0 while READY: arbiterd/1 0.012 ms, procnto-smp-instr/9 0.004 ms
+    #3 gap 1.019 ms ending at 2415.4 ms on CPU 0: pulse/left RECEIVE 1.010 ms after the previous wake; READY 0.010 ms; longest silence on CPU 0 in the gap 0.995 ms (at 0.001); events on CPU 0 in the gap 21 (interrupts 1) -> on time (within 0.1 ms of the period); ran on CPU 0 while READY: arbiterd/1 0.007 ms, procnto-smp-instr/9 0.003 ms
+  arbiterd (pid 7577624 tid 1): wakes 1097 (22.6/s), gap p50 1.000 ms, p99 1.006 ms, worst 1.047 ms, > 2 ms: 0
+    #1 gap 1.047 ms ending at 2199.4 ms on CPU 0: pulse/left RECEIVE 1.046 ms after the previous wake; READY 0.001 ms; longest silence on CPU 0 in the gap 1.040 ms (at 0.003); events on CPU 0 in the gap 21 (interrupts 1) -> on time (within 0.1 ms of the period); ran on CPU 0 while READY: procnto-smp-instr/9 0.001 ms
+    #2 gap 1.025 ms ending at 2624.4 ms on CPU 0: pulse/left RECEIVE 1.019 ms after the previous wake; READY 0.005 ms; longest silence on CPU 0 in the gap 0.997 ms (at 0.004); events on CPU 0 in the gap 21 (interrupts 1) -> on time (within 0.1 ms of the period); ran on CPU 0 while READY: procnto-smp-instr/9 0.005 ms
+    #3 gap 1.015 ms ending at 2415.4 ms on CPU 0: pulse/left RECEIVE 1.011 ms after the previous wake; READY 0.003 ms; longest silence on CPU 0 in the gap 0.995 ms (at 0.003); events on CPU 0 in the gap 21 (interrupts 1) -> on time (within 0.1 ms of the period); ran on CPU 0 while READY: procnto-smp-instr/9 0.003 ms
+

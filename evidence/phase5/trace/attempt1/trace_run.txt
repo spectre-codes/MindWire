@@ -1,0 +1,22 @@
+== MINDWIRE item 4D kernel traces  2026-12-15T10:46:25+05:00  30 s per mode  git cca9c92
+target info -> evidence/phase5/trace/target_info.txt: QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64; clock period        1000000 ns
+== A_idle: tracelogger -w -s 30, then supervisord (threads pinned inside the trace), then one 'freeze' world
+RUN run=0 kind=freeze delay_s=None hold_s=None freeze_tick=985 q_before_freeze=0 q1_s=16.252 rmf_s=21.252 stop_s=46.329 shoulder=True crash=False lc_approved=2 fault_tick=None fault_after_stop=False a
+-rw-r--r--  2 root root 272524696 2026-12-15 05:47 /dev/shmem/trace_A_idle.kev
+[27864.871] plantd[4464660]: 1 kHz loop: 59999 gaps, worst 47.095 ms, p99 1.150 ms, >2 ms 18, negative 0; grants 4 revokes 0
+[27864.894] arbiterd[4481047]: 1 kHz loop: 59999 gaps, worst 47.100 ms, p99 1.140 ms, >2 ms 18, negative 0; plant read fails 0, rack errors 0, events dropped 0; stamped ahead 0 (max 0 ticks)
+[27864.733] driver_detd[4481048]: 1 kHz loop: worst gap 22.895 ms, >2 ms 9; lines dropped 0, proposals refused 0
+traceprinter exit 0 -> build/trace/trace_A_idle.txt (18403827 lines)
+== B_cpu_hog: tracelogger -w -s 30, then supervisord (threads pinned inside the trace), then one 'cpu_hog' world
+RUN run=0 kind=cpu_hog delay_s=None hold_s=None freeze_tick=1000 q_before_freeze=0 q1_s=16.288 rmf_s=21.288 stop_s=46.38 shoulder=True crash=False lc_approved=2 fault_tick=None fault_after_stop=False 
+-rw-r--r--  2 root root 40938238 2026-12-15 05:48 /dev/shmem/trace_B_cpu_hog.kev
+[27993.293] plantd[7565332]: 1 kHz loop: 109999 gaps, worst 1.580 ms, p99 1.040 ms, >2 ms 0, negative 0; grants 4 revokes 0
+[27993.316] arbiterd[7577624]: 1 kHz loop: 109999 gaps, worst 1.580 ms, p99 1.030 ms, >2 ms 0, negative 0; plant read fails 0, rack errors 0, events dropped 0; stamped ahead 0 (max 0 ticks)
+[27993.337] driver_detd[7581719]: 1 kHz loop: worst gap 2.263 ms, >2 ms 2; lines dropped 0, proposals refused 0
+traceprinter exit 0 -> build/trace/trace_B_cpu_hog.txt (2789642 lines)
+7452ad7fc86290f2c413018442176d6bb922680d237b5a4922f45f6a68c69874  trace_A_idle.kev
+72a513a4208f27b225faefb5318e066fb58e61a30f44944bbb9d005ed669af84  trace_B_cpu_hog.kev
+4a417169de828b210e8fb787066058df363a9ed8719076e4a93b0e0d1942eb30  trace_A_idle.kev.xz
+b155b11c6f50b2731f7ad18cd38ca3a6ad4a25a1754d314ae0084ecfd9fdd5be  trace_B_cpu_hog.kev.xz
+analysis exit 0 -> evidence/phase5/trace/trace_analysis.txt
+== saved: evidence/phase5/trace/trace_run.txt
