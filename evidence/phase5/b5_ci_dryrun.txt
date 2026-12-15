@@ -1,0 +1,42 @@
+# B5 dry run: scripts/judge_check.sh inside podman image mw-verify-tools (Ubuntu 24.04, gcc 13.3) on a clean copy of the tree
+# (git ls-files -co --exclude-standard), bind mount :z, python3-jsonschema from apt as in .github/workflows/ci.yml. Exit 0.
+apt: python3-jsonschema installed
+
+== 1. make host-test
+contracts OK (wire v1)
+core tests OK: 15257 checks, 0 failed
+plant tests OK: 47461 checks, 0 failed
+ndjson tests OK: 62 checks, 0 failed
+sim tests OK: 142139 checks, 0 failed
+phase3 tests: 41 checks, 0 failed
+test_verify: 29 checks, 12338 single-bit tampers all rejected (54 event-id flips have no NDJSON form), 1.23 s: PASS
+test_nn: 42 checks, 0 failed
+test_surgical_profile: 45 checks, 0 failed
+f1 sample-ahead tests: 17 checks, 0 failed
+f2 handback tests: 28 checks, 0 failed
+host-test: PASS
+
+== 2. mw-verify on the sample (expect PASS)
+mw-verify: PASS: 9 evidence records (index 0..8, from genesis), 9 passed, 0 failed; 89 other lines
+mw-verify: Ed25519 key e9f12652deda0f7fdb6dde522159381d5475c04917dc6d013a341b7d9525254a; t_ns = tick ms (arbiterd)
+verify: PASS (as expected)
+
+== 3. one hex digit of one evidence hash changed (expect FAIL)
+tampered line 47 (evidence index 4, RMF_START): hash hex digit 37 'b' -> 'a'
+mw-verify: FAIL line 47: index 4: hash does not match the record (payload or hash altered)
+mw-verify: FAIL line 57: index 5: chain break: prev_hash is not the previous record's hash
+mw-verify: FAIL: 9 evidence records (index 0..8, from genesis), 7 passed, 2 failed; 89 other lines
+mw-verify: Ed25519 key e9f12652deda0f7fdb6dde522159381d5475c04917dc6d013a341b7d9525254a; t_ns = tick ms (arbiterd)
+tamper: rejected (as expected)
+
+== 4. schema check (docs/telemetry_v1.schema.json)
+checked: event 9, evidence 9, hello 1, proc 1, state 29, timing 49 | errors 0
+
+JUDGE CHECK: PASS
+
+== Pages assemble step (pages.yml 'assemble _site'), dry run on a clean copy, Dec 15 2026:
+site/codelab missing: no codelab copy
+52M	_site
+assets debug.html director.js fixtures hud.js index.html input.js mediapipe.js perception.js phone.html post.js pulse.js pvfx.js scene.js story.js styles.css vehicles.js vendor 
+freeze.ndjson
+qnx_freeze.ndjson

@@ -1,0 +1,42 @@
+name: pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: assemble _site (cockpit at the root, codelab at /codelab/)
+        run: |
+          mkdir -p _site
+          cp -a host/web/. _site/
+          rm -rf _site/tools _site/shots
+          if [ -d site/codelab ]; then
+            mkdir -p _site/codelab && cp -a site/codelab/. _site/codelab/
+          else
+            echo "site/codelab missing: no codelab copy"
+          fi
+          touch _site/.nojekyll
+          du -sh _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
