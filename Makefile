@@ -10,7 +10,7 @@
 #                         Gate 0 tools, library objects, and the Phase 3 daemons
 #                         (plantd arbiterd driver_detd rescue_aid supervisord telemetryd hogd)
 #   make repro-drv-stale  Phase 5: reproducer for finding F1 (docs/PHASE5_NOTES.md)
-#   make fault-matrix     Phase 5 item 4: host fault matrix (1,008 runs); make adversarial: crafted rescue proposals
+#   make fault-matrix     Phase 5 item 4: host fault matrix (1,092 runs incl. 84 controls); make adversarial: crafted rescue proposals; make repro-lc-straddle: finding F3
 #   make qnx-tools        Phase 5: QNX-only live-smoke tools (mw-pubkey: evidence key over devctl 0x45)
 #   make proofs           Phase 5: CBMC proofs of core/mw_core.c in the mw-verify-tools container
 #                         (docs/PROOFS.md; evidence/phase5/cbmc_*.txt); proofs-trace K=n, proofs-mutants,
