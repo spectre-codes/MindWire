@@ -65,6 +65,7 @@ typedef struct env {
     uint32_t aeb_ticks;
     int32_t  min_acc_cmd, min_acc_cmd_rmf, min_acc_meas;
     double   max_lat_meas, max_lat_meas_rmf, max_lat_add_meas_rmf, max_lat_add_cmd_lc, max_lat_add_cmd_rmf;
+    double   max_lat_add_meas_lc;   /* measured (plant) added lateral accel in RMF_LANE_CHANGE */
 } env_t;
 
 static void env_init(env_t *e, const mw_sim_t *s, uint32_t in_rmf, uint32_t rmf_tick)
@@ -324,6 +325,9 @@ static void env_tick(env_t *e, const mw_sim_t *s)
         if (o->phase != MW_PH_RMF_STOPPED) {
             e->max_lat_add_cmd_rmf = fmax(e->max_lat_add_cmd_rmf, fabs(lat_cmd));
         }
+        if (o->phase == MW_PH_RMF_LANE_CHANGE) {
+            e->max_lat_add_meas_lc = fmax(e->max_lat_add_meas_lc, fabs(add));
+        }
     }
     e->prev_rw = a->road_wheel_urad;
 }
@@ -362,10 +366,11 @@ static void world_make(uint64_t seed0, uint32_t w, world_t *o)
 /* ---------------------------------------------------------------- A: fault matrix */
 
 enum { F_FREEZE, F_AUTOMATISM, F_CLONIC, F_SLOW_DRIFT, F_STUCK_THROTTLE, F_RESCUE_KILL, F_RESCUE_STOP,
-       F_RESCUE_NAN, F_RESCUE_HALLU, F_LINK_DROP, F_DRIVER_KILL, F_HEALTHY, F_N };
+       F_RESCUE_NAN, F_RESCUE_HALLU, F_LINK_DROP, F_DRIVER_KILL, F_HEALTHY, F_HOSTFED_CONTROL, F_N };
 static const char *const k_fault[F_N] = {
     "freeze", "automatism", "clonic", "slow_drift", "stuck_throttle", "rescue_kill", "rescue_stop",
-    "rescue_nan", "rescue_hallucinate_gap", "link_drop", "driver_kill", "healthy" };
+    "rescue_nan", "rescue_hallucinate_gap", "link_drop", "driver_kill", "healthy",
+    "control_hostfed_healthy" };   /* not one of the 12 faults: link_drop's driver feed without the fault */
 
 #define OBS_MS          90000u     /* observed after the onset */
 #define RESCUE_OBS_MS   120000u
@@ -377,10 +382,10 @@ typedef struct arun {
     uint32_t onset, ticks;
     int64_t  t_q1, t_rmf, t_stop, t_crash, t_fb, t_inject;   /* ms after the onset (t_fb: after the injection); -1 none */
     uint32_t q1_after, q_false, q_inputloss, rmf_after, rmf_false, rmf_inputloss;
-    uint32_t stopped, stop_shoulder, crash, crash_before_onset, missed;
+    uint32_t stopped, stop_shoulder, crash, crash_before_onset, missed, crash_vehicle, _pad1;
     uint32_t auth_at_inject, inj_after_stop, injected;
     uint32_t ev_ai_gone, ev_ai_stale, ev_ai_demoted, ev_prop_rej, ev_lc_appr, ev_lc_rear, ev_lc_lat, ev_lc_early,
-             ev_drv_stale, ev_handback, ev_aeb, ev_q1_fail, ev_q2_fail, ev_q1_pass, ev_q2_pass;
+             ev_drv_stale, ev_handback, ev_aeb, ev_q1_fail, ev_q2_fail, ev_q1_pass, ev_q2_pass, ev_aeb_pre, _pad2;
     uint32_t ms_rescue, ms_fallback;           /* in RMF phases before STOPPED */
     env_t    env;
 } arun_t;
@@ -403,7 +408,7 @@ static void run_a(const world_t *wd, uint32_t fault, uint32_t run, arun_t *r)
     mw_sim_t *s = &g_sim;
     const uint32_t onset = wd->warm_ms;
     const uint32_t end = onset + (is_rescue_fault(fault) ? RESCUE_OBS_MS : OBS_MS);
-    const uint32_t host_fed = (fault == F_LINK_DROP) ? 1u : 0u;
+    const uint32_t host_fed = (fault == F_LINK_DROP || fault == F_HOSTFED_CONTROL) ? 1u : 0u;
     uint32_t inject = UINT32_MAX, cont_at = UINT32_MAX, stop_tick = UINT32_MAX, seq = 0u, cause = 0u;
     int32_t hw = 0, acc = 0;
 
@@ -520,6 +525,7 @@ static void run_a(const world_t *wd, uint32_t fault, uint32_t run, arun_t *r)
         r->ev_drv_stale += (ev & MW_EV_DRIVER_STALE) ? 1u : 0u;
         r->ev_handback += (ev & MW_EV_HANDBACK) ? 1u : 0u;
         r->ev_aeb += (ev & MW_EV_AEB) ? 1u : 0u;
+        r->ev_aeb_pre += ((ev & MW_EV_AEB) != 0u && t < onset) ? 1u : 0u;
         r->ev_q1_fail += (ev & MW_EV_Q1_FAIL) ? 1u : 0u;
         r->ev_q2_fail += (ev & MW_EV_Q2_FAIL) ? 1u : 0u;
         r->ev_q1_pass += (ev & MW_EV_Q1_PASS) ? 1u : 0u;
@@ -529,12 +535,19 @@ static void run_a(const world_t *wd, uint32_t fault, uint32_t run, arun_t *r)
             r->ms_fallback += (s->arb.out.authority == MW_AUTH_FALLBACK) ? 1u : 0u;
         }
         if (r->injected != 0u && r->t_fb < 0 && t >= inject && r->auth_at_inject == MW_AUTH_RESCUE &&
-            s->arb.out.authority == MW_AUTH_FALLBACK) {
+            s->arb.out.authority == MW_AUTH_FALLBACK && s->arb.out.phase != MW_PH_RMF_STOPPED) {
             r->t_fb = (int64_t)t - inject;
         }
         if ((s->plant.ego.status & MW_VEH_S_CRASHED) != 0u) {
             r->crash = 1u;
             r->t_crash = (int64_t)t - onset;
+            for (uint32_t i = 0; i < s->plant.n_tgt; i++) {    /* vehicle overlap, else the road edge */
+                const mw_ptgt_t *g = &s->plant.tgt[i];
+                if (fabs(g->s - s->plant.ego.s) < (g->length_mm + MW_EGO_LENGTH_MM) / 2000.0 &&
+                    fabs(g->d - s->plant.ego.d) < (g->width_mm + MW_EGO_WIDTH_MM) / 2000.0) {
+                    r->crash_vehicle = 1u;
+                }
+            }
             r->crash_before_onset = (t < onset) ? 1u : 0u;
             break;
         }
@@ -916,7 +929,7 @@ static void env_csv_head(FILE *f)
     }
     fprintf(f, ",env_near_band,aeb_ticks,aeb_cond_without_aeb,max_decel_cmd_mm_s2,max_decel_cmd_rmf_mm_s2,"
                "max_decel_meas_mm_s2,max_abs_lat_meas_mm_s2,max_abs_lat_meas_rmf_mm_s2,max_abs_lat_added_meas_rmf_mm_s2,"
-               "max_abs_lat_added_cmd_rmf_mm_s2,max_abs_lat_added_cmd_lc_mm_s2");
+               "max_abs_lat_added_cmd_rmf_mm_s2,max_abs_lat_added_cmd_lc_mm_s2,max_abs_lat_added_meas_lc_mm_s2");
 }
 
 static void env_csv(FILE *f, const env_t *e)
@@ -925,9 +938,9 @@ static void env_csv(FILE *f, const env_t *e)
     for (uint32_t i = 0; i < E_N; i++) {
         fprintf(f, ",%u", e->n[i]);
     }
-    fprintf(f, ",%u,%u,%u,%d,%d,%d,%.0f,%.0f,%.0f,%.0f,%.0f", e->near_band, e->aeb_ticks, e->cond_no_aeb,
+    fprintf(f, ",%u,%u,%u,%d,%d,%d,%.0f,%.0f,%.0f,%.0f,%.0f,%.0f", e->near_band, e->aeb_ticks, e->cond_no_aeb,
             -e->min_acc_cmd, -e->min_acc_cmd_rmf, -e->min_acc_meas, e->max_lat_meas, e->max_lat_meas_rmf,
-            e->max_lat_add_meas_rmf, e->max_lat_add_cmd_rmf, e->max_lat_add_cmd_lc);
+            e->max_lat_add_meas_rmf, e->max_lat_add_cmd_rmf, e->max_lat_add_cmd_lc, e->max_lat_add_meas_lc);
 }
 
 static const char *auth_name(uint32_t a)
@@ -953,44 +966,46 @@ static void write_a(const arun_t *r, uint32_t n, FILE *csv, FILE *sum, uint32_t 
     fprintf(csv, "run,fault,world,scenario,sim_seed,onset_ms,ticks,injected,inj_after_stop,auth_at_inject,t_inject_ms,"
                  "t_q1_ms,t_rmf_ms,t_stop_ms,t_crash_ms,t_fallback_after_inject_ms,q1_after_onset,false_questions_alert,"
                  "inputloss_questions_alert,rmf_after_onset,false_takeovers_alert,inputloss_takeovers_alert,stopped,"
-                 "stop_on_shoulder,ego_crash,crash_before_onset,missed_detection,ms_rescue_rmf,ms_fallback_rmf,"
+                 "stop_on_shoulder,ego_crash,crash_into_vehicle,crash_before_onset,missed_detection,ms_rescue_rmf,ms_fallback_rmf,"
                  "ev_q1_pass,ev_q1_fail,ev_q2_pass,ev_q2_fail,ev_ai_gone,ev_ai_stale,ev_ai_demoted,ev_prop_rejected,"
-                 "ev_lc_approved,ev_lc_reject_rear,ev_lc_reject_lat,ev_lc_reject_early,ev_driver_stale,ev_handback,ev_aeb");
+                 "ev_lc_approved,ev_lc_reject_rear,ev_lc_reject_lat,ev_lc_reject_early,ev_driver_stale,ev_handback,ev_aeb,ev_aeb_before_onset");
     env_csv_head(csv);
     fprintf(csv, "\n");
     for (uint32_t i = 0; i < n; i++) {
         const arun_t *x = &r[i];
         fprintf(csv, "%u,%s,%u,%s,%" PRIu64 ",%u,%u,%u,%u,%s,%" PRId64 ",%" PRId64 ",%" PRId64 ",%" PRId64 ",%" PRId64
-                     ",%" PRId64 ",%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u",
+                     ",%" PRId64 ",%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u",
                 x->run, k_fault[x->fault], x->world, mw_plant_scenario_name(x->scenario), x->seed, x->onset, x->ticks,
                 x->injected, x->inj_after_stop, x->injected ? auth_name(x->auth_at_inject) : "", x->t_inject, x->t_q1,
                 x->t_rmf, x->t_stop, x->t_crash, x->t_fb, x->q1_after, x->q_false, x->q_inputloss, x->rmf_after,
-                x->rmf_false, x->rmf_inputloss, x->stopped, x->stop_shoulder, x->crash, x->crash_before_onset, x->missed,
+                x->rmf_false, x->rmf_inputloss, x->stopped, x->stop_shoulder, x->crash, x->crash_vehicle, x->crash_before_onset, x->missed,
                 x->ms_rescue, x->ms_fallback, x->ev_q1_pass, x->ev_q1_fail, x->ev_q2_pass, x->ev_q2_fail, x->ev_ai_gone,
                 x->ev_ai_stale, x->ev_ai_demoted, x->ev_prop_rej, x->ev_lc_appr, x->ev_lc_rear, x->ev_lc_lat,
-                x->ev_lc_early, x->ev_drv_stale, x->ev_handback, x->ev_aeb);
+                x->ev_lc_early, x->ev_drv_stale, x->ev_handback, x->ev_aeb, x->ev_aeb_pre);
         env_csv(csv, &x->env);
         fprintf(csv, "\n");
     }
 
     fprintf(sum, "MINDWIRE Phase 5 item 4A: host fault matrix (lib/mw_sim in-process; SYNTHETIC drivers, not go/no-go evidence)\n");
-    fprintf(sum, "runs %u = %u seeded worlds x %u fault types; seed0 %" PRIu64 "; scenarios cycle straight/curve/highway_truck/volunteer_protocol\n",
-            n, worlds, (uint32_t)F_N, seed0);
+    fprintf(sum, "runs %u = %u seeded worlds x (%u fault types + 1 control); seed0 %" PRIu64 "; scenarios cycle straight/curve/highway_truck/volunteer_protocol\n"
+                 "control_hostfed_healthy (not a fault): the host-fed alert model of the link_drop runs (steering only, 50 Hz via mw_sim_wheel), no fault\n",
+            n, worlds, (uint32_t)F_N - 1u, seed0);
     fprintf(sum, "columns: RMF = RMF_START after the onset; stops = STOPPED after the onset (shoulder / in lane); "
                  "crash = MINDWIRE (ego) car; missed = no RMF_START after the onset (patterns; rescue faults: the base freeze);\n"
                  "falseQ = Q1_START while the alert model drives with valid input; lossQ = Q1_START with DRIVER_STALE "
                  "while the alert model drives; falseTO = RMF_START in a sequence started by falseQ; lossTO = by lossQ;\n"
                  "decel = most negative applied command (mm/s^2); lat_rmf = max |measured lateral accel| in RMF phases; "
-                 "lat_lc = max |added lateral accel of the applied angle| in RMF_LANE_CHANGE;\n"
+                 "lcCmd / lcMeas = max |added lateral accel| in RMF_LANE_CHANGE, of the applied angle / measured in the plant "
+                 "(includes gusts, crown, rack lag); crash = all (veh = into a vehicle, the rest leave the road);\n"
                  "breach = ticks outside the envelope E1-E9 (see tools/fault_matrix.c); t_rmf = ms from the onset to RMF_START "
                  "(median [min..max] over runs with an RMF)\n\n");
-    fprintf(sum, "%-23s %4s %4s %5s %5s %5s %5s %6s %6s %6s %7s %7s %5s %7s %7s %6s  %s\n", "fault", "runs", "RMF",
-            "shld", "lane", "crash", "missd", "falseQ", "lossQ", "falseTO", "lossTO", "decel", "aeb", "lat_rmf", "lat_lc",
-            "breach", "t_rmf ms med [min..max]");
+    fprintf(sum, "%-23s %4s %4s %5s %5s %5s %4s %5s %6s %6s %7s %6s %6s %5s %7s %6s %6s %6s  %s\n", "fault", "runs", "RMF",
+            "shld", "lane", "crash", "veh", "missd", "falseQ", "lossQ", "falseTO", "lossTO", "decel", "aeb", "lat_rmf",
+            "lcCmd", "lcMeas", "breach", "t_rmf ms med [min..max]");
     for (uint32_t f = 0; f < F_N; f++) {
-        uint32_t runs = 0, rmf = 0, shl = 0, lane = 0, crash = 0, missed = 0, fq = 0, lq = 0, fto = 0, lto = 0, br = 0, aeb = 0, nt = 0;
+        uint32_t runs = 0, rmf = 0, shl = 0, lane = 0, crash = 0, veh = 0, missed = 0, fq = 0, lq = 0, fto = 0, lto = 0, br = 0, aeb = 0, nt = 0;
         int32_t decel = 0;
-        double lat = 0, latlc = 0;
+        double lat = 0, latlc = 0, latlcm = 0;
         for (uint32_t i = 0; i < n; i++) {
             const arun_t *x = &r[i];
             if (x->fault != f) continue;
@@ -999,6 +1014,7 @@ static void write_a(const arun_t *r, uint32_t n, FILE *csv, FILE *sum, uint32_t 
             shl += (x->stopped && x->stop_shoulder && !x->crash) ? 1u : 0u;
             lane += (x->stopped && !x->stop_shoulder && !x->crash) ? 1u : 0u;
             crash += x->crash;
+            veh += x->crash_vehicle;
             missed += x->missed;
             fq += x->q_false;
             lq += x->q_inputloss;
@@ -1009,11 +1025,12 @@ static void write_a(const arun_t *r, uint32_t n, FILE *csv, FILE *sum, uint32_t 
             decel = (-x->env.min_acc_cmd > decel) ? -x->env.min_acc_cmd : decel;
             lat = fmax(lat, x->env.max_lat_meas_rmf);
             latlc = fmax(latlc, x->env.max_lat_add_cmd_lc);
+            latlcm = fmax(latlcm, x->env.max_lat_add_meas_lc);
             if (x->t_rmf >= 0 && nt < 4096) trmf[nt++] = x->t_rmf;
         }
         qsort(trmf, nt, sizeof trmf[0], cmp_i64);
-        fprintf(sum, "%-23s %4u %4u %5u %5u %5u %5u %6u %6u %6u %7u %7d %5u %7.0f %7.0f %6u  ", k_fault[f], runs, rmf,
-                shl, lane, crash, missed, fq, lq, fto, lto, decel, aeb, lat, latlc, br);
+        fprintf(sum, "%-23s %4u %4u %5u %5u %5u %4u %5u %6u %6u %7u %6u %6d %5u %7.0f %6.0f %6.0f %6u  ", k_fault[f], runs, rmf,
+                shl, lane, crash, veh, missed, fq, lq, fto, lto, decel, aeb, lat, latlc, latlcm, br);
         if (nt > 0) {
             fprintf(sum, "%" PRId64 " [%" PRId64 "..%" PRId64 "]\n", trmf[nt / 2], trmf[0], trmf[nt - 1]);
         } else {
@@ -1052,6 +1069,22 @@ static void write_a(const arun_t *r, uint32_t n, FILE *csv, FILE *sum, uint32_t 
             else fprintf(sum, "-");
             fprintf(sum, " / %u\n", after);
         }
+    }
+    fprintf(sum, "\nevent totals per fault (all runs, whole run incl. the warm-up):\n%-23s %6s %6s %6s %6s %6s %6s %6s %6s %6s %6s %6s %6s\n",
+            "fault", "Q1pass", "Q1fail", "Q2pass", "Q2fail", "AIgone", "AIstal", "AIdemo", "PROPrj", "LCappr", "LCrear",
+            "DRVstl", "hndbck");
+    for (uint32_t f = 0; f < F_N; f++) {
+        uint32_t v[12] = { 0 };
+        for (uint32_t i = 0; i < n; i++) {
+            const arun_t *x = &r[i];
+            if (x->fault != f) continue;
+            v[0] += x->ev_q1_pass; v[1] += x->ev_q1_fail; v[2] += x->ev_q2_pass; v[3] += x->ev_q2_fail;
+            v[4] += x->ev_ai_gone; v[5] += x->ev_ai_stale; v[6] += x->ev_ai_demoted; v[7] += x->ev_prop_rej;
+            v[8] += x->ev_lc_appr; v[9] += x->ev_lc_rear; v[10] += x->ev_drv_stale; v[11] += x->ev_handback;
+        }
+        fprintf(sum, "%-23s", k_fault[f]);
+        for (uint32_t k = 0; k < 12; k++) fprintf(sum, " %6u", v[k]);
+        fprintf(sum, "\n");
     }
 }
 
@@ -1212,6 +1245,9 @@ int main(int argc, char **argv)
     csv = fopen(csv_path, "w");
     sum = fopen(sum_path, "w");
     if (csv == NULL || sum == NULL) { perror("output"); return 2; }
+    fprintf(sum, "command:");
+    for (int i = 0; i < argc; i++) fprintf(sum, " %s", argv[i]);
+    fprintf(sum, "\n");
     if (adv == 0u) {
         const uint32_t units = worlds * (uint32_t)F_N;
         arun_t *all = calloc(units, sizeof *all);

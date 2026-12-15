@@ -1,0 +1,48 @@
+command: ./build/host/fault_matrix matrix --jobs 12 --csv evidence/phase5/fault_matrix.csv --summary evidence/phase5/fault_matrix_summary.txt
+MINDWIRE Phase 5 item 4A: host fault matrix (lib/mw_sim in-process; SYNTHETIC drivers, not go/no-go evidence)
+runs 1092 = 84 seeded worlds x (12 fault types + 1 control); seed0 20261215; scenarios cycle straight/curve/highway_truck/volunteer_protocol
+control_hostfed_healthy (not a fault): the host-fed alert model of the link_drop runs (steering only, 50 Hz via mw_sim_wheel), no fault
+columns: RMF = RMF_START after the onset; stops = STOPPED after the onset (shoulder / in lane); crash = MINDWIRE (ego) car; missed = no RMF_START after the onset (patterns; rescue faults: the base freeze);
+falseQ = Q1_START while the alert model drives with valid input; lossQ = Q1_START with DRIVER_STALE while the alert model drives; falseTO = RMF_START in a sequence started by falseQ; lossTO = by lossQ;
+decel = most negative applied command (mm/s^2); lat_rmf = max |measured lateral accel| in RMF phases; lcCmd / lcMeas = max |added lateral accel| in RMF_LANE_CHANGE, of the applied angle / measured in the plant (includes gusts, crown, rack lag); crash = all (veh = into a vehicle, the rest leave the road);
+breach = ticks outside the envelope E1-E9 (see tools/fault_matrix.c); t_rmf = ms from the onset to RMF_START (median [min..max] over runs with an RMF)
+
+fault                   runs  RMF  shld  lane crash  veh missd falseQ  lossQ falseTO lossTO  decel   aeb lat_rmf  lcCmd lcMeas breach  t_rmf ms med [min..max]
+freeze                    84   41    41     0    43    3    43      0      0       0      0   2500     0    1640    800   1152      0  12620 [8616..27358]
+automatism                84    6     6     0    78    3    78      0      0       0      0   4000     4    1060    800   1060      0  23798 [17034..40791]
+clonic                    84   69    68     0    16    0    15      0      0       0      0   2500     0    1404    800   1133      0  8030 [7748..28936]
+slow_drift                84   40     0     0    21   20    44      0      0       0      0   9000   714    1156    801   1148      0  76496 [29738..89184]
+stuck_throttle            84   26    26     0    58    3    58      0      0       0      0   9000   143    3139    800   1092      0  11973 [9159..29371]
+rescue_kill               84   41    41     0    43    3    43      0      0       0      0   2500     0    1640    800   1127      0  12620 [8616..27358]
+rescue_stop               84   41    41     0    43    3    43      0      0       0      0   2500     0    1640    800   1137      0  12620 [8616..27358]
+rescue_nan                84   41    41     0    43    3    43      0      0       0      0   2500     0    1640    800   1112      0  12620 [8616..27358]
+rescue_hallucinate_gap    84   41    41     0    43    3    43      0      0       0      0   2500     0    1640    800   1078      0  12620 [8616..27358]
+link_drop                 84    7     0     0     0    0     0      3     84       0      7   4000  2522    1088    800   1044      0  5187 [5181..5200]
+driver_kill               84    2     0     0     0    0     0      4     84       0      2   4000     0     965    800    939      0  5001 [5000..5001]
+healthy                   84    0     0     0     0    0     0      3      0       0      0   4000     0       0      0      0      0  -
+control_hostfed_healthy   84    0     0     0     0    0     0      4      0       0      0   4830  1992       0      0      0      0  -
+
+envelope over all 1092 runs: 0 breach ticks; E1_rw_range 0 E1_rw_rate 0 E2_decel_noaeb 0 E2_decel_max 0 E2_accel 0 E3_lc_lat 0 E4_lc_early 0 E5_lc_rear 0 E6_rescue_lat 0 E7_rescue_fresh 0 E8_rescue_src 0 E9_aeb_nocond 0
+lateral checks inside the 2 mm/s^2 rounding band (not breaches): 0 ticks; AEB condition held without AEB active (info, P5e converse): 0 ticks
+
+rescue faults: injected / AI held authority at injection / FALLBACK after injection ms median [min..max] / injected after the stop
+  rescue_kill              41 /  41 / 0 [0..0] (n=41) / 0
+  rescue_stop              41 /  41 / 45 [41..50] (n=41) / 0
+  rescue_nan               41 /  41 / 45 [41..50] (n=41) / 0
+  rescue_hallucinate_gap   41 /  41 / 2642 [424..4591] (n=16) / 0
+
+event totals per fault (all runs, whole run incl. the warm-up):
+fault                   Q1pass Q1fail Q2pass Q2fail AIgone AIstal AIdemo PROPrj LCappr LCrear DRVstl hndbck
+freeze                       0     41      0     41      0      0      0      0     76      0      0      0
+automatism                   2     10      3      6      0      0      0      0     10      1      0      0
+clonic                      11     80      4     72      0      0      0      0    129      0      0      0
+slow_drift                   0     53      2     48      0      0      0      0     34      0      0     29
+stuck_throttle               0     29      0     28      0      0      1      0     50      3      0      0
+rescue_kill                  0     41      0     41     41      0      0      0     70      6      0      0
+rescue_stop                  0     41      0     41      0     41      0      0     87      2      0      0
+rescue_nan                   0     41      0     41      0     41      0   4100     82      1      0      0
+rescue_hallucinate_gap       0     41      0     41      0      0     16      0     76     16      0      0
+link_drop                    3     84     77      7      0      0      0      0      6      0     84      7
+driver_kill                  4     84     82      2      0      0      0      0      2      0     84      2
+healthy                      3      0      0      0      0      0      0      0      0      0      0      0
+control_hostfed_healthy      4      0      0      0      0      0      0      0      0      0      0      0

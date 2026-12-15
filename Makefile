@@ -10,6 +10,7 @@
 #                         Gate 0 tools, library objects, and the Phase 3 daemons
 #                         (plantd arbiterd driver_detd rescue_aid supervisord telemetryd hogd)
 #   make repro-drv-stale  Phase 5: reproducer for finding F1 (docs/PHASE5_NOTES.md)
+#   make fault-matrix     Phase 5 item 4: host fault matrix (1,008 runs); make adversarial: crafted rescue proposals
 #   make qnx-tools        Phase 5: QNX-only live-smoke tools (mw-pubkey: evidence key over devctl 0x45)
 #   make proofs           Phase 5: CBMC proofs of core/mw_core.c in the mw-verify-tools container
 #                         (docs/PROOFS.md; evidence/phase5/cbmc_*.txt); proofs-trace K=n, proofs-mutants,
@@ -252,6 +253,22 @@ $(B)/host/repro_handback_slow: tools/repro/handback_slow_gesture.c $(CORE) $(HDR
 	$(CC_HOST) $(STD_PURE) $(TWARN) $(OPT) -Iinclude tools/repro/handback_slow_gesture.c $(CORE) -o $@
 repro-handback-slow: $(B)/host/repro_handback_slow
 	./$(B)/host/repro_handback_slow
+
+# Phase 5 item 4 (new targets): host fault matrix (A: seeded worlds x 12 faults) and adversarial rescue proposals
+# (B: crafted proposals through the IPC validator, the arbiter wrapper and the core), in-process on the
+# unmodified lib/mw_sim. SYNTHETIC drivers (lib/mw_synth). Results: evidence/phase5/{fault_matrix,adversarial}.csv
+# and *_summary.txt. FM_JOBS parallel worker processes; FM_ARGS for e.g. --worlds N / --seed S.
+.PHONY: fault-matrix adversarial
+FM_JOBS ?= 8
+FM_ARGS ?=
+$(B)/host/fault_matrix: tools/fault_matrix.c $(OBJS)
+	$(CC_HOST) $(STD_PURE) $(TWARN) $(OPT) $(INC) $^ -lm -o $@
+fault-matrix: $(B)/host/fault_matrix
+	./$(B)/host/fault_matrix matrix --jobs $(FM_JOBS) $(FM_ARGS) --csv evidence/phase5/fault_matrix.csv \
+	    --summary evidence/phase5/fault_matrix_summary.txt
+adversarial: $(B)/host/fault_matrix
+	./$(B)/host/fault_matrix adversarial --jobs $(FM_JOBS) $(FM_ARGS) --csv evidence/phase5/adversarial.csv \
+	    --summary evidence/phase5/adversarial_summary.txt
 
 proofs-selftest:
 	@mkdir -p $(B)/proofs

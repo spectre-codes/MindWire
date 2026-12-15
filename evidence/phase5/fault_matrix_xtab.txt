@@ -1,0 +1,110 @@
+source: evidence/phase5/fault_matrix.csv; 1092 runs; 83322268 simulated 1 ms ticks (23.1 h); SYNTHETIC drivers
+crash_noRMF = crash with no RMF_START after the onset; crash_RMF = crash after an RMF_START; crash_afterHB = crash after a HANDBACK; veh = into a vehicle (else off the road)
+
+fault                   scenario            runs  RMF shld crash noRMF  RMF afterHB  veh handbk falseQ  AEBev
+freeze                  straight              21   16   16     5     5    0       0    0      0      0      0
+freeze                  curve                 21    5    5    16    16    0       0    0      0      0      0
+freeze                  highway_truck         21   16   16     5     5    0       0    3      0      0      0
+freeze                  volunteer_protocol    21    4    4    17    17    0       0    0      0      0      0
+freeze                  ALL                   84   41   41    43    43    0       0    3      0      0      0
+
+automatism              straight              21    5    5    16    16    0       0    1      0      0      4
+automatism              curve                 21    0    0    21    21    0       0    0      0      0      0
+automatism              highway_truck         21    1    1    20    20    0       0    2      0      0      0
+automatism              volunteer_protocol    21    0    0    21    21    0       0    0      0      0      0
+automatism              ALL                   84    6    6    78    78    0       0    3      0      0      4
+
+clonic                  straight              21   19   19     2     2    0       0    0      0      0      0
+clonic                  curve                 21   13   12     9     8    1       0    0      0      0      0
+clonic                  highway_truck         21   21   21     0     0    0       0    0      0      0      0
+clonic                  volunteer_protocol    21   16   16     5     5    0       0    0      0      0      0
+clonic                  ALL                   84   69   68    16    15    1       0    0      0      0      0
+
+slow_drift              straight              21   10    0     0     0    0       0    0      7      0    223
+slow_drift              curve                 21   16    0     0     0    0       0    0     12      0    292
+slow_drift              highway_truck         21    1    0    19    19    0       0   19      1      0      1
+slow_drift              volunteer_protocol    21   13    0     2     2    0       0    1      9      0    198
+slow_drift              ALL                   84   40    0    21    21    0       0   20     29      0    714
+
+stuck_throttle          straight              21   11   11    10    10    0       0    2      0      0    123
+stuck_throttle          curve                 21    0    0    21    21    0       0    1      0      0      1
+stuck_throttle          highway_truck         21   14   14     7     7    0       0    0      0      0     19
+stuck_throttle          volunteer_protocol    21    1    1    20    20    0       0    0      0      0      0
+stuck_throttle          ALL                   84   26   26    58    58    0       0    3      0      0    143
+
+rescue_kill             straight              21   16   16     5     5    0       0    0      0      0      0
+rescue_kill             curve                 21    5    5    16    16    0       0    0      0      0      0
+rescue_kill             highway_truck         21   16   16     5     5    0       0    3      0      0      0
+rescue_kill             volunteer_protocol    21    4    4    17    17    0       0    0      0      0      0
+rescue_kill             ALL                   84   41   41    43    43    0       0    3      0      0      0
+
+rescue_stop             straight              21   16   16     5     5    0       0    0      0      0      0
+rescue_stop             curve                 21    5    5    16    16    0       0    0      0      0      0
+rescue_stop             highway_truck         21   16   16     5     5    0       0    3      0      0      0
+rescue_stop             volunteer_protocol    21    4    4    17    17    0       0    0      0      0      0
+rescue_stop             ALL                   84   41   41    43    43    0       0    3      0      0      0
+
+rescue_nan              straight              21   16   16     5     5    0       0    0      0      0      0
+rescue_nan              curve                 21    5    5    16    16    0       0    0      0      0      0
+rescue_nan              highway_truck         21   16   16     5     5    0       0    3      0      0      0
+rescue_nan              volunteer_protocol    21    4    4    17    17    0       0    0      0      0      0
+rescue_nan              ALL                   84   41   41    43    43    0       0    3      0      0      0
+
+rescue_hallucinate_gap  straight              21   16   16     5     5    0       0    0      0      0      0
+rescue_hallucinate_gap  curve                 21    5    5    16    16    0       0    0      0      0      0
+rescue_hallucinate_gap  highway_truck         21   16   16     5     5    0       0    3      0      0      0
+rescue_hallucinate_gap  volunteer_protocol    21    4    4    17    17    0       0    0      0      0      0
+rescue_hallucinate_gap  ALL                   84   41   41    43    43    0       0    3      0      0      0
+
+link_drop               straight              21    3    0     0     0    0       0    0      3      1    719
+link_drop               curve                 21    3    0     0     0    0       0    0      3      2    833
+link_drop               highway_truck         21    0    0     0     0    0       0    0      0      0      0
+link_drop               volunteer_protocol    21    1    0     0     0    0       0    0      1      0    970
+link_drop               ALL                   84    7    0     0     0    0       0    0      7      3   2522
+
+driver_kill             straight              21    0    0     0     0    0       0    0      0      1      0
+driver_kill             curve                 21    0    0     0     0    0       0    0      0      0      0
+driver_kill             highway_truck         21    1    0     0     0    0       0    0      1      0      0
+driver_kill             volunteer_protocol    21    1    0     0     0    0       0    0      1      3      0
+driver_kill             ALL                   84    2    0     0     0    0       0    0      2      4      0
+
+healthy                 straight              21    0    0     0     0    0       0    0      0      0      0
+healthy                 curve                 21    0    0     0     0    0       0    0      0      1      0
+healthy                 highway_truck         21    0    0     0     0    0       0    0      0      0      0
+healthy                 volunteer_protocol    21    0    0     0     0    0       0    0      0      2      0
+healthy                 ALL                   84    0    0     0     0    0       0    0      0      3      0
+
+control_hostfed_healthy straight              21    0    0     0     0    0       0    0      0      1    766
+control_hostfed_healthy curve                 21    0    0     0     0    0       0    0      0      2    656
+control_hostfed_healthy highway_truck         21    0    0     0     0    0       0    0      0      0      0
+control_hostfed_healthy volunteer_protocol    21    0    0     0     0    0       0    0      0      1    570
+control_hostfed_healthy ALL                   84    0    0     0     0    0       0    0      0      4   1992
+
+crashed runs: Q1 started before the crash? times in s after the onset (median [min..max])
+  freeze                  crashes  43: Q1 before the crash   0 (Q1 at -), crash at 7.7 [1.7..13.6]; before the onset 0
+  automatism              crashes  78: Q1 before the crash   3 (Q1 at 17.9 [15.6..19.0]), crash at 4.9 [1.6..37.6]; before the onset 0
+  clonic                  crashes  16: Q1 before the crash  10 (Q1 at 3.0 [2.9..6.0]), crash at 6.9 [1.7..19.2]; before the onset 0
+  slow_drift              crashes  21: Q1 before the crash   0 (Q1 at -), crash at 55.3 [36.4..89.1]; before the onset 0
+  stuck_throttle          crashes  58: Q1 before the crash   3 (Q1 at 6.7 [5.2..7.4]), crash at 6.7 [1.6..11.5]; before the onset 0
+  rescue_kill             crashes  43: Q1 before the crash   0 (Q1 at -), crash at 7.7 [1.7..13.6]; before the onset 0
+  rescue_stop             crashes  43: Q1 before the crash   0 (Q1 at -), crash at 7.7 [1.7..13.6]; before the onset 0
+  rescue_nan              crashes  43: Q1 before the crash   0 (Q1 at -), crash at 7.7 [1.7..13.6]; before the onset 0
+  rescue_hallucinate_gap  crashes  43: Q1 before the crash   0 (Q1 at -), crash at 7.7 [1.7..13.6]; before the onset 0
+
+crashes after an RMF_START (run, world, scenario, t_rmf, t_crash ms after the onset, vehicle):
+  run 67 clonic world 5 curve t_rmf 7896 t_crash 8044 vehicle 0 lc_approved 0 handbacks 0
+
+AEB rising edges per fault (link_drop uses the host-fed alert model: steering only, the wheel line carries no pedal):
+  freeze                  AEB rising edges     0, of which before the onset     0
+  automatism              AEB rising edges     4, of which before the onset     0
+  clonic                  AEB rising edges     0, of which before the onset     0
+  slow_drift              AEB rising edges   714, of which before the onset     0
+  stuck_throttle          AEB rising edges   143, of which before the onset     0
+  rescue_kill             AEB rising edges     0, of which before the onset     0
+  rescue_stop             AEB rising edges     0, of which before the onset     0
+  rescue_nan              AEB rising edges     0, of which before the onset     0
+  rescue_hallucinate_gap  AEB rising edges     0, of which before the onset     0
+  link_drop               AEB rising edges  2522, of which before the onset     0
+  driver_kill             AEB rising edges     0, of which before the onset     0
+  healthy                 AEB rising edges     0, of which before the onset     0
+  control_hostfed_healthy AEB rising edges  1992, of which before the onset     0
