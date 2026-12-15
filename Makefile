@@ -266,6 +266,17 @@ $(B)/host/fault_matrix: tools/fault_matrix.c $(OBJS)
 fault-matrix: $(B)/host/fault_matrix
 	./$(B)/host/fault_matrix matrix --jobs $(FM_JOBS) $(FM_ARGS) --csv evidence/phase5/fault_matrix.csv \
 	    --summary evidence/phase5/fault_matrix_summary.txt
+# Phase 5 item 4 finding F3 (docs/PHASE5_NOTES.md): after a lane change is aborted mid-lane, the ego's centre crosses
+# the lane line and the core approves the next lane change (to the shoulder) on the target lane's rear check alone,
+# while a vehicle behind in the lane the ego still straddles would need far more than 3.7 m/s^2; the plant's traffic
+# (lib/mw_plant.c IDM, |dd| < 1.6 m) brakes too late and hits the ego. Matrix world 148, freeze. Exit 0 = reproduced.
+.PHONY: repro-lc-straddle
+repro-lc-straddle: $(B)/host/fault_matrix
+	./$(B)/host/fault_matrix trace 148 freeze 50 > $(B)/host/repro_lc_straddle.txt
+	@tail -1 $(B)/host/repro_lc_straddle.txt
+	@grep -q 'crash_into_vehicle 1 envelope breaches 0 X5b_approvals 1' $(B)/host/repro_lc_straddle.txt && \
+	    echo "F3 REPRODUCED (trace: $(B)/host/repro_lc_straddle.txt)" || { echo "F3 NOT reproduced"; exit 1; }
+
 adversarial: $(B)/host/fault_matrix
 	./$(B)/host/fault_matrix adversarial --jobs $(FM_JOBS) $(FM_ARGS) --csv evidence/phase5/adversarial.csv \
 	    --summary evidence/phase5/adversarial_summary.txt

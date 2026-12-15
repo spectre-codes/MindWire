@@ -24,6 +24,7 @@ control_hostfed_healthy   84    0     0     0     0    0     0      4      0    
 
 envelope over all 1092 runs: 0 breach ticks; E1_rw_range 0 E1_rw_rate 0 E2_decel_noaeb 0 E2_decel_max 0 E2_accel 0 E3_lc_lat 0 E4_lc_early 0 E5_lc_rear 0 E6_rescue_lat 0 E7_rescue_fresh 0 E8_rescue_src 0 E9_aeb_nocond 0
 lateral checks inside the 2 mm/s^2 rounding band (not breaches): 0 ticks; AEB condition held without AEB active (info, P5e converse): 0 ticks
+X5b (stricter than the core's rule, informational; finding F3): LC approvals while a vehicle behind in any travel lane the ego's body overlaps would need > 3.7 m/s^2: 0 of 622 approvals, in 0 runs
 
 rescue faults: injected / AI held authority at injection / FALLBACK after injection ms median [min..max] / injected after the stop
   rescue_kill              41 /  41 / 0 [0..0] (n=41) / 0

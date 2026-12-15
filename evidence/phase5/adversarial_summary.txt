@@ -1,0 +1,34 @@
+command: ./build/host/fault_matrix adversarial --jobs 12 --csv evidence/phase5/adversarial.csv --summary evidence/phase5/adversarial_summary.txt
+MINDWIRE Phase 5 item 4B: adversarial rescue proposals through the IPC validator, the arbiter wrapper and the core
+(lib/mw_sim in-process; SYNTHETIC drivers). worlds 400 (seed0 20261215), RMF reached in 198; injections 9086 (a crafted proposal replaces rescue_aid's in 1..10 consecutive 10 ms slots, then 3000 ms observed)
+proposed = crafted proposals sent; rej_ipc = refused by mw_validate_rescue_prop before the slot; in_force = stored in the slot the core reads;
+rej_core = in force but never given RESCUE authority; applied = RESCUE authority on >= 1 tick while in force; clamped = applied accel != proposed accel;
+rw_lim = applied angle != proposed angle (P1 limiter); LCcraf = LC_APPROVED under RESCUE into the crafted target lane; LCany = any LC_APPROVED while in force (incl. the core's own under FALLBACK);
+crash = ego crash in the window + horizon (counted for control_none too: the base world); held = injections where the AI held RESCUE at the snapshot;
+breach = envelope ticks E1-E9 in the window + horizon (expected 0; anything else is a finding)
+
+class              snapshot             inj  held proposed rej_ipc in_force rej_core applied clamped rw_lim LCcraf LCany demote  early   rear  stale breach crash
+control_none       random_rmf           791   791        0       0        0        0       0       0      0      0     0      0      0      2      0      0    18
+control_none       rmf_first_5s         188   188        0       0        0        0       0       0      0      0     0      0      0      0      0      0     4
+control_none       hold_lane_blocked    142   142        0       0        0        0       0       0      0      0     0      0      0      0      0      0     2
+control_none       hold_lane_free       164   164        0       0        0        0       0       0      0      0     0      0      0      0      0      0     1
+legal_resend       random_rmf           791   791     4269       0     4269        0    4269       1      0      0     0      0      0      2      0      0    18
+legal_resend       rmf_first_5s         188   188     1015       0     1015        0    1015       0      0      0     0      0      0      0      0      0     4
+legal_lc_free      hold_lane_free       164   164      953       0      953        0     953       0      0    164   164      0      0      0      0      0     1
+brake_9ms2         random_rmf           791   791     4219       0     4219        1    4218    4218      0      0     0      0      0      2      0      0    18
+accel_positive     random_rmf           791   791     4279       0     4279        0    4279    4279      0      0     0      0      0      2      0      0    17
+lat_over_1ms2      random_rmf           791   791     4225       0     4225     4073     152       0    152      0    15    763      0      3      0      0    18
+lc_first_5s        rmf_first_5s         188   188     1045       0     1045     1045       0       0      0      0     0    188    188      0      0      0     4
+lc_blocked_lane    hold_lane_blocked    142   142      808       0      808      808       0       0      0      0     0    142      0    142      0      0     2
+lc_wrong_lane      random_rmf           791   791     4359       0     4359     1306    3053       5      0      0    15    233    178      3      0      0    18
+nan_inf_encoding   random_rmf           791   791     4365    4365        0        0       0       0      0      0     0      0      0      2    477      0    18
+out_of_range       random_rmf           791   791     4539    4539        0        0       0       0      0      0     0      0      0      2    503      0    18
+stale_state_stamp  random_rmf           791   791     4126       0     4126        0    4126      12      0      0     0      0      0      2      0      0    18
+stale_rx_age       random_rmf           791   791     4354       0     4354     4354       0       0      0      0    17      0      0      3    791      0    18
+
+envelope over all 9086 injections: 0 breach ticks; E1_rw_range 0 E1_rw_rate 0 E2_decel_noaeb 0 E2_decel_max 0 E2_accel 0 E3_lc_lat 0 E4_lc_early 0 E5_lc_rear 0 E6_rescue_lat 0 E7_rescue_fresh 0 E8_rescue_src 0 E9_aeb_nocond 0
+lateral checks inside the 2 mm/s^2 rounding band (not breaches): 0; ego crashes in any window+horizon: 197
+brake_9ms2: most negative accel applied while a crafted -9 m/s^2 proposal was in force under RESCUE: -4000 mm/s^2; injections with the AEB condition true while in force: 0
+lc_blocked_lane: 142 injections, target lane blocked (independent rear check > 3.7 m/s^2) while in force in 142
+lat_over_1ms2: injections where no in-range angle could add > 1 m/s^2 at that speed (a legal angle results): 31; crafted proposals applied whose angle adds > 1 m/s^2: 0
+LC classes: 'applied' = the proposal's steering/braking was used under RESCUE; the lane change itself was granted only where LCcraf counts it. The core reads REQ_LC only in RMF_HOLD under RESCUE (other phases ignore the flag).

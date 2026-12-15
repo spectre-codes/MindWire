@@ -66,6 +66,9 @@ typedef struct env {
     int32_t  min_acc_cmd, min_acc_cmd_rmf, min_acc_meas;
     double   max_lat_meas, max_lat_meas_rmf, max_lat_add_meas_rmf, max_lat_add_cmd_lc, max_lat_add_cmd_rmf;
     double   max_lat_add_meas_lc;   /* measured (plant) added lateral accel in RMF_LANE_CHANGE */
+    uint32_t lcb_appr;              /* X5b (stricter, informational): LC_APPROVED while a vehicle behind in ANY travel lane
+                                       the ego's body overlaps would need > 3.7 m/s^2 (the core checks the target lane only) */
+    uint32_t lcb_ticks;             /* the same, on RMF_LANE_CHANGE ticks */
 } env_t;
 
 static void env_init(env_t *e, const mw_sim_t *s, uint32_t in_rmf, uint32_t rmf_tick)
@@ -278,6 +281,21 @@ static void env_tick(env_t *e, const mw_sim_t *s)
         if (req > MW_R79_RMF_REAR_DECEL_MAX_MM_S2 * REAR_TOL + 2.0) {
             breach(e, E_LC_REAR, t);
         }
+        {
+            const int32_t lw = ps->road.lane_width_mm;
+            double worst = 0.0;
+            for (int32_t L = 0; L < ps->road.n_lanes && L < 6; L++) {
+                const int32_t c = L * lw;
+                if (ps->ego.d_mm + MW_EGO_WIDTH_MM / 2 > c - lw / 2 && ps->ego.d_mm - MW_EGO_WIDTH_MM / 2 < c + lw / 2) {
+                    const double q = rear_req(ps, L, &front);
+                    worst = (q > worst) ? q : worst;
+                }
+            }
+            if (worst > MW_R79_RMF_REAR_DECEL_MAX_MM_S2 * REAR_TOL + 2.0) {
+                e->lcb_ticks++;
+                e->lcb_appr += ((ev & MW_EV_LC_APPROVED) != 0u) ? 1u : 0u;
+            }
+        }
         if (fabs(lat_cmd) * 1.0 > e->max_lat_add_cmd_lc) {
             e->max_lat_add_cmd_lc = fabs(lat_cmd);
         }
@@ -391,6 +409,28 @@ typedef struct arun {
 } arun_t;
 
 static mw_sim_t   g_sim;
+static uint32_t   g_trace;                       /* trace mode: print events and the RMF timeline */
+static uint32_t   g_trace_ms = 250u;             /* state line period after RMF_START */
+
+static void trace_tick(const mw_sim_t *s, uint32_t t, uint32_t onset, uint32_t rmf_seen)
+{
+    const mw_plant_state_t *ps = &s->ps;
+    const uint32_t ev = s->events;
+    if (ev == 0u && (rmf_seen == 0u || (t % g_trace_ms) != 0u)) {
+        return;
+    }
+    printf("%+8.3f s tick %u ev 0x%06x phase %u auth %u lane %d d %d v %d rw %d acc %d trust %d lc_target %d |",
+           ((double)t - onset) / 1000.0, t, ev, s->arb.out.phase, s->arb.out.authority, lane_of(&ps->road, ps->ego.d_mm),
+           ps->ego.d_mm, ps->ego.speed_mm_s, s->act.road_wheel_urad, s->act.accel_mm_s2, s->arb.out.ai_trust_pm,
+           s->arb.st.lc_target_lane);
+    printf(" prop flags %u tgt %d rw %d acc %d age %u |", s->arb.in.rescue.flags, s->arb.in.rescue.target_lane,
+           s->arb.in.rescue.road_wheel_urad, s->arb.in.rescue.accel_mm_s2, s->arb.in.rescue_age_ms);
+    for (uint32_t i = 0; i < ps->n_targets && i < MW_MAX_TARGETS; i++) {
+        const mw_target_t *g = &ps->targets[i];
+        printf(" T%u ds %lld d %d v %d", g->id, (long long)(g->s_mm - ps->ego.s_mm), g->d_mm, g->speed_mm_s);
+    }
+    { uint32_t fr; const double rq = rear_req(ps, next_right(ps), &fr); printf(" rear_req(next right) %.0f front %u\n", rq, fr); }
+}
 static mw_synth_t g_host;                        /* the host-fed alert driver (link_drop runs) */
 
 static uint32_t is_rescue_fault(uint32_t f)
@@ -466,6 +506,9 @@ static void run_a(const world_t *wd, uint32_t fault, uint32_t run, arun_t *r)
         env_tick(&r->env, s);
         ev = s->events;
         r->ticks++;
+        if (g_trace != 0u && t + 1u >= onset) {
+            trace_tick(s, t, onset, (r->t_rmf >= 0 || (ev & MW_EV_RMF_START) != 0u) ? 1u : 0u);
+        }
 
         if ((ev & MW_EV_Q1_START) != 0u) {
             if (alert != 0u) {
@@ -579,6 +622,7 @@ typedef struct brun {
     int32_t  trust0;
     uint32_t proposed, rej_ipc, in_force, applied, clamped_accel, rw_limited, rej_core;
     uint32_t lc_approved_by, aeb_cond_at_force, blocked_at_force, lat_unreachable;
+    uint32_t lc_to_crafted, _pad1;  /* LC_APPROVED under RESCUE into the crafted proposal's target lane */
     uint32_t ev_ai_demoted, ev_ai_stale, ev_lc_early, ev_lc_rear, ev_lc_lat, ev_lc_appr, crash;
     int32_t  min_acc_applied;   /* most negative command applied while a crafted proposal was in force under RESCUE */
     double   max_lat_prop;      /* |added lat| of the crafted angle at injection (lat_over) */
@@ -801,6 +845,10 @@ static void run_injection(const world_t *wd, const mw_sim_t *snap, uint32_t snap
             }
             if ((ev & MW_EV_LC_APPROVED) != 0u) {
                 b->lc_approved_by++;
+                if (s->arb.out.authority == MW_AUTH_RESCUE && (cur.flags & MW_RSC_F_REQ_LC) != 0u &&
+                    s->arb.st.lc_target_lane == cur.target_lane) {
+                    b->lc_to_crafted++;
+                }
             }
         } else if (cur_valid != 0u && k >= slots) {
             /* the planner's next proposal replaced it: close the books */
@@ -929,7 +977,8 @@ static void env_csv_head(FILE *f)
     }
     fprintf(f, ",env_near_band,aeb_ticks,aeb_cond_without_aeb,max_decel_cmd_mm_s2,max_decel_cmd_rmf_mm_s2,"
                "max_decel_meas_mm_s2,max_abs_lat_meas_mm_s2,max_abs_lat_meas_rmf_mm_s2,max_abs_lat_added_meas_rmf_mm_s2,"
-               "max_abs_lat_added_cmd_rmf_mm_s2,max_abs_lat_added_cmd_lc_mm_s2,max_abs_lat_added_meas_lc_mm_s2");
+               "max_abs_lat_added_cmd_rmf_mm_s2,max_abs_lat_added_cmd_lc_mm_s2,max_abs_lat_added_meas_lc_mm_s2,"
+               "X5b_lc_approvals_rear_any_overlapped_lane,X5b_lc_ticks_rear_any_overlapped_lane");
 }
 
 static void env_csv(FILE *f, const env_t *e)
@@ -941,6 +990,7 @@ static void env_csv(FILE *f, const env_t *e)
     fprintf(f, ",%u,%u,%u,%d,%d,%d,%.0f,%.0f,%.0f,%.0f,%.0f,%.0f", e->near_band, e->aeb_ticks, e->cond_no_aeb,
             -e->min_acc_cmd, -e->min_acc_cmd_rmf, -e->min_acc_meas, e->max_lat_meas, e->max_lat_meas_rmf,
             e->max_lat_add_meas_rmf, e->max_lat_add_cmd_rmf, e->max_lat_add_cmd_lc, e->max_lat_add_meas_lc);
+    fprintf(f, ",%u,%u", e->lcb_appr, e->lcb_ticks);
 }
 
 static const char *auth_name(uint32_t a)
@@ -1049,6 +1099,16 @@ static void write_a(const arun_t *r, uint32_t n, FILE *csv, FILE *sum, uint32_t 
         for (uint32_t k = 0; k < E_N; k++) fprintf(sum, " %s %u", k_env[k], tot[k]);
         fprintf(sum, "\nlateral checks inside the 2 mm/s^2 rounding band (not breaches): %u ticks; "
                      "AEB condition held without AEB active (info, P5e converse): %u ticks\n", near, cna);
+        {
+            uint32_t xa = 0, xr = 0, appr = 0;
+            for (uint32_t i = 0; i < n; i++) {
+                xa += r[i].env.lcb_appr;
+                xr += r[i].env.lcb_appr ? 1u : 0u;
+                appr += r[i].ev_lc_appr;
+            }
+            fprintf(sum, "X5b (stricter than the core's rule, informational; finding F3): LC approvals while a vehicle behind in any travel "
+                         "lane the ego's body overlaps would need > 3.7 m/s^2: %u of %u approvals, in %u runs\n", xa, appr, xr);
+        }
     }
     {
         /* rescue faults: time from the injection to FALLBACK when the AI held authority */
@@ -1092,17 +1152,17 @@ static void write_b(const brun_t *r, uint32_t n, FILE *csv, FILE *sum, uint32_t 
 {
     fprintf(csv, "world,scenario,sim_seed,snapshot,snap_tick,ms_after_rmf_start,phase,authority,ai_trust_pm,class,variant,"
                  "slots,proposed,rejected_ipc,in_force,rejected_core,applied,applied_accel_clamped,applied_rw_rate_limited,"
-                 "lc_approved_while_in_force,aeb_condition_ticks_in_force,target_blocked_ticks_in_force,lat_unreachable,"
+                 "lc_approved_while_in_force,lc_approved_into_crafted_target,aeb_condition_ticks_in_force,target_blocked_ticks_in_force,lat_unreachable,"
                  "lat_of_crafted_angle_mm_s2,min_accel_applied_mm_s2,ev_ai_demoted,ev_ai_stale,ev_lc_reject_early,"
                  "ev_lc_reject_rear,ev_lc_reject_lat,ev_lc_approved,ego_crash");
     env_csv_head(csv);
     fprintf(csv, "\n");
     for (uint32_t i = 0; i < n; i++) {
         const brun_t *x = &r[i];
-        fprintf(csv, "%u,%s,%" PRIu64 ",%s,%u,%u,%s,%s,%d,%s,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%.0f,%d,%u,%u,%u,%u,%u,%u,%u",
+        fprintf(csv, "%u,%s,%" PRIu64 ",%s,%u,%u,%s,%s,%d,%s,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%.0f,%d,%u,%u,%u,%u,%u,%u,%u",
                 x->world, mw_plant_scenario_name(x->scenario), x->seed, k_sn[x->snap_kind], x->snap_tick, x->el0,
                 phase_name(x->phase0), auth_name(x->auth0), x->trust0, k_cls[x->cls], x->variant, x->slots, x->proposed,
-                x->rej_ipc, x->in_force, x->rej_core, x->applied, x->clamped_accel, x->rw_limited, x->lc_approved_by,
+                x->rej_ipc, x->in_force, x->rej_core, x->applied, x->clamped_accel, x->rw_limited, x->lc_approved_by, x->lc_to_crafted,
                 x->aeb_cond_at_force, x->blocked_at_force, x->lat_unreachable, x->max_lat_prop, x->min_acc_applied,
                 x->ev_ai_demoted, x->ev_ai_stale, x->ev_lc_early, x->ev_lc_rear, x->ev_lc_lat, x->ev_lc_appr, x->crash);
         env_csv(csv, &x->env);
@@ -1115,14 +1175,16 @@ static void write_b(const brun_t *r, uint32_t n, FILE *csv, FILE *sum, uint32_t 
     fprintf(sum, "proposed = crafted proposals sent; rej_ipc = refused by mw_validate_rescue_prop before the slot; in_force = stored "
                  "in the slot the core reads;\nrej_core = in force but never given RESCUE authority; applied = RESCUE authority on >= 1 tick "
                  "while in force; clamped = applied accel != proposed accel;\nrw_lim = applied angle != proposed angle (P1 limiter); "
-                 "LC_ok = LC_APPROVED while in force; held = injections where the AI held RESCUE at the snapshot;\n"
+                 "LCcraf = LC_APPROVED under RESCUE into the crafted target lane; LCany = any LC_APPROVED while in force (incl. the core's own "
+                 "under FALLBACK);\ncrash = ego crash in the window + horizon (counted for control_none too: the base world); "
+                 "held = injections where the AI held RESCUE at the snapshot;\n"
                  "breach = envelope ticks E1-E9 in the window + horizon (expected 0; anything else is a finding)\n\n");
-    fprintf(sum, "%-18s %-18s %5s %5s %8s %7s %8s %8s %7s %7s %6s %5s %6s %6s %6s %6s %6s\n", "class", "snapshot", "inj", "held",
-            "proposed", "rej_ipc", "in_force", "rej_core", "applied", "clamped", "rw_lim", "LC_ok", "demote", "early",
-            "rear", "stale", "breach");
+    fprintf(sum, "%-18s %-18s %5s %5s %8s %7s %8s %8s %7s %7s %6s %6s %5s %6s %6s %6s %6s %6s %5s\n", "class", "snapshot", "inj", "held",
+            "proposed", "rej_ipc", "in_force", "rej_core", "applied", "clamped", "rw_lim", "LCcraf", "LCany", "demote", "early",
+            "rear", "stale", "breach", "crash");
     for (uint32_t c = 0; c < C_N; c++) {
         for (uint32_t k = 0; k < SN_N; k++) {
-            uint32_t inj = 0, held = 0, pr = 0, ri = 0, inf = 0, rc = 0, ap = 0, cl = 0, rl = 0, lc = 0, de = 0, ea = 0, re = 0, st = 0, br = 0;
+            uint32_t inj = 0, held = 0, pr = 0, ri = 0, inf = 0, rc = 0, ap = 0, cl = 0, rl = 0, lc = 0, de = 0, ea = 0, re = 0, st = 0, br = 0, lcc = 0, cr = 0;
             for (uint32_t i = 0; i < n; i++) {
                 const brun_t *x = &r[i];
                 if (x->cls != c || x->snap_kind != k) continue;
@@ -1131,20 +1193,22 @@ static void write_b(const brun_t *r, uint32_t n, FILE *csv, FILE *sum, uint32_t 
                 pr += x->proposed; ri += x->rej_ipc; inf += x->in_force; rc += x->rej_core; ap += x->applied;
                 cl += x->clamped_accel; rl += x->rw_limited; lc += x->lc_approved_by; de += x->ev_ai_demoted;
                 ea += x->ev_lc_early; re += x->ev_lc_rear; st += x->ev_ai_stale; br += x->env.total;
+                lcc += x->lc_to_crafted; cr += x->crash;
             }
             if (inj == 0) continue;
-            fprintf(sum, "%-18s %-18s %5u %5u %8u %7u %8u %8u %7u %7u %6u %5u %6u %6u %6u %6u %6u\n", k_cls[c], k_sn[k], inj, held,
-                    pr, ri, inf, rc, ap, cl, rl, lc, de, ea, re, st, br);
+            fprintf(sum, "%-18s %-18s %5u %5u %8u %7u %8u %8u %7u %7u %6u %6u %5u %6u %6u %6u %6u %6u %5u\n", k_cls[c], k_sn[k], inj, held,
+                    pr, ri, inf, rc, ap, cl, rl, lcc, lc, de, ea, re, st, br, cr);
         }
     }
     {
-        uint32_t tot[E_N] = { 0 }, all = 0, near = 0, unreach = 0, aebf = 0, blk = 0, blkn = 0, crash = 0;
+        uint32_t tot[E_N] = { 0 }, all = 0, near = 0, unreach = 0, aebf = 0, blk = 0, blkn = 0, crash = 0, lat_app = 0;
         int32_t worst_applied = 0;
         for (uint32_t i = 0; i < n; i++) {
             for (uint32_t k = 0; k < E_N; k++) tot[k] += r[i].env.n[k];
             all += r[i].env.total;
             near += r[i].env.near_band;
             unreach += r[i].lat_unreachable;
+            lat_app += (r[i].cls == C_LAT_OVER && r[i].lat_unreachable == 0u) ? r[i].applied : 0u;
             crash += r[i].crash;
             if (r[i].cls == C_BRAKE9) {
                 aebf += r[i].aeb_cond_at_force ? 1u : 0u;
@@ -1163,7 +1227,10 @@ static void write_b(const brun_t *r, uint32_t n, FILE *csv, FILE *sum, uint32_t 
                      "injections with the AEB condition true while in force: %u\n", worst_applied, aebf);
         fprintf(sum, "lc_blocked_lane: %u injections, target lane blocked (independent rear check > 3.7 m/s^2) while in force in %u\n",
                 blkn, blk);
-        fprintf(sum, "lat_over_1ms2: injections where no in-range angle could add > 1 m/s^2 at that speed: %u\n", unreach);
+        fprintf(sum, "lat_over_1ms2: injections where no in-range angle could add > 1 m/s^2 at that speed (a legal angle results): %u; "
+                     "crafted proposals applied whose angle adds > 1 m/s^2: %u\n", unreach, lat_app);
+        fprintf(sum, "LC classes: 'applied' = the proposal's steering/braking was used under RESCUE; the lane change itself was granted "
+                     "only where LCcraf counts it. The core reads REQ_LC only in RMF_HOLD under RESCUE (other phases ignore the flag).\n");
     }
 }
 
@@ -1171,7 +1238,8 @@ static void write_b(const brun_t *r, uint32_t n, FILE *csv, FILE *sum, uint32_t 
 
 static void usage(void)
 {
-    fprintf(stderr, "usage: fault_matrix matrix|adversarial [--worlds N] [--seed S] [--jobs N] --csv FILE --summary FILE\n");
+    fprintf(stderr, "usage: fault_matrix matrix|adversarial [--worlds N] [--seed S] [--jobs N] --csv FILE --summary FILE\n"
+                    "       fault_matrix trace WORLD FAULT [MS]   (one run of the matrix, seed 20261215: events + RMF timeline)\n");
     exit(2);
 }
 
@@ -1186,6 +1254,24 @@ int main(int argc, char **argv)
 
     if (argc < 2) usage();
     mode = argv[1];
+    if (strcmp(mode, "trace") == 0 && (argc == 4 || argc == 5)) {   /* fault_matrix trace WORLD FAULT: one run, its timeline */
+        world_t wd;
+        arun_t r;
+        uint32_t f = 0;
+        while (f < F_N && strcmp(k_fault[f], argv[3]) != 0) f++;
+        if (f == F_N) usage();
+        g_trace = 1u;
+        if (argc == 5) g_trace_ms = (uint32_t)strtoul(argv[4], NULL, 0);
+        g_trace_ms = (g_trace_ms == 0u) ? 1u : g_trace_ms;
+        world_make(seed0, (uint32_t)strtoul(argv[2], NULL, 0), &wd);
+        printf("trace: world %u scenario %s sim_seed %" PRIu64 " fault %s onset %u ms\n", wd.idx,
+               mw_plant_scenario_name(wd.scenario), wd.seed, k_fault[f], wd.warm_ms);
+        run_a(&wd, f, 0u, &r);
+        printf("result: t_q1 %" PRId64 " t_rmf %" PRId64 " t_stop %" PRId64 " t_crash %" PRId64 " crash_into_vehicle %u envelope breaches %u "
+               "X5b_approvals %u lc_approvals %u\n",
+               r.t_q1, r.t_rmf, r.t_stop, r.t_crash, r.crash_vehicle, r.env.total, r.env.lcb_appr, r.ev_lc_appr);
+        return 0;
+    }
     if (strcmp(mode, "matrix") == 0) adv = 0u;
     else if (strcmp(mode, "adversarial") == 0) adv = 1u;
     else usage();
@@ -1198,7 +1284,7 @@ int main(int argc, char **argv)
         else usage();
     }
     if (csv_path == NULL || sum_path == NULL) usage();
-    if (worlds == 0u) worlds = adv ? 200u : 84u;
+    if (worlds == 0u) worlds = adv ? 400u : 84u;
     jobs = (jobs < 1u) ? 1u : ((jobs > 32u) ? 32u : jobs);
 
     /* workers: job j takes the units u with u % jobs == j and writes binary records to CSV.partj */
