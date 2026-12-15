@@ -117,6 +117,8 @@ export class MindwireHud {
     this.mode = options.mode === 'live' ? 'live' : 'fixture';
     this.onSendCtl = typeof options.onSendCtl === 'function' ? options.onSendCtl : null;
     this.onStartDrive = typeof options.onStartDrive === 'function' ? options.onStartDrive : null;
+    this.onNewTest = typeof options.onNewTest === 'function' ? options.onNewTest : null;
+    this.currentScenario = null;
     this.onTogglePause = typeof options.onTogglePause === 'function' ? options.onTogglePause : null;
     this.onRestart = typeof options.onRestart === 'function' ? options.onRestart : null;
     this.externalAudio = Boolean(options.externalAudio);
@@ -371,13 +373,13 @@ export class MindwireHud {
         <div class="hud-rec-clock" id="hud-rec-clock">REC --:--</div>
         <div class="hud-rec-act" id="hud-rec-act" hidden>ACT NOW</div>
       </div>
-      <div class="hud-stopped-overlay" id="hud-stopped-overlay" role="status" hidden>Car stopped by MINDWIRE · click START / RESTART DRIVE</div>
+      <div class="hud-stopped-overlay" id="hud-stopped-overlay" role="status" hidden>Car stopped by MINDWIRE · click NEW TEST</div>
       <div class="hud-centre-line" aria-hidden="true"></div>
       <div class="hud-wheel-cue" id="hud-wheel-cue" aria-label="Wheel angle"><span class="hud-wheel-cue-dot"></span><span class="hud-wheel-cue-val" id="hud-wheel-cue-val">0</span></div>
 
       <div class="hud-steer-dock" aria-label="Drive start and steering indicator">
         <div class="hud-steer-paused" id="hud-steer-paused" hidden>STEERING PAUSED · window not focused</div>
-        <button type="button" class="hud-drive-btn" id="hud-btn-drive">START / RESTART DRIVE</button>
+        <button type="button" class="hud-drive-btn hud-new-test" id="hud-btn-drive" title="Restart the current scenario: new world, wheel filter to 0">NEW TEST</button>
         <div class="hud-steer-bar" id="hud-steer-bar" aria-label="Steering angle">
           <div class="hud-steer-bar-track">
             <div class="hud-steer-bar-center" aria-hidden="true"></div>
@@ -604,8 +606,9 @@ export class MindwireHud {
 
     this.els.btnDrive.addEventListener('click', (ev) => {
       // Restart the scenario that is running (any phase); the scenario ctl also resets the input filter.
-      const cur = this.lastState && this.lastState.scenario;
+      const cur = (this.lastState && this.lastState.scenario) || this.currentScenario;
       this._emitCtl('scenario', CTL_SCENARIOS.includes(cur) ? cur : 'highway_truck');
+      if (this.onNewTest) this.onNewTest();
       this._speedZeroSinceMs = null;
       setHidden(this.els.stoppedOverlay, true);
       if (this.onStartDrive) {
@@ -1056,9 +1059,18 @@ export class MindwireHud {
     }
   }
 
+  /** A new `hello` (new sim/target): clear everything tied to the old world. */
+  resetForNewWorld() {
+    this.resetTelemetry();
+    this._recReset();
+    this._speedZeroSinceMs = null;
+    setHidden(this.els.stoppedOverlay, true);
+  }
+
   updateState(state) {
     if (!state || !state.ego || !state.mw) return;
     this.lastState = state;
+    if (state.scenario) this.currentScenario = state.scenario;
     if (this.pulse) this.pulse.update(state);
 
     const ego = state.ego;

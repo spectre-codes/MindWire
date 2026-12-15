@@ -1176,6 +1176,14 @@ button.hud-panel,
   opacity: 0.22;
 }
 
+/* A3: large NEW TEST button, usable in every phase */
+.hud-drive-btn.hud-new-test {
+  padding: 12px 30px;
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  border-width: 2px;
+}
+
 .hud-drive-btn:hover,
 .hud-drive-btn.hud-drive-dim:hover,
 .hud-drive-btn.hud-drive-dim:focus-visible {
@@ -1865,4 +1873,21 @@ body.clean-mode.mw-cam-off .hud-check-col:has(#hud-camera-slot) { display: none 
 
 .hud-stopped-overlay[hidden] {
   display: none;
+}
+
+/* A5: fixture replay of a recorded live QNX run */
+.replay-banner {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 5px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 196, 70, 0.7);
+  background: rgba(30, 20, 4, 0.82);
+  color: #ffd98a;
+  font: 600 12px/1.3 system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  pointer-events: none;
 }

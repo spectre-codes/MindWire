@@ -187,8 +187,16 @@ export class MouseSteeringInput {
       Number.isFinite(ev.clientX) &&
       Number.isFinite(ev.clientY) &&
       (ev.clientX !== 0 || ev.clientY !== 0);
-    this._cursorX = hasCoords ? ev.clientX : rect.left + rect.width / 2;
-    this._targetMrad = this._computeTargetMrad(this._cursorX, rect);
+    if (this._overControl(ev)) {
+      // Started from a button (NEW TEST): hold 0 until the cursor leaves the control.
+      this._cursorX = null;
+      this._targetMrad = 0;
+      this._holding = true;
+    } else {
+      this._holding = false;
+      this._cursorX = hasCoords ? ev.clientX : rect.left + rect.width / 2;
+      this._targetMrad = this._computeTargetMrad(this._cursorX, rect);
+    }
     this._windowFocused = true;
     this._cursorInCanvas = true;
     this._syncActive();

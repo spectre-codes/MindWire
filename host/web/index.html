@@ -42,14 +42,17 @@
         origWarn(...args);
       };
     }
-    // Default to live /ws in Pass 5 (?fixture=1 replays offline fixture).
-    const useFixture = params.get('fixture') === '1';
+    // Default to live /ws. ?fixture=1 replays ./fixtures/freeze.ndjson; ?fixture=<relative path to .ndjson>
+    // replays that file (e.g. fixtures/qnx_freeze.ndjson). Fixture mode never opens a WebSocket.
+    const fixtureParam = params.get('fixture');
+    const fixturePathOk = (p) => /^[A-Za-z0-9_\-./]+\.ndjson$/.test(p) && !p.includes('..') && !p.startsWith('/');
+    const useFixture = fixtureParam === '1' || (fixtureParam !== null && fixturePathOk(fixtureParam));
     const mouseMode = params.get('mouse') === 'lock' ? 'lock' : 'absolute';
     const storyEnabled = params.get('story') !== '0';
     const splitMode = params.get('split') === '1';
     const directorMode = params.get('director') === '1';
     const cleanMode = params.get('clean') === '1';
-    const fixtureUrl = './fixtures/freeze.ndjson';
+    const fixtureUrl = fixtureParam === '1' || !useFixture ? './fixtures/freeze.ndjson' : `./${fixtureParam.replace(/^\.\//, '')}`;
 
     if (cleanMode) document.body.classList.add('clean-mode');
     if (splitMode) document.body.classList.add('split-mode');
@@ -101,6 +104,9 @@
           mouseInput.activate(ev);
         }
       },
+      onNewTest: () => {
+        if (mouseInput) mouseInput.resetFilter();
+      },
       onTogglePause: () => {
         if (!replayer) return false;
         replayer.paused = !replayer.paused;
@@ -124,6 +130,18 @@
     story = new MindwireStory(document.body, { enabled: storyEnabled, split: splitMode });
     director = new MindwireDirector(sceneApp, document.body, { enabled: directorMode, audioEnabled: true });
     sceneApp.setOriginShiftCallback((deltaZ) => director.shiftOriginZ(deltaZ));
+
+    // A3: on every new `hello` line: scene, phase, pulse, captions, record helper and the input filter
+    // go back to their start state.
+    function resetCockpit() {
+      lastState = null;
+      liveStateDirty = false;
+      hud.resetForNewWorld();
+      if (story) story.reset();
+      if (director && typeof director.reset === 'function') director.reset();
+      if (sceneApp && typeof sceneApp.resetWorld === 'function') sceneApp.resetWorld();
+      if (mouseInput) mouseInput.resetFilter();
+    }
 
     function dispatchAuxMessage(msg) {
       hud.handleMessage(msg);
@@ -166,6 +184,15 @@
       Promise.all([replayer.load(), auxReplayer.load()])
         .then(([info, auxCount]) => {
           console.log('[MINDWIRE] Fixture loaded:', info, 'aux messages:', auxCount);
+          const fh = replayer.hello && typeof replayer.hello.uname === 'string' ? replayer.hello.uname : '';
+          if (/\bQNX\b/.test(fh) && !/MINDWIRE host sim/.test(fh)) {
+            const banner = document.createElement('div');
+            banner.className = 'replay-banner';
+            banner.id = 'replay-banner';
+            banner.textContent = 'Replay of a recorded live QNX 8.0 run (QEMU)';
+            banner.title = `${fh} · ${fixtureUrl}`;
+            document.body.appendChild(banner);
+          }
           // Screenshot helper: ?seek=<sim_ms>&pause=1 jumps the replay (camera/view only; data untouched)
           const seekMs = Number(params.get('seek'));
           if (Number.isFinite(seekMs) && seekMs > 0) {
@@ -197,6 +224,9 @@
             msg = JSON.parse(ev.data);
           } catch {
             return;
+          }
+          if (msg.t === 'hello') {
+            resetCockpit();                   // A3: a new sim/target = a new cockpit
           }
           if (msg.t === 'state') {
             lastState = msg;
