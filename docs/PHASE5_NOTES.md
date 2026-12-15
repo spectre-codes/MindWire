@@ -615,7 +615,12 @@ libFuzzer's own counters at the end:
 - **Fuzzing is testing, not proof.** "0 crashes" means: no sanitizer report and no failed property on the inputs that libFuzzer generated, in the time it had.
 - `replay` and `core_props` ran short of their plan, because of the power-off (above). They were not resumed or re-run.
 - **The `replay` loop is a copy in the harness.** `host/` is frozen and `load_replay()` is static, so the harness `#include`s the unchanged `mw_hostsim.c` and reproduces `run_replay()`'s loop with a 256-step budget. `run_replay()` itself never ran, and a difference between it and the copy would not be found.
-- **The corpora are in `build/fuzz/`** (git-ignored), not in the repo. The coverage numbers can be recomputed only on this machine until the corpora are archived.
+- **Only the minimised corpora are in the repo**, as `evidence/phase5/fuzz/corpus_min.tar.xz`.
+  - Size: 204,700 bytes, holding 2,635 files and 2,467,671 bytes.
+  - SHA-256 `a33bee612d9dbd6bfd57db774e62a00171a1b2757c797ff3ff7fa3a5b88420f1`.
+  - Built reproducibly: sorted names, fixed mtime/owner, `xz -9e -T1`. A second build gives the same hash.
+  - Extracted, it equals `build/fuzz/corpus_min/` file for file. The five `coverage_<t>.txt` reports rebuilt from the extracted copy with the campaign's `_cov` binaries are byte-identical to the committed ones.
+  - So the coverage numbers can be recomputed from the repo. The stats pass cannot: it ran on the full final corpora (1,892 `core_props` files), which stay in `build/fuzz/corpus/` (git-ignored).
 - **Platform.** x86_64 clang ASan/UBSan semantics. Not qcc's object code, and not aarch64.
 - The stats pass and the coverage come from the final corpus (the stats pass from the full corpus, coverage from the minimised one), not from every campaign execution.
 
@@ -635,6 +640,7 @@ make fuzz-post                                    # merge, llvm-cov, artifact re
 make fuzz-repro T=core_props F=build/fuzz/artifacts/core_props/<file>   # one saved input, ASan/UBSan, no libFuzzer
 make fuzz-host  T=core_props F=<file or dir>      # host gcc + UBSan trap, no container, no libFuzzer
 make misra                                        # cppcheck MISRA addon on core/
+mkdir -p build/fuzz && tar -xJf evidence/phase5/fuzz/corpus_min.tar.xz -C build/fuzz   # -> build/fuzz/corpus_min/<target>/
 ```
 
 ### Evidence (`evidence/phase5/fuzz/`)
@@ -648,6 +654,7 @@ make misra                                        # cppcheck MISRA addon on core
 | `artifacts/`, `artifacts_rerun.txt` | the 2 slow-unit files and their timed re-run |
 | `core_props_stats.txt` | the stats pass over the final corpus |
 | `fuzz_summary.txt` | everything above in one file (`fuzz/summarize.py`) |
+| `corpus_min.tar.xz` | the 5 minimised corpora (`corpus_min/<target>/`), the inputs behind every `coverage_*` file |
 
 ### Item 3 commits
 | Commit | What |
@@ -657,4 +664,5 @@ make misra                                        # cppcheck MISRA addon on core
 | `ea60930` | MISRA addon run and `docs/MISRA_REPORT.md` |
 | `1dbb287` | `make fuzz-repro`, `make fuzz-host` |
 | `e7f54b5` | post step: artifacts by kind with a timed re-run, per-function coverage, unreached core lines, "interrupted" in the summary |
-| (next) | campaign evidence, post outputs, this section, PROOFS.md P2g/P5e line |
+| `194a39d` | campaign evidence, post outputs, this section, PROOFS.md P2g/P5e line |
+| `git log -1 -- evidence/phase5/fuzz/corpus_min.tar.xz` | the minimised corpora archive (and these notes on it) |
