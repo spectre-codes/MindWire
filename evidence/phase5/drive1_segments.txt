@@ -1,0 +1,24 @@
+== drive segments (report only; gonogo.py criteria unchanged): recordings/drive1_20261215_203225.jsonl
+world resets (ctl scenario) at steps: 69819, 177005, 185151, 284672, 311409, 319249, 418115, 428763, 474122, 501777, 502987 -> 11 resets, 12 segments
+columns: seg, steps [from, to), duration s (sim steps; a held world does not step), probes asked/passed, interventions (RMF_START), score-triggered questions, lost-input questions, Q1 starts, probe marks, ended by, events
+
+seg  1  [     0,  69819)    69.8 s  probes 1/0  interventions 1  score-triggered  2  lost-input 0  Q1  3  probe marks 1  ended by NEW TEST / scenario reset  [STOPPED, AEB]
+        failed probes: no start (start -1 ms, move -386 mm)
+seg  2  [ 69819, 177005)   107.2 s  probes 2/0  interventions 3  score-triggered  2  lost-input 0  Q1  4  probe marks 2  ended by NEW TEST / scenario reset
+        failed probes: no move (start 1030 ms, move 15 mm); no start (start -1 ms, move 136 mm)
+seg  3  [177005, 185151)     8.1 s  probes 0/0  interventions 0  score-triggered  0  lost-input 0  Q1  0  probe marks 0  ended by NEW TEST / scenario reset
+seg  4  [185151, 284672)    99.5 s  probes 2/1  interventions 2  score-triggered  2  lost-input 0  Q1  4  probe marks 2  ended by NEW TEST / scenario reset  [STOPPED]
+        failed probes: no move (start 220 ms, move -413 mm)
+seg  5  [284672, 311409)    26.7 s  probes 0/0  interventions 0  score-triggered  2  lost-input 0  Q1  2  probe marks 0  ended by NEW TEST / scenario reset  [AEB]
+seg  6  [311409, 319249)     7.8 s  probes 0/0  interventions 0  score-triggered  0  lost-input 1  Q1  1  probe marks 0  ended by NEW TEST / scenario reset
+seg  7  [319249, 418115)    98.9 s  probes 2/0  interventions 1  score-triggered  4  lost-input 0  Q1  6  probe marks 2  ended by NEW TEST / scenario reset
+        failed probes: no move (start 730 ms, move -39 mm); no start (start -1 ms, move 511 mm)
+seg  8  [418115, 428763)    10.6 s  probes 0/0  interventions 0  score-triggered  0  lost-input 0  Q1  0  probe marks 0  ended by NEW TEST / scenario reset
+seg  9  [428763, 474122)    45.4 s  probes 0/0  interventions 0  score-triggered  3  lost-input 0  Q1  3  probe marks 1  ended by NEW TEST / scenario reset
+seg 10  [474122, 501777)    27.7 s  probes 0/0  interventions 0  score-triggered  1  lost-input 0  Q1  1  probe marks 0  ended by NEW TEST / scenario reset
+seg 11  [501777, 502987)     1.2 s  probes 0/0  interventions 0  score-triggered  0  lost-input 0  Q1  0  probe marks 0  ended by NEW TEST / scenario reset
+seg 12  [502987, 553112)    50.1 s  probes 0/0  interventions 2  score-triggered  1  lost-input 1  Q1  2  probe marks 0  ended by end of recording  [AEB]
+
+sum over segments: 553.1 s, probes asked 7, passed 1, interventions 9, score-triggered 17, lost-input 2, Q1 starts 26, probe marks 8
+whole file (gonogo.py evaluate): probes asked 8, passed 1, interventions 9, score-triggered 16, lost-input 2
+difference: the whole-file run matches a probe to the next Q1_START within 20000 ms even across a reset; split per world, 1 probe slot(s) move to score-triggered.

@@ -51,7 +51,7 @@ drivers, not people.
 | QEMU timing, kernel trace (tracelogger -w) | A idle: plantd 1 kHz wakes 1000.0/s, gap p50 1.000 ms, p99 1.015 ms, worst 1.631 ms. B cpu_hog: plantd p50 1.000 / p99 1.006 / worst 1.248 ms; arbiterd worst 8.001 ms (its own blocking log write, finding F4) | `evidence/phase5/trace/trace_analysis.txt` |
 | Host tests | `make host-test` exit 0 (11 suites, 0 failed) | `evidence/phase5/a6_host_test.log` |
 | Cockpit pipeline (SYNTHETIC) | cockpit selftest 8/8; rec.sh recording replays bit-identical (1,546 lines); gonogo self-test PASS (10/10 probes) | `host/TRACK_C_CHECK.md` |
-| Human go/no-go (live driving, mouse) | pending | (filled in when run) |
+| Human-in-the-loop session (one driver, mouse as the steering wheel) | 9.2 min live driving; replay bit-identical (41,429 lines); 8 probe questions asked; answer start median 687 ms (the 1 passed probe). Detector result: finding F5 | `evidence/gonogo_20261215_204337.txt` |
 
 ## QNX 8.0 evidence map
 
@@ -89,7 +89,7 @@ drivers, not people.
 
 ## War stories
 
-Each one has a reproducer or a check, and a fix.
+Each one has a reproducer or a check, and a fix, except F5 (open).
 
 1. **F1: DRIVER_STALE while the driver was steering.** driver_detd stamped a wheel sample one tick ahead of the
    stepped tick. The unsigned age wrapped, so the input looked stale and Q1 fired. Reproducer: `make repro-drv-stale`.
@@ -121,6 +121,13 @@ Each one has a reproducer or a check, and a fix.
 9. **Today's scenario-reset hold.** In the host sim, a `ctl scenario` reset left the new world running before any
    wheel sample arrived. Check: `scripts/check_reset_hold.py` (`evidence/phase5/a1_reset_hold_check.txt`). Fix:
    `host/sim/mw_hostsim.c:apply_ctl` holds the new world at tick 0 until the first wheel sample, as plantd does.
+10. **F5: the classical detector on human driving.** In the human-in-the-loop session (one driver, mouse as the
+   steering wheel, 9.2 min), the classical detector raised 16 questions the driver did not need, lost input raised
+   2 more, and 1 of 8 probes passed (`evidence/gonogo_20261215_204337.txt`). The detector is not yet validated on
+   human driving. Split at its 11 NEW TEST resets, the drive has 12 worlds: one probe was cut off by a reset before
+   its question, and gonogo.py matched its slot to a question the score raised in the next world, so per world it is
+   7 probes asked (1 passed) and 17 score-triggered questions (`evidence/phase5/drive1_segments.txt`). Next step:
+   tune the detector on real steering-wheel data. The safety arbiter does not depend on the detector. Open, no fix.
 
 ## Limitations
 
@@ -137,6 +144,8 @@ The short list is below. The full text is in [`docs/LIMITATIONS.md`](docs/LIMITA
 - `mind_net`: runtime and hooks are in place but no model is trained. The classical score misses automatism.
   `rescue_net` is not trained.
 - Data is acted or simulated, not clinical. A mouse or phone stands in for the steering wheel.
+- The classical detector is not yet validated on human driving: in one mouse-driven session it raised 16 questions
+  the driver did not need (finding F5, `evidence/gonogo_20261215_204337.txt`).
 
 ## Build and run
 

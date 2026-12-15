@@ -45,6 +45,13 @@ Stated so nobody has to find them.
   (`evidence/phase5/fault_matrix_summary.txt`).
 - Finding F3: a lane change after an abort mid-lane is checked against one lane only (1 crash in 5,200 runs,
   `evidence/phase5/fault_matrix_scan400_summary.txt`). Not fixed.
+- **Finding F5: the classical detector is not yet validated on human driving.** In one human-in-the-loop session
+  (one driver, mouse as the steering wheel, 9.2 min of live driving, replay bit-identical over 41,429 lines), it
+  raised 16 questions the driver did not need, lost input raised 2 more, and 1 of 8 probes passed
+  (`evidence/gonogo_20261215_204337.txt`). Split per world at the 11 NEW TEST resets, it is 7 probes asked (1
+  passed) and 17 score-triggered questions, because one probe was cut off by a reset
+  (`evidence/phase5/drive1_segments.txt`). Next step: tune the detector on real steering-wheel data. The safety
+  arbiter does not depend on the detector.
 
 ## Data and input
 - **Acted and simulated data, not clinical.** No patient data, no seizure recordings. Freeze, automatism and other

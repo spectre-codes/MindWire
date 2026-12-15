@@ -60,6 +60,9 @@
   FOUND    README.md:51  8.001  <- evidence/phase5/trace/trace_analysis.txt
   FOUND    README.md:52  11  <- evidence/phase5/a6_host_test.log
   FOUND    README.md:53  1,546  <- host/TRACK_C_CHECK.md
+  FOUND    README.md:54  9.2  <- evidence/gonogo_20261215_204337.txt
+  FOUND    README.md:54  41,429  <- evidence/gonogo_20261215_204337.txt
+  FOUND    README.md:54  687  <- evidence/gonogo_20261215_204337.txt
   VERSION  README.md:56  8.0
   FOUND    README.md:69  16  <- docs/HANDOFF.md, evidence/phase3_20261215_013852.txt
   FOUND    README.md:69  20  <- docs/HANDOFF.md, evidence/phase3_20261215_013852.txt
@@ -79,48 +82,60 @@
   FOUND    README.md:105  18  <- docs/PHASE3_NOTES.md
   FOUND    README.md:105  18  <- docs/PHASE3_NOTES.md
   FOUND    README.md:111  50  <- docs/PHASE3_NOTES.md
-  VERSION  README.md:143  8.0
-  VERSION  README.md:143  8.0
-  VERSION  README.md:143  8.0
-  VERSION  README.md:152  18
-  VERSION  README.md:173  17001
-  VERSION  README.md:173  17002
-  VERSION  README.md:173  7001
-  VERSION  README.md:173  7002
-  VERSION  README.md:183  3.0
-  FOUND    README.md:186  2.0  <- THIRD_PARTY_NOTICES.md
-  VERSION  README.md:186  4.0
+  FOUND    README.md:124  9.2  <- evidence/gonogo_20261215_204337.txt, evidence/phase5/drive1_segments.txt
+  FOUND    README.md:124  16  <- evidence/gonogo_20261215_204337.txt, evidence/phase5/drive1_segments.txt
+  FOUND    README.md:124  11  <- evidence/gonogo_20261215_204337.txt, evidence/phase5/drive1_segments.txt
+  FOUND    README.md:124  12  <- evidence/gonogo_20261215_204337.txt, evidence/phase5/drive1_segments.txt
+  FOUND    README.md:124  17  <- evidence/gonogo_20261215_204337.txt, evidence/phase5/drive1_segments.txt
+  FOUND    README.md:147  16  <- evidence/gonogo_20261215_204337.txt
+  VERSION  README.md:152  8.0
+  VERSION  README.md:152  8.0
+  VERSION  README.md:152  8.0
+  VERSION  README.md:161  18
+  VERSION  README.md:182  17001
+  VERSION  README.md:182  17002
+  VERSION  README.md:182  7001
+  VERSION  README.md:182  7002
+  VERSION  README.md:192  3.0
+  FOUND    README.md:195  2.0  <- THIRD_PARTY_NOTICES.md
+  VERSION  README.md:195  4.0
 === docs/DEVPOST.md
   VERSION  docs/DEVPOST.md:21  8.0
   VERSION  docs/DEVPOST.md:21  8.0
   VERSION  docs/DEVPOST.md:22  7002
   FOUND    docs/DEVPOST.md:36  11  <- evidence/phase5/fix/f1_counts.txt
   FOUND    docs/DEVPOST.md:40  18  <- docs/PHASE3_NOTES.md
-  FOUND    docs/DEVPOST.md:47  87  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt
-  FOUND    docs/DEVPOST.md:47  87  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt
-  FOUND    docs/DEVPOST.md:47  95  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt
-  FOUND    docs/DEVPOST.md:47  95  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt
-  FOUND    docs/DEVPOST.md:49  50  <- evidence/phase5/live_matrix_20261215_095736.txt, evidence/phase5/live_matrix_20261215_110202_secpol.txt
-  FOUND    docs/DEVPOST.md:49  50  <- evidence/phase5/live_matrix_20261215_095736.txt, evidence/phase5/live_matrix_20261215_110202_secpol.txt
-  FOUND    docs/DEVPOST.md:49  50  <- evidence/phase5/live_matrix_20261215_095736.txt, evidence/phase5/live_matrix_20261215_110202_secpol.txt
-  FOUND    docs/DEVPOST.md:49  1,327  <- evidence/phase5/live_matrix_20261215_095736.txt, evidence/phase5/live_matrix_20261215_110202_secpol.txt
-  FOUND    docs/DEVPOST.md:49  1,327  <- evidence/phase5/live_matrix_20261215_095736.txt, evidence/phase5/live_matrix_20261215_110202_secpol.txt
-  FOUND    docs/DEVPOST.md:49  306  <- evidence/phase5/live_matrix_20261215_095736.txt, evidence/phase5/live_matrix_20261215_110202_secpol.txt
-  FOUND    docs/DEVPOST.md:49  306  <- evidence/phase5/live_matrix_20261215_095736.txt, evidence/phase5/live_matrix_20261215_110202_secpol.txt
-  FOUND    docs/DEVPOST.md:52  9,086  <- evidence/phase5/adversarial_summary.txt
-  FOUND    docs/DEVPOST.md:54  2,674  <- evidence/phase5/fix/cbmc_step_ub.txt, evidence/phase5/fix/cbmc_summary.txt
-  FOUND    docs/DEVPOST.md:54  2,674  <- evidence/phase5/fix/cbmc_step_ub.txt, evidence/phase5/fix/cbmc_summary.txt
-  FOUND    docs/DEVPOST.md:56  848  <- core/mw_core.c, evidence/phase5/fuzz/fuzz_summary.txt
-  FOUND    docs/DEVPOST.md:56  856  <- core/mw_core.c, evidence/phase5/fuzz/fuzz_summary.txt
-  FOUND    docs/DEVPOST.md:56  99.07  <- core/mw_core.c, evidence/phase5/fuzz/fuzz_summary.txt
-  FOUND    docs/DEVPOST.md:62  24.326  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt, evidence/phase5/trace/trace_analysis.txt
-  FOUND    docs/DEVPOST.md:62  2.064  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt, evidence/phase5/trace/trace_analysis.txt
-  FOUND    docs/DEVPOST.md:62  8.001  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt, evidence/phase5/trace/trace_analysis.txt
-  VERSION  docs/DEVPOST.md:76  8.0
-  VERSION  docs/DEVPOST.md:76  8.0
-  VERSION  docs/DEVPOST.md:76  18
-  VERSION  docs/DEVPOST.md:76  2.13
-  VERSION  docs/DEVPOST.md:76  4.0
+  FOUND    docs/DEVPOST.md:44  9.2  <- evidence/gonogo_20261215_204337.txt, evidence/phase5/drive1_segments.txt
+  FOUND    docs/DEVPOST.md:44  41,429  <- evidence/gonogo_20261215_204337.txt, evidence/phase5/drive1_segments.txt
+  FOUND    docs/DEVPOST.md:44  16  <- evidence/gonogo_20261215_204337.txt, evidence/phase5/drive1_segments.txt
+  FOUND    docs/DEVPOST.md:44  11  <- evidence/gonogo_20261215_204337.txt, evidence/phase5/drive1_segments.txt
+  FOUND    docs/DEVPOST.md:44  12  <- evidence/gonogo_20261215_204337.txt, evidence/phase5/drive1_segments.txt
+  FOUND    docs/DEVPOST.md:44  17  <- evidence/gonogo_20261215_204337.txt, evidence/phase5/drive1_segments.txt
+  FOUND    docs/DEVPOST.md:54  87  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt
+  FOUND    docs/DEVPOST.md:54  87  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt
+  FOUND    docs/DEVPOST.md:54  95  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt
+  FOUND    docs/DEVPOST.md:54  95  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt
+  FOUND    docs/DEVPOST.md:56  50  <- evidence/phase5/live_matrix_20261215_095736.txt, evidence/phase5/live_matrix_20261215_110202_secpol.txt
+  FOUND    docs/DEVPOST.md:56  50  <- evidence/phase5/live_matrix_20261215_095736.txt, evidence/phase5/live_matrix_20261215_110202_secpol.txt
+  FOUND    docs/DEVPOST.md:56  50  <- evidence/phase5/live_matrix_20261215_095736.txt, evidence/phase5/live_matrix_20261215_110202_secpol.txt
+  FOUND    docs/DEVPOST.md:56  1,327  <- evidence/phase5/live_matrix_20261215_095736.txt, evidence/phase5/live_matrix_20261215_110202_secpol.txt
+  FOUND    docs/DEVPOST.md:56  1,327  <- evidence/phase5/live_matrix_20261215_095736.txt, evidence/phase5/live_matrix_20261215_110202_secpol.txt
+  FOUND    docs/DEVPOST.md:56  306  <- evidence/phase5/live_matrix_20261215_095736.txt, evidence/phase5/live_matrix_20261215_110202_secpol.txt
+  FOUND    docs/DEVPOST.md:56  306  <- evidence/phase5/live_matrix_20261215_095736.txt, evidence/phase5/live_matrix_20261215_110202_secpol.txt
+  FOUND    docs/DEVPOST.md:59  9,086  <- evidence/phase5/adversarial_summary.txt
+  FOUND    docs/DEVPOST.md:61  2,674  <- evidence/phase5/fix/cbmc_step_ub.txt, evidence/phase5/fix/cbmc_summary.txt
+  FOUND    docs/DEVPOST.md:61  2,674  <- evidence/phase5/fix/cbmc_step_ub.txt, evidence/phase5/fix/cbmc_summary.txt
+  FOUND    docs/DEVPOST.md:63  848  <- core/mw_core.c, evidence/phase5/fuzz/fuzz_summary.txt
+  FOUND    docs/DEVPOST.md:63  856  <- core/mw_core.c, evidence/phase5/fuzz/fuzz_summary.txt
+  FOUND    docs/DEVPOST.md:63  99.07  <- core/mw_core.c, evidence/phase5/fuzz/fuzz_summary.txt
+  FOUND    docs/DEVPOST.md:69  24.326  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt, evidence/phase5/trace/trace_analysis.txt
+  FOUND    docs/DEVPOST.md:69  2.064  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt, evidence/phase5/trace/trace_analysis.txt
+  FOUND    docs/DEVPOST.md:69  8.001  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt, evidence/phase5/trace/trace_analysis.txt
+  VERSION  docs/DEVPOST.md:84  8.0
+  VERSION  docs/DEVPOST.md:84  8.0
+  VERSION  docs/DEVPOST.md:84  18
+  VERSION  docs/DEVPOST.md:84  2.13
+  VERSION  docs/DEVPOST.md:84  4.0
 
 banned words: none
-numbers checked: FOUND 98, MISSING 0, NO FILE 0; banned words 0
+numbers checked: FOUND 113, MISSING 0, NO FILE 0; banned words 0

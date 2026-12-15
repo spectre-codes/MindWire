@@ -13,6 +13,7 @@ Every number in `README.md` and `docs/DEVPOST.md` comes from one of these files.
 | Kernel trace | `evidence/phase5/trace/trace_analysis.txt`, `trace_run.txt`, `*.kev.xz`, `SHA256SUMS` |
 | F1/F2 fixes | `evidence/phase5/fix_f1_*.txt`, `fix_f2_*.txt`, `evidence/phase5/fix/` |
 | Host tests, cockpit, recordings | `evidence/phase5/a6_host_test.log`, `a6_cockpit_selftest.txt`, `a6_gonogo_*.txt`, `a1_reset_hold_check.txt`, `a5_qnx_fixture_*.png`, `host/TRACK_C_CHECK.md` |
+| Human-in-the-loop session (Dec 15) | `evidence/gonogo_20261215_204337.txt`, `evidence/phase5/drive1_segments.txt` (`scripts/drive_segments.py`), `recordings/drive1_20261215_203225.jsonl` + `.pub` |
 | CI sample | `tests/sample/sample_capture.ndjson`, `tests/sample/sample_capture.pub` (`scripts/judge_check.sh`) |
 | Repository hygiene | `evidence/phase5/b1_hygiene.txt` |
 | Notes per phase | `docs/PHASE2_NOTES.md` … `docs/PHASE5_NOTES.md`, `docs/HANDOFF.md`, `docs/ARCHITECTURE.md` |

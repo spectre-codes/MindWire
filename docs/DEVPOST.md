@@ -41,6 +41,13 @@ the run live, or replays a recorded live QNX run in the browser.
   (`docs/PHASE3_NOTES.md`).
 - An old actuator command was applied to the next world at tick 0.
 - Podman's `:Z` relabel cut one proof container off mid-run.
+- F5: in a human-in-the-loop session (one driver, mouse as the steering wheel, 9.2 min of live driving, replay
+  bit-identical over 41,429 lines), the classical detector raised 16 questions the driver did not need, lost input
+  raised 2 more, and 1 of 8 probes passed (`evidence/gonogo_20261215_204337.txt`). The detector is not yet
+  validated on human driving. Split at its 11 NEW TEST resets, the drive has 12 worlds: one probe was cut off by a
+  reset before its question, and gonogo.py matched its slot to a question the score raised in the next world, so
+  per world it is 7 probes asked (1 passed) and 17 score-triggered questions (`evidence/phase5/drive1_segments.txt`).
+  The safety arbiter does not depend on the detector.
 
 ## Accomplishments that we're proud of
 
@@ -66,7 +73,8 @@ the run live, or replays a recorded live QNX run in the browser.
 
 ## What's next
 
-- Train `mind_net` (the runtime and hooks are in place). The classical score misses automatism.
+- Tune the classical detector on real steering-wheel data (F5). Train `mind_net` (the runtime and hooks are in
+  place). The classical score misses automatism.
 - Train `rescue_net`. Move the evidence key into an HSM. Load the policy at boot. Close the rescue_aid runmask gap.
 - Fix F3 (a lane change after an abort mid-lane). Get verdicts for P2g/P5e.
 - A real wheel with a torque sensor in place of the mouse or phone, and clinical data in place of acted data.

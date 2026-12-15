@@ -1,0 +1,10 @@
+== MINDWIRE Phase 2 go/no-go  2026-12-15T20:43:36+05:00
+criteria: [1] no score-triggered question; score < 400 pm for < 1000 ms in manoeuvre windows
+          [2] every probe answer passes, no intervention, >= 3 probes
+-- recordings/drive1_20261215_203225.jsonl
+   live driving, 9.2 min
+   replay bit-identical: True (41429 lines)
+   [1] manoeuvre windows 25, min score in them 0 pm, longest < 400: 23550 ms, score-triggered questions 16 (lost-input questions 2) -> FAIL
+   [2] probes 8, passed 1, failed: reason 1 start -1 ms move -386 mm rev 0; reason 4 start 1030 ms move 15 mm rev 0; reason 1 start -1 ms move 136 mm rev 0; reason 4 start 220 ms move -413 mm rev 2; reason 4 start 730 ms move -39 mm rev 0; reason 1 start -1 ms move 511 mm rev 0; reason 1 start -1 ms move 1090 mm rev 0, interventions 9 -> FAIL
+   answer start (Q1_PASS v[0]): median 687 ms, slowest 5% 687 ms
+== VERDICT: NO-GO
