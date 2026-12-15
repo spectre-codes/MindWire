@@ -14,11 +14,11 @@ const SEND_HZ = 60;
 const SEND_INTERVAL_MS = 1000 / SEND_HZ;
 
 // Absolute mouse steering constants (default mode)
-const MAX_MRAD = 600;
-const DEADZONE = 0.03;
-const CURVE_EXP = 1.6;
-const LOWPASS_TAU_MS = 60;
-const RATE_LIMIT_MRAD_S = 1500;
+const MAX_MRAD = 150;
+const DEADZONE = 0.04;
+const CURVE_EXP = 2.0;
+const LOWPASS_TAU_MS = 120;
+const RATE_LIMIT_MRAD_S = 600;
 const MAX_DT_S = 0.1;
 
 // Legacy pointer-lock constants (?mouse=lock)
