@@ -1,0 +1,10 @@
+cockpit self-test: ws://127.0.0.1:8080/ws  recordings: /home/war-daddy/qnx-hackathon/work/mindwire/recordings
+PASS  ws /ws connects
+PASS  bridge connected to sim (wheel + telemetry) and ctl allowed  (wheel=true telemetry=true ctl=true)
+PASS  hello line arrives
+PASS  state lines arrive  (1 so far)
+PASS  sim time advances while wheel lines flow  (+20167 ms sim over 20 s)
+PASS  no bridge_error replies
+
+ALL 6 CHECKS PASS
+Reminder: look at the mw_hostsim stderr for "dropped a line" during this run.

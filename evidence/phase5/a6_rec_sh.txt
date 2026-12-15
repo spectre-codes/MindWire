@@ -1,0 +1,12 @@
+rec.sh: bridge already on 17001/17002
+mw_hostsim: evidence key 42a80290c448c653eea8653cc22e4ad35056f4dede3ac4c11b12540e0820a583 (/dev/urandom)
+mw_hostsim: recording to recordings/a6synthetic_20261215_200438.jsonl
+mw_hostsim: public key in recordings/a6synthetic_20261215_200438.pub
+mw_hostsim: volunteer_protocol, wheel in 127.0.0.1:17001, telemetry+ctl 127.0.0.1:17002, seed 1797347078; waiting for the first wheel sample
+mw_hostsim: client on 7001
+mw_hostsim: client on 7002
+Open http://127.0.0.1:8080, put the cursor on the centre line, drive; Ctrl+C to stop
+mw_hostsim: saved recordings/a6synthetic_20261215_200438.jsonl
+mw_hostsim: 20206 steps; host loop worst gap 1.557 ms, p99 1.170 ms, late 0
+recording: recordings/a6synthetic_20261215_200438.jsonl (150745 bytes)
+go/no-go:  python3 scripts/gonogo.py recordings/a6synthetic_20261215_200438.jsonl

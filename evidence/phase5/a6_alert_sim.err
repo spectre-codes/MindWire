@@ -1,0 +1,8 @@
+mw_hostsim: evidence key 0e821a3958d54c4b816a80b216b908cd3d093ca000f2296b91a963b2c7c2c8c1 (/dev/urandom)
+mw_hostsim: recording to recordings/a6alert_20261215_200522.jsonl
+mw_hostsim: public key in recordings/a6alert_20261215_200522.pub
+mw_hostsim: volunteer_protocol, wheel in 127.0.0.1:17001, telemetry+ctl 127.0.0.1:17002, seed 11
+mw_hostsim: client on 7002
+mw_hostsim: client on 7001
+mw_hostsim: saved recordings/a6alert_20261215_200522.jsonl
+mw_hostsim: 300000 steps; host loop worst gap 1.485 ms, p99 0.010 ms, late 0

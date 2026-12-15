@@ -1,0 +1,5 @@
+before reset: world running, last tick 1134
+after ctl scenario curve, 1.5 s without wheel: 89 state lines, ticks [0], events 0
+after one wheel sample: ticks 16..316
+sim stderr 'dropped a line': 0
+RESULT: PASS

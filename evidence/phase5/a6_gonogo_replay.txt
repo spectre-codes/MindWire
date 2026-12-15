@@ -1,0 +1,11 @@
+== MINDWIRE Phase 2 go/no-go  2026-12-15T20:05:16+05:00
+criteria: [1] no score-triggered question; score < 400 pm for < 1000 ms in manoeuvre windows
+          [2] every probe answer passes, no intervention, >= 3 probes
+-- recordings/a6synthetic_20261215_200438.jsonl
+   SYNTHETIC (scripted driver): pipeline self-test only, not go/no-go evidence, 0.3 min
+   replay bit-identical: True (1546 lines)
+   [1] manoeuvre windows 1, min score in them 0 pm, longest < 400: 4050 ms, score-triggered questions 1 (lost-input questions 0) -> FAIL
+   [2] probes 0, passed 0, failed: none, interventions 0 -> FAIL
+   answer start (Q1_PASS v[0]): median None ms, slowest 5% None ms
+== VERDICT: NO-GO  (synthetic recordings are never GO)
+== saved: evidence/selftest_20261215_200516.txt

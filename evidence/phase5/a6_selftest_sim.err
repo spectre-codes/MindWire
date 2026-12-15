@@ -1,0 +1,8 @@
+mw_hostsim: evidence key bbf0284cb2eb7adcc52824605877e5bfdbd3c24234688b0b67a1aa13510210bf (/dev/urandom)
+mw_hostsim: straight, wheel in 127.0.0.1:17001, telemetry+ctl 127.0.0.1:17002, seed 1797347248; waiting for the first wheel sample
+mw_hostsim: client on 17001
+mw_hostsim: client on 17002
+mw_hostsim: recording to recordings/selftest_20261215_200729.jsonl
+mw_hostsim: public key in recordings/selftest_20261215_200729.pub
+mw_hostsim: saved recordings/selftest_20261215_200729.jsonl
+mw_hostsim: 10210 steps; host loop worst gap 1.903 ms, p99 1.120 ms, late 0
