@@ -16,9 +16,9 @@ const SEND_INTERVAL_MS = 1000 / SEND_HZ;
 // Absolute mouse steering constants (default mode)
 const MAX_MRAD = 150;
 const DEADZONE = 0.04;
-const CURVE_EXP = 2.0;
-const LOWPASS_TAU_MS = 120;
-const RATE_LIMIT_MRAD_S = 600;
+const CURVE_EXP = 1.6;
+const LOWPASS_TAU_MS = 50;
+const RATE_LIMIT_MRAD_S = 1500;
 const MAX_DT_S = 0.1;
 
 // Legacy pointer-lock constants (?mouse=lock)
@@ -319,13 +319,10 @@ export class MouseSteeringInput {
 
   _handlePointerDown(ev) {
     if (this.mode !== 'absolute') return;
-    const rect = this._getCanvasRect();
-    const inCanvas = this._isPointInRect(ev.clientX, ev.clientY, rect);
-    this._cursorInCanvas = inCanvas;
-    if (inCanvas) {
-      this._cursorX = ev.clientX;
-      this._targetMrad = this._computeTargetMrad(ev.clientX, rect);
-    }
+    // Cursor anywhere in the window steers (HUD panels / CTL drawer included); x is clamped to the canvas.
+    this._cursorInCanvas = true;
+    this._cursorX = ev.clientX;
+    this._targetMrad = this._computeTargetMrad(ev.clientX);
     this._syncActive();
   }
 
@@ -361,13 +358,10 @@ export class MouseSteeringInput {
 
   _handleMouseMove(ev) {
     if (this.mode === 'absolute') {
-      const rect = this._getCanvasRect();
-      const inCanvas = this._isPointInRect(ev.clientX, ev.clientY, rect);
-      this._cursorInCanvas = inCanvas;
-      if (inCanvas) {
-        this._cursorX = ev.clientX;
-        this._targetMrad = this._computeTargetMrad(ev.clientX, rect);
-      }
+      // Only window blur or leaving the browser window pauses; over HUD/CTL the cursor still steers.
+      this._cursorInCanvas = true;
+      this._cursorX = ev.clientX;
+      this._targetMrad = this._computeTargetMrad(ev.clientX);
       this._syncActive();
       return;
     }

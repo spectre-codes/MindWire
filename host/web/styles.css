@@ -1766,3 +1766,80 @@ body.clean-mode.mw-cam-off .hud-check-col:has(#hud-camera-slot) { display: none 
 .mw-label-cyan { color: #8ae9f8; border: 1px solid rgba(24, 196, 232, 0.7); }
 .mw-label-amber { color: #ffc46b; border: 1px solid rgba(255, 163, 26, 0.85); background: rgba(16, 10, 4, 0.88); }
 .mw-label-small { font-size: 10px; padding: 3px 7px; }
+
+/* Straight-ahead reference: thin screen-centre line + cyan wheel cue (bottom-centre) */
+.hud-centre-line {
+  position: fixed;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform: translateX(-50%);
+  background: rgba(206, 226, 245, 0.28);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hud-wheel-cue {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.hud-wheel-cue-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px rgba(45, 226, 247, 0.75);
+}
+
+.hud-wheel-cue-val {
+  font: 600 11px/1 ui-monospace, monospace;
+  color: var(--accent-cyan);
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Record helper (display only) */
+.hud-rec-overlay {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.hud-rec-overlay[hidden],
+.hud-rec-act[hidden] {
+  display: none;
+}
+
+.hud-rec-clock {
+  font: 700 40px/1 ui-monospace, monospace;
+  color: #ff4d5e;
+  padding: 6px 16px;
+  border-radius: 10px;
+  background: rgba(7, 12, 20, 0.8);
+  text-shadow: 0 0 10px rgba(255, 77, 94, 0.6);
+}
+
+.hud-rec-act {
+  font: 800 56px/1 system-ui, sans-serif;
+  color: #ffe14d;
+  padding: 8px 22px;
+  border-radius: 12px;
+  background: rgba(120, 20, 20, 0.88);
+  letter-spacing: 0.06em;
+}

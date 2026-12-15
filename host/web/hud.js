@@ -9,6 +9,10 @@ const HOST_SIM_SUFFIX = '(MINDWIRE host sim, not QNX)';
 const REAR_BLOCKED_SENTINEL = 2147483647;
 const INPUT_STALE_MS = 200;
 const STEER_BAR_MAX_MRAD = 600;
+const WHEEL_CUE_MAX_MRAD = 150; // matches input.js MAX_MRAD
+const WHEEL_CUE_HALF_PX = 140;
+const REC_ACT_AT_MS = 20000; // display only: onset is 20.0 s after the first wheel line
+const REC_ACT_SHOW_MS = 2000;
 const TIMING_HISTORY_MAX = 60;
 const EVIDENCE_LIST_MAX = 80;
 const PROC_NAMES = ['plantd', 'arbiterd', 'rescue_aid', 'driver_detd'];
@@ -317,6 +321,15 @@ export class MindwireHud {
 
         <div class="hud-drawer-body">
           <div class="hud-tab-pane" id="hud-pane-ctl">
+            <div class="hud-ctl-group">
+              <div class="hud-ctl-label">record</div>
+              <div class="hud-ctl-inline">
+                <input type="text" id="hud-ctl-rec-name" value="cockpit_rec" maxlength="32" placeholder="session_name" aria-label="Recording name" />
+                <button type="button" class="hud-ctl-btn" id="hud-ctl-rec-start">start</button>
+                <button type="button" class="hud-ctl-btn" id="hud-ctl-rec-stop">stop</button>
+              </div>
+            </div>
+
             <div class="hud-ctl-banner" id="hud-ctl-banner"></div>
 
             <div class="hud-ctl-group">
@@ -338,15 +351,6 @@ export class MindwireHud {
               <div class="hud-btn-grid" id="hud-ctl-chaos"></div>
             </div>
 
-            <div class="hud-ctl-group">
-              <div class="hud-ctl-label">record</div>
-              <div class="hud-ctl-inline">
-                <input type="text" id="hud-ctl-rec-name" value="cockpit_rec" maxlength="32" placeholder="session_name" aria-label="Recording name" />
-                <button type="button" class="hud-ctl-btn" id="hud-ctl-rec-start">start</button>
-                <button type="button" class="hud-ctl-btn" id="hud-ctl-rec-stop">stop</button>
-              </div>
-            </div>
-
             <div class="hud-ctl-feedback" id="hud-ctl-feedback">Ready</div>
           </div>
 
@@ -361,6 +365,13 @@ export class MindwireHud {
           </div>
         </div>
       </aside>
+
+      <div class="hud-rec-overlay" id="hud-rec-overlay" aria-live="polite" hidden>
+        <div class="hud-rec-clock" id="hud-rec-clock">REC --:--</div>
+        <div class="hud-rec-act" id="hud-rec-act" hidden>ACT NOW</div>
+      </div>
+      <div class="hud-centre-line" aria-hidden="true"></div>
+      <div class="hud-wheel-cue" id="hud-wheel-cue" aria-label="Wheel angle"><span class="hud-wheel-cue-dot"></span><span class="hud-wheel-cue-val" id="hud-wheel-cue-val">0</span></div>
 
       <div class="hud-steer-dock" aria-label="Drive start and steering indicator">
         <div class="hud-steer-paused" id="hud-steer-paused" hidden>STEERING PAUSED · move cursor back</div>
@@ -450,6 +461,11 @@ export class MindwireHud {
       steerPaused: this.root.querySelector('#hud-steer-paused'),
       btnDrive: this.root.querySelector('#hud-btn-drive'),
       steerMarker: this.root.querySelector('#hud-steer-marker'),
+      wheelCue: this.root.querySelector('#hud-wheel-cue'),
+      recOverlay: this.root.querySelector('#hud-rec-overlay'),
+      recClock: this.root.querySelector('#hud-rec-clock'),
+      recAct: this.root.querySelector('#hud-rec-act'),
+      wheelCueVal: this.root.querySelector('#hud-wheel-cue-val'),
 
       limDecel: this.root.querySelector('#hud-lim-decel'),
       limLat: this.root.querySelector('#hud-lim-lat'),
@@ -553,11 +569,14 @@ export class MindwireHud {
         this._setCtlFeedback('Invalid record name (1-32 chars: A-Z, a-z, 0-9, _, -)', true);
         return;
       }
-      this._emitCtl('record', `start:${name}`);
+      if (this._emitCtl('record', `start:${name}`)) {
+        this._recArm();
+      }
     });
 
     this.els.ctlRecStop.addEventListener('click', () => {
       this._emitCtl('record', 'stop');
+      this._recReset();
     });
 
     this.els.btnPause.addEventListener('click', () => {
@@ -687,14 +706,87 @@ export class MindwireHud {
   _emitCtl(cmd, arg) {
     if (!this.onSendCtl) {
       this._setCtlFeedback('Live WS inactive (fixture mode) — open / to send live ctl', true);
-      return;
+      return false;
     }
     const ok = this.onSendCtl(cmd, arg);
     if (ok === false) {
       this._setCtlFeedback(`Not sent (${cmd}:${arg}) — bridge disconnected or ctl denied`, true);
-    } else {
-      this._setCtlFeedback(`Sent ctl ${cmd} → ${arg}`, false);
+      return false;
     }
+    this._setCtlFeedback(`Sent ctl ${cmd} → ${arg}`, false);
+    return true;
+  }
+
+  // Record helper (display only). Clock starts at the first wheel line sent after `record start:NAME`.
+  _recArm() {
+    this._recReset();
+    this._recArmed = true;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!this._recAudio && AC) {
+      try {
+        this._recAudio = new AC(); // created inside the click so the beep is allowed to play
+      } catch {
+        this._recAudio = null;
+      }
+    }
+    if (this._recAudio && this._recAudio.state === 'suspended') {
+      this._recAudio.resume().catch(() => {});
+    }
+    setText(this.els.recClock, 'REC --:--');
+    if (this.els.recOverlay) this.els.recOverlay.hidden = false;
+  }
+
+  noteWheelSent() {
+    if (!this._recArmed || this._recT0 != null) return;
+    this._recT0 = performance.now();
+    this._recTickId = setInterval(() => this._recRender(), 100);
+    this._recActId = setTimeout(() => this._recActNow(), REC_ACT_AT_MS);
+    this._recRender();
+  }
+
+  _recRender() {
+    if (this._recT0 == null) return;
+    const s = Math.floor((performance.now() - this._recT0) / 1000);
+    const mm = String(Math.floor(s / 60)).padStart(2, '0');
+    const ss = String(s % 60).padStart(2, '0');
+    setText(this.els.recClock, `REC ${mm}:${ss}`);
+  }
+
+  _recActNow() {
+    this._recActId = null;
+    if (this.els.recAct) this.els.recAct.hidden = false;
+    this._recActHideId = setTimeout(() => {
+      this._recActHideId = null;
+      if (this.els.recAct) this.els.recAct.hidden = true;
+    }, REC_ACT_SHOW_MS);
+    const ctx = this._recAudio;
+    if (!ctx) return;
+    try {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.frequency.value = 880;
+      gain.gain.value = 0.2;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      const t = ctx.currentTime;
+      osc.start(t);
+      osc.stop(t + 0.18);
+    } catch {
+      /* beep is best-effort */
+    }
+  }
+
+  _recReset() {
+    clearInterval(this._recTickId);
+    clearTimeout(this._recActId);
+    clearTimeout(this._recActHideId);
+    this._recTickId = null;
+    this._recActId = null;
+    this._recActHideId = null;
+    this._recArmed = false;
+    this._recT0 = null;
+    if (this.els.recOverlay) this.els.recOverlay.hidden = true;
+    if (this.els.recAct) this.els.recAct.hidden = true;
   }
 
   _setCtlFeedback(msg, isError) {
@@ -817,10 +909,19 @@ export class MindwireHud {
   }
 
   _renderSteeringBar(wheelMrad) {
+    this._renderWheelCue(wheelMrad);
     if (!this.els.steerMarker) return;
     const norm = clamp(-wheelMrad / STEER_BAR_MAX_MRAD, -1, 1);
     const pct = 50 + norm * 50;
     this.els.steerMarker.style.left = `${pct.toFixed(2)}%`;
+  }
+
+  _renderWheelCue(wheelMrad) {
+    if (!this.els.wheelCue) return;
+    const w = Number.isFinite(wheelMrad) ? wheelMrad : 0;
+    const norm = clamp(-w / WHEEL_CUE_MAX_MRAD, -1, 1);
+    this.els.wheelCue.style.left = `calc(50% + ${(norm * WHEEL_CUE_HALF_PX).toFixed(1)}px)`;
+    setText(this.els.wheelCueVal, String(normalizeZero(Math.round(w))));
   }
 
   setLocalWheel(wheelMrad, src = null) {

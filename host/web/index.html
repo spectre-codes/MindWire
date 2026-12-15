@@ -146,7 +146,7 @@
       onWheelFrame: (wheelMsg) => {
         hud.setLocalWheel(wheelMsg.wheel_mrad, 'mouse');
         if (!useFixture) {
-          sendWheelOverWs(wheelMsg);
+          if (sendWheelOverWs(wheelMsg)) hud.noteWheelSent();
         }
       },
       onStateChange: ({ active, wheelMrad, paused }) => {
