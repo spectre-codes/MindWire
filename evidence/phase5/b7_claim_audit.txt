@@ -1,0 +1,126 @@
+=== README.md
+  VERSION  README.md:3  8.0
+  VERSION  README.md:20  8.0
+  FOUND    README.md:35  87  <- evidence/phase3_20261215_013852.txt
+  FOUND    README.md:35  87  <- evidence/phase3_20261215_013852.txt
+  FOUND    README.md:35  29  <- evidence/phase3_20261215_013852.txt
+  FOUND    README.md:35  29  <- evidence/phase3_20261215_013852.txt
+  FOUND    README.md:36  95  <- evidence/phase3_20261215_014210_secpol.txt
+  FOUND    README.md:36  95  <- evidence/phase3_20261215_014210_secpol.txt
+  FOUND    README.md:37  67  <- evidence/phase3_20261215_023917_secpol.txt
+  FOUND    README.md:37  67  <- evidence/phase3_20261215_023917_secpol.txt
+  FOUND    README.md:37  13.1  <- evidence/phase3_20261215_023917_secpol.txt
+  FOUND    README.md:37  18.1  <- evidence/phase3_20261215_023917_secpol.txt
+  FOUND    README.md:37  43.1  <- evidence/phase3_20261215_023917_secpol.txt
+  FOUND    README.md:38  11  <- evidence/phase5/fix/f1_counts.txt
+  FOUND    README.md:39  1,092  <- evidence/phase5/fault_matrix_summary.txt
+  FOUND    README.md:39  84  <- evidence/phase5/fault_matrix_summary.txt
+  FOUND    README.md:39  12  <- evidence/phase5/fault_matrix_summary.txt
+  FOUND    README.md:39  84  <- evidence/phase5/fault_matrix_summary.txt
+  FOUND    README.md:39  41  <- evidence/phase5/fault_matrix_summary.txt
+  FOUND    README.md:39  84  <- evidence/phase5/fault_matrix_summary.txt
+  FOUND    README.md:39  43  <- evidence/phase5/fault_matrix_summary.txt
+  FOUND    README.md:39  84  <- evidence/phase5/fault_matrix_summary.txt
+  FOUND    README.md:40  400  <- evidence/phase5/fault_matrix_scan400_summary.txt
+  FOUND    README.md:40  5,200  <- evidence/phase5/fault_matrix_scan400_summary.txt
+  FOUND    README.md:41  9,086  <- evidence/phase5/adversarial_summary.txt
+  FOUND    README.md:42  50  <- evidence/phase5/live_matrix_20261215_095736.txt
+  FOUND    README.md:42  50  <- evidence/phase5/live_matrix_20261215_095736.txt
+  FOUND    README.md:42  50  <- evidence/phase5/live_matrix_20261215_095736.txt
+  FOUND    README.md:42  1,327  <- evidence/phase5/live_matrix_20261215_095736.txt
+  FOUND    README.md:42  1,327  <- evidence/phase5/live_matrix_20261215_095736.txt
+  FOUND    README.md:43  306  <- evidence/phase5/live_matrix_20261215_110202_secpol.txt
+  FOUND    README.md:43  306  <- evidence/phase5/live_matrix_20261215_110202_secpol.txt
+  FOUND    README.md:44  60  <- core/mw_core.c, evidence/phase5/cbmc_summary.txt, evidence/phase5/fix/cbmc_summary.txt
+  FOUND    README.md:45  2,674  <- evidence/phase5/fix/cbmc_step_ub.txt
+  FOUND    README.md:48  20,000,000  <- core/mw_core.c, evidence/phase5/fuzz/fuzz_summary.txt
+  FOUND    README.md:48  98.64  <- core/mw_core.c, evidence/phase5/fuzz/fuzz_summary.txt
+  FOUND    README.md:48  20,000,000  <- core/mw_core.c, evidence/phase5/fuzz/fuzz_summary.txt
+  FOUND    README.md:48  20,000,000  <- core/mw_core.c, evidence/phase5/fuzz/fuzz_summary.txt
+  FOUND    README.md:48  7,163,712  <- core/mw_core.c, evidence/phase5/fuzz/fuzz_summary.txt
+  FOUND    README.md:48  1,160,522  <- core/mw_core.c, evidence/phase5/fuzz/fuzz_summary.txt
+  FOUND    README.md:48  848  <- core/mw_core.c, evidence/phase5/fuzz/fuzz_summary.txt
+  FOUND    README.md:48  856  <- core/mw_core.c, evidence/phase5/fuzz/fuzz_summary.txt
+  FOUND    README.md:48  99.07  <- core/mw_core.c, evidence/phase5/fuzz/fuzz_summary.txt
+  FOUND    README.md:49  2012  <- core/mw_core.c, docs/MISRA_REPORT.md, evidence/phase5/misra/misra_summary.txt
+  VERSION  README.md:49  2.13
+  FOUND    README.md:49  131  <- core/mw_core.c, docs/MISRA_REPORT.md, evidence/phase5/misra/misra_summary.txt
+  FOUND    README.md:49  74  <- core/mw_core.c, docs/MISRA_REPORT.md, evidence/phase5/misra/misra_summary.txt
+  FOUND    README.md:50  1.130  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt
+  FOUND    README.md:50  24.326  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt
+  FOUND    README.md:50  1.110  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt
+  FOUND    README.md:50  2.064  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt
+  FOUND    README.md:51  1000.0  <- evidence/phase5/trace/trace_analysis.txt
+  FOUND    README.md:51  1.000  <- evidence/phase5/trace/trace_analysis.txt
+  FOUND    README.md:51  1.015  <- evidence/phase5/trace/trace_analysis.txt
+  FOUND    README.md:51  1.631  <- evidence/phase5/trace/trace_analysis.txt
+  FOUND    README.md:51  1.000  <- evidence/phase5/trace/trace_analysis.txt
+  FOUND    README.md:51  1.006  <- evidence/phase5/trace/trace_analysis.txt
+  FOUND    README.md:51  1.248  <- evidence/phase5/trace/trace_analysis.txt
+  FOUND    README.md:51  8.001  <- evidence/phase5/trace/trace_analysis.txt
+  FOUND    README.md:52  11  <- evidence/phase5/a6_host_test.log
+  FOUND    README.md:53  1,546  <- host/TRACK_C_CHECK.md
+  VERSION  README.md:56  8.0
+  FOUND    README.md:69  16  <- docs/HANDOFF.md, evidence/phase3_20261215_013852.txt
+  FOUND    README.md:69  20  <- docs/HANDOFF.md, evidence/phase3_20261215_013852.txt
+  VERSION  README.md:72  7002
+  FOUND    README.md:79  20  <- docs/ARCHITECTURE.md
+  FOUND    README.md:79  19  <- docs/ARCHITECTURE.md
+  FOUND    README.md:79  21  <- docs/ARCHITECTURE.md
+  FOUND    README.md:79  65  <- docs/ARCHITECTURE.md
+  FOUND    README.md:79  64  <- docs/ARCHITECTURE.md
+  FOUND    README.md:83  20  <- docs/HANDOFF.md, qnx/rescue_aid/rescue_aid.c
+  FOUND    README.md:83  16  <- docs/HANDOFF.md, qnx/rescue_aid/rescue_aid.c
+  FOUND    README.md:86  −0.06  <- lib/mw_plant.c
+  FOUND    README.md:98  28  <- evidence/phase5/fix_f2_test_on_unfixed.txt, tests/test_f2_handback.c
+  FOUND    README.md:98  28  <- evidence/phase5/fix_f2_test_on_unfixed.txt, tests/test_f2_handback.c
+  FOUND    README.md:98  543  <- evidence/phase5/fix_f2_test_on_unfixed.txt, tests/test_f2_handback.c
+  FOUND    README.md:98  568  <- evidence/phase5/fix_f2_test_on_unfixed.txt, tests/test_f2_handback.c
+  FOUND    README.md:105  18  <- docs/PHASE3_NOTES.md
+  FOUND    README.md:105  18  <- docs/PHASE3_NOTES.md
+  FOUND    README.md:111  50  <- docs/PHASE3_NOTES.md
+  VERSION  README.md:143  8.0
+  VERSION  README.md:143  8.0
+  VERSION  README.md:143  8.0
+  VERSION  README.md:152  18
+  VERSION  README.md:173  17001
+  VERSION  README.md:173  17002
+  VERSION  README.md:173  7001
+  VERSION  README.md:173  7002
+  VERSION  README.md:183  3.0
+  FOUND    README.md:186  2.0  <- THIRD_PARTY_NOTICES.md
+  VERSION  README.md:186  4.0
+=== docs/DEVPOST.md
+  VERSION  docs/DEVPOST.md:21  8.0
+  VERSION  docs/DEVPOST.md:21  8.0
+  VERSION  docs/DEVPOST.md:22  7002
+  FOUND    docs/DEVPOST.md:36  11  <- evidence/phase5/fix/f1_counts.txt
+  FOUND    docs/DEVPOST.md:40  18  <- docs/PHASE3_NOTES.md
+  FOUND    docs/DEVPOST.md:47  87  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt
+  FOUND    docs/DEVPOST.md:47  87  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt
+  FOUND    docs/DEVPOST.md:47  95  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt
+  FOUND    docs/DEVPOST.md:47  95  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt
+  FOUND    docs/DEVPOST.md:49  50  <- evidence/phase5/live_matrix_20261215_095736.txt, evidence/phase5/live_matrix_20261215_110202_secpol.txt
+  FOUND    docs/DEVPOST.md:49  50  <- evidence/phase5/live_matrix_20261215_095736.txt, evidence/phase5/live_matrix_20261215_110202_secpol.txt
+  FOUND    docs/DEVPOST.md:49  50  <- evidence/phase5/live_matrix_20261215_095736.txt, evidence/phase5/live_matrix_20261215_110202_secpol.txt
+  FOUND    docs/DEVPOST.md:49  1,327  <- evidence/phase5/live_matrix_20261215_095736.txt, evidence/phase5/live_matrix_20261215_110202_secpol.txt
+  FOUND    docs/DEVPOST.md:49  1,327  <- evidence/phase5/live_matrix_20261215_095736.txt, evidence/phase5/live_matrix_20261215_110202_secpol.txt
+  FOUND    docs/DEVPOST.md:49  306  <- evidence/phase5/live_matrix_20261215_095736.txt, evidence/phase5/live_matrix_20261215_110202_secpol.txt
+  FOUND    docs/DEVPOST.md:49  306  <- evidence/phase5/live_matrix_20261215_095736.txt, evidence/phase5/live_matrix_20261215_110202_secpol.txt
+  FOUND    docs/DEVPOST.md:52  9,086  <- evidence/phase5/adversarial_summary.txt
+  FOUND    docs/DEVPOST.md:54  2,674  <- evidence/phase5/fix/cbmc_step_ub.txt, evidence/phase5/fix/cbmc_summary.txt
+  FOUND    docs/DEVPOST.md:54  2,674  <- evidence/phase5/fix/cbmc_step_ub.txt, evidence/phase5/fix/cbmc_summary.txt
+  FOUND    docs/DEVPOST.md:56  848  <- core/mw_core.c, evidence/phase5/fuzz/fuzz_summary.txt
+  FOUND    docs/DEVPOST.md:56  856  <- core/mw_core.c, evidence/phase5/fuzz/fuzz_summary.txt
+  FOUND    docs/DEVPOST.md:56  99.07  <- core/mw_core.c, evidence/phase5/fuzz/fuzz_summary.txt
+  FOUND    docs/DEVPOST.md:62  24.326  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt, evidence/phase5/trace/trace_analysis.txt
+  FOUND    docs/DEVPOST.md:62  2.064  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt, evidence/phase5/trace/trace_analysis.txt
+  FOUND    docs/DEVPOST.md:62  8.001  <- evidence/phase3_20261215_013852.txt, evidence/phase3_20261215_014210_secpol.txt, evidence/phase5/trace/trace_analysis.txt
+  VERSION  docs/DEVPOST.md:76  8.0
+  VERSION  docs/DEVPOST.md:76  8.0
+  VERSION  docs/DEVPOST.md:76  18
+  VERSION  docs/DEVPOST.md:76  2.13
+  VERSION  docs/DEVPOST.md:76  4.0
+
+banned words: none
+numbers checked: FOUND 98, MISSING 0, NO FILE 0; banned words 0

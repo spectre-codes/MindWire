@@ -66,7 +66,7 @@ drivers, not people.
 | `shm_revoke()` on close | `qnx/plantd/plantd.c:plant_close` | smoke (plantd logs revoke calls) | same |
 | `procmgr_ability()` jail + 7 breakout probes | `qnx/rescue_aid/rescue_aid.c:jail`, `run_probes`; `qnx/common/mw_qnxd.c:mw_qx_drop` | `rescue_aid --probe` in the smoke | `evidence/phase3_20261215_013852.txt` |
 | secpol policy | `qnx/secpol/mindwire_policy.txt` → `build/secpol/mindwire_policy.bin` | `MW_SECPOL=1 scripts/qnx_phase3_smoke.sh` | `evidence/phase3_20261215_014210_secpol.txt` |
-| `SCHED_SPORADIC` (rescue_aid 16/10, 4 ms per 20 ms) | `qnx/rescue_aid/rescue_aid.c:jail` | smoke `cpu_hog` run | `evidence/phase3_20261215_013852.txt` |
+| `SCHED_SPORADIC` (rescue_aid 16/10, 4 ms per 20 ms) | `qnx/rescue_aid/rescue_aid.c:jail` | smoke `cpu_hog` run | `evidence/phase3_20261215_013852.txt`, `docs/HANDOFF.md` |
 | `timer_create` + `SIGEV_PULSE` + `TIMER_PRECISE` (1 kHz) | `qnx/common/mw_qnxd.c:mw_qx_timer_start` | smoke timing lines | same |
 | `_NTO_CHF_FIXED_PRIORITY` channels | `qnx/arbiterd/arbiterd.c:main`, `qnx/plantd/plantd.c:paths_setup`, `qnx/rescue_aid/rescue_aid.c:jail` | smoke | same |
 | `ClockCycles()` gap stats | `qnx/common/mw_qnxd.c:mw_qx_gap_tick`, `qnx/arbiterd/arbiterd.c:main` | timing lines on 7002 | same |
@@ -79,9 +79,10 @@ drivers, not people.
 - **`_NTO_CHF_FIXED_PRIORITY` on the arbiter's IPC pool.** The pool runs at a fixed priority of 20. That is above
   every client (19 and below) and below io-sock (21). A client cannot pull the pool's priority around by sending to
   it. The control threads (65, 64) never send to or wait on the pool. They read lock-free latest-proposal slots, so
-  a slow or hostile client cannot stall the control loop through priority inheritance.
+  a slow or hostile client cannot stall the control loop through priority inheritance (`docs/ARCHITECTURE.md`).
 - **`SCHED_SPORADIC` for rescue_aid.** The planner gets 4 ms per 20 ms at priority 16 and drops to 10 when its
-  budget runs out. A runaway planner cannot starve the 1 kHz loops, and it is still scheduled.
+  budget runs out. A runaway planner cannot starve the 1 kHz loops, and it is still scheduled (`docs/HANDOFF.md`,
+  `qnx/rescue_aid/rescue_aid.c`).
 - **The detector only needs small corrections.** The plant has road crown (−0.06 m/s², `lib/mw_plant.c`) and wind
   gusts. A present driver corrects for them, so an alert driver keeps steering slightly even on a straight road.
   MINDWIRE needs no big manoeuvres to see that someone is driving. When the corrections stop, the score drops.
@@ -103,12 +104,14 @@ Each one has a reproducer or a check, and a fix.
    (`docs/PHASE3_NOTES.md`).
 4. **Spawn priority against the policy's cap.** supervisord ran at 18. Its children started at 18, above the
    priority the policy locks for `rescue_t`, so the spawn was refused. Fix: spawn at 10; each daemon sets its own
-   priority.
+   priority (`docs/PHASE3_NOTES.md`).
 5. **`setgroups()` is checked as SETGID.** The jail failed closed (`rescue_t lacks ability SETGID(0)`):
-   `setgroups(0, NULL)` counts as setgid 0. Fix: `setgid:0,1000` allowed in the root domain.
+   `setgroups(0, NULL)` counts as setgid 0. Fix: `setgid:0,1000` allowed in the root domain
+   (`docs/PHASE3_NOTES.md`).
 6. **Stamp-ahead.** When the control thread ran late, a fresh proposal could be stamped a few ticks ahead of the
    tick being stepped. Discarding it raised DRIVER_STALE. Fix: up to 50 ticks ahead counts as age 0
-   (`RX_AHEAD_MAX`), and the drive script checks "no question while the driver is still driving".
+   (`RX_AHEAD_MAX`), and the drive script checks "no question while the driver is still driving"
+   (`docs/PHASE3_NOTES.md`).
 7. **The old actuator command in a new world.** The command parked after a stop (unlock + eCall) was applied to the
    next world at tick 0. Fix: plantd takes an arbiter command only if its tick is in the current world and at most
    10 ticks old (`ACT_MAX_LAG_TICKS`). The smoke checks "no body state carried over from the last world".

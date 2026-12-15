@@ -34,10 +34,11 @@ the run live, or replays a recorded live QNX run in the browser.
 ## Challenges we ran into
 
 - F1: a wheel sample stamped one tick ahead made the input look stale, and Q1 fired while the driver was steering.
-  Fixed: 0 events in 6 live worlds, down from 11 in 9 before the fix.
+  Fixed: 0 events in 6 live worlds, down from 11 in 9 before the fix (`evidence/phase5/fix/f1_counts.txt`).
 - F2: a slow handback gesture was absorbed by a stale gesture timer. Fixed in 7 lines.
 - The secpol policy locked sshd out: no new SSH logins until a `derive_type` rule was added.
-- supervisord's spawn priority (18) was above the policy's cap, and `setgroups()` is checked as SETGID.
+- supervisord's spawn priority (18) was above the policy's cap, and `setgroups()` is checked as SETGID
+  (`docs/PHASE3_NOTES.md`).
 - An old actuator command was applied to the next world at tick 0.
 - Podman's `:Z` relabel cut one proof container off mid-run.
 
@@ -59,7 +60,9 @@ the run live, or replays a recorded live QNX run in the browser.
 - Count before you change anything: F1 was found by counting DRIVER_STALE events per live world.
 - A pushed security policy can lock you out of your own target. Keep a session open before the push.
 - Timing on QEMU/KVM is not WCET. The plantd worst gap was 24.326 ms in one run and 2.064 ms in the next.
-  The kernel trace attributed an 8.001 ms arbiterd gap to its own blocking log write.
+  The kernel trace attributed an 8.001 ms arbiterd gap to its own blocking log write
+  (`evidence/phase3_20261215_013852.txt`, `evidence/phase3_20261215_014210_secpol.txt`,
+  `evidence/phase5/trace/trace_analysis.txt`).
 
 ## What's next
 
