@@ -1,0 +1,19 @@
+B1 hygiene report (Dec 15 2026, before making the repository public)
+
+Backup: ~/qnx-hackathon/backups/mindwire_pre_public_20261215_200813 (cp -a, 4.2 GB)
+
+Untracked with `git rm --cached` (local files kept):
+  host/bridge/node_modules/   (20 files; restore with `cd host/bridge && npm ci`)
+  scripts/__pycache__/qnx_phase3_drive.cpython-315.pyc
+  host/web/tools/raw/sedan_raw.glb, truck_raw.glb   (raw model downloads)
+  docs/visual/reference_cockpit.png
+.gitignore now also covers node_modules/, __pycache__/, *.pyc, host/web/tools/raw/, the two raw
+evidence/phase5/live_matrix_*_telemetry.ndjson whose .xz is committed, *.tmp, _site/.
+
+Tracked files > 20 MB (working tree):
+  28,056,640 B  evidence/phase5/trace/trace_A_idle.kev.xz   (under GitHub's 100 MB limit; kept)
+History blobs > 95 MB: none. Largest: trace_A_idle.kev.xz 28.1 MB, trace_B_cpu_hog.kev.xz 17.5 MB,
+  MediaPipe wasm 14.8 MB x2, evidence/phase3_20261211_230207_secpol_telemetry.ndjson 14.5 MB.
+Private keys / tokens in history (`git log --all -p` for PEM headers, ghp_/github_pat_/sk-/AKIA/xox/AIza;
+  file names id_rsa/id_ed25519/*.pem/*.key/.env/credentials/secret/token): none found.
+History was not rewritten.

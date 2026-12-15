@@ -8,3 +8,24 @@ data/
 # session recordings: commit curated, anonymised files explicitly
 recordings/
 host/bridge_capture.ndjson
+
+# dependencies and caches (npm ci in host/bridge restores node_modules)
+node_modules/
+__pycache__/
+*.pyc
+
+# raw model downloads (host/web/tools/prep_glb.py writes the optimised assets/*.glb)
+host/web/tools/raw/
+
+# raw NDJSON whose .xz is committed
+evidence/phase5/live_matrix_20261215_095736_telemetry.ndjson
+evidence/phase5/live_matrix_20261215_110202_secpol_telemetry.ndjson
+
+# temp captures
+*.tmp
+/tmp/
+host/bridge/*.log
+_site/
+
+# reference image not ours to redistribute
+docs/visual/reference_cockpit.png
