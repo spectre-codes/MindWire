@@ -85,10 +85,10 @@ one() {
 }
 
 fuzz() {
-    # two lanes = at most 2 fuzz processes at a time; the slow targets get a lane each first
+    # two lanes = at most 2 fuzz processes at a time: core_props alone in one, the others in turn in the other
     ( one core_props ) &
     lane_a=$!
-    ( one replay; one nj_parse; one nj_evidence; one nn ) &
+    ( one nj_parse; one nj_evidence; one nn; one replay ) &
     lane_b=$!
     wait $lane_a
     wait $lane_b
