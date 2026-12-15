@@ -1843,3 +1843,26 @@ body.clean-mode.mw-cam-off .hud-check-col:has(#hud-camera-slot) { display: none 
   background: rgba(120, 20, 20, 0.88);
   letter-spacing: 0.06em;
 }
+
+/* Live: car stopped by MINDWIRE (display only; START / RESTART DRIVE stays clickable underneath) */
+.hud-stopped-overlay {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 80vw;
+  padding: 18px 30px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 163, 26, 0.6);
+  background: rgba(7, 12, 20, 0.86);
+  color: #ffd27a;
+  font: 800 30px/1.25 system-ui, sans-serif;
+  text-align: center;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+  z-index: 19;
+}
+
+.hud-stopped-overlay[hidden] {
+  display: none;
+}

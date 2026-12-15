@@ -8,11 +8,12 @@ import { SteeringPulse } from './pulse.js';
 const HOST_SIM_SUFFIX = '(MINDWIRE host sim, not QNX)';
 const REAR_BLOCKED_SENTINEL = 2147483647;
 const INPUT_STALE_MS = 200;
-const STEER_BAR_MAX_MRAD = 600;
+const STEER_BAR_MAX_MRAD = 300; // matches input.js MAX_MRAD
 const WHEEL_CUE_MAX_MRAD = 300; // matches input.js MAX_MRAD
 const WHEEL_CUE_HALF_PX = 140;
 const REC_ACT_AT_MS = 20000; // display only: onset is 20.0 s after the first wheel line
 const REC_ACT_SHOW_MS = 2000;
+const STOPPED_ZERO_SPEED_MS = 2000; // speed 0 for longer than this => "stopped" overlay
 const TIMING_HISTORY_MAX = 60;
 const EVIDENCE_LIST_MAX = 80;
 const PROC_NAMES = ['plantd', 'arbiterd', 'rescue_aid', 'driver_detd'];
@@ -370,6 +371,7 @@ export class MindwireHud {
         <div class="hud-rec-clock" id="hud-rec-clock">REC --:--</div>
         <div class="hud-rec-act" id="hud-rec-act" hidden>ACT NOW</div>
       </div>
+      <div class="hud-stopped-overlay" id="hud-stopped-overlay" role="status" hidden>Car stopped by MINDWIRE · click START / RESTART DRIVE</div>
       <div class="hud-centre-line" aria-hidden="true"></div>
       <div class="hud-wheel-cue" id="hud-wheel-cue" aria-label="Wheel angle"><span class="hud-wheel-cue-dot"></span><span class="hud-wheel-cue-val" id="hud-wheel-cue-val">0</span></div>
 
@@ -465,6 +467,7 @@ export class MindwireHud {
       recOverlay: this.root.querySelector('#hud-rec-overlay'),
       recClock: this.root.querySelector('#hud-rec-clock'),
       recAct: this.root.querySelector('#hud-rec-act'),
+      stoppedOverlay: this.root.querySelector('#hud-stopped-overlay'),
       wheelCueVal: this.root.querySelector('#hud-wheel-cue-val'),
 
       limDecel: this.root.querySelector('#hud-lim-decel'),
@@ -600,7 +603,11 @@ export class MindwireHud {
     });
 
     this.els.btnDrive.addEventListener('click', (ev) => {
-      this._emitCtl('scenario', 'highway_truck');
+      // Restart the scenario that is running (any phase); the scenario ctl also resets the input filter.
+      const cur = this.lastState && this.lastState.scenario;
+      this._emitCtl('scenario', CTL_SCENARIOS.includes(cur) ? cur : 'highway_truck');
+      this._speedZeroSinceMs = null;
+      setHidden(this.els.stoppedOverlay, true);
       if (this.onStartDrive) {
         this.onStartDrive(ev);
       }
@@ -885,6 +892,19 @@ export class MindwireHud {
     this.els.cameraStatus.classList.add(eyesOpen === false || face === false ? 'hud-warn' : 'hud-ok');
   }
 
+  // Live only: RMF_STOPPED, or speed 0 km/h for more than STOPPED_ZERO_SPEED_MS (wall clock)
+  _syncStoppedOverlay(phase, speedKmh) {
+    if (!this.els.stoppedOverlay) return;
+    const now = performance.now();
+    if (speedKmh !== 0) {
+      this._speedZeroSinceMs = null;
+    } else if (this._speedZeroSinceMs == null) {
+      this._speedZeroSinceMs = now;
+    }
+    const zeroLong = this._speedZeroSinceMs != null && now - this._speedZeroSinceMs > STOPPED_ZERO_SPEED_MS;
+    setHidden(this.els.stoppedOverlay, !(this.mode === 'live' && (phase === 'RMF_STOPPED' || zeroLong)));
+  }
+
   setSteeringPaused(paused) {
     this.steeringPaused = Boolean(paused);
     setHidden(this.els.steerPaused, !this.steeringPaused);
@@ -1053,6 +1073,7 @@ export class MindwireHud {
     // Speed km/h (speed_mm_s * 3.6 / 1000)
     const speedKmh = Math.max(0, Math.round(ego.speed_mm_s * 0.0036));
     setText(this.els.speed, String(speedKmh));
+    this._syncStoppedOverlay(mw.phase, speedKmh);
 
     // Accel / Decel m/s^2
     const accelMs2 = ego.accel_mm_s2 / 1000;
