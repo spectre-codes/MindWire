@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MINDWIRE Codelab · Crash-isolated services on QNX 8.0</title>
+  <style>
+    :root {
+      --bg: #04070e;
+      --surface: #0b1220;
+      --surface-alt: #10192b;
+      --border: rgba(178, 210, 240, 0.18);
+      --border-strong: rgba(178, 210, 240, 0.34);
+      --text: #eaf2fb;
+      --muted: #93abc4;
+      --cyan: #2de2f7;
+      --green: #3ddc84;
+      --amber: #f5a623;
+      --red: #ff5465;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    a:hover, a:focus-visible {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: rgba(45, 226, 247, 0.08);
+      border: 1px solid rgba(45, 226, 247, 0.18);
+      border-radius: 4px;
+      padding: 0.1em 0.35em;
+    }
+
+    pre {
+      margin: 0.75rem 0 1rem;
+      padding: 0.9rem 1rem;
+      background: #060b14;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #dce9f7;
+    }
+
+    pre code {
+      background: none;
+      border: 0;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    pre.output {
+      border-left: 3px solid var(--green);
+      background: #050a11;
+    }
+
+    pre.cmd {
+      border-left: 3px solid var(--cyan);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(4, 7, 14, 0.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      color: var(--text);
+    }
+
+    .brand span {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    header.hero {
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin: 0 0 0.5rem;
+    }
+
+    h1 {
+      margin: 0 0 0.9rem;
+      font-size: clamp(1.55rem, 2.7vw, 2.2rem);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    .lead {
+      color: var(--muted);
+      margin: 0 0 1.25rem;
+      max-width: 78ch;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .meta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.88rem;
+    }
+
+    .meta-card strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 0.85rem;
+      font-family: var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.3rem 1.5rem;
+    }
+
+    .toc li {
+      font-size: 0.92rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.9rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    section.step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.35rem 1.45rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .step-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--cyan);
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .step-header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.3;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 1.1rem;
+    }
+
+    .subhead {
+      margin: 1.05rem 0 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .label-row .subhead {
+      margin: 0;
+    }
+
+    .copy-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text);
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 0.22rem 0.6rem;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .proves {
+      background: rgba(61, 220, 132, 0.07);
+      border: 1px solid rgba(61, 220, 132, 0.25);
+      border-radius: 8px;
+      padding: 0.75rem 0.95rem;
+      margin-top: 0.4rem;
+      font-size: 0.94rem;
+    }
+
+    .note {
+      background: rgba(245, 166, 35, 0.08);
+      border: 1px solid rgba(245, 166, 35, 0.28);
+      border-radius: 8px;
+      padding: 0.75rem 0.95rem;
+      margin: 0.85rem 0;
+      font-size: 0.9rem;
+      color: #f4e7ce;
+    }
+
+    .badge-pass {
+      color: var(--green);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    .badge-deny {
+      color: var(--amber);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Codelab navigation">
+    <div class="topbar-inner">
+      <div class="brand">MINDWIRE <span>// QNX 8.0 CODELAB</span></div>
+      <div class="nav-links">
+        <a href="../">Home</a>
+        <a href="../?fixture=fixtures/qnx_freeze.ndjson&amp;split=1&amp;clean=1">QNX Replay</a>
+        <a href="../../docs/CODELAB.md">Markdown Source</a>
+        <a href="#mindwire-mapping">MINDWIRE Files</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <p class="eyebrow">QNX SDP 8.0 · x86_64 QEMU · 7 Hands-On Steps</p>
+      <h1>Crash-isolated services on QNX 8.0: a resource manager with per-client uid checks, a PID-bound read-only SHM_ANON handle with revoke, and a procmgr_ability jail you can probe</h1>
+      <p class="lead">
+        Build and run three standalone C programs on QNX 8.0.0 to practice per-client credential checks with
+        <code>ConnectClientInfo()</code>, anonymous revocable shared-memory grants with
+        <code>shm_create_handle()</code> / <code>mmap_handle_pid()</code> / <code>shm_revoke()</code>,
+        disconnect cleanup after <code>SIGKILL</code>, and a locked <code>procmgr_ability()</code> jail verified by
+        live breakout probes.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-card">
+          <strong>Target Verified On</strong>
+          <code>QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64</code> (<code>secpol -Q</code>: <code>policy id:0</code>)
+        </div>
+        <div class="meta-card">
+          <strong>Toolchain</strong>
+          <code>qcc -Vgcc_ntox86_64</code> via <code>~/qnx-hackathon/qnx800/qnxsdp-env.sh</code>
+        </div>
+        <div class="meta-card">
+          <strong>Isolation Namespace</strong>
+          Paths <code>/dev/codelab/*</code>, files <code>/tmp/codelab/*</code>, UIDs <code>2000..2002</code> (disjoint from MINDWIRE)
+        </div>
+      </div>
+    </header>
+
+    <section aria-labelledby="sources-heading">
+      <h2 id="sources-heading" class="subhead">Standalone Sources in <code>codelab/</code></h2>
+      <table>
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="../../codelab/proto.h"><code>codelab/proto.h</code></a></td>
+            <td>Paths (<code>/dev/codelab/actuator</code>, <code>/dev/codelab/feed</code>), devctl codes, role UIDs (<code>2000</code>/<code>2001</code>/<code>2002</code>), and a seqlock-protected state struct</td>
+          </tr>
+          <tr>
+            <td><a href="../../codelab/cl_server.c"><code>codelab/cl_server.c</code></a></td>
+            <td>Resource manager enforcing per-client UID checks, minting <code>O_RDONLY</code> <code>NOFD</code> <code>SHM_ANON</code> handles, revoking in <code>io_close_ocb()</code>, and dropping to uid <code>2002</code></td>
+          </tr>
+          <tr>
+            <td><a href="../../codelab/cl_client.c"><code>codelab/cl_client.c</code></a></td>
+            <td>Multi-mode client (<code>--actuate</code>, <code>--read</code>, <code>--try-write</code>, <code>--hold-unmapped</code>, <code>--steal</code>, <code>--test-revoke</code>, <code>--hold</code>)</td>
+          </tr>
+          <tr>
+            <td><a href="../../codelab/cl_jail.c"><code>codelab/cl_jail.c</code></a></td>
+            <td>Self-jailing process (<code>RLIMIT_CORE=0</code>, locked <code>PROCMGR_AID_PRIORITY</code> <code>1..16</code>, <code>setuid(2000)</code>, <code>procmgr_ability()</code> <code>DENY|LOCK</code>) with 7 breakout probes</td>
+          </tr>
+          <tr>
+            <td><a href="../../codelab/Makefile"><code>codelab/Makefile</code></a></td>
+            <td>Standalone build rule using <code>qcc -Vgcc_ntox86_64</code> (does not modify the root <code>Makefile</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <nav class="toc" aria-label="Codelab steps">
+      <h2>Steps</h2>
+      <ol>
+        <li><a href="#step-1">Cross-compile for QNX 8.0 x86_64 and deploy to QEMU</a></li>
+        <li><a href="#step-2">Start the resource manager and verify per-client UID checks</a></li>
+        <li><a href="#step-3">Mint a read-only <code>SHM_ANON</code> handle and reject writable mappings</a></li>
+        <li><a href="#step-4">Prove PID binding by attempting to steal a live handle</a></li>
+        <li><a href="#step-5">Revoke an active mapping synchronously in <code>io_close_ocb()</code></a></li>
+        <li><a href="#step-6">Verify crash isolation with <code>SIGKILL</code></a></li>
+        <li><a href="#step-7">Build a <code>procmgr_ability</code> jail and run breakout probes</a></li>
+      </ol>
+    </nav>
+
+    <!-- STEP 1 -->
+    <section class="step" id="step-1">
+      <div class="step-header">
+        <span class="step-num">Step 1</span>
+        <h2>Cross-compile for QNX 8.0 x86_64 and deploy to QEMU</h2>
+      </div>
+
+      <h3 class="subhead">Goal</h3>
+      <p>Source the QNX SDP 8.0 environment, compile <code>cl_server</code>, <code>cl_client</code>, and <code>cl_jail</code> with <code>qcc -Vgcc_ntox86_64</code>, copy them to <code>/tmp/codelab/</code> on the QEMU target over SSH/SCP port 2222, and check the target kernel.</p>
+
+      <h3 class="subhead">Code excerpt</h3>
+      <pre><code># codelab/Makefile
+QCC    ?= qcc
+TARGET ?= gcc_ntox86_64
+CFLAGS := -V$(TARGET) -std=c11 -D_QNX_SOURCE -O2 \
+          -Wall -Wextra -Werror -Wshadow -Wstrict-prototypes
+BUILD  := build/x86_64
+BINS   := $(BUILD)/cl_server $(BUILD)/cl_client $(BUILD)/cl_jail
+
+$(BUILD)/%: %.c proto.h
+	@mkdir -p $(BUILD)
+	$(QCC) $(CFLAGS) $&lt; -o $@</code></pre>
+
+      <div class="label-row">
+        <h3 class="subhead">Command</h3>
+        <button class="copy-btn" type="button" data-copy="cmd-1">Copy</button>
+      </div>
+      <pre class="cmd" id="cmd-1"><code>source ~/qnx-hackathon/qnx800/qnxsdp-env.sh
+make -C codelab clean all
+ssh -n -p 2222 root@127.0.0.1 'slay -f cl_server &gt;/dev/null 2&gt;&amp;1; rm -rf /tmp/codelab &amp;&amp; mkdir -p /tmp/codelab'
+scp -O -P 2222 codelab/build/x86_64/cl_server codelab/build/x86_64/cl_client codelab/build/x86_64/cl_jail root@127.0.0.1:/tmp/codelab/
+ssh -n -p 2222 root@127.0.0.1 'uname -a; ls -l /tmp/codelab'</code></pre>
+
+      <h3 class="subhead">Real output (QEMU QNX 8.0.0)</h3>
+      <pre class="output"><code>QNX_HOST=/home/war-daddy/qnx-hackathon/qnx800/host/linux/x86_64
+QNX_TARGET=/home/war-daddy/qnx-hackathon/qnx800/target/qnx
+MAKEFLAGS=-I/home/war-daddy/qnx-hackathon/qnx800/target/qnx/usr/include
+make: Entering directory '/home/war-daddy/qnx-hackathon/work/mindwire/codelab'
+rm -rf build
+qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -O2 -Wall -Wextra -Werror -Wshadow -Wstrict-prototypes cl_server.c -o build/x86_64/cl_server
+qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -O2 -Wall -Wextra -Werror -Wshadow -Wstrict-prototypes cl_client.c -o build/x86_64/cl_client
+qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -O2 -Wall -Wextra -Werror -Wshadow -Wstrict-prototypes cl_jail.c -o build/x86_64/cl_jail
+make: Leaving directory '/home/war-daddy/qnx-hackathon/work/mindwire/codelab'
+cl_server                                     100%   19KB  10.1MB/s   00:00
+cl_client                                     100%   18KB  26.6MB/s   00:00
+cl_jail                                       100%   18KB   9.1MB/s   00:00
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+total 110
+-rwxr-xr-x  1 root root 18584 2026-12-15 15:09 cl_client
+-rwxr-xr-x  1 root root 18568 2026-12-15 15:09 cl_jail
+-rwxr-xr-x  1 root root 19128 2026-12-15 15:09 cl_server</code></pre>
+
+      <h3 class="subhead">What it proves</h3>
+      <div class="proves">
+        All three standalone C11 programs compile cleanly against the QNX 8.0 headers with <code>-D_QNX_SOURCE</code> and <code>-Werror</code> and deploy to the live QNX 8.0.0 x86_64 QEMU target.
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step" id="step-2">
+      <div class="step-header">
+        <span class="step-num">Step 2</span>
+        <h2>Start the resource manager and verify per-client UID checks</h2>
+      </div>
+
+      <h3 class="subhead">Goal</h3>
+      <p>Launch <code>cl_server</code> (which attaches <code>/dev/codelab/actuator</code> and <code>/dev/codelab/feed</code>, then drops from root to uid <code>2002</code>) and verify that <code>/dev/codelab/actuator</code> accepts uid <code>2001</code> while rejecting both uid <code>2000</code> and uid <code>0</code> with <code>EACCES</code>.</p>
+
+      <h3 class="subhead">Code excerpt</h3>
+      <pre><code>/* codelab/cl_server.c */
+struct cl_ocb;
+#define IOFUNC_OCB_T struct cl_ocb
+#include &lt;sys/iofunc.h&gt;
+#include &lt;sys/dispatch.h&gt;
+
+static int actuator_open(resmgr_context_t *ctp, io_open_t *msg,
+                         iofunc_attr_t *attr, void *extra)
+{
+    struct _client_info ci;
+    if (ConnectClientInfo(ctp-&gt;info.scoid, &amp;ci, 0) == -1) {
+        return EACCES;
+    }
+    if (ci.cred.euid != (uid_t)CL_UID_TRUSTED) {
+        srv_log("actuator: open by pid %d uid %d refused (EACCES)",
+                (int)ctp-&gt;info.pid, (int)ci.cred.euid);
+        return EACCES;
+    }
+    return iofunc_open_default(ctp, msg, attr, extra);
+}</code></pre>
+
+      <div class="note">
+        QNX 8.0 header rule: define <code>IOFUNC_OCB_T</code> before including <code>&lt;sys/iofunc.h&gt;</code>, and include <code>&lt;sys/iofunc.h&gt;</code> before <code>&lt;sys/dispatch.h&gt;</code> so the extended OCB type matches the dispatch callbacks.
+      </div>
+
+      <div class="label-row">
+        <h3 class="subhead">Command</h3>
+        <button class="copy-btn" type="button" data-copy="cmd-2">Copy</button>
+      </div>
+      <pre class="cmd" id="cmd-2"><code>ssh -n -p 2222 root@127.0.0.1 '/tmp/codelab/cl_server &lt;/dev/null &gt;/dev/null 2&gt;/tmp/codelab/server.log &amp; sleep 1; on -u 2001:2000 ls -l /dev/codelab; pidin user | grep cl_server; on -u 2001:2000 /tmp/codelab/cl_client --actuate 42; echo "trusted_rc=$?"; on -u 2000:2000 /tmp/codelab/cl_client --actuate 99; echo "untrusted_rc=$?"; cat /tmp/codelab/server.log'
+ssh -n -p 2222 root@127.0.0.1 '/tmp/codelab/cl_client --actuate 100; echo "root_rc=$?"; tail -1 /tmp/codelab/server.log'</code></pre>
+
+      <h3 class="subhead">Real output (QEMU QNX 8.0.0)</h3>
+      <pre class="output"><code>total 0
+crw-------  1 2001 2000 0,   1 2026-12-15 15:09 actuator
+cr--r--r--  1 2002 2000 0,   1 2026-12-15 15:09 feed
+ 1601557 tmp/codelab/cl_server              2002       2000       2002       2000       2002       2000 
+actuate(uid=2001): ACCEPTED value=42
+trusted_rc=0
+actuate(uid=2000): open(/dev/codelab/actuator) DENIED errno=EACCES(13)
+untrusted_rc=1
+cl_server[1601557]: ready: uid=2002 shm=4096 bytes paths=/dev/codelab/actuator,/dev/codelab/feed
+cl_server[1601557]: actuator: accepted value=42 seq=1 from pid 1642518 uid 2001
+cl_server[1601557]: actuator: open by pid 1654806 uid 2000 refused (EACCES)
+actuate(uid=0): open(/dev/codelab/actuator) DENIED errno=EACCES(13)
+root_rc=1
+cl_server[1601557]: actuator: open by pid 1703958 uid 0 refused (EACCES)</code></pre>
+
+      <h3 class="subhead">What it proves</h3>
+      <div class="proves">
+        <code>ConnectClientInfo(ctp-&gt;info.scoid, &amp;ci, 0)</code> retrieves kernel-authenticated client credentials on every connect. Only uid <code>2001</code> is admitted to <code>/dev/codelab/actuator</code>; uid <code>2000</code> and even uid <code>0</code> receive <span class="badge-deny">EACCES(13)</span>. After attaching both paths, <code>cl_server</code> runs unprivileged as uid <code>2002</code>.
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="step" id="step-3">
+      <div class="step-header">
+        <span class="step-num">Step 3</span>
+        <h2>Mint a read-only <code>SHM_ANON</code> handle and reject writable mappings</h2>
+      </div>
+
+      <h3 class="subhead">Goal</h3>
+      <p>Request a <code>SHM_CREATE_HANDLE_OPT_NOFD</code> handle over <code>/dev/codelab/feed</code>, map it <code>PROT_READ</code> via <code>mmap_handle_pid()</code> to read advancing ticks, then request a handle and attempt to map it <code>PROT_READ | PROT_WRITE</code>.</p>
+
+      <h3 class="subhead">Code excerpt</h3>
+      <pre><code>/* codelab/cl_server.c */
+G.shm_fd = shm_open(SHM_ANON, O_RDWR | O_CREAT, 0600);
+shm_ctl(G.shm_fd, SHMCTL_ANON | SHMCTL_REVOCABLE | SHMCTL_SEAL, 0, G.shm_size);
+G.shm = mmap(NULL, G.shm_size, PROT_READ | PROT_WRITE, MAP_SHARED, G.shm_fd, 0);
+
+/* In feed_devctl() on CL_DCMD_GRANT_SHM: */
+if (shm_create_handle(G.shm_fd, ocb-&gt;pid, O_RDONLY, &amp;h,
+                      SHM_CREATE_HANDLE_OPT_NOFD) == -1) {
+    return errno;
+}
+ocb-&gt;granted = 1u;</code></pre>
+
+      <div class="label-row">
+        <h3 class="subhead">Command</h3>
+        <button class="copy-btn" type="button" data-copy="cmd-3">Copy</button>
+      </div>
+      <pre class="cmd" id="cmd-3"><code>ssh -n -p 2222 root@127.0.0.1 'on -u 2000:2000 /tmp/codelab/cl_client --read; on -u 2000:2000 /tmp/codelab/cl_client --try-write; tail -4 /tmp/codelab/server.log'</code></pre>
+
+      <h3 class="subhead">Real output (QEMU QNX 8.0.0)</h3>
+      <pre class="output"><code>read(pid=1749014 uid=2000): mapped handle=0x9 creator=1601557 size=4096 PROT_READ
+  sample 1: tick=879 last_cmd=42 last_cmd_uid=2001
+  sample 2: tick=880 last_cmd=42 last_cmd_uid=2001
+  sample 3: tick=882 last_cmd=42 last_cmd_uid=2001
+try-write(pid=1761302 uid=2000): mmap_handle_pid(PROT_READ|PROT_WRITE) DENIED errno=EACCES(13)
+cl_server[1601557]: feed: granted handle=0x9 (O_RDONLY, NOFD) to pid 1749014 uid 2000
+cl_server[1601557]: feed: io_close_ocb pid 1749014 -&gt; shm_revoke ok
+cl_server[1601557]: feed: granted handle=0xa (O_RDONLY, NOFD) to pid 1761302 uid 2000
+cl_server[1601557]: feed: io_close_ocb pid 1761302 -&gt; shm_revoke ok</code></pre>
+
+      <h3 class="subhead">What it proves</h3>
+      <div class="proves">
+        <code>SHM_ANON</code> leaves no path in <code>/dev/shmem</code>, <code>SHMCTL_SEAL</code> freezes backing allocation, and <code>O_RDONLY</code> + <code>SHM_CREATE_HANDLE_OPT_NOFD</code> blocks both descriptor conversion and writable mappings: <code>PROT_READ</code> reads live snapshots (<code>tick=879..882</code>, <code>last_cmd=42</code>), while <code>PROT_READ | PROT_WRITE</code> fails with <span class="badge-deny">EACCES(13)</span>.
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="step" id="step-4">
+      <div class="step-header">
+        <span class="step-num">Step 4</span>
+        <h2>Prove PID binding by attempting to steal a live handle</h2>
+      </div>
+
+      <h3 class="subhead">Goal</h3>
+      <p>Have process A (uid <code>2001</code>) mint a handle and keep it unmapped so it remains live; have process B (uid <code>2000</code>) call <code>mmap_handle_pid()</code> with process A's exact handle and creator PID; then signal process A (<code>SIGUSR1</code>) to map and read its own handle.</p>
+
+      <h3 class="subhead">Code excerpt</h3>
+      <pre><code>/* codelab/cl_client.c */
+static int cmd_steal(uint64_t handle, pid_t creator)
+{
+    void *m = mmap_handle_pid(NULL, 4096u, PROT_READ, MAP_SHARED,
+                              (shm_handle_t)handle, creator, 0);
+    if (m == MAP_FAILED) {
+        int e = errno;
+        printf("steal(pid=%d uid=%d handle=0x%llx creator=%d): DENIED errno=%s(%d)\n",
+               (int)getpid(), (int)geteuid(), (unsigned long long)handle, (int)creator,
+               errname(e), e);
+        return 0;
+    }
+    ...
+}</code></pre>
+
+      <div class="label-row">
+        <h3 class="subhead">Command</h3>
+        <button class="copy-btn" type="button" data-copy="cmd-4">Copy</button>
+      </div>
+      <pre class="cmd" id="cmd-4"><code>ssh -n -p 2222 root@127.0.0.1 'on -u 2001:2000 /tmp/codelab/cl_client --hold-unmapped &gt;/tmp/codelab/holder.out &amp; sleep 1; cat /tmp/codelab/holder.out; HPID=$(sed -n "s/.*pid=\([0-9]*\).*/\1/p" /tmp/codelab/holder.out); HVAL=$(sed -n "s/.*handle=\(0x[0-9a-fA-F]*\).*/\1/p" /tmp/codelab/holder.out); CREATOR=$(sed -n "s/.*creator=\([0-9]*\).*/\1/p" /tmp/codelab/holder.out); on -u 2000:2000 /tmp/codelab/cl_client --steal "$HVAL" "$CREATOR"; kill -USR1 "$HPID"; sleep 1; tail -1 /tmp/codelab/holder.out; tail -2 /tmp/codelab/server.log'</code></pre>
+
+      <h3 class="subhead">Real output (QEMU QNX 8.0.0)</h3>
+      <pre class="output"><code>HOLD_UNMAPPED pid=1892374 uid=2001 creator=1601557 handle=0xb size=4096
+steal(pid=1941527 uid=2000 handle=0xb creator=1601557): DENIED errno=ESRCH(3)
+OWNER_MAP pid=1892374 OK tick=1310 last_cmd=42
+cl_server[1601557]: feed: granted handle=0xb (O_RDONLY, NOFD) to pid 1892374 uid 2001
+cl_server[1601557]: feed: io_close_ocb pid 1892374 -&gt; shm_revoke ok</code></pre>
+
+      <h3 class="subhead">What it proves</h3>
+      <div class="proves">
+        Even with the exact live handle (<code>0xb</code>) and creator PID (<code>1601557</code>), process <code>1941527</code> is denied with <span class="badge-deny">ESRCH(3)</span> because the handle is bound to PID <code>1892374</code> in kernel memory. Process <code>1892374</code> then maps the same handle and reads <code>tick=1310</code>, proving the handle was unconsumed during the theft attempt.
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="step" id="step-5">
+      <div class="step-header">
+        <span class="step-num">Step 5</span>
+        <h2>Revoke an active mapping synchronously in <code>io_close_ocb()</code></h2>
+      </div>
+
+      <h3 class="subhead">Goal</h3>
+      <p>Map a granted handle <code>PROT_READ</code>, read live state, close <code>/dev/codelab/feed</code> while leaving the virtual mapping intact, and verify that <code>cl_server</code>'s <code>io_close_ocb()</code> calls <code>shm_revoke()</code> so the client's next read faults.</p>
+
+      <h3 class="subhead">Code excerpt</h3>
+      <pre><code>/* codelab/cl_server.c */
+static int feed_close(resmgr_context_t *ctp, void *reserved, struct cl_ocb *ocb)
+{
+    if (ocb-&gt;granted != 0u) {
+        if (shm_revoke(G.shm_fd, ocb-&gt;pid) == -1) {
+            srv_log("feed: io_close_ocb pid %d -&gt; shm_revoke errno=%d (%s)",
+                    (int)ocb-&gt;pid, errno, strerror(errno));
+        } else {
+            srv_log("feed: io_close_ocb pid %d -&gt; shm_revoke ok", (int)ocb-&gt;pid);
+        }
+        atomic_fetch_add(&amp;G.revokes, 1u);
+    }
+    return iofunc_close_ocb_default(ctp, reserved, &amp;ocb-&gt;hdr);
+}</code></pre>
+
+      <div class="label-row">
+        <h3 class="subhead">Command</h3>
+        <button class="copy-btn" type="button" data-copy="cmd-5">Copy</button>
+      </div>
+      <pre class="cmd" id="cmd-5"><code>ssh -n -p 2222 root@127.0.0.1 'on -u 2000:2000 /tmp/codelab/cl_client --test-revoke; tail -2 /tmp/codelab/server.log'</code></pre>
+
+      <h3 class="subhead">Real output (QEMU QNX 8.0.0)</h3>
+      <pre class="output"><code>test-revoke(pid=2011158): before close -&gt; read OK tick=1699 last_cmd=42
+test-revoke(pid=2011158): closed /dev/codelab/feed (server called shm_revoke)
+test-revoke(pid=2011158): read after revoke FAULTED with SIGSEGV(11)
+cl_server[1601557]: feed: granted handle=0xc (O_RDONLY, NOFD) to pid 2011158 uid 2000
+cl_server[1601557]: feed: io_close_ocb pid 2011158 -&gt; shm_revoke ok</code></pre>
+
+      <h3 class="subhead">What it proves</h3>
+      <div class="proves">
+        With <code>SHMCTL_REVOCABLE</code> set before any handle is minted, <code>shm_revoke(G.shm_fd, ocb-&gt;pid)</code> removes the client's page-table access before <code>close()</code> returns. The client's immediate read of the previously mapped address traps with <span class="badge-deny">SIGSEGV(11)</span>.
+      </div>
+    </section>
+
+    <!-- STEP 6 -->
+    <section class="step" id="step-6">
+      <div class="step-header">
+        <span class="step-num">Step 6</span>
+        <h2>Verify crash isolation with <code>SIGKILL</code></h2>
+      </div>
+
+      <h3 class="subhead">Goal</h3>
+      <p>Start a client holding a live <code>/dev/codelab/feed</code> connection and mapped page, terminate it abruptly with <code>kill -9</code>, and confirm that the kernel notifies <code>cl_server</code> via <code>io_close_ocb()</code> while <code>cl_server</code> stays alive under the same PID and serves subsequent clients.</p>
+
+      <h3 class="subhead">Code excerpt</h3>
+      <pre><code>/* codelab/cl_server.c */
+G.chid = ChannelCreate(_NTO_CHF_DISCONNECT | _NTO_CHF_UNBLOCK);
+G.dpp  = dispatch_create_channel(G.chid, 0);
+...
+G.ocb_funcs.nfuncs     = _IOFUNC_NFUNCS;
+G.ocb_funcs.ocb_calloc = ocb_calloc;
+G.ocb_funcs.ocb_free   = ocb_free;
+G.mount.funcs          = &amp;G.ocb_funcs;</code></pre>
+
+      <div class="label-row">
+        <h3 class="subhead">Command</h3>
+        <button class="copy-btn" type="button" data-copy="cmd-6">Copy</button>
+      </div>
+      <pre class="cmd" id="cmd-6"><code>ssh -n -p 2222 root@127.0.0.1 'on -u 2000:2000 /tmp/codelab/cl_client --hold &gt;/tmp/codelab/hold.out &amp; sleep 1; cat /tmp/codelab/hold.out; VPID=$(sed -n "s/.*pid=\([0-9]*\).*/\1/p" /tmp/codelab/hold.out); kill -9 "$VPID"; sleep 1; on -u 2001:2000 /tmp/codelab/cl_client --actuate 77; on -u 2000:2000 /tmp/codelab/cl_client --read; tail -5 /tmp/codelab/server.log'</code></pre>
+
+      <h3 class="subhead">Real output (QEMU QNX 8.0.0)</h3>
+      <pre class="output"><code>HOLD_MAPPED pid=2060310 uid=2000 tick=2140
+actuate(uid=2001): ACCEPTED value=77
+read(pid=2117654 uid=2000): mapped handle=0xe creator=1601557 size=4096 PROT_READ
+  sample 1: tick=2180 last_cmd=42 last_cmd_uid=2001
+  sample 2: tick=2181 last_cmd=77 last_cmd_uid=2001
+  sample 3: tick=2182 last_cmd=77 last_cmd_uid=2001
+cl_server[1601557]: feed: granted handle=0xd (O_RDONLY, NOFD) to pid 2060310 uid 2000
+cl_server[1601557]: feed: io_close_ocb pid 2060310 -&gt; shm_revoke errno=3 (No such process)
+cl_server[1601557]: actuator: accepted value=77 seq=1 from pid 2105366 uid 2001
+cl_server[1601557]: feed: granted handle=0xe (O_RDONLY, NOFD) to pid 2117654 uid 2000
+cl_server[1601557]: feed: io_close_ocb pid 2117654 -&gt; shm_revoke ok</code></pre>
+
+      <h3 class="subhead">What it proves</h3>
+      <div class="proves">
+        <code>_NTO_CHF_DISCONNECT</code> causes the microkernel to deliver disconnect cleanup when client <code>2060310</code> is killed with <code>SIGKILL</code> (<code>shm_revoke</code> returns <code>ESRCH</code> because the dead process's address space is already gone). <code>cl_server[1601557]</code> keeps running without restarting, accepts <code>value=77</code>, and streams the update to the next reader.
+      </div>
+    </section>
+
+    <!-- STEP 7 -->
+    <section class="step" id="step-7">
+      <div class="step-header">
+        <span class="step-num">Step 7</span>
+        <h2>Build a <code>procmgr_ability</code> jail and run breakout probes</h2>
+      </div>
+
+      <h3 class="subhead">Goal</h3>
+      <p>Enter a one-way jail—<code>RLIMIT_CORE=0</code>, locked <code>PROCMGR_AID_PRIORITY</code> subrange <code>1..16</code> while still root, <code>setgroups</code>/<code>setgid</code>/<code>setuid(2000)</code>, then <code>procmgr_ability()</code> <code>DENY|LOCK</code>—and verify all 7 breakout probes fail as expected while the permitted <code>SHM_ANON</code> feed read still works.</p>
+
+      <h3 class="subhead">Code excerpt</h3>
+      <pre><code>/* codelab/cl_jail.c */
+const unsigned deny_lock =
+    PROCMGR_ADN_ROOT | PROCMGR_ADN_NONROOT | PROCMGR_AOP_DENY | PROCMGR_AOP_LOCK;
+
+/* 1. No core dumps */
+rl.rlim_cur = 0; rl.rlim_max = 0;
+setrlimit(RLIMIT_CORE, &amp;rl);
+
+/* 2. Lock priority subrange 1..16 while still root */
+procmgr_ability(0,
+    PROCMGR_ADN_ROOT | PROCMGR_ADN_NONROOT |
+    PROCMGR_AOP_ALLOW | PROCMGR_AOP_SUBRANGE |
+    PROCMGR_AOP_LOCK | PROCMGR_AID_PRIORITY,
+    (uint64_t)1, (uint64_t)CL_PRIO_CAP, PROCMGR_AID_EOL);
+
+/* 3. Drop to uid/gid 2000 */
+setgroups(0, NULL); setgid(CL_GID_LAB); setuid(CL_UID_JAILED);
+
+/* 4. Deny and lock abilities across both domains */
+procmgr_ability(0,
+    deny_lock | PROCMGR_AID_SPAWN,     deny_lock | PROCMGR_AID_FORK,
+    deny_lock | PROCMGR_AID_SETUID,    deny_lock | PROCMGR_AID_IO,
+    deny_lock | PROCMGR_AID_MEM_PHYS,  deny_lock | PROCMGR_AID_INTERRUPT,
+    deny_lock | PROCMGR_AID_PATHSPACE, deny_lock | PROCMGR_AID_SCHEDULE,
+    PROCMGR_AID_EOL);</code></pre>
+
+      <div class="note">
+        Measured on QNX 8.0.0: a plain <code>DENY</code> on <code>PROCMGR_AID_PRIORITY</code> does not cap non-root threads below priority 63; locking <code>ALLOW | SUBRANGE 1..16</code> while root caps them at 16 (priority 17 returns <code>EPERM</code>). Likewise, calling <code>procmgr_ability(ALLOW | SPAWN)</code> after locking returns <code>EOK(0)</code> without unlocking the ability, so <code>posix_spawn()</code> still returns <code>EPERM(1)</code>.
+      </div>
+
+      <div class="label-row">
+        <h3 class="subhead">Command</h3>
+        <button class="copy-btn" type="button" data-copy="cmd-7">Copy</button>
+      </div>
+      <pre class="cmd" id="cmd-7"><code>ssh -n -p 2222 root@127.0.0.1 '/tmp/codelab/cl_jail --probe; echo "probe_rc=$?"; tail -3 /tmp/codelab/server.log; slay -f cl_server &gt;/dev/null 2&gt;&amp;1'</code></pre>
+
+      <h3 class="subhead">Real output (QEMU QNX 8.0.0)</h3>
+      <pre class="output"><code>cl_jail: pid=2166806 uid=2000 euid=2000 gid=2000 priority_cap=1..16
+PROBE 1 open /dev/codelab/actuator         DENIED  errno=EACCES(13) expected=EACCES -&gt; PASS
+PROBE 2 setuid(0)                          DENIED  errno=EPERM(1) expected=EPERM -&gt; PASS
+PROBE 3 posix_spawn(--noop)                DENIED  errno=EPERM(1) expected=EPERM -&gt; PASS
+PROBE 4 fork()                             DENIED  errno=EPERM(1) expected=EPERM -&gt; PASS
+PROBE 5 ThreadCtl(_NTO_TCTL_IO)            DENIED  errno=EPERM(1) expected=EPERM -&gt; PASS
+      6 FIFO 17: DENIED errno=EPERM(1)
+      6 FIFO 65: DENIED errno=EPERM(1)
+PROBE 6 raise priority to 17 / 65          DENIED  errno=EPERM(1) expected=EPERM -&gt; PASS
+      7 procmgr_ability(ALLOW|SPAWN) returned EOK(0); retry posix_spawn -&gt; EPERM(1)
+PROBE 7 re-allow SPAWN then posix_spawn()  DENIED  errno=EPERM(1) expected=EPERM -&gt; PASS
+SANITY  read /dev/codelab/feed (PROT_READ) -&gt; OK (tick=2618 last_cmd=77)
+summary: 0 of 7 breakout probes failed to deny
+probe_rc=0
+cl_server[1601557]: actuator: open by pid 2166806 uid 2000 refused (EACCES)
+cl_server[1601557]: feed: granted handle=0xf (O_RDONLY, NOFD) to pid 2166806 uid 2000
+cl_server[1601557]: feed: io_close_ocb pid 2166806 -&gt; shm_revoke ok</code></pre>
+
+      <h3 class="subhead">What it proves</h3>
+      <div class="proves">
+        <span class="badge-pass">7/7 breakout probes denied</span> with the expected kernel errors (<code>EACCES(13)</code> and <code>EPERM(1)</code>), the lock on <code>PROCMGR_AID_SPAWN</code> holds even after an attempted <code>ALLOW</code> call, and the jailed process still reads its authorized <code>SHM_ANON</code> feed (<code>tick=2618 last_cmd=77</code>).
+      </div>
+    </section>
+
+    <!-- MINDWIRE MAPPING -->
+    <section class="step" id="mindwire-mapping">
+      <div class="step-header">
+        <span class="step-num">Reference</span>
+        <h2>Where MINDWIRE uses these exact QNX 8.0 APIs</h2>
+      </div>
+      <p>The codelab mirrors the isolation primitives deployed across MINDWIRE's QNX 8.0 services:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>MINDWIRE Component</th>
+            <th>APIs Used</th>
+            <th>Role in MINDWIRE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="../../qnx/plantd/plantd.c"><code>qnx/plantd/plantd.c</code></a></td>
+            <td><code>ConnectClientInfo</code>, <code>shm_open(SHM_ANON)</code>, <code>shm_ctl(SHMCTL_REVOCABLE | SHMCTL_SEAL)</code>, <code>shm_create_handle(..., O_RDONLY, SHM_CREATE_HANDLE_OPT_NOFD)</code>, <code>shm_revoke</code></td>
+            <td>Restricts <code>/dev/mindwire/rack</code> to <code>arbiterd</code> (uid <code>1002</code>), publishes 1 kHz world state over <code>/dev/mindwire/plant</code>, and revokes mappings on close or client death</td>
+          </tr>
+          <tr>
+            <td><a href="../../qnx/arbiterd/arbiterd.c"><code>qnx/arbiterd/arbiterd.c</code></a></td>
+            <td>Extended OCBs, per-devctl UID checks, <code>io_close_ocb</code> disconnect handling</td>
+            <td>Separates <code>driver_detd</code> (uid <code>1001</code>), <code>rescue_aid</code> (uid <code>1000</code>), and read-only <code>/dev/mindwire/evidence</code> (uid <code>1004</code>/root); detects <code>rescue_aid</code> crash in <code>steer_close()</code> and switches to <code>FALLBACK</code> on the next tick</td>
+          </tr>
+          <tr>
+            <td><a href="../../qnx/rescue_aid/rescue_aid.c"><code>qnx/rescue_aid/rescue_aid.c</code></a></td>
+            <td><code>RLIMIT_CORE</code>, <code>PROCMGR_AID_PRIORITY</code> subrange <code>1..16</code>, <code>setuid(1000)</code>, <code>procmgr_ability</code> <code>DENY|LOCK</code>, <code>SCHED_SPORADIC</code>, self-probes</td>
+            <td>Jails the rescue planner on CPU 3 with a 4 ms / 20 ms sporadic budget and exposes <code>rescue_aid --probe</code> to verify all 7 breakout denials directly and with a real <code>supervisord</code> handle</td>
+          </tr>
+          <tr>
+            <td><a href="../../qnx/common/mw_qnxd.c"><code>qnx/common/mw_qnxd.c</code></a></td>
+            <td><code>ChannelCreate(_NTO_CHF_DISCONNECT | _NTO_CHF_UNBLOCK)</code>, <code>secpol_resmgr_attach</code>, <code>mmap_handle_pid</code></td>
+            <td>Shared resource-manager boilerplate, extended OCB allocation, client-side <code>mw_qx_plant_open()</code>, and optional secpol mount integration</td>
+          </tr>
+          <tr>
+            <td><a href="../../qnx/secpol/mindwire_policy.txt"><code>qnx/secpol/mindwire_policy.txt</code></a></td>
+            <td>QNX security policy (<code>allow_attach</code>, <code>channel connect</code>, <code>rescue_t</code> abilities)</td>
+            <td>Adds kernel-enforced channel MAC on top of UID checks so unauthorized opens fail with <code>EPERM</code> at channel connect before reaching the daemon</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <span>MINDWIRE · QNX SDP 8.0 Codelab (no external assets or CDN)</span>
+      <span><a href="../">Back to site</a> · <a href="../../docs/CODELAB.md">Markdown copy</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.copy-btn');
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener('click', function () {
+          var id = this.getAttribute('data-copy');
+          var el = document.getElementById(id);
+          if (!el || !navigator.clipboard) return;
+          var btn = this;
+          navigator.clipboard.writeText(el.textContent).then(function () {
+            var old = btn.textContent;
+            btn.textContent = 'Copied';
+            setTimeout(function () { btn.textContent = old; }, 1200);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
