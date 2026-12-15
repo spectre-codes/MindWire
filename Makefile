@@ -308,6 +308,29 @@ fuzz-post: $(FUZZ_DEP)
 	$(FUZZ_RUN) sh fuzz/run.sh post
 misra: $(FUZZ_DEP)
 	$(FUZZ_RUN) sh scripts/misra_core.sh
+# Re-run one saved input (crash file or corpus dir) through a target's ASan/UBSan build without libFuzzer
+# (needs make fuzz-build first): make fuzz-repro T=core_props F=build/fuzz/artifacts/core_props/crash-...
+.PHONY: fuzz-repro
+fuzz-repro: $(FUZZ_DEP)
+	$(FUZZ_RUN) ./$(B)/fuzz/bin/fz_$(T)_run $(F)
+# Host gcc, no container and no libFuzzer: target T built with UBSan (trap mode) and run on F (file or dir;
+# default: T's seeds from fuzz/make_seeds.py). make fuzz-host T=core_props F=build/fuzz/corpus/core_props
+FZ_HOST_SRC_nj_parse    = lib/mw_ndjson.c lib/mw_sha512.c $(MONO)
+FZ_HOST_SRC_nj_evidence = lib/mw_ndjson.c lib/mw_sha512.c $(MONO)
+FZ_HOST_SRC_nn          = lib/mw_nn.c
+FZ_HOST_SRC_replay      = $(LIBS) $(CORE) $(MONO)
+FZ_HOST_SRC_core_props  = proofs/mw_proof.c $(CORE)
+T ?= core_props
+F ?= $(B)/fuzz/host_seeds/$(T)
+.PHONY: fuzz-host
+fuzz-host:
+	@mkdir -p $(B)/fuzz/host
+	$(CC_HOST) -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=undefined -fsanitize-trap=all $(INC) -Iproofs -Ifuzz \
+	    fuzz/fuzz_$(T).c fuzz/standalone.c $(FZ_HOST_SRC_$(T)) -lm -o $(B)/fuzz/host/fz_$(T)
+	@if [ "$(F)" = "$(B)/fuzz/host_seeds/$(T)" ]; then $(PY) fuzz/make_seeds.py $(B)/fuzz/host_seeds > /dev/null; \
+	  mkdir -p $(B)/fuzz/host_seeds/nn && $(CC_HOST) -std=c11 -O1 $(INC) fuzz/gen_nn_seeds.c lib/mw_nn.c -lm \
+	    -o $(B)/fuzz/host/gen_nn_seeds && ./$(B)/fuzz/host/gen_nn_seeds $(B)/fuzz/host_seeds/nn; fi
+	./$(B)/fuzz/host/fz_$(T) $(F)
 
 proofs-selftest:
 	@mkdir -p $(B)/proofs
