@@ -3,7 +3,7 @@
 # MINDWIRE Phase 5 item 3: libFuzzer campaign (clang 18 + ASan + UBSan) inside the mw-verify-tools image.
 #   sh fuzz/run.sh build          the 5 fuzz targets (+ standalone and coverage builds), seeds
 #   sh fuzz/run.sh fuzz           the campaign: at most 2 fuzz processes at a time
-#   sh fuzz/run.sh post           merge (minimised corpus), coverage (llvm-cov), core_props stats, summary
+#   sh fuzz/run.sh post           merge (minimised corpus), coverage (llvm-cov), artifact re-run, core_props stats, summary
 #   sh fuzz/run.sh all            build + fuzz + post
 #   sh fuzz/run.sh one TARGET     one target only (with FZ_RUNS/FZ_TIME)
 # Env: FZ_RUNS (default 20000000 execs per target), FZ_TIME (default 3600 s cap per target),
@@ -94,9 +94,16 @@ fuzz() {
     wait $lane_b
 }
 
+arts() {   # the artifact files of one target, by libFuzzer's kind prefix
+    for k in crash leak timeout oom slow-unit; do
+        printf '%s %s ' "$k" "$(ls "$FZ_OUT/artifacts/$1" 2>/dev/null | grep -c "^$k-" || true)"
+    done
+}
+
 post() {
     mkdir -p "$FZ_EV"
     : > "$FZ_EV/corpus.txt"
+    : > "$FZ_EV/artifacts_rerun.txt"
     for t in $TARGETS; do
         rm -rf "$FZ_OUT/corpus_min/$t"
         mkdir -p "$FZ_OUT/corpus_min/$t"
@@ -104,15 +111,33 @@ post() {
             "$FZ_OUT/corpus/$t" > "$FZ_OUT/merge_$t.log" 2>&1
         echo "$t corpus $(ls "$FZ_OUT/corpus/$t" | wc -l) files $(du -sb "$FZ_OUT/corpus/$t" | cut -f1) bytes;" \
              "minimised $(ls "$FZ_OUT/corpus_min/$t" | wc -l) files $(du -sb "$FZ_OUT/corpus_min/$t" | cut -f1) bytes;" \
-             "artifacts $(ls "$FZ_OUT/artifacts/$t" 2>/dev/null | wc -l)" >> "$FZ_EV/corpus.txt"
+             "artifacts: $(arts $t)" >> "$FZ_EV/corpus.txt"
+        # every saved artifact (any kind) again through the ASan/UBSan standalone build, timed; kept in evidence
+        for a in "$FZ_OUT/artifacts/$t"/*; do
+            [ -f "$a" ] || continue
+            mkdir -p "$FZ_EV/artifacts/$t"
+            cp "$a" "$FZ_EV/artifacts/$t/"
+            rc=0
+            s=$(date +%s%N)
+            "$FZ_OUT/bin/fz_${t}_run" "$a" > "$FZ_OUT/rerun.out" 2>&1 || rc=$?
+            e=$(date +%s%N)
+            echo "$t $(basename "$a") ($(wc -c < "$a") bytes): exit $rc, $(( (e - s) / 1000000 )) ms wall;" \
+                 "$(tail -1 "$FZ_OUT/rerun.out")" >> "$FZ_EV/artifacts_rerun.txt"
+        done
         # source coverage of the minimised corpus (llvm-cov, line/branch/function), standalone build, no libFuzzer
         rm -f "$FZ_OUT/$t.profraw"
         LLVM_PROFILE_FILE="$FZ_OUT/$t.profraw" "$FZ_OUT/bin/fz_${t}_cov" "$FZ_OUT/corpus_min/$t" > /dev/null 2>&1 || true
         llvm-profdata merge -sparse "$FZ_OUT/$t.profraw" -o "$FZ_OUT/$t.profdata"
         llvm-cov report "$FZ_OUT/bin/fz_${t}_cov" -instr-profile="$FZ_OUT/$t.profdata" $(covsrcs $t) \
             > "$FZ_EV/coverage_$t.txt" 2>&1 || true
+        # per function: the file totals above also count code the target never calls (e.g. the NDJSON writers)
+        llvm-cov report -show-functions "$FZ_OUT/bin/fz_${t}_cov" -instr-profile="$FZ_OUT/$t.profdata" $(covsrcs $t) \
+            > "$FZ_EV/coverage_functions_$t.txt" 2>&1 || true
         echo "post $t: $(tail -1 "$FZ_EV/coverage_$t.txt")"
     done
+    # the lines of the core the property fuzzer's minimised corpus never reached (llvm-cov line count 0)
+    llvm-cov show "$FZ_OUT/bin/fz_core_props_cov" -instr-profile="$FZ_OUT/core_props.profdata" core/mw_core.c \
+        -show-line-counts 2>&1 | awk -F'|' '$2 ~ /^ *0$/' > "$FZ_EV/coverage_core_props_unreached_lines.txt" || true
     # every input of the final core_props corpus again under ASan/UBSan, with phase/event counts
     MWF_STATS=1 "$FZ_OUT/bin/fz_core_props_run" "$FZ_OUT/corpus/core_props" > "$FZ_EV/core_props_stats.txt" 2>&1
     python3 fuzz/summarize.py "$FZ_EV" > "$FZ_EV/fuzz_summary.txt"
