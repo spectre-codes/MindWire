@@ -16,7 +16,7 @@ per-client handles, a jailed rescue planner under `SCHED_SPORADIC`, and a superv
 
 ## Links
 
-- Video: YOUTUBE_URL
+- Video: https://youtu.be/UMbGZdE6ON0
 - Replay of a recorded live QNX 8.0 run (QEMU), in the browser, nothing to install:
   [director view](https://spectre-codes.github.io/MindWire/?fixture=fixtures/qnx_freeze.ndjson&director=1) ·
   [split view](https://spectre-codes.github.io/MindWire/?fixture=fixtures/qnx_freeze.ndjson&director=1&split=1)
