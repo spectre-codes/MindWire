@@ -43,8 +43,9 @@ Stated so nobody has to find them.
 - In the host fault matrix, a freeze reached RMF in 41 of 84 synthetic worlds. In the other 43, the car left the
   lane first, because those synthetic worlds have no lane keeping before RMF
   (`evidence/phase5/fault_matrix_summary.txt`).
-- Finding F3: a lane change after an abort mid-lane is checked against one lane only (1 crash in 5,200 runs,
-  `evidence/phase5/fault_matrix_scan400_summary.txt`). Not fixed.
+- Finding F3: a lane change after an abort mid-lane is checked against one lane only. In the 5,200-run scan, one
+  world crashed into a vehicle after such an approved lane change (`evidence/phase5/fault_matrix_scan400_summary.txt`,
+  `docs/PHASE5_NOTES.md`). Not fixed.
 - **Finding F5: the classical detector is not yet validated on human driving.** In one human-in-the-loop session
   (one driver, mouse as the steering wheel, 9.2 min of live driving, replay bit-identical over 41,429 lines), it
   raised 16 questions the driver did not need, lost input raised 2 more, and 1 of 8 probes passed

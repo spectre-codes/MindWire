@@ -37,7 +37,7 @@ drivers, not people.
 | Live QNX freeze run with policy + slog2 chain head | 67/67 CHECK PASS; freeze → Q1 13.1 s, RMF 18.1 s, stopped 43.1 s (the same as `mw_hostsim`) | `evidence/phase3_20261215_023917_secpol.txt` |
 | F1 (false DRIVER_STALE + Q1 while steering) before/after | pre-fix 11 events in 9 live worlds; fixed: 0 in 6 live worlds | `evidence/phase5/fix/f1_counts.txt` |
 | Host fault matrix (SYNTHETIC drivers) | 1,092 runs (84 worlds × 12 faults + 84 controls), 0 envelope breach ticks; freeze: RMF in 41/84, missed 43/84 (synthetic worlds with no lane keeping before RMF) | `evidence/phase5/fault_matrix_summary.txt` |
-| 400-world scan (SYNTHETIC) | 5,200 runs, 0 envelope breach ticks; 1 vehicle crash after an approved lane change (finding F3) | `evidence/phase5/fault_matrix_scan400_summary.txt` |
+| 400-world scan (SYNTHETIC) | 5,200 runs, 0 envelope breach ticks; one world crashed into a vehicle after an approved lane change (finding F3); most other crashes are synthetic drivers leaving the road before any intervention (freeze: 207 crashes, 202 with no RMF_START) | `evidence/phase5/fault_matrix_scan400_summary.txt`, `evidence/phase5/fault_matrix_scan400_xtab.txt` |
 | Adversarial rescue proposals (SYNTHETIC) | 9,086 crafted injections through validator + arbiter + core: 0 breach ticks over E1-E9 | `evidence/phase5/adversarial_summary.txt` |
 | Live QEMU runs, no policy | 50 runs: 50/50 shoulder stops, 0 crashes; evidence chain 1,327/1,327 PASS | `evidence/phase5/live_matrix_20261215_095736.txt` |
 | Live QEMU runs, `MW_SECPOL=1` | 10 runs: 10/10 shoulder stops, 0 crashes; chain 306/306 PASS | `evidence/phase5/live_matrix_20261215_110202_secpol.txt` |
@@ -51,7 +51,7 @@ drivers, not people.
 | QEMU timing, kernel trace (tracelogger -w) | A idle: plantd 1 kHz wakes 1000.0/s, gap p50 1.000 ms, p99 1.015 ms, worst 1.631 ms. B cpu_hog: plantd p50 1.000 / p99 1.006 / worst 1.248 ms; arbiterd worst 8.001 ms (its own blocking log write, finding F4) | `evidence/phase5/trace/trace_analysis.txt` |
 | Host tests | `make host-test` exit 0 (11 suites, 0 failed) | `evidence/phase5/a6_host_test.log` |
 | Cockpit pipeline (SYNTHETIC) | cockpit selftest 8/8; rec.sh recording replays bit-identical (1,546 lines); gonogo self-test PASS (10/10 probes) | `host/TRACK_C_CHECK.md` |
-| Human-in-the-loop session (one driver, mouse as the steering wheel) | 9.2 min live driving; replay bit-identical (41,429 lines); 8 probe questions asked; answer start median 687 ms (the 1 passed probe). Detector result: finding F5 | `evidence/gonogo_20261215_204337.txt` |
+| Human-in-the-loop session (one driver, mouse as the steering wheel) | 9.2 min live driving; replay bit-identical (41,429 lines); 7 probe questions asked (counted per world; gonogo.py counts 8, see F5); answer start median 687 ms (the 1 passed probe). Detector result: finding F5 | `evidence/gonogo_20261215_204337.txt`, `evidence/phase5/drive1_segments.txt` |
 
 ## QNX 8.0 evidence map
 
