@@ -3,15 +3,19 @@
  *
  * The driver's hand-wheel rate from telemetry: derivative of state.ego.hand_wheel_mrad, sampled at
  * 20 Hz on the telemetry clock (sim_ms), last 6 s. Never the AI's steering, never mind_score.
- * Deadband mirrors core/mw_core.c MW_CORE_RATE_DEADBAND_MRAD_S (120 mrad/s).
+ * Display only, not the detector: input is present while the wheel value moved by >= 2 mrad within
+ * the last 1.0 s (calm motorway steering). Quiet 4 s -> amber, 8 s -> red. The shaded band is
+ * core/mw_core.c MW_CORE_RATE_DEADBAND_MRAD_S (120 mrad/s, handback threshold), drawn for reference.
  */
 
 const SAMPLE_MS = 50;           // 20 Hz
 const WINDOW_MS = 6000;         // last 6 s
 const N = WINDOW_MS / SAMPLE_MS;
-const DEADBAND_MRAD_S = 120;
-const AMBER_AFTER_MS = 1000;
-const RED_AFTER_MS = 3000;
+const DEADBAND_MRAD_S = 120;    // reference band only
+const PRESENCE_WINDOW_MS = 1000;
+const PRESENCE_MIN_MRAD = 2;
+const AMBER_AFTER_MS = 4000;
+const RED_AFTER_MS = 8000;
 const FULL_SCALE_MRAD_S = 900;
 
 const COLORS = {
@@ -45,6 +49,7 @@ export class SteeringPulse {
     this.lastWheel = null;
     this.lastInputMs = null;
     this.lastSimMs = null;
+    this.recent = [];             // [sim_ms, wheel] over the last PRESENCE_WINDOW_MS
     this.level = 'cyan';
     this._badgeText = '';
     this.root.dataset.level = 'cyan';
@@ -59,6 +64,16 @@ export class SteeringPulse {
     if (!Number.isFinite(wheel)) return;
     if (this.lastSimMs !== null && t < this.lastSimMs - 200) this.reset(); // replay restarted
     this.lastSimMs = t;
+
+    this.recent.push([t, wheel]);
+    while (this.recent.length > 1 && this.recent[0][0] < t - PRESENCE_WINDOW_MS) this.recent.shift();
+    let lo = wheel;
+    let hi = wheel;
+    for (const [, w] of this.recent) {
+      if (w < lo) lo = w;
+      if (w > hi) hi = w;
+    }
+    const present = hi - lo >= PRESENCE_MIN_MRAD;
 
     if (this.lastSampleMs === null) {
       this.lastSampleMs = t;
@@ -79,17 +94,22 @@ export class SteeringPulse {
       }
       this.lastSampleMs += steps * SAMPLE_MS;
       this.lastWheel = wheel;
-      if (Math.abs(rate) > DEADBAND_MRAD_S) this.lastInputMs = t;
       pushed = true;
     }
+    if (present) this.lastInputMs = t;
 
     const quietMs = Math.max(0, t - this.lastInputMs);
-    const level = quietMs > RED_AFTER_MS ? 'red' : quietMs > AMBER_AFTER_MS ? 'amber' : 'cyan';
+    const level = quietMs >= RED_AFTER_MS ? 'red' : quietMs >= AMBER_AFTER_MS ? 'amber' : 'cyan';
     if (level !== this.level) {
       this.level = level;
       this.root.dataset.level = level;
     }
-    const badgeText = level === 'cyan' ? '' : `NO STEERING INPUT · ${(quietMs / 1000).toFixed(1)} s`;
+    const badgeText =
+      level === 'red'
+        ? `NO STEERING INPUT · ${(quietMs / 1000).toFixed(1)} s`
+        : level === 'amber'
+          ? 'LOW STEERING ACTIVITY'
+          : '';
     if (badgeText !== this._badgeText) {
       this._badgeText = badgeText;
       this.badge.textContent = badgeText;
