@@ -1,0 +1,5 @@
+trace_analysis.txt was committed empty (0 bytes) in f32a05d. On Dec 15 2026 (20:20 PKT) it was regenerated from the
+committed raw traces, with no change to the script or the traces:
+  xz -dc trace_{A_idle,B_cpu_hog}.kev.xz > X.kev; traceprinter -f X.kev > X.txt   (QNX SDP 8.0 host traceprinter)
+  python3 scripts/trace_analyze.py --pidin evidence/phase5/trace/pidin_A_idle.txt trace_A_idle.txt trace_B_cpu_hog.txt
+Exit 0. The numbers match docs/PHASE5_NOTES.md item 4D (A plantd worst 1.631 ms; B arbiterd worst 8.001 ms).

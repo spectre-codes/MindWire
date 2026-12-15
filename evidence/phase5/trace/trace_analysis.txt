@@ -1,0 +1,94 @@
+=== /tmp/claude-1000/s/572086371010/scratchpad/trace/raw/trace_A_idle.txt
+events 7502644, CPUs 4, cycles/s 3686294952, span 29999.1 ms; out-of-order stamps (t < previous): 0
+events by class: THREAD 2624775, KER_CALL 1740239, KER_EXIT 1740204, COMM 814211, SYSTEM 439147, INTERRUPT 91434, CONTROL 51467, PROCESS 1167
+no DROPPED records: the kernel logged every event of the enabled classes
+steady window: 2162.1 .. 29999.1 ms after the first event (27837.0 ms)
+
+per-thread time in the steady window (27837 ms): run / ready (ms and % of the window), runs, longest single READY wait; prio and CPU as seen in RUNNING events
+process       tid role                    prio cpus          run ms  run %  ready ms ready %    runs max ready ms  (cpus = CPUs it ran on in the window; all = over the whole trace, incl. before pinning)
+plantd          1 plantd control (1 kHz)    64 0               52.6   0.19     216.7   0.779   27843        0.130  all 0,1,2,3
+plantd          2                           65 0               73.4   0.26       0.0   0.000   27463        0.001  all 0,1
+plantd          3 plantd grant pool         20 1                0.0   0.00       0.0   0.000       4        0.003  all 1
+arbiterd        1 arbiterd control (1 kHz)    65 0              108.9   0.39      58.8   0.211   55304        0.022  all 0,1,2,3
+arbiterd        2 arbiterd IPC pool         20 -                0.0   0.00       0.0   0.000       0        0.000  all 1
+arbiterd        3 arbiterd IPC pool         20 0,1,2,3         44.3   0.16      61.7   0.222    6639        0.449  all 0,1,2,3
+arbiterd        4 arbiterd IPC pool         20 1,2,3           51.3   0.18      63.7   0.229    8131        0.514  all 1,2,3
+arbiterd        5 arbiterd IPC pool         20 1,2             28.6   0.10       0.2   0.001   14232        0.004  all 1,2
+arbiterd        6                           12 0,1,2,3         18.6   0.07     140.5   0.505    9399        0.442  all 0,1,2,3
+rescue_aid      1 rescue_aid                10 2,3             41.9   0.15     137.4   0.493   10489        0.526  all 0,1,2,3
+driver_detd     1                           19 0,1,2,3        189.7   0.68     114.5   0.411   63140        0.709  all 0,1,2,3
+telemetryd      1                           15 0,1,2,3        113.7   0.41     144.0   0.517   61918        0.643  all 0,1,2,3
+supervisord     1                           18 0,1              6.1   0.02       3.4   0.012    2665        0.019  all 0,1,2,3
+supervisord     2                           18 1,3              4.1   0.01       0.5   0.002    1482        0.013  all 0,1,3
+
+longest stretch without any event, per CPU, in the steady window:
+  CPU 0: 1.561 ms at 10245.1 ms; events in window 2252271
+  CPU 1: 2.189 ms at 2262.1 ms; events in window 2340968
+  CPU 2: 1.731 ms at 21420.1 ms; events in window 1558300
+  CPU 3: 9.069 ms at 2453.1 ms; events in window 389128
+
+blocking message passing by the 1 kHz control threads in the steady window (SEND/REPLY-blocked stretches, by server process; server = the SND_MESSAGE just before on the same CPU):
+  plantd -> devb-eide              REPLY n      4, total     0.149 ms, p50 0.0389 ms, max 0.061 ms at 21141.1 ms
+  arbiterd -> plantd                 REPLY n  27460, total    59.681 ms, p50 0.0018 ms, max 0.040 ms at 8864.5 ms
+  arbiterd -> devb-eide              REPLY n      2, total     0.024 ms, p50 0.0135 ms, max 0.014 ms at 11164.1 ms
+
+1 kHz loops: wake = RUNNING after RECEIVE (timer pulse); gaps between consecutive wakes in the steady window
+  plantd (pid 11157524 tid 1): wakes 27837 (1000.0/s), gap p50 1.000 ms, p99 1.015 ms, worst 1.631 ms, > 2 ms: 0
+    #1 gap 1.631 ms ending at 10246.7 ms on CPU 0: pulse/left RECEIVE 1.580 ms after the previous wake; READY 0.051 ms; longest silence on CPU 0 in the gap 1.561 ms (at 0.003); events on CPU 0 in the gap 40 (interrupts 1) -> no events on CPU 0 for 1.561 ms while 'idle_cpu_0' was current: the vCPU was halted in the idle thread and the timer interrupt that ends the gap came late (delivery by the hypervisor); ran on CPU 0 while READY: tracelogger/3 0.051 ms, plantd/2 0.033 ms, arbiterd/1 0.013 ms
+    #2 gap 1.522 ms ending at 9537.6 ms on CPU 0: pulse/left RECEIVE 1.503 ms after the previous wake; READY 0.020 ms; longest silence on CPU 0 in the gap 1.047 ms (at 0.440); events on CPU 0 in the gap 47 (interrupts 2) -> no events on CPU 0 for 1.047 ms while 'idle_cpu_0' was current: the vCPU was halted in the idle thread and the timer interrupt that ends the gap came late (delivery by the hypervisor); ran on CPU 0 while READY: tracelogger/3 0.020 ms, arbiterd/1 0.010 ms, plantd/2 0.005 ms
+    #3 gap 1.509 ms ending at 8864.6 ms on CPU 0: pulse/left RECEIVE 1.379 ms after the previous wake; READY 0.130 ms; longest silence on CPU 0 in the gap 1.228 ms (at 0.051); events on CPU 0 in the gap 53 (interrupts 1) -> no events on CPU 0 for 1.228 ms while 'idle_cpu_0' was current: the vCPU was halted in the idle thread and the timer interrupt that ends the gap came late (delivery by the hypervisor); ran on CPU 0 while READY: tracelogger/3 0.130 ms, arbiterd/1 0.063 ms, plantd/2 0.047 ms
+  arbiterd (pid 11165698 tid 1): wakes 27837 (1000.0/s), gap p50 1.000 ms, p99 1.012 ms, worst 1.593 ms, > 2 ms: 0
+    #1 gap 1.593 ms ending at 10246.7 ms on CPU 0: pulse/left RECEIVE 1.588 ms after the previous wake; READY 0.005 ms; longest silence on CPU 0 in the gap 1.561 ms (at 0.012); events on CPU 0 in the gap 40 (interrupts 1) -> no events on CPU 0 for 1.561 ms while 'idle_cpu_0' was current: the vCPU was halted in the idle thread and the timer interrupt that ends the gap came late (delivery by the hypervisor); ran on CPU 0 while READY: tracelogger/3 0.005 ms, procnto-smp-instr/9 0.004 ms
+    #2 gap 1.511 ms ending at 9537.6 ms on CPU 0: pulse/left RECEIVE 1.506 ms after the previous wake; READY 0.005 ms; longest silence on CPU 0 in the gap 1.047 ms (at 0.445); events on CPU 0 in the gap 47 (interrupts 2) -> no events on CPU 0 for 1.047 ms while 'idle_cpu_0' was current: the vCPU was halted in the idle thread and the timer interrupt that ends the gap came late (delivery by the hypervisor); ran on CPU 0 while READY: tracelogger/3 0.005 ms, procnto-smp-instr/9 0.005 ms
+    #3 gap 1.441 ms ending at 9230.5 ms on CPU 0: pulse/left RECEIVE 1.439 ms after the previous wake; READY 0.002 ms; longest silence on CPU 0 in the gap 1.421 ms (at 0.012); events on CPU 0 in the gap 37 (interrupts 1) -> no events on CPU 0 for 1.421 ms while 'idle_cpu_0' was current: the vCPU was halted in the idle thread and the timer interrupt that ends the gap came late (delivery by the hypervisor); ran on CPU 0 while READY: tracelogger/3 0.002 ms, procnto-smp-instr/9 0.002 ms
+
+=== /tmp/claude-1000/s/572086371010/scratchpad/trace/raw/trace_B_cpu_hog.txt
+events 4913856, CPUs 4, cycles/s 3686294952, span 29999.4 ms; out-of-order stamps (t < previous): 0
+events by class: THREAD 1816109, KER_CALL 1048234, KER_EXIT 1048187, COMM 660079, SYSTEM 220084, INTERRUPT 85834, CONTROL 34825, PROCESS 504
+no DROPPED records: the kernel logged every event of the enabled classes
+steady window: 2151.4 .. 29999.4 ms after the first event (27848.0 ms)
+
+per-thread time in the steady window (27848 ms): run / ready (ms and % of the window), runs, longest single READY wait; prio and CPU as seen in RUNNING events
+process       tid role                    prio cpus          run ms  run %  ready ms ready %    runs max ready ms  (cpus = CPUs it ran on in the window; all = over the whole trace, incl. before pinning)
+plantd          1 plantd control (1 kHz)    64 0               31.7   0.11     153.9   0.552   27853        0.066  all 0,1,2,3
+plantd          2                           65 0               42.8   0.15       0.0   0.000   26497        0.000  all 0,1
+plantd          3 plantd grant pool         20 1                0.0   0.00       0.0   0.000       3        0.003  all 1
+arbiterd        1 arbiterd control (1 kHz)    65 0               76.0   0.27      32.0   0.115   54341        0.016  all 0,1
+arbiterd        2 arbiterd IPC pool         20 0,1,2,3         17.8   0.06      11.7   0.042    5070        0.531  all 0,1,2,3
+arbiterd        3 arbiterd IPC pool         20 0,1,2,3         16.9   0.06      12.7   0.046    4742        0.518  all 0,1,2,3
+arbiterd        4 arbiterd IPC pool         20 0,1,2,3         18.2   0.07      11.7   0.042    5189        0.029  all 0,1,2,3
+arbiterd        5 arbiterd IPC pool         20 1               20.6   0.07       0.0   0.000   13996        0.003  all 1
+arbiterd        6                           12 1                0.1   0.00   27707.9  99.497      49    27707.011  all 1
+rescue_aid      1 rescue_aid                16 1,2,3           13.3   0.05   27654.2  99.304    8176       20.985  all 0,1,2,3
+driver_detd     1                           19 0,1,2,3        110.6   0.40      62.5   0.225   62056        0.511  all 0,1,2,3
+telemetryd      1                           15 0,1,2,3         81.7   0.29     122.8   0.441   61804        0.565  all 0,1,2,3
+supervisord     1                           18 0,1              4.3   0.02       2.7   0.010    2682        0.024  all 0,1,2,3
+supervisord     2                           18 1                2.3   0.01       0.1   0.000    1429        0.006  all 0,1
+hogd            1                           10 0,1              0.3   0.00       0.3   0.001     112        0.008  all 0,1
+hogd            2                           14 0,1          27296.1  98.02     412.1   1.480   30759        1.021  all 0,1
+hogd            3                           14 1,2          27273.3  97.94     434.9   1.562   22739        0.612  all 1,2
+hogd            4                           14 2            27304.9  98.05     403.3   1.448   32440        0.561  all 2
+hogd            5                           14 3            27638.9  99.25      69.2   0.249    9917        0.595  all 3
+hogd threads: 5, run ms total 109514
+
+longest stretch without any event, per CPU, in the steady window:
+  CPU 0: 1.210 ms at 2252.4 ms; events in window 1207662
+  CPU 1: 2.043 ms at 2167.4 ms; events in window 1369740
+  CPU 2: 1.186 ms at 2239.4 ms; events in window 1221277
+  CPU 3: 10.000 ms at 24912.4 ms; events in window 156163
+
+blocking message passing by the 1 kHz control threads in the steady window (SEND/REPLY-blocked stretches, by server process; server = the SND_MESSAGE just before on the same CPU):
+  plantd -> devb-eide              REPLY n      4, total     0.155 ms, p50 0.0562 ms, max 0.074 ms at 11133.4 ms
+  arbiterd -> devb-eide              REPLY n      2, total     7.299 ms, p50 7.2833 ms, max 7.283 ms at 21150.4 ms; > 0.5 ms at: 21150.4 (7.283)
+  arbiterd -> plantd                 REPLY n  26497, total    34.399 ms, p50 0.0012 ms, max 0.014 ms at 26509.5 ms
+
+1 kHz loops: wake = RUNNING after RECEIVE (timer pulse); gaps between consecutive wakes in the steady window
+  plantd (pid 14389268 tid 1): wakes 27849 (1000.0/s), gap p50 1.000 ms, p99 1.006 ms, worst 1.248 ms, > 2 ms: 0
+    #1 gap 1.248 ms ending at 2253.7 ms on CPU 0: pulse/left RECEIVE 1.230 ms after the previous wake; READY 0.019 ms; longest silence on CPU 0 in the gap 1.210 ms (at 0.002); events on CPU 0 in the gap 26 (interrupts 1) -> no events on CPU 0 for 1.210 ms while 'idle_cpu_0' was current: the vCPU was halted in the idle thread and the timer interrupt that ends the gap came late (delivery by the hypervisor); ran on CPU 0 while READY: tracelogger/3 0.019 ms, arbiterd/1 0.013 ms, procnto-smp-instr/9 0.005 ms
+    #2 gap 1.139 ms ending at 2182.5 ms on CPU 0: pulse/left RECEIVE 1.124 ms after the previous wake; READY 0.014 ms; longest silence on CPU 0 in the gap 1.108 ms (at 0.002); events on CPU 0 in the gap 21 (interrupts 1) -> no events on CPU 0 for 1.108 ms while 'idle_cpu_0' was current: the vCPU was halted in the idle thread and the timer interrupt that ends the gap came late (delivery by the hypervisor); ran on CPU 0 while READY: tracelogger/3 0.014 ms, arbiterd/1 0.009 ms, procnto-smp-instr/9 0.005 ms
+    #3 gap 1.133 ms ending at 14256.5 ms on CPU 0: pulse/left RECEIVE 1.070 ms after the previous wake; READY 0.063 ms; longest silence on CPU 0 in the gap 1.009 ms (at 0.001); events on CPU 0 in the gap 37 (interrupts 1) -> no events on CPU 0 for 1.009 ms while 'hogd/2' was current: a guest thread was current and the vCPU logged nothing (not run by the host = steal, or a stretch with no kernel entry); ran on CPU 0 while READY: tracelogger/3 0.063 ms, arbiterd/1 0.032 ms, plantd/2 0.017 ms
+  arbiterd (pid 14405655 tid 1): wakes 27842 (999.8/s), gap p50 1.000 ms, p99 1.005 ms, worst 8.001 ms, > 2 ms: 1
+    #1 gap 8.001 ms ending at 21158.4 ms on CPU 0: pulse/left RECEIVE 8.000 ms after the previous wake; READY 0.001 ms; longest silence on CPU 0 in the gap 0.990 ms (at 2.004); events on CPU 0 in the gap 368 (interrupts 12) -> REPLY-blocked on devb-eide for 7.283 ms from 0.020 ms (the thread's own blocking call; the timer pulses queued meanwhile); ran on CPU 0 while READY: tracelogger/3 0.001 ms, procnto-smp-instr/9 0.001 ms
+    #2 gap 1.238 ms ending at 2253.6 ms on CPU 0: pulse/left RECEIVE 1.234 ms after the previous wake; READY 0.004 ms; longest silence on CPU 0 in the gap 1.210 ms (at 0.005); events on CPU 0 in the gap 25 (interrupts 1) -> no events on CPU 0 for 1.210 ms while 'idle_cpu_0' was current: the vCPU was halted in the idle thread and the timer interrupt that ends the gap came late (delivery by the hypervisor); ran on CPU 0 while READY: tracelogger/3 0.004 ms, procnto-smp-instr/9 0.003 ms
+    #3 gap 1.133 ms ending at 2182.5 ms on CPU 0: pulse/left RECEIVE 1.129 ms after the previous wake; READY 0.004 ms; longest silence on CPU 0 in the gap 1.108 ms (at 0.006); events on CPU 0 in the gap 21 (interrupts 1) -> no events on CPU 0 for 1.108 ms while 'idle_cpu_0' was current: the vCPU was halted in the idle thread and the timer interrupt that ends the gap came late (delivery by the hypervisor); ran on CPU 0 while READY: tracelogger/3 0.004 ms, procnto-smp-instr/9 0.003 ms
+
