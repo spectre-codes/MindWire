@@ -14,12 +14,17 @@ const SEND_HZ = 60;
 const SEND_INTERVAL_MS = 1000 / SEND_HZ;
 
 // Absolute mouse steering constants (default mode)
-const MAX_MRAD = 300;
-const DEADZONE = 0.02;
+const MAX_MRAD = 150;
+const DEADZONE = 0.01;
 const CURVE_EXP = 1.0;
 const LOWPASS_TAU_MS = 40;
 const RATE_LIMIT_MRAD_S = 2000;
 const MAX_DT_S = 0.1;
+// Over any HUD control or the CTL drawer the wheel HOLDS its last value (still sent at 60 Hz);
+// it never jumps to the cursor position. Steering resumes from the held value when the cursor
+// leaves the control.
+const HOLD_SELECTOR =
+  'button, input, select, textarea, a, label, [role="tab"], #hud-drawer, .hud-drawer, [data-steer-hold]';
 
 // Legacy pointer-lock constants (?mouse=lock)
 const LOCK_WHEEL_MIN_MRAD = -1200;
@@ -147,6 +152,7 @@ export class MouseSteeringInput {
   }
 
   resetFilter() {
+    this._targetMrad = 0;
     this._filteredMrad = 0;
     this.wheelMradFloat = 0;
     this.wheelMrad = 0;
@@ -313,14 +319,31 @@ export class MouseSteeringInput {
   }
 
   _handleWindowResize() {
-    if (this.mode === 'absolute' && this._cursorX !== null) {
+    if (this.mode === 'absolute' && this._cursorX !== null && !this._holding) {
       this._targetMrad = this._computeTargetMrad(this._cursorX);
     }
   }
 
+  _overControl(ev) {
+    const t = ev && ev.target;
+    return !!(t && typeof t.closest === 'function' && t.closest(HOLD_SELECTOR));
+  }
+
+  _hold() {
+    // Freeze the target at the current filtered value: the loop keeps sending it at 60 Hz.
+    this._holding = true;
+    this._targetMrad = this._filteredMrad;
+    this._syncActive();
+  }
+
   _handlePointerDown(ev) {
     if (this.mode !== 'absolute') return;
-    // Cursor anywhere in the window steers (HUD panels / CTL drawer included); x is clamped to the canvas.
+    if (this._overControl(ev)) {
+      this._hold();
+      return;
+    }
+    this._holding = false;
+    // Cursor anywhere else in the window steers; x is clamped to the canvas.
     this._cursorInCanvas = true;
     this._cursorX = ev.clientX;
     this._targetMrad = this._computeTargetMrad(ev.clientX);
@@ -360,7 +383,13 @@ export class MouseSteeringInput {
 
   _handleMouseMove(ev) {
     if (this.mode === 'absolute') {
-      // Only window blur or leaving the browser window pauses; over HUD/CTL the cursor still steers.
+      // Only window blur or leaving the browser window pauses. Over a HUD control or the CTL
+      // drawer the wheel holds its last value (A2): no jump to the cursor position.
+      if (this._overControl(ev)) {
+        if (!this._holding) this._hold();
+        return;
+      }
+      this._holding = false;
       this._cursorInCanvas = true;
       this._cursorX = ev.clientX;
       this._targetMrad = this._computeTargetMrad(ev.clientX);

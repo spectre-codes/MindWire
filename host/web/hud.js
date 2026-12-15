@@ -8,8 +8,8 @@ import { SteeringPulse } from './pulse.js';
 const HOST_SIM_SUFFIX = '(MINDWIRE host sim, not QNX)';
 const REAR_BLOCKED_SENTINEL = 2147483647;
 const INPUT_STALE_MS = 200;
-const STEER_BAR_MAX_MRAD = 300; // matches input.js MAX_MRAD
-const WHEEL_CUE_MAX_MRAD = 300; // matches input.js MAX_MRAD
+const STEER_BAR_MAX_MRAD = 150; // matches input.js MAX_MRAD
+const WHEEL_CUE_MAX_MRAD = 150; // matches input.js MAX_MRAD
 const WHEEL_CUE_HALF_PX = 140;
 const REC_ACT_AT_MS = 20000; // display only: onset is 20.0 s after the first wheel line
 const REC_ACT_SHOW_MS = 2000;
