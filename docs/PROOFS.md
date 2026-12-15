@@ -145,7 +145,11 @@ The conjuncts:
 **Other evidence for the two no-verdict rows (P2g, P5e), not a proof:**
 - The existing randomised property run in `tests/test_core.c` (3,000,000 ticks in `make host-test`) checks P1-P3 and P5-P8 on every tick, including "no braking beyond 4 m/s^2 without AEB" and "never beyond 9 m/s^2". It does not state P2g or P5e as written here.
 - The proof library's native self-test evaluates exactly P2g and P5e on 4 x 3,000,000 random ticks: 0 failures.
-- The Item 3 property fuzzer will also cover both. It has not run yet.
+- **The Item 3 property fuzzer** (`fuzz/fuzz_core_props.c`, libFuzzer + ASan/UBSan, core md5 `7b78cd18…`) evaluates exactly these P2g and P5e predicates (`proofs/mw_proof.c`, run-time build) on every step of every fuzzed execution:
+  - **0 failures in 1,160,522 executions** of up to 2,000 steps each. The run ended at 3,434 s wall time when the host was powered off, before its 3,600 s cap (`docs/PHASE5_NOTES.md`, "Item 3").
+  - In the re-run of the final corpus (2,602,255 steps), P2g's antecedent (RESCUE) held on 248,376 ticks, and P5e was exercised on both sides: 180,373 `aeb_active` ticks, the same 180,373 predicted-collision ticks.
+  - The corpus reached 99.07 % of the core's lines and 97.39 % of its branches.
+  - Evidence: `evidence/phase5/fuzz/core_props.log`, `core_props_stats.txt`, `fuzz_summary.txt`. This is testing on concrete traces, not a proof: the CBMC status of both rows stays "no verdict".
 
 ## P2: commands from the authority's source only
 - **P2e (verified):** under RESCUE the output is exactly the rescue proposal's angle through the P1 limiter.

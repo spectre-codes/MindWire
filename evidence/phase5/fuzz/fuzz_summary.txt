@@ -1,0 +1,109 @@
+MINDWIRE Phase 5 item 3: libFuzzer campaign summary (clang 18, ASan + UBSan, -fno-sanitize-recover=all)
+source: evidence/phase5/fuzz/<target>.log (libFuzzer -print_final_stats=1), corpus.txt, coverage_<target>.txt
+
+== nj_parse: mw_nj_parse (wheel + ctl lines; lib/mw_ndjson.c)
+   execs 20,000,000 in 31 s wall (20M reached); average 645161 exec/s; exit code 0
+   crashes / sanitizer reports / property failures: 0; new units added 2116; slowest unit 0 s; peak RSS 520 MB
+   libFuzzer coverage at the end: cov 265 (edges) ft 695 (features) corp 295/10878b
+   last status line: #20000000	DONE   cov: 265 ft: 695 corp: 295/10878b lim: 4200 exec/s: 645161 rss: 520Mb
+   nj_parse corpus 929 files 66778 bytes; minimised 245 files 8428 bytes; artifacts: crash 0 leak 0 timeout 0 oom 0 slow-unit 0
+   llvm-cov (minimised corpus, standalone build):
+     Filename                      Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover
+     mw_ndjson.c                       738               355    51.90%          43                32    25.58%         737               446    39.48%         528               245    53.60%
+     mw_sha512.c                        73                73     0.00%          17                17     0.00%          87                87     0.00%          40                40     0.00%
+     TOTAL                             811               428    47.23%          60                49    18.33%         824               533    35.32%         568               285    49.82%
+   llvm-cov per function (coverage_functions_nj_parse.txt), summed over the functions the corpus reached:
+     lib/mw_ndjson.c           11 functions reached,  32 not; in the reached ones: lines 291/295 (98.64%), branches 283/290 (97.59%)
+     lib/mw_sha512.c          no function reached (17 functions)
+
+== nj_evidence: mw_nj_parse_evidence + mw_nj_evidence round trip
+   execs 20,000,000 in 131 s wall (20M reached); average 152671 exec/s; exit code 0
+   crashes / sanitizer reports / property failures: 0; new units added 1739; slowest unit 0 s; peak RSS 455 MB
+   libFuzzer coverage at the end: cov 211 (edges) ft 533 (features) corp 190/25Kb
+   last status line: #20000000	DONE   cov: 211 ft: 533 corp: 190/25Kb lim: 4200 exec/s: 152671 rss: 455Mb
+   nj_evidence corpus 211 files 34071 bytes; minimised 175 files 23842 bytes; artifacts: crash 0 leak 0 timeout 0 oom 0 slow-unit 0
+   llvm-cov (minimised corpus, standalone build):
+     Filename                      Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover
+     mw_ndjson.c                       738               395    46.48%          43                21    51.16%         737               431    41.52%         528               277    47.54%
+     mw_sha512.c                        73                73     0.00%          17                17     0.00%          87                87     0.00%          40                40     0.00%
+     TOTAL                             811               468    42.29%          60                38    36.67%         824               518    37.14%         568               317    44.19%
+   llvm-cov per function (coverage_functions_nj_evidence.txt), summed over the functions the corpus reached:
+     lib/mw_ndjson.c           22 functions reached,  21 not; in the reached ones: lines 306/318 (96.23%), branches 251/268 (93.66%)
+     lib/mw_sha512.c          no function reached (17 functions)
+
+== nn: mw_nn_validate + mw_nn_forward on arbitrary model bytes (lib/mw_nn.c)
+   execs 20,000,000 in 39 s wall (20M reached); average 512820 exec/s; exit code 0
+   crashes / sanitizer reports / property failures: 0; new units added 526; slowest unit 0 s; peak RSS 513 MB
+   libFuzzer coverage at the end: cov 160 (edges) ft 313 (features) corp 118/44Kb
+   last status line: #20000000	DONE   cov: 160 ft: 313 corp: 118/44Kb lim: 16384 exec/s: 512820 rss: 513Mb
+   nn corpus 129 files 50334 bytes; minimised 95 files 35883 bytes; artifacts: crash 0 leak 0 timeout 0 oom 0 slow-unit 0
+   llvm-cov (minimised corpus, standalone build):
+     Filename                      Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover
+     /w/lib/mw_nn.c                    263                 6    97.72%           7                 0   100.00%         174                 6    96.55%         168                13    92.26%
+     TOTAL                             263                 6    97.72%           7                 0   100.00%         174                 6    96.55%         168                13    92.26%
+   llvm-cov per function (coverage_functions_nn.txt), summed over the functions the corpus reached:
+     lib/mw_nn.c                7 functions reached,   0 not; in the reached ones: lines 168/174 (96.55%), branches 155/168 (92.26%)
+
+== replay: replay loader: load_replay, then apply_wheel/apply_ctl/do_step in a COPY of run_replay's loop (256-step budget; run_replay itself is not called) (host/sim/mw_hostsim.c, unchanged, #included)
+   execs 7,163,712 in ~3231 s wall (INTERRUPTED by a signal (libFuzzer: run interrupted) before the cap and before 20M; final stats written); average 2217 exec/s; exit code not written (the wrapper was stopped too)
+   crashes / sanitizer reports / property failures: 0; new units added 20185; slowest unit 263 s; peak RSS 239 MB
+   libFuzzer coverage at the end: cov 1075 (edges) ft 6260 (features) corp 1139/2817Kb
+   last status line: #7162554	REDUCE cov: 1075 ft: 6260 corp: 1139/2817Kb lim: 16384 exec/s: 2216 rss: 239Mb L: 13678/16224 MS: 3 CMP-ChangeASCIIInt-EraseBytes- DE: "t_h"-
+   replay corpus 1462 files 3483875 bytes; minimised 885 files 2214467 bytes; artifacts: crash 0 leak 0 timeout 0 oom 0 slow-unit 1
+   llvm-cov (minimised corpus, standalone build):
+     Filename                      Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover
+     lib/mw_plant.c                    371                88    76.28%          20                 1    95.00%         301                40    86.71%         192                76    60.42%
+     lib/mw_arbiter.c                  166                64    61.45%           8                 1    87.50%         122                30    75.41%          88                50    43.18%
+     lib/mw_score.c                    227                14    93.83%           6                 0   100.00%         194                 6    96.91%         150                19    87.33%
+     lib/mw_synth.c                    190                97    48.95%          13                 3    76.92%         186                80    56.99%         116                71    38.79%
+     lib/mw_driver.c                   136                24    82.35%           8                 0   100.00%         106                 2    98.11%          76                18    76.32%
+     lib/mw_planner.c                  112                52    53.57%           5                 1    80.00%          94                32    65.96%          62                41    33.87%
+     lib/mw_sim.c                      135                87    35.56%           7                 1    85.71%         143                69    51.75%          80                59    26.25%
+     lib/mw_ndjson.c                   738               269    63.55%          43                12    72.09%         737               210    71.51%         528               224    57.58%
+     lib/mw_sha512.c                    73                55    24.66%          17                 6    64.71%          87                32    63.22%          40                37     7.50%
+     lib/mw_evverify.c                 133               133     0.00%           9                 9     0.00%         138               138     0.00%          84                84     0.00%
+     lib/mw_nn.c                       263               263     0.00%           7                 7     0.00%         174               174     0.00%         168               168     0.00%
+     core/mw_core.c                   1118               591    47.14%          56                22    60.71%         856               421    50.82%         536               335    37.50%
+     host/sim/mw_hostsim.c             595               437    26.55%          34                20    41.18%         719               506    29.62%         398               311    21.86%
+     TOTAL                            4257              2174    48.93%         233                83    64.38%        3857              1740    54.89%        2518              1493    40.71%
+   llvm-cov per function (coverage_functions_replay.txt), summed over the functions the corpus reached:
+     lib/mw_plant.c            19 functions reached,   1 not; in the reached ones: lines 261/292 (89.38%), branches 116/182 (63.74%)
+     lib/mw_arbiter.c           7 functions reached,   1 not; in the reached ones: lines 92/108 (85.19%), branches 38/76 (50.00%)
+     lib/mw_score.c             6 functions reached,   0 not; in the reached ones: lines 188/194 (96.91%), branches 131/150 (87.33%)
+     lib/mw_synth.c            10 functions reached,   3 not; in the reached ones: lines 106/172 (61.63%), branches 45/108 (41.67%)
+     lib/mw_driver.c            8 functions reached,   0 not; in the reached ones: lines 104/106 (98.11%), branches 58/76 (76.32%)
+     lib/mw_planner.c           4 functions reached,   1 not; in the reached ones: lines 62/76 (81.58%), branches 21/50 (42.00%)
+     lib/mw_sim.c               6 functions reached,   1 not; in the reached ones: lines 74/140 (52.86%), branches 21/78 (26.92%)
+     lib/mw_ndjson.c           31 functions reached,  12 not; in the reached ones: lines 527/556 (94.78%), branches 304/366 (83.06%)
+     lib/mw_sha512.c           11 functions reached,   6 not; in the reached ones: lines 55/55 (100.00%), branches 3/4 (75.00%)
+     lib/mw_evverify.c        no function reached (9 functions)
+     lib/mw_nn.c              no function reached (7 functions)
+     core/mw_core.c            34 functions reached,  22 not; in the reached ones: lines 435/538 (80.86%), branches 201/344 (58.43%)
+     host/sim/mw_hostsim.c     14 functions reached,  20 not; in the reached ones: lines 213/251 (84.86%), branches 87/128 (67.97%)
+
+== core_props: PROPERTY fuzzer: up to 2,000 mw_core_in_t steps; P1-P8 (incl. P2g, P5e), O1-O10, S; H1-H4 + J in history mode
+   execs 1,160,522 in ~3443 s wall (INTERRUPTED by a signal (libFuzzer: run interrupted) before the cap and before 20M; final stats written); average 337 exec/s; exit code not written (the wrapper was stopped too)
+   crashes / sanitizer reports / property failures: 0; new units added 9204; slowest unit 263 s; peak RSS 473 MB
+   libFuzzer coverage at the end: cov 1077 (edges) ft 7532 (features) corp 1827/342Kb
+   last status line: #1159635	REDUCE cov: 1077 ft: 7532 corp: 1827/342Kb lim: 1127 exec/s: 337 rss: 473Mb L: 34/997 MS: 1 EraseBytes-
+   core_props corpus 1892 files 366867 bytes; minimised 1235 files 185051 bytes; artifacts: crash 0 leak 0 timeout 0 oom 0 slow-unit 1
+   llvm-cov (minimised corpus, standalone build):
+     Filename                      Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover
+     proofs/mw_proof.c                1122               104    90.73%          19                 1    94.74%         332                10    96.99%         796               242    69.60%
+     core/mw_core.c                   1118                10    99.11%          56                 0   100.00%         856                 8    99.07%         536                14    97.39%
+     TOTAL                            2240               114    94.91%          75                 1    98.67%        1188                18    98.48%        1332               256    80.78%
+   llvm-cov per function (coverage_functions_core_props.txt), summed over the functions the corpus reached:
+     proofs/mw_proof.c         18 functions reached,   1 not; in the reached ones: lines 322/326 (98.77%), branches 554/794 (69.77%)
+     core/mw_core.c            56 functions reached,   0 not; in the reached ones: lines 848/856 (99.07%), branches 522/536 (97.39%)
+
+== saved artifacts re-run through the ASan/UBSan standalone build (2 files; copies in artifacts/)
+   replay slow-unit-140a2233d4ebc1393ebec8f43bd01c488971318d (2152 bytes): exit 0, 6 ms wall; standalone: 1 inputs run, no property failed
+   core_props slow-unit-44fd101d7757aaf625dd497743475de8a5e45f17 (59 bytes): exit 0, 5 ms wall; standalone: 1 inputs run, no property failed
+
+== core_props stats pass (final corpus re-run under ASan/UBSan, MWF_STATS=1)
+   standalone: 1892 inputs run, no property failed
+   MWF_STATS inputs 1890 steps 2602255 (history 643849, jump 1958406)
+   MWF_STATS phase ticks: NORMAL 503026 ASK1 744162 ASK2 745204 HOLD 322668 LANE_CHANGE 98005 STOPPING 137883 STOPPED 51307
+   MWF_STATS RESCUE ticks (P2g antecedent) 248376; aeb_active ticks 180373, predicted-collision ticks 180373 (P5e both sides)
+   MWF_STATS events: Q1_START 1819 Q2_START 1129 RMF_START 798 LC_APPROVED 2755 HANDBACK 123 AI fallback 424
+   MWF_STATS valid proposals: driver 1362680 rescue 1497717; history-mode steps in ASK2 177603

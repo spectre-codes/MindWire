@@ -1,0 +1,8 @@
+  220|      0|        return MW_E_TYPE;
+  221|      0|    }
+  255|      0|        return MW_E_TYPE;
+  256|      0|    }
+  908|      0|        why = 0u;                                    /* a car ahead in the gap: wait */
+  909|      0|    }
+ 1102|      0|        to_normal(st, in->tick);                     /* unreachable: corrupt phase */
+ 1103|      0|    }

@@ -1,0 +1,6 @@
+standalone: 1892 inputs run, no property failed
+MWF_STATS inputs 1890 steps 2602255 (history 643849, jump 1958406)
+MWF_STATS phase ticks: NORMAL 503026 ASK1 744162 ASK2 745204 HOLD 322668 LANE_CHANGE 98005 STOPPING 137883 STOPPED 51307
+MWF_STATS RESCUE ticks (P2g antecedent) 248376; aeb_active ticks 180373, predicted-collision ticks 180373 (P5e both sides)
+MWF_STATS events: Q1_START 1819 Q2_START 1129 RMF_START 798 LC_APPROVED 2755 HANDBACK 123 AI fallback 424
+MWF_STATS valid proposals: driver 1362680 rescue 1497717; history-mode steps in ASK2 177603

@@ -1,0 +1,5 @@
+nj_parse corpus 929 files 66778 bytes; minimised 245 files 8428 bytes; artifacts: crash 0 leak 0 timeout 0 oom 0 slow-unit 0 
+nj_evidence corpus 211 files 34071 bytes; minimised 175 files 23842 bytes; artifacts: crash 0 leak 0 timeout 0 oom 0 slow-unit 0 
+nn corpus 129 files 50334 bytes; minimised 95 files 35883 bytes; artifacts: crash 0 leak 0 timeout 0 oom 0 slow-unit 0 
+replay corpus 1462 files 3483875 bytes; minimised 885 files 2214467 bytes; artifacts: crash 0 leak 0 timeout 0 oom 0 slow-unit 1 
+core_props corpus 1892 files 366867 bytes; minimised 1235 files 185051 bytes; artifacts: crash 0 leak 0 timeout 0 oom 0 slow-unit 1 

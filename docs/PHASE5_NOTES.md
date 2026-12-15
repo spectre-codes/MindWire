@@ -206,7 +206,7 @@ scripts/live_summary.py evidence/phase4_live_<stamp>.txt evidence/phase3_<run>.t
 - P2g and P5e have no CBMC verdict.
   - Other evidence: the existing 3M-tick random property run in `tests/test_core.c` checks P1-P3 and P5-P8 (decel bounds included) on every tick, though not P2g/P5e as stated here.
   - The native self-test evaluates P2g/P5e on 12M random ticks with 0 failures.
-  - The Item 3 property fuzzer will also cover them. It has not run yet.
+  - The Item 3 property fuzzer evaluated both on every step of 1,160,522 fuzzed executions, with 0 failures. That is testing, not a proof (see "Item 3").
 - The group runs check only their selected assertions. "No UB in one step" rests on `step_ub` alone (see the table).
 - Results are about CBMC's C semantics of the core on x86_64 LP64. They do not cover qcc's object code, the wrapper, sensors, plant or the rescue AI.
 
@@ -518,3 +518,143 @@ This came last. The policy was pushed by the script (`policy id:0` → `1d6c7632
 
 ### Item 4 commits
 `9f93750` (draft + resume note), `2119e93` (A), `cca9c92` (B, F3, repro), `864556e` (C), `f32a05d` (D), `8e82a3a` (C' + notes).
+
+## Item 3: libFuzzer campaign and the MISRA addon (Dec 15)
+Branch `item3-fuzz-misra` (from `764b8ab` = `main`). Only `fuzz/`, `scripts/`, `Makefile`, `evidence/` and `docs/` were changed. `core/ lib/ include/ qnx/ host/` are untouched: the core md5 is still `7b78cd18…` (`evidence/phase5/fuzz/build_info.txt`).
+- Tools, all in the `mw-verify-tools` image:
+  - clang 18.1.3 with compiler-rt: libFuzzer, ASan, and UBSan with `-fno-sanitize-recover=all`, so every report aborts;
+  - cppcheck 2.13.0 for MISRA.
+- The campaign ran in one container (`mw-item3`, `sh fuzz/run.sh all`) with two lanes: `core_props` alone in one, `nj_parse` → `nj_evidence` → `nn` → `replay` in the other.
+- The post step ran afterwards (`make fuzz-post`, `:z` mount, about 8 s). The campaign was not re-run.
+
+**Summary.** "Lines / branches" are llvm-cov over the minimised corpus, summed over the functions that the corpus reached (see "Coverage" for why).
+
+| target | code under test | execs | logged avg exec/s | how it ended | crash / leak / timeout / oom files | corpus → minimised (files; bytes) | lines / branches (functions reached) |
+|---|---|---|---|---|---|---|---|
+| `nj_parse` | `mw_nj_parse` (wheel + ctl lines from 7001/7002) | **20,000,000** | 645,161 | 20M in 31 s, exit 0 | 0 / 0 / 0 / 0 | 929 → 245; 66,778 → 8,428 | **291/295 (98.64 %) / 283/290 (97.59 %)**: `mw_nj_parse` and its 10 static helpers |
+| `nj_evidence` | `mw_nj_parse_evidence` + `mw_nj_evidence` round trip | **20,000,000** | 152,671 | 20M in 131 s, exit 0 | 0 / 0 / 0 / 0 | 211 → 175; 34,071 → 23,842 | **306/318 (96.23 %) / 251/268 (93.66 %)**: 22 functions, reader and writer |
+| `nn` | `mw_nn_validate`, `_scratch_need`, `_expect`, `_forward` | **20,000,000** | 512,820 | 20M in 39 s, exit 0 | 0 / 0 / 0 / 0 | 129 → 95; 50,334 → 35,883 | **168/174 (96.55 %) / 155/168 (92.26 %)**: all 7 functions |
+| `replay` | `load_replay`, then `apply_wheel` / `apply_ctl` / `do_step` in a copy of `run_replay()`'s loop (256 steps) | **7,163,712** | 2,217 | **interrupted** by the host power-off at 3,231 s wall | 0 / 0 / 0 / 0 (1 slow-unit: the suspend) | 1,462 → 885; 3,483,875 → 2,214,467 | `mw_hostsim.c` 213/251 (84.86 %) / 87/128 (67.97 %) in 14 of 34 functions; core 435/538 in 34 of 56 |
+| `core_props` | the core + every runtime predicate of `proofs/mw_proof.c` | **1,160,522** | 337 | **interrupted** by the host power-off at 3,434 s wall | 0 / 0 / 0 / 0 (1 slow-unit: the suspend) | 1,892 → 1,235; 366,867 → 185,051 | **`core/mw_core.c`: 848/856 lines (99.07 %), 522/536 branches (97.39 %), 56/56 functions** |
+
+libFuzzer's own counters at the end:
+
+| target | edges / features | new units | peak RSS | seeds |
+|---|---|---|---|---|
+| `nj_parse` | 265 / 695 | 2,116 | 520 MB | 495 |
+| `nj_evidence` | 211 / 533 | 1,739 | 455 MB | 9 |
+| `nn` | 160 / 313 | 526 | 513 MB | 5 |
+| `replay` | 1,075 / 6,260 | 20,185 | 239 MB | 36 |
+| `core_props` | 1,077 / 7,532 | 9,204 | 473 MB | 19 |
+
+### Zero crashes: how it was checked
+1. **Logs.** None of the 5 logs holds `==ERROR`, `FUZZ PROPERTY FAILED`, a sanitizer `SUMMARY:`, `deadly signal` or `ALARM:` (libFuzzer's timeout). `fuzz/summarize.py` counts 0 for each target.
+2. **Saved files.** `build/fuzz/artifacts/` holds 0 `crash-`, `leak-`, `timeout-` and `oom-` files across all 5 targets (`corpus.txt`).
+3. **The two slow-unit files** (one each for `replay` and `core_props`) were re-run through the ASan/UBSan standalone build, timed (`artifacts_rerun.txt`; copies in `evidence/phase5/fuzz/artifacts/`):
+   - `replay`: 6 ms, exit 0;
+   - `core_props`: 5 ms, exit 0;
+   - no property failed in either. They are the suspend (below), not slow inputs.
+4. **The final `core_props` corpus was re-run** under ASan/UBSan (the stats pass): 1,892 inputs, no property failed. `mwp_fail`, the proof library's failure path, is the one function in `proofs/mw_proof.c` that the minimised corpus never reached.
+
+### How the campaign ended (stated, not hidden)
+- **Three targets finished.** `nj_parse`, `nj_evidence` and `nn` reached 20M runs with exit 0 (07:14:41Z, 07:16:53Z, 07:17:32Z).
+- **`replay` and `core_props` were interrupted.** The host was powered off at 13:11:23 PKT (08:11:23Z; journal: `poweroff requested`). Neither target had reached 20M runs or its 3,600 s cap by then.
+  - libFuzzer caught the signal (`libFuzzer: run interrupted; exiting`) and printed its final `stat::` lines, which are the numbers above.
+  - The wrapper's `# exit` line was not written, and the console log ends in `Terminated`.
+  - Wall time: `core_props` 3,434 s (07:14:09Z → 08:11:23Z), `replay` 3,231 s (07:17:32Z → 08:11:23Z).
+  - The plan expected these two to stop at the 1 h cap, not at 20M (smoke rates were about 340 and 1,000 exec/s).
+- **The laptop was suspended during the run** (lid closed). Suspend at 12:49:52 PKT, resume at 12:54:16 PKT: 264 s, in the previous boot's journal. libFuzzer measures time on the wall clock, so:
+  - **`slowest_unit_time_sec: 263` in both logs is the suspend, not a hang.**
+    - Two separate processes report the same 263 s.
+    - Both `slow-unit-*` files were written at the resume (12:54).
+    - The 25 s `-timeout` did not fire.
+    - The two inputs re-run in 5-6 ms.
+  - The logged averages include those 264 s. Over the time actually spent running (about 3,170 s and 2,967 s), `core_props` averaged about 366 exec/s and `replay` about 2,414 exec/s.
+- **The roadmap's "20M+ on … both validators and the replay loader"**:
+  - met for the parser targets (`nj_parse`, `nj_evidence`) and `nn`;
+  - not met for `replay` (7.16M);
+  - not counted for the validators: they run inside `core_props` (P8a-d on the driver and the rescue proposal before every step), and the campaign did not count their calls. The final corpus alone makes 2,602,255 steps, so twice as many validator calls.
+
+### `core_props`: what the property fuzzer checked, and on what
+- **Per step** of every execution (the predicates the CBMC harnesses assert, evaluated at run time):
+  - `mwp_check_step`: P1a-c, P2a-g, P3a-k, P4a-f, P5a-h, P6a-c, P7, O1-O10;
+  - S on the post-state;
+  - P8a-d on both proposals;
+  - D1 every 8th step: the same (state, input) gives the same next state and writes every output field.
+- **History mode only** (input byte 0, bit 0 clear; tick += 1): H1-H4 after every step, and J (with its ghost record) after every step.
+- **Jump mode** moves the tick by any amount, backwards included. History and J are not checked there, because they assume tick += 1.
+- **Stats pass over the final corpus** (`core_props_stats.txt`; 1,892 files, 1,890 counted: the 2 inputs shorter than 9 bytes return before the first step). This counts the final corpus, not every campaign execution.
+
+| | count |
+|---|---|
+| steps (history / jump) | 2,602,255 (643,849 / 1,958,406) |
+| phase ticks: NORMAL / ASK1 / ASK2 / HOLD / LANE_CHANGE / STOPPING / STOPPED | 503,026 / 744,162 / 745,204 / 322,668 / 98,005 / 137,883 / 51,307 |
+| history-mode steps in ASK2 | 177,603 |
+| events: Q1_START / Q2_START / RMF_START / LC_APPROVED / HANDBACK / AI fallback | 1,819 / 1,129 / 798 / 2,755 / 123 / 424 |
+| valid proposals: driver / rescue | 1,362,680 / 1,497,717 |
+| **P2g**: RESCUE ticks (its antecedent) | **248,376** |
+| **P5e**: `aeb_active` ticks / predicted-collision ticks (both sides) | **180,373 / 180,373** |
+
+- **P2g and P5e** (no CBMC verdict, `docs/PROOFS.md`) held on every step of every execution: 0 failures over 1,160,522 executions. In the final corpus re-run they were exercised on the ticks counted above. This is testing on concrete traces, not a proof.
+- **The core lines the corpus never reached** (`coverage_core_props_unreached_lines.txt`): 4 statements, each with its closing brace = 8 lines.
+  - `:220` and `:255`: the `p == 0` guards of both validators. The core never passes NULL. CBMC's P8d covers that case.
+  - `:1102`: the corrupt-phase guard in `mw_core_step`. It cannot be reached from `mw_core_init`, because S1 excludes such a phase.
+  - **`:908`** (`ai_lc_request`, "a car ahead in the gap: wait"): reachable, and **not reached** by the fuzzer. An AI lane-change request that passes the delay, lane and rear checks, with a car in the target gap ahead, was never generated.
+
+### Coverage: how to read it
+- **Source.** llvm-cov over the minimised corpus, from the standalone build without libFuzzer or sanitizers:
+  - `coverage_<t>.txt`: per file;
+  - `coverage_functions_<t>.txt`: per function;
+  - `fuzz_summary.txt`: both.
+- **File totals also count code a target never calls.** For example, `nj_parse` links all of `mw_ndjson.c`, writers included, so its whole-file figure is 39.48 % of lines, while its own path is 98.64 %. For the parsers the honest figure is the functions-reached one. For the core under `core_props`, and for `nn`, every function was reached, so the two figures coincide.
+- **`replay` is a loader target, not a world fuzzer.** With 256 steps (256 ms of world time) the intervention path is never reached: 22 of the core's 56 functions are not reached. `core_props` covers the core.
+  - `mw_hostsim.c`: 14 of 34 functions reached. The TCP server, live loop and recording are not on the loader path.
+  - `mw_evverify.c` and `mw_nn.c` are linked but never called.
+
+### Limits (stated, not hidden)
+- **Fuzzing is testing, not proof.** "0 crashes" means: no sanitizer report and no failed property on the inputs that libFuzzer generated, in the time it had.
+- `replay` and `core_props` ran short of their plan, because of the power-off (above). They were not resumed or re-run.
+- **The `replay` loop is a copy in the harness.** `host/` is frozen and `load_replay()` is static, so the harness `#include`s the unchanged `mw_hostsim.c` and reproduces `run_replay()`'s loop with a 256-step budget. `run_replay()` itself never ran, and a difference between it and the copy would not be found.
+- **The corpora are in `build/fuzz/`** (git-ignored), not in the repo. The coverage numbers can be recomputed only on this machine until the corpora are archived.
+- **Platform.** x86_64 clang ASan/UBSan semantics. Not qcc's object code, and not aarch64.
+- The stats pass and the coverage come from the final corpus (the stats pass from the full corpus, coverage from the minimised one), not from every campaign execution.
+
+### MISRA C:2012 (cppcheck 2.13 addon on `core/`)
+**Full write-up: `docs/MISRA_REPORT.md`; evidence: `evidence/phase5/misra/`.**
+- **`core/mw_core.c`: 74 findings over 6 rules**, each recorded as a deviation with its reason and whether it is safe:
+  - 8.7 × 3, 10.1 × 4, 10.6 × 14, 11.9 × 2, 12.2 × 19, 15.5 × 32;
+  - 12.2 is safe on every MINDWIRE target (32-bit `int`) and not portable to a 16-bit `int`.
+- The included headers add 31 findings of rule 2.5 (unused macro). They are listed in the report and not counted above.
+- `core/` was not changed.
+- **This is not a compliance claim.** The addon checks 131 rules; no tool here checked the other rules or any Directive.
+
+### Commands
+```
+make fuzz                                         # build + campaign + post, one container (about 1 h)
+make fuzz-post                                    # merge, llvm-cov, artifact re-run, core_props stats, fuzz_summary.txt (about 8 s)
+make fuzz-repro T=core_props F=build/fuzz/artifacts/core_props/<file>   # one saved input, ASan/UBSan, no libFuzzer
+make fuzz-host  T=core_props F=<file or dir>      # host gcc + UBSan trap, no container, no libFuzzer
+make misra                                        # cppcheck MISRA addon on core/
+```
+
+### Evidence (`evidence/phase5/fuzz/`)
+| File | Content |
+|---|---|
+| `<target>.log` | the libFuzzer output of the campaign, with the final `stat::` lines |
+| `build_info.txt` | tool versions, core md5, CFLAGS, seed counts |
+| `corpus.txt` | corpus and minimised-corpus sizes; artifacts by kind |
+| `coverage_<t>.txt`, `coverage_functions_<t>.txt` | llvm-cov per file and per function |
+| `coverage_core_props_unreached_lines.txt` | the 8 core lines not reached |
+| `artifacts/`, `artifacts_rerun.txt` | the 2 slow-unit files and their timed re-run |
+| `core_props_stats.txt` | the stats pass over the final corpus |
+| `fuzz_summary.txt` | everything above in one file (`fuzz/summarize.py`) |
+
+### Item 3 commits
+| Commit | What |
+|---|---|
+| `a4f23b7` | 3A: harnesses, seeds, `fuzz/run.sh`, `make fuzz` / `misra` |
+| `b830e73` | `fuzz/run.sh`: fast targets first in lane B |
+| `ea60930` | MISRA addon run and `docs/MISRA_REPORT.md` |
+| `1dbb287` | `make fuzz-repro`, `make fuzz-host` |
+| `e7f54b5` | post step: artifacts by kind with a timed re-run, per-function coverage, unreached core lines, "interrupted" in the summary |
+| (next) | campaign evidence, post outputs, this section, PROOFS.md P2g/P5e line |
