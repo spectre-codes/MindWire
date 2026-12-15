@@ -9,7 +9,7 @@ const HOST_SIM_SUFFIX = '(MINDWIRE host sim, not QNX)';
 const REAR_BLOCKED_SENTINEL = 2147483647;
 const INPUT_STALE_MS = 200;
 const STEER_BAR_MAX_MRAD = 600;
-const WHEEL_CUE_MAX_MRAD = 150; // matches input.js MAX_MRAD
+const WHEEL_CUE_MAX_MRAD = 300; // matches input.js MAX_MRAD
 const WHEEL_CUE_HALF_PX = 140;
 const REC_ACT_AT_MS = 20000; // display only: onset is 20.0 s after the first wheel line
 const REC_ACT_SHOW_MS = 2000;
@@ -374,7 +374,7 @@ export class MindwireHud {
       <div class="hud-wheel-cue" id="hud-wheel-cue" aria-label="Wheel angle"><span class="hud-wheel-cue-dot"></span><span class="hud-wheel-cue-val" id="hud-wheel-cue-val">0</span></div>
 
       <div class="hud-steer-dock" aria-label="Drive start and steering indicator">
-        <div class="hud-steer-paused" id="hud-steer-paused" hidden>STEERING PAUSED · move cursor back</div>
+        <div class="hud-steer-paused" id="hud-steer-paused" hidden>STEERING PAUSED · window not focused</div>
         <button type="button" class="hud-drive-btn" id="hud-btn-drive">START / RESTART DRIVE</button>
         <div class="hud-steer-bar" id="hud-steer-bar" aria-label="Steering angle">
           <div class="hud-steer-bar-track">
