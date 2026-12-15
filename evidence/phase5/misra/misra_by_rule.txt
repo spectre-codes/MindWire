@@ -1,0 +1,80 @@
+== misra-c2012-8.7 (3)
+    214:9   int32_t mw_validate_driver_prop(const mw_driver_prop_t *p)
+    250:9   int32_t mw_validate_rescue_prop(const mw_rescue_prop_t *p, int32_t n_lanes)
+    288:9   int32_t mw_rear_decel_required_mm_s2(int64_t gap_mm, int32_t v_rear_mm_s, int32_t v_ego_mm_s)
+== misra-c2012-10.1 (4)
+    290:54  const int64_t g = clamp_i64(gap_mm, -((int64_t)1 << 40), (int64_t)1 << 40);
+    329:37  w->s = clamp_i64(in->ego.s_mm, -MW_CORE_S_ABS_MAX_MM, MW_CORE_S_ABS_MAX_MM);
+    367:44  const int64_t ts = clamp_i64(t->s_mm, -MW_CORE_S_ABS_MAX_MM, MW_CORE_S_ABS_MAX_MM);
+    391:69  (clamp_i64((t.ds < 0) ? -t.ds : t.ds, 0, (int64_t)1 << 40) <
+== misra-c2012-10.6 (14)
+    344:15  w->drv_ok = ((mw_validate_driver_prop(dp) == MW_OK) && (in->driver_alive != 0u) &&
+    349:17  w->score_ok = ((w->drv_ok != 0u) && ((dp->flags & MW_DRV_F_SCORE_VALID) != 0u)) ? 1u : 0u;
+    351:15  w->rsc_ok = ((mw_validate_rescue_prop(&in->rescue, w->n_lanes) == MW_OK) &&
+    474:21  const int64_t v = (v_mm_s < MW_CORE_V_MIN_STEER_MM_S) ? MW_CORE_V_MIN_STEER_MM_S : v_mm_s;
+    527:14  side = (left != 0u) ? MW_CUE_RIGHT : MW_CUE_LEFT;
+    529:14  side = ((bits & 1u) != 0u) ? MW_CUE_LEFT : MW_CUE_RIGHT;
+    531:14  side = (w->e > 0) ? MW_CUE_RIGHT : MW_CUE_LEFT;
+    566:22  const int32_t sg = (st->q_side == MW_CUE_LEFT) ? 1 : -1;
+    596:11  s = (rate > MW_CORE_RATE_DEADBAND_MRAD_S) ? 1 : ((rate < -MW_CORE_RATE_DEADBAND_MRAD_S) ? -1 : 0);
+    791:21  st->ai_trust_pm = (in->rescue_alive != 0u) ? MW_AI_TRUST_INIT_PM : MW_CORE_AI_GONE_TRUST_PM;
+    808:27  const uint32_t steady = (abs_sat(w->v_lat) <= MW_CORE_Q_STEADY_MM_S) ? 1u : 0u;
+    809:29  const uint32_t low_long = ((st->low_score_t0 != 0u) &&
+    974:23  st->phase = (st->lc_target_lane == MW_LANE_SHOULDER) ? MW_PH_RMF_STOPPING : MW_PH_RMF_HOLD;
+   1038:11  a = (w->v > MW_CORE_RMF_LC_SPEED_MM_S) ? -MW_RMF_DECEL_NOMINAL_MM_S2 : 0;
+== misra-c2012-11.9 (2)
+    219:11  if (p == 0) {
+    254:11  if (p == 0) {
+== misra-c2012-12.2 (19)
+    216:26  const uint32_t src = MW_DRV_F_SRC_PHONE | MW_DRV_F_SRC_MOUSE |
+    217:26  MW_DRV_F_SRC_REPLAY | MW_DRV_F_SRC_SYNTH;
+    743:41  ai_demote(st, in->tick, ev, MW_EV_AI_GONE);
+    745:41  ai_demote(st, in->tick, ev, MW_EV_AI_STALE);
+    747:41  ai_demote(st, in->tick, ev, MW_EV_AI_DEMOTED);
+    755:20  *ev |= MW_EV_AI_RESTORED;
+    781:12  *ev |= MW_EV_HANDBACK;
+    819:41  *ev |= (w->drv_ok == 0u) ? (MW_EV_DRIVER_STALE | MW_EV_Q1_START) : MW_EV_Q1_START;
+    878:12  *ev |= MW_EV_LC_APPROVED;
+    900:15  why = MW_EV_LC_REJECT_EARLY;
+    902:15  why = MW_EV_AI_DEMOTED;
+    904:15  why = MW_EV_LC_REJECT_REAR;
+    911:52  st->counters[MW_CNT_LC_REJECTS] += (why != MW_EV_AI_DEMOTED) ? 1u : 0u;
+    913:43  ai_demote(st, in->tick, ev, why | MW_EV_AI_DEMOTED);
+    939:20  (MW_EV_LC_REJECT_LAT | MW_EV_AI_DEMOTED) : MW_EV_AI_DEMOTED);
+    984:16  *ev |= MW_EV_STOPPED;
+   1157:45  lc_abort(st, &w, in->tick, &ev, MW_EV_LC_REJECT_EARLY);                   /* P6 */
+   1159:45  lc_abort(st, &w, in->tick, &ev, MW_EV_LC_REJECT_LAT);                     /* P6 */
+   1161:45  lc_abort(st, &w, in->tick, &ev, MW_EV_LC_REJECT_REAR);                    /* P7 */
+== misra-c2012-15.5 (32)
+    187:9   return MW_LANE_SHOULDER;
+    220:9   return MW_E_TYPE;
+    223:9   return MW_E_TYPE;
+    226:9   return MW_E_VERSION;
+    233:9   return MW_E_RANGE;
+    236:9   return MW_E_FLAGS;
+    240:9   return MW_E_FLAGS;
+    255:9   return MW_E_TYPE;
+    258:9   return MW_E_TYPE;
+    261:9   return MW_E_VERSION;
+    265:9   return MW_E_RANGE;
+    270:13  return MW_E_RANGE;
+    274:9   return MW_E_FLAGS;
+    278:9   return MW_E_LANE;
+    296:9   return INT32_MAX;
+    299:9   return 0;
+    303:9   return INT32_MAX;
+    508:13  return 0;
+    574:9   return MW_QR_RUNNING;
+    577:9   return MW_Q_FAIL_OSCILLATION;
+    589:13  return MW_Q_FAIL_WRONG_SIDE;
+    591:13  return MW_Q_FAIL_NO_START;
+    593:13  return MW_QR_RUNNING;
+    604:13  return MW_Q_FAIL_OSCILLATION;
+    608:9   return MW_QR_PASS;
+    631:9   return 0u;
+    643:9   return 0u;
+    705:9   return;
+    709:9   return;
+    929:9   return MW_AUTH_DRIVER;
+    932:9   return MW_AUTH_FALLBACK;                     /* the core holds the stopped car */
+   1021:9   return fallback_rw(w, lane_centre(st->lc_target_lane, w->lane_w, w->sh_w), MW_CORE_FB_LC_LAT_MAX_MM_S2);

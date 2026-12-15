@@ -1,0 +1,24 @@
+cppcheck MISRA C:2012 addon, core/mw_core.c: 74 findings over 6 rules
+(source: evidence/phase5/misra/cppcheck_misra_raw.txt; this is a count of addon messages, not a compliance statement)
+
+rule                count  lines in core/mw_core.c
+misra-c2012-8.7         3  214,250,288
+misra-c2012-10.1        4  290,329,367,391
+misra-c2012-10.6       14  344,349,351,474,527,529,531,566,596,791,808,809,... (14 lines)
+misra-c2012-11.9        2  219,254
+misra-c2012-12.2       19  216,217,743,745,747,755,781,819,878,900,902,904,... (19 lines)
+misra-c2012-15.5       32  187,220,223,226,233,236,240,255,258,261,265,270,... (32 lines)
+
+findings reported in included headers (outside core/, listed for context, not counted above): 31
+  misra-c2012-2.5    include/mw_core.h      1
+  misra-c2012-2.5    include/mw_units.h     2
+  misra-c2012-2.5    include/mw_wire.h      28
+
+cppcheck's own (non-MISRA) messages: 7
+  core/mw_core.c:445: style: variableScope: The scope of the variable 'half_w' can be reduced.
+  core/mw_core.c:570: style: variableScope: The scope of the variable 'rel' can be reduced.
+  core/mw_core.c:571: style: variableScope: The scope of the variable 's' can be reduced.
+  core/mw_core.c:681: style: variableScope: The scope of the variable 'h' can be reduced.
+  core/mw_core.c:703: style: variableScope: The scope of the variable 'k' can be reduced.
+  core/mw_core.c:926: style: variableScope: The scope of the variable 'cand' can be reduced.
+  core/mw_core.c:362: style: unusedStructMember: struct member 'mw_tgt_view::_pad0' is never used.

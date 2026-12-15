@@ -1,0 +1,5 @@
+# cppcheck MISRA C:2012 addon on core/ (2026-12-15T07:13:58Z)
+Cppcheck 2.13.0
+core/mw_core.c md5 7b78cd18fb85b5f827970d12370f9f9f
+cmd: cppcheck --addon=misra --std=c11 --language=c --platform=unix64 --enable=style,warning,portability,performance --inconclusive -Iinclude --suppress=missingIncludeSystem --template=... --cppcheck-build-dir=build/misra core/mw_core.c
+exit/stdout tail: Checking core/mw_core.c ...
