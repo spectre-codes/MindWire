@@ -55,6 +55,7 @@
     const fixtureUrl = fixtureParam === '1' || !useFixture ? './fixtures/freeze.ndjson' : `./${fixtureParam.replace(/^\.\//, '')}`;
 
     if (cleanMode) document.body.classList.add('clean-mode');
+    if (useFixture) document.body.classList.add('fixture-mode');
     if (splitMode) document.body.classList.add('split-mode');
     const qTier = (params.get('q') || 'med').toLowerCase();
     document.body.classList.add(qTier === 'high' ? 'q-high' : 'q-med');

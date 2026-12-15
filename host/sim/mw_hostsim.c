@@ -65,6 +65,8 @@ typedef struct client {
 typedef struct port {
     int      lfd;
     int      is_telem;
+    int      port;                          /* for log lines (7001/7002 or --port-input/--port-telem) */
+    int      pad_;
     client_t c[MAX_CLIENTS];
 } port_t;
 
@@ -321,6 +323,7 @@ static void port_init(port_t *p, int port, int is_telem)
 {
     p->lfd = listen_on(port);
     p->is_telem = is_telem;
+    p->port = port;
     for (int i = 0; i < MAX_CLIENTS; i++) {
         p->c[i].fd = -1;
         p->c[i].out = malloc(OUT_CAP);
@@ -401,7 +404,7 @@ static void handle_line(const port_t *p, const char *line, size_t len)
     } else if (k == MW_NJ_CTL && p->is_telem) {
         apply_ctl(&c, 1);
     } else if (len > 0u) {
-        fprintf(stderr, "mw_hostsim: :%d dropped a line (%s): %.120s\n", p->is_telem ? 7002 : 7001,
+        fprintf(stderr, "mw_hostsim: :%d dropped a line (%s): %.120s\n", p->port,
                 (k == MW_NJ_ERR_SYNTAX) ? "syntax" : (k == MW_NJ_ERR_TYPE || k > 0) ? "wrong port" : "schema", line);
     }
 }
@@ -424,7 +427,7 @@ static void port_poll(port_t *p)
         }
         (void)setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof one);
         p->c[slot].fd = fd;
-        fprintf(stderr, "mw_hostsim: client on %d\n", p->is_telem ? 7002 : 7001);
+        fprintf(stderr, "mw_hostsim: client on %d\n", p->port);
         if (p->is_telem) {
             size_t n = mw_nj_hello(hello, sizeof hello, G.uname_s, BUILD);
             client_send(&p->c[slot], hello, n);

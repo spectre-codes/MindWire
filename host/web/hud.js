@@ -377,9 +377,9 @@ export class MindwireHud {
       <div class="hud-centre-line" aria-hidden="true"></div>
       <div class="hud-wheel-cue" id="hud-wheel-cue" aria-label="Wheel angle"><span class="hud-wheel-cue-dot"></span><span class="hud-wheel-cue-val" id="hud-wheel-cue-val">0</span></div>
 
+      <button type="button" class="hud-drive-btn hud-new-test" id="hud-btn-drive" title="Restart the current scenario: new world, wheel filter to 0">NEW TEST</button>
       <div class="hud-steer-dock" aria-label="Drive start and steering indicator">
         <div class="hud-steer-paused" id="hud-steer-paused" hidden>STEERING PAUSED · window not focused</div>
-        <button type="button" class="hud-drive-btn hud-new-test" id="hud-btn-drive" title="Restart the current scenario: new world, wheel filter to 0">NEW TEST</button>
         <div class="hud-steer-bar" id="hud-steer-bar" aria-label="Steering angle">
           <div class="hud-steer-bar-track">
             <div class="hud-steer-bar-center" aria-hidden="true"></div>

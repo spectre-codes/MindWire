@@ -40,7 +40,7 @@ DEFAULT_FIELDS = ["phase", "authority", "cue", "score_pm", "core_score_pm", "d_m
 
 
 def load(path):
-    rec = {"header": {}, "samples": [], "events": [], "probes": [], "wheel": 0, "end": 0}
+    rec = {"header": {}, "samples": [], "events": [], "probes": [], "wheel": 0, "scripted_wheel": 0, "end": 0}
     with open(path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
@@ -53,6 +53,8 @@ def load(path):
                 rec["end"] = m["step"]
             elif m.get("t") == "wheel":
                 rec["wheel"] += 1
+                if m.get("src") not in ("mouse", "phone"):
+                    rec["scripted_wheel"] += 1       # src "replay": a script (e.g. cockpit_selftest), not a driver
             elif "s" in m:
                 rec["samples"].append((m["step"], m["s"]))
             elif "ev" in m:
@@ -81,7 +83,8 @@ def evaluate(rec):
     fields = h.get("sample_fields") or DEFAULT_FIELDS          # replay headers omit the list
     dt = h.get("sample_ms", 50)
     S = [(step, dict(zip(fields, vals))) for step, vals in rec["samples"]]
-    synthetic = bool(h.get("synthetic_alert")) or rec["wheel"] == 0 or any(s["synth_mode"] for _, s in S)
+    synthetic = (bool(h.get("synthetic_alert")) or rec["wheel"] == 0 or rec["scripted_wheel"] > 0 or
+                 any(s["synth_mode"] for _, s in S))
     # manoeuvre windows (alert driving only: NORMAL phase, no probe, above 30 km/h)
     windows, prev_lane = [], None
     for step, s in S:

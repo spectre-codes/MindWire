@@ -6,6 +6,8 @@
 // (size > 0); then deletes that recording and its .pub.
 //
 //   node scripts/cockpit_selftest.mjs [--url ws://127.0.0.1:8080/ws] [--rec-dir DIR]
+//   node scripts/cockpit_selftest.mjs --drive-only [--seconds N]   (SYNTHETIC driver for a recording
+//        that scripts/rec.sh opened: no record start/stop, no file checks, N s of the same sine)
 //
 // Defaults: url from MW_HTTP_HOST / MW_HTTP_PORT (as the bridge), rec-dir <repo>/recordings
 // (mw_hostsim writes recordings/ relative to its own working directory).
@@ -21,7 +23,8 @@ const require = createRequire(path.join(REPO, 'host', 'bridge', 'package.json'))
 const WebSocket = require('ws');
 
 const WHEEL_HZ = 60;
-const WHEEL_S = 10;
+const DRIVE_ONLY = process.argv.includes('--drive-only');
+const WHEEL_S = Math.max(1, parseInt(process.argv[process.argv.indexOf('--seconds') + 1], 10) || 10);
 const SINE_AMP_MRAD = 30;
 const SINE_PERIOD_S = 4;
 const REC_NAME = 'selftest';
@@ -109,6 +112,13 @@ async function main() {
   check('hello line arrives', seen.hello > 0);
   check('state lines arrive', seen.state > 0, `${seen.state} so far`);
 
+  if (DRIVE_ONLY) {
+    await driveWheel();
+    const adv = seen.firstSimMs !== null && seen.lastSimMs !== null ? seen.lastSimMs - seen.firstSimMs : null;
+    check('sim time advances while wheel lines flow', adv !== null && adv > 1000, adv === null ? 'no state' : `+${adv} ms sim over ${WHEEL_S} s`);
+    check('no bridge_error replies', seen.errors.length === 0, seen.errors.slice(0, 3).join(' | '));
+    return;
+  }
   const before = selftestFiles();
   ctl('record', `start:${REC_NAME}`);
   let ours = null;
@@ -123,6 +133,12 @@ async function main() {
     return;
   }
 
+  await driveWheel();
+  ctl('record', 'stop');
+  await afterDrive(ours);
+}
+
+async function driveWheel() {
   wheelPhase = true;
   const t0 = Date.now();
   const n = WHEEL_HZ * WHEEL_S;
@@ -135,7 +151,9 @@ async function main() {
   }
   await sleep(200);
   wheelPhase = false;
-  ctl('record', 'stop');
+}
+
+async function afterDrive(ours) {
 
   const adv = seen.firstSimMs !== null && seen.lastSimMs !== null ? seen.lastSimMs - seen.firstSimMs : null;
   check('sim time advances while wheel lines flow', adv !== null && adv > 1000, adv === null ? 'no state during wheel phase' : `+${adv} ms sim over ${WHEEL_S} s`);

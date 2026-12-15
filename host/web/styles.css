@@ -1176,8 +1176,12 @@ button.hud-panel,
   opacity: 0.22;
 }
 
-/* A3: large NEW TEST button, usable in every phase */
+/* A3: large NEW TEST button, usable in every phase; bottom right, clear of the captions */
 .hud-drive-btn.hud-new-test {
+  position: fixed;
+  right: 18px;
+  bottom: 62px;
+  z-index: 40;
   padding: 12px 30px;
   font-size: 16px;
   letter-spacing: 0.14em;
@@ -1563,6 +1567,8 @@ body.split-mode .hud-steer-dock {
 /* M5 Clean Presentation Mode (?clean=1 hides debug controls)                 */
 /* ========================================================================== */
 
+body.fixture-mode .hud-new-test,
+body.clean-mode .hud-new-test,
 body.clean-mode .hud-link-pill,
 body.clean-mode .hud-drawer-toggle,
 body.clean-mode .hud-drawer,
@@ -1878,9 +1884,8 @@ body.clean-mode.mw-cam-off .hud-check-col:has(#hud-camera-slot) { display: none 
 /* A5: fixture replay of a recorded live QNX run */
 .replay-banner {
   position: fixed;
-  top: 8px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 16px;
+  bottom: 58px;
   z-index: 60;
   padding: 5px 14px;
   border-radius: 6px;
