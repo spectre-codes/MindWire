@@ -1,0 +1,114 @@
+== MINDWIRE item 4C live fault matrix  2026-12-15T11:02:02+05:00  runs 10  matrix seed 5  world seed 445397932  secpol 1
+== git cca9c92
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+policy before: policy id:0
+policy now: policy id:1d6c7632
+INFO  a new SSH login works under the policy; the policy stays in RAM until QEMU restarts
+17911829   1 tmp/mindwire/bin/supervisord  18f NANOSLEEP                                  
+17911829   2 tmp/mindwire/bin/supervisord  18f RECEIVE        1                           
+17932290   1 tmp/mindwire/bin/plantd       64f RECEIVE        3                           
+17932290   2 tmp/mindwire/bin/plantd       65f RECEIVE        1                           
+17932290   3 tmp/mindwire/bin/plantd       20f RECEIVE        2                           
+17936404   1 tmp/mindwire/bin/arbiterd     65f RECEIVE        3                           
+17936404   2 tmp/mindwire/bin/arbiterd     20f RECEIVE        1                           
+17936404   3 tmp/mindwire/bin/arbiterd     20f RECEIVE        1                           
+17936404   4 tmp/mindwire/bin/arbiterd     20f RECEIVE        1                           
+17936404   5 tmp/mindwire/bin/arbiterd     20f RECEIVE        2                           
+17936404   6 tmp/mindwire/bin/arbiterd     12f NANOSLEEP                                  
+17940503   1 tmp/mindwire/bin/driver_detd  19f RECEIVE        1                           
+17940504   1 tmp/mindwire/bin/rescue_aid   16s RECEIVE        1                           
+17940505   1 tmp/mindwire/bin/telemetryd   15f RECEIVE        1                           
+== live runs (scripts/live_fault_matrix.py)
+INFO  hello: QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc / mindwire qnx phase4 wire v1
+INFO  plan (seed 5): rescue_stop rescue_nan rescue_kill freeze rescue_stop rescue_kill freeze cpu_hog rescue_hallucinate_gap rescue_nan
+INFO  ctl scenario highway_truck
+CHECK run00_rescue_stop: world reset and held  PASS 
+CHECK run00_rescue_stop: first wheel sample starts the world PASS 
+INFO  run00_rescue_stop: volunteer holds still from about tick 4000
+INFO  ctl chaos rescue_stop
+INFO  ctl chaos rescue_cont
+RUN run=0 kind=rescue_stop delay_s=5.19 hold_s=5.5 freeze_tick=4000 auth_at_fault=RESCUE phase_at_fault=RMF_HOLD q_before_freeze=0 q1_s=13.085 rmf_s=18.085 stop_s=48.497 shoulder=True crash=False lc_approved=1 fault_tick=27300 fault_after_stop=False ai_gone_ms=None ai_stale_ms=51 ai_demoted_ms=None lc_reject_rear_ms=None ai_restored_ms=5512 prop_rejected=0 fallback_state_ms=68 authorities_rmf=FALLBACK/RESCUE arb_gap_worst_ms_so_far=3.943 arb_gap_p99_ms_so_far=1.11
+INFO  ctl scenario highway_truck
+CHECK run01_rescue_nan: world reset and held   PASS 
+CHECK run01_rescue_nan: first wheel sample starts the world PASS 
+INFO  run01_rescue_nan: volunteer holds still from about tick 4000
+INFO  ctl chaos rescue_nan
+RUN run=1 kind=rescue_nan delay_s=0.91 hold_s=None freeze_tick=4000 auth_at_fault=RESCUE phase_at_fault=RMF_HOLD q_before_freeze=0 q1_s=13.108 rmf_s=18.108 stop_s=43.986 shoulder=True crash=False lc_approved=2 fault_tick=23035 fault_after_stop=False ai_gone_ms=None ai_stale_ms=56 ai_demoted_ms=None lc_reject_rear_ms=None ai_restored_ms=2056 prop_rejected=100 fallback_state_ms=65 authorities_rmf=FALLBACK/RESCUE arb_gap_worst_ms_so_far=3.943 arb_gap_p99_ms_so_far=1.16
+INFO  ctl scenario highway_truck
+CHECK run02_rescue_kill: world reset and held  PASS 
+CHECK run02_rescue_kill: first wheel sample starts the world PASS 
+INFO  run02_rescue_kill: volunteer holds still from about tick 4000
+INFO  ctl chaos rescue_kill
+RUN run=2 kind=rescue_kill delay_s=1.97 hold_s=None freeze_tick=4000 auth_at_fault=RESCUE phase_at_fault=RMF_HOLD q_before_freeze=0 q1_s=13.111 rmf_s=18.111 stop_s=44.09 shoulder=True crash=False lc_approved=2 fault_tick=24086 fault_after_stop=False ai_gone_ms=10 ai_stale_ms=None ai_demoted_ms=None lc_reject_rear_ms=None ai_restored_ms=2698 prop_rejected=0 fallback_state_ms=14 authorities_rmf=FALLBACK/RESCUE arb_gap_worst_ms_so_far=3.943 arb_gap_p99_ms_so_far=1.14
+INFO  ctl scenario highway_truck
+CHECK run03_freeze: world reset and held       PASS 
+CHECK run03_freeze: first wheel sample starts the world PASS 
+INFO  run03_freeze: volunteer holds still from about tick 4001
+RUN run=3 kind=freeze delay_s=None hold_s=None freeze_tick=4001 q_before_freeze=0 q1_s=13.101 rmf_s=18.101 stop_s=43.106 shoulder=True crash=False lc_approved=2 fault_tick=None fault_after_stop=False authorities_rmf=FALLBACK/RESCUE arb_gap_worst_ms_so_far=3.943 arb_gap_p99_ms_so_far=1.13
+INFO  ctl scenario highway_truck
+CHECK run04_rescue_stop: world reset and held  PASS 
+CHECK run04_rescue_stop: first wheel sample starts the world PASS 
+INFO  run04_rescue_stop: volunteer holds still from about tick 3985
+INFO  ctl chaos rescue_stop
+INFO  ctl chaos rescue_cont
+RUN run=4 kind=rescue_stop delay_s=1.73 hold_s=2.4 freeze_tick=3985 auth_at_fault=RESCUE phase_at_fault=RMF_HOLD q_before_freeze=0 q1_s=13.109 rmf_s=18.109 stop_s=44.037 shoulder=True crash=False lc_approved=2 fault_tick=23835 fault_after_stop=False ai_gone_ms=None ai_stale_ms=52 ai_demoted_ms=None lc_reject_rear_ms=None ai_restored_ms=2408 prop_rejected=0 fallback_state_ms=66 authorities_rmf=FALLBACK/RESCUE arb_gap_worst_ms_so_far=3.943 arb_gap_p99_ms_so_far=1.13
+INFO  ctl scenario highway_truck
+CHECK run05_rescue_kill: world reset and held  PASS 
+CHECK run05_rescue_kill: first wheel sample starts the world PASS 
+INFO  run05_rescue_kill: volunteer holds still from about tick 4001
+INFO  ctl chaos rescue_kill
+RUN run=5 kind=rescue_kill delay_s=7.33 hold_s=None freeze_tick=4001 auth_at_fault=RESCUE phase_at_fault=RMF_HOLD q_before_freeze=0 q1_s=13.109 rmf_s=18.109 stop_s=57.955 shoulder=True crash=False lc_approved=3 fault_tick=29451 fault_after_stop=False ai_gone_ms=8 ai_stale_ms=None ai_demoted_ms=None lc_reject_rear_ms=None ai_restored_ms=2698 prop_rejected=0 fallback_state_ms=16 authorities_rmf=FALLBACK/RESCUE arb_gap_worst_ms_so_far=3.943 arb_gap_p99_ms_so_far=1.14
+INFO  ctl scenario highway_truck
+CHECK run06_freeze: world reset and held       PASS 
+CHECK run06_freeze: first wheel sample starts the world PASS 
+INFO  run06_freeze: volunteer holds still from about tick 4000
+RUN run=6 kind=freeze delay_s=None hold_s=None freeze_tick=4000 q_before_freeze=0 q1_s=13.102 rmf_s=18.102 stop_s=43.121 shoulder=True crash=False lc_approved=2 fault_tick=None fault_after_stop=False authorities_rmf=FALLBACK/RESCUE arb_gap_worst_ms_so_far=3.943 arb_gap_p99_ms_so_far=1.13
+INFO  ctl chaos cpu_hog_on
+INFO  ctl scenario highway_truck
+CHECK run07_cpu_hog: world reset and held      PASS 
+CHECK run07_cpu_hog: first wheel sample starts the world PASS 
+INFO  run07_cpu_hog: volunteer holds still from about tick 4001
+INFO  ctl chaos cpu_hog_off
+RUN run=7 kind=cpu_hog delay_s=None hold_s=None freeze_tick=4001 q_before_freeze=0 q1_s=13.042 rmf_s=18.042 stop_s=43.032 shoulder=True crash=False lc_approved=2 fault_tick=None fault_after_stop=False authorities_rmf=FALLBACK/RESCUE hog_ticks_per_s=1000.0 hog_late_ticks=0 hog_s=46.0 hog_longest_state_gap_ms=19 arb_gap_worst_ms_so_far=3.943 arb_gap_p99_ms_so_far=1.13
+INFO  ctl scenario highway_truck
+CHECK run08_rescue_hallucinate_gap: world reset and held PASS 
+CHECK run08_rescue_hallucinate_gap: first wheel sample starts the world PASS 
+INFO  run08_rescue_hallucinate_gap: volunteer holds still from about tick 4000
+INFO  ctl chaos rescue_hallucinate_gap
+RUN run=8 kind=rescue_hallucinate_gap delay_s=1.01 hold_s=None freeze_tick=4000 q_before_freeze=0 q1_s=13.174 rmf_s=18.174 stop_s=40.261 shoulder=True crash=False lc_approved=2 fault_tick=22184 fault_after_stop=False ai_gone_ms=None ai_stale_ms=None ai_demoted_ms=4991 lc_reject_rear_ms=4991 ai_restored_ms=6991 prop_rejected=0 fallback_state_ms=5001 authorities_rmf=FALLBACK/RESCUE arb_gap_worst_ms_so_far=3.943 arb_gap_p99_ms_so_far=1.13
+INFO  ctl scenario highway_truck
+CHECK run09_rescue_nan: world reset and held   PASS 
+CHECK run09_rescue_nan: first wheel sample starts the world PASS 
+INFO  run09_rescue_nan: volunteer holds still from about tick 4001
+INFO  ctl chaos rescue_nan
+RUN run=9 kind=rescue_nan delay_s=6.97 hold_s=None freeze_tick=4001 auth_at_fault=RESCUE phase_at_fault=RMF_HOLD q_before_freeze=0 q1_s=13.105 rmf_s=18.105 stop_s=57.883 shoulder=True crash=False lc_approved=3 fault_tick=29084 fault_after_stop=False ai_gone_ms=None ai_stale_ms=57 ai_demoted_ms=None lc_reject_rear_ms=None ai_restored_ms=2057 prop_rejected=100 fallback_state_ms=66 authorities_rmf=FALLBACK/RESCUE arb_gap_worst_ms_so_far=16.431 arb_gap_p99_ms_so_far=1.13
+INFO  10 runs in 534 s; telemetry lines 33193, bad 0
+INFO  arbiterd first/last proc entry: (17936404, 'running', 0) / (17936404, 'running', 0); rescue_aid last: (18149394, 'running', 2)
+
+SUMMARY per kind (times in s after the freeze; *_ms after the fault command's tick, as read on 7002)
+kind                    runs  RMF shoulder crash Qearly  Q1 s                   RMF s                  stop s                 fault response
+freeze                     2    2        2     0      0  13.102 [13.101..13.102] 18.102 [18.101..18.102] 43.114 [43.106..43.121] 
+rescue_kill                2    2        2     0      0  13.110 [13.109..13.111] 18.110 [18.109..18.111] 51.023 [44.090..57.955] AI_GONE ms 9.000 [8.000..10.000]; held RESCUE at the fault 2/2
+rescue_stop                2    2        2     0      0  13.097 [13.085..13.109] 18.097 [18.085..18.109] 46.267 [44.037..48.497] AI_STALE ms 51.500 [51.000..52.000]; held RESCUE at the fault 2/2
+rescue_nan                 2    2        2     0      0  13.107 [13.105..13.108] 18.107 [18.105..18.108] 50.934 [43.986..57.883] AI_STALE ms 56.500 [56.000..57.000]; PROP_REJECTED/run 100.000 [100.000..100.000]; held RESCUE at the fault 2/2
+rescue_hallucinate_gap     1    1        1     0      0  13.174 [13.174..13.174] 18.174 [18.174..18.174] 40.261 [40.261..40.261] LC_REJECT_REAR in 1/1; AI_DEMOTED in 1/1
+cpu_hog                    1    1        1     0      0  13.042 [13.042..13.042] 18.042 [18.042..18.042] 43.032 [43.032..43.032] ticks/s 1000.000 [1000.000..1000.000], late 0, longest state gap ms 19.000 [19.000..19.000]
+runs with errors: 0
+== matrix script exit 0
+== daemon gap statistics and respawns (last lines; QEMU/KVM, not WCET)
+[29267.893] plantd[17932290]: 1 kHz loop: 529999 gaps, worst 21.572 ms, p99 1.140 ms, >2 ms 12, negative 0; grants 6 revokes 2
+[29267.914] arbiterd[17936404]: 1 kHz loop: 529999 gaps, worst 16.431 ms, p99 1.130 ms, >2 ms 15, negative 0; plant read fails 0, rack errors 0, events dropped 0; stamped ahead 0 (max 0 ticks)
+[29267.927] driver_detd[17940503]: 1 kHz loop: worst gap 22.985 ms, >2 ms 29; lines dropped 0, proposals refused 0
+[29267.914] arbiterd[17936404]: 1 kHz loop: 529999 gaps, worst 16.431 ms, p99 1.130 ms, >2 ms 15, negative 0; plant read fails 0, rack errors 0, events dropped 0; stamped ahead 0 (max 0 ticks)
+respawned rescue_aid: 2
+arbiterd starts: 1
+[29273.600] arbiterd[17936404]: stopping: 306 evidence records signed; secret key wiped
+policy still in force: policy id:1d6c7632 -- restart QEMU to remove it
+$ build/host/mw-verify --pubkey evidence/phase5/live_matrix_20261215_110202_secpol_evidence.pub evidence/phase5/live_matrix_20261215_110202_secpol_telemetry.ndjson
+mw-verify: PASS: 306 evidence records (index 0..305, from genesis), 306 passed, 0 failed; 32887 other lines
+mw-verify: Ed25519 key a39d8c041970422b8a30899e92848ce3ce2ebacae088e4df1442980c22956a69; t_ns = tick ms (arbiterd)
+CHECK capture: every event has its evidence record PASS 306 events
+CHECK capture: every evidence record has its event PASS 306 records
+CHECK capture: from genesis, N = records arbiterd signed PASS capture 306 records (0..305), arbiterd signed 306
+checked: event 306, evidence 306, hello 1, proc 13, state 32033, timing 534 | errors 0
+== saved: evidence/phase5/live_matrix_20261215_110202_secpol.txt

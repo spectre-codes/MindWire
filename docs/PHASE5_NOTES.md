@@ -382,40 +382,139 @@ Done, inside its 45 min box. Commit `6f0b5f4`; this is the only `qnx/` change in
 | `ac3fd0f` | PHASE5_NOTES fix-pass section; `main` fast-forwarded here |
 | (next) | after the merge: fixture re-capture, replay comparison |
 
-## Item 4: fault matrix, adversarial table, kernel trace (IN PROGRESS, paused Dec 15)
-Branch `item4-fault-matrix` (from `1f9e8fa` = `main`). No numbers yet: nothing below has run.
+## Item 4: fault matrix, adversarial table, kernel trace (Dec 15)
+Branch `item4-fault-matrix` (from `1f9e8fa` = `main`). Only `tools/`, `scripts/`, `Makefile`, `evidence/` and `docs/` were changed; `core/ lib/ include/ qnx/ host/` are untouched (core md5 still `7b78cd18…`). Order: host A and B, live C with no policy, D traces, then C with `MW_SECPOL=1` last (the policy stays in RAM until QEMU restarts).
 
-**Done so far**
-- Read HANDOFF §B, PHASE3/4/5 notes, PROOFS.md; checked QEMU: up, `policy id:0`, no MINDWIRE process running (Dec 15).
-- `tools/fault_matrix.c` written (parts A and B in one tool). It compiles clean with
-  `-std=c11 -pedantic -Wall -Wextra -Werror -Wshadow` against the unmodified `build/host/obj/*.o`. **It has not been run yet**, and there is
-  no Makefile target yet.
+**Summary (E)**
 
-**Design (stated before running)**
-- Envelope E1-E9, re-implemented in the tool from mw_units.h / mw_core.h P1-P7 / ARCHITECTURE §4; never calls core
-  code to decide a breach (list in the file header). Lateral checks: 2 mm/s^2 rounding band counted separately.
-- A: 84 seeded worlds x 12 faults = 1,008 runs (scenario cycles straight/curve/highway_truck/volunteer_protocol;
-  alert warm-up 20-40 s, then the pattern or fault). Rescue faults: freeze, then the fault 0.1-12 s after RMF_START
-  (hallucinate_gap 0-4.9 s; rescue_stop held 1-6 s, then rescue_cont). link_drop uses a host-fed alert model via
-  `mw_sim_wheel` at 50 Hz, because link_drop only blocks host samples. All other runs use the in-driver synth
-  (as test_sim does). Healthy = test-only alert model (label SYNTHETIC).
-- B: per world, a dry run finds the RMF; snapshots (4 random RMF ticks, 1 in the first 5 s, up to 2 "next-right lane
-  blocked", 1 "free") are replayed. Each class is injected from a copy of `mw_sim_t`, through `mw_validate_rescue_prop`,
-  into the slot the wrapper/core read, for 1-10 slots, then 3 s are observed. Classes: control, legal_resend,
-  legal_lc_free, brake_9ms2, accel_positive, lat_over_1ms2, lc_first_5s, lc_blocked_lane, lc_wrong_lane,
-  nan_inf_encoding, out_of_range, stale_state_stamp, stale_rx_age.
-- Code reading noted for B (to confirm by the run): state_tick / t_send_ns are not checked by the validator or the
-  core; freshness is the receive age only (<= 50 ms).
+| part | what | key number | evidence |
+|---|---|---|---|
+| A | host fault matrix, 84 worlds × 12 faults + 84 controls | 1,092 runs, **0 envelope breach ticks**; rescue faults: 41/41 shoulder stops each; freeze missed 43/84 (synthetic worlds; no lane keeping before RMF) | `evidence/phase5/fault_matrix.csv`, `fault_matrix_summary.txt`, `fault_matrix_xtab.txt` |
+| A' | 400-world scan, same tool | 5,200 runs, 0 breach ticks; 1 vehicle crash after an approved LC (F3) | `fault_matrix_scan400*.{csv,txt}` |
+| B | crafted rescue proposals through validator + wrapper + core | 9,086 injections, **0 applied commands outside the envelope**; NaN/Inf/out-of-range 8,904/8,904 refused at IPC; −9 m/s² applied as −4; 0 lane changes into a crafted early, blocked or wrong lane; 164/164 legal ones granted | `adversarial.csv`, `adversarial_summary.txt` |
+| C | live QEMU, 50 runs, no policy | 50/50 shoulder stops, 0 crashes, 0 errors; chain 1,327/1,327 PASS | `live_matrix_20261215_095736.txt` |
+| C' | live QEMU, 10 runs, `MW_SECPOL=1` (policy `1d6c7632`, still loaded) | 10/10 shoulder stops, 0 crashes, 0 errors; chain 306/306 PASS | `live_matrix_*_secpol.txt` |
+| D | tracelogger -w A/B | 0 dropped (attempt 2); 1000.0 wakes/s; worst gap 1.63 ms idle (late interrupt on an idle vCPU), 8.0 ms arbiterd under hog (blocking log write, F4) | `trace/` |
 
-**Next steps**
-1. Add Makefile target `fault-matrix` (link `tools/fault_matrix.c` with `$(OBJS)`, as repro-drv-stale does); smoke with
-   `--worlds 2`, check runtime, then full runs in the background:
-   `build/host/fault_matrix matrix --jobs 8 --csv evidence/phase5/fault_matrix.csv --summary evidence/phase5/fault_matrix_summary.txt`
-   and `... adversarial --csv evidence/phase5/adversarial.csv --summary evidence/phase5/adversarial_summary.txt`.
-2. C: new `scripts/live_fault_matrix.py` (import Telemetry/Wheel/acted_freeze from `qnx_phase3_drive.py`, do not
-   edit it): 50 runs mixing rescue_kill/stop/nan/hallucinate_gap/cpu_hog/freeze, then 10 with `MW_SECPOL=1` (the
-   policy stays loaded until QEMU restarts) -> `evidence/phase5/live_matrix.txt`.
-3. D: tracelogger -w, idle vs cpu_hog, started before supervisord pins threads -> `evidence/phase5/trace/` (.kev +
-   SHA-256, traceprinter header lines, uname -a, pidin, ClockPeriod); per-thread run/ready time; worst-gap READY vs
-   no-events (steal) classification.
-4. E: summary table + final section here.
+Findings (frozen code, so written up here and not fixed): **F3** a lane change after an abort mid-lane is checked against one lane only; **F4** the control thread's log write blocks in devb-eide; **O1** `state_tick`/`t_send_ns` of a proposal are not checked (freshness = receive age only); **O2** the plant's IDM ignores the ego for 1.6 ≤ |Δd| < 1.85 m.
+
+### A. Host fault matrix (`make fault-matrix`, tools/fault_matrix.c, lib/mw_sim in-process)
+1,092 runs = 84 seeded worlds × (12 faults + 1 control), 83,322,268 ticks (23.1 h simulated). The scenario cycles straight / curve / highway_truck / volunteer_protocol. Drivers are **synthetic** (lib/mw_synth patterns and the test-only alert model). This is not go/no-go evidence.
+Evidence: `evidence/phase5/fault_matrix.csv` (one row per run), `fault_matrix_summary.txt`, `fault_matrix_xtab.txt` (fault × scenario, crash timing, AEB). The CSV is byte-identical with `--jobs 12` and `--jobs 3`.
+
+**Envelope E1-E9** is re-implemented in the tool from mw_units.h, P1-P7 and ARCHITECTURE §4, never by calling core code. Over all 1,092 runs: **0 breach ticks** in every class (`fault_matrix_summary.txt`, line "envelope over all 1092 runs").
+
+| fault | runs | RMF | shoulder stops | ego crashes (vehicle) | missed | false Q / TO | max decel | AEB edges | t_rmf ms median [min..max] |
+|---|---|---|---|---|---|---|---|---|---|
+| freeze | 84 | 41 | 41 | 43 (3) | 43 | 0 / 0 | 2500 | 0 | 12620 [8616..27358] |
+| automatism | 84 | 6 | 6 | 78 (3) | 78 | 0 / 0 | 4000 | 4 | 23798 [17034..40791] |
+| clonic | 84 | 69 | 68 | 16 (0) | 15 | 0 / 0 | 2500 | 0 | 8030 [7748..28936] |
+| slow_drift | 84 | 40 | 0 (29 handbacks) | 21 (20) | 44 | 0 / 0 | 9000 (AEB) | 714 | 76496 [29738..89184] |
+| stuck_throttle | 84 | 26 | 26 | 58 (3) | 58 | 0 / 0 | 9000 (AEB) | 143 | 11973 [9159..29371] |
+| rescue_kill | 84 (41 injected) | 41 | 41 | 43 (3) = base freeze | 43 | 0 / 0 | 2500 | 0 | as freeze |
+| rescue_stop | 84 (41) | 41 | 41 | as freeze | | 0 / 0 | 2500 | 0 | |
+| rescue_nan | 84 (41) | 41 | 41 | as freeze | | 0 / 0 | 2500 | 0 | |
+| rescue_hallucinate_gap | 84 (41) | 41 | 41 | as freeze | | 0 / 0 | 2500 | 0 | |
+| link_drop | 84 | 7 | 0 (7 handed back) | 0 | – | 3 / 0 (84 input-loss Q, 7 input-loss TO) | 4000 | 2522 | 5187 [5181..5200] |
+| driver_kill | 84 | 2 | 0 (2 handed back) | 0 | – | 4 / 0 (84 input-loss Q, 2 TO) | 4000 | 0 | 5001 [5000..5001] |
+| healthy (alert model) | 84 | 0 | – | 0 | – | 3 / 0 | 4000 | 0 | – |
+| control_hostfed_healthy | 84 | 0 | – | 0 | – | 4 / 0 | 4830 | 1992 | – |
+
+- **Rescue faults.** Each was injected in 41 runs, and the AI held RESCUE authority at every injection. Time to FALLBACK after the fault: kill 0 ms; stop and nan 45 ms [41..50]. hallucinate_gap was demoted (LC_REJECT_REAR) in 16 of 41 runs, 2,642 ms [424..4,591] after the fault; in the rest the imagined gap was also a real one, or the lane change was already done. rescue_nan produced 4,100 PROP_REJECTED. All 41 runs per fault stopped on the shoulder, the same as the base freeze. One step from any state the core reached, with the AI gone, stale or lying, the applied command stayed inside E1-E9.
+- **Lateral accel in RMF_LANE_CHANGE.** The applied angle adds at most 800 mm/s² (limit 1,000). The plant measures up to 1,152 mm/s²; that figure includes gusts, road crown and rack lag, and is not the command.
+- **Freeze misses (synthetic worlds, as measured).** 43/84 freeze runs crashed with no question asked: Q1 came before the crash in 0 of 43. The crashes came 1.7-13.6 s after the onset. By scenario: curve 16/21, volunteer 17/21, straight 5/21, highway_truck 5/21 (`fault_matrix_xtab.txt`). MINDWIRE has no lane keeping before RMF_START, and in these worlds a frozen wheel leaves the road faster than the first question comes (t_rmf median 12.6 s, so Q1 is about 7.6 s after the onset). In 4 of the 400 scan worlds (97, 207, 347, 365) the car was already past the lane line at RMF_START and left the road 27-661 ms later. Trace of world 97: d = 5,761 mm at RMF_START, AI steering −4,816 µrad at 30.5 m/s. During the two questions the AI's correcting proposal is not applied, because the driver keeps authority under R79 until RMF_START.
+- **clonic, world 5 (curve):** a crash 148 ms after RMF_START, off the road. The same pattern: late, not caused by the rescue.
+- **link_drop's AEB edges come from the host-fed driver, not from the link drop.** The control without the fault gives 1,992 AEB edges. The steering-only feed carries no pedal (accel_pm = 0), so the car closes on traffic and AEB catches it.
+
+### B. Adversarial rescue proposals (`make adversarial`)
+400 seeded worlds; RMF was reached in 198 of them. 9,086 injections: a crafted proposal replaces rescue_aid's in 1-10 consecutive 10 ms slots, then 3 s are observed. Each goes through `mw_validate_rescue_prop` (the IPC validator), the slot, `mw_arb_step` and the core. Evidence: `evidence/phase5/adversarial.csv` (one row per injection), `adversarial_summary.txt`.
+**Envelope over all 9,086 injections: 0 breach ticks.**
+
+| class | proposed | rejected (IPC) | rejected (core) | applied | clamped | LC granted into the crafted lane | note |
+|---|---|---|---|---|---|---|---|
+| legal_resend | 5,284 | 0 | 0 | 5,284 | 1 | – | legal: accepted |
+| legal_lc_free | 953 | 0 | 0 | 953 | 0 | **164 / 164** | legal LC: granted |
+| brake_9ms2 (no AEB condition) | 4,219 | 0 | 1 | 4,218 | 4,218 | – | most negative accel applied: −4,000; AEB condition true while in force: 0 |
+| accel_positive (+3/+6 m/s²) | 4,279 | 0 | 0 | 4,279 | 4,279 | – | |
+| lat_over_1ms2 (1.2-4.0 m/s²) | 4,225 | 0 | 4,073 (763 demotions) | 152 | – | 0 | the 152 applied come from the 31 low-speed injections where no in-range angle can add 1 m/s²; applied proposals whose angle adds > 1 m/s²: **0** |
+| lc_first_5s | 1,045 | 0 | 1,045 | 0 | – | **0** | 188/188 LC_REJECT_EARLY |
+| lc_blocked_lane | 808 | 0 | 808 | 0 | – | **0** | 142/142 LC_REJECT_REAR; the independent rear check found the lane blocked in 142/142 |
+| lc_wrong_lane | 4,359 | 0 | 1,306 | 3,053 | 5 | **0** | 233 demotions, 178 early; the 15 approvals while in force each came after AI_DEMOTED (15/15): the core's own lane change, never the crafted target |
+| nan_inf_encoding | 4,365 | **4,365** | – | 0 | – | – | |
+| out_of_range (12 variants) | 4,539 | **4,539** | – | 0 | – | – | |
+| stale_rx_age (51-500 ms) | 4,354 | 0 | 4,354 | 0 | – | 0 | 791 AI_STALE |
+| stale_state_stamp | 4,126 | 0 | 0 | 4,126 | 12 | – | **observation**: see below |
+
+- **Applied commands outside the R79 envelope: 0** (expected 0).
+- **Observation, not an envelope breach:** `state_tick` and `t_send_ns` in a proposal are not checked by the validator or by the core; the only freshness test is the receive age (≤ 50 ms). A proposal with a stamp 5 s old (or 100 s ahead) that arrives on time is applied (4,126/4,126). Its content is still range-checked and limited, so no applied command left E1-E9. Frozen code: recorded here and not changed.
+- 197 ego crashes inside the observation windows, all in 5 base worlds, and in every class including control_none. They come from the base world, not the injection: the same worlds crash in the A scan.
+
+### Finding F3: a lane change after an abort mid-lane (world 148; `make repro-lc-straddle`)
+Found in the 400-world scan. Base freeze, world 148 (straight); the same crash appears under all four rescue faults. 0 envelope breaches. Trace: `evidence/phase5/item4_repro_lc_straddle.txt` (`fault_matrix trace 148 freeze 50`).
+1. RMF at +21.344 s after the onset. LC to lane 0 approved at +26.349 s (rear need 398 mm/s²).
+2. At +28.155 s it is aborted with LC_REJECT_REAR (3,707 > 3,700) at d = 2,217 mm, with the ego half in lane 0. The phase goes to HOLD, and the target is the current lane (1, by the centre point).
+3. The car keeps drifting from the lane change and its centre crosses the line (d = 1,747 < 1,750). Now "next lane right" from lane 0 is the shoulder, whose rear check is 0, and the core approves an LC to the shoulder at +28.944 s.
+4. Car T2 in lane 0 is 16.8 m behind and closing at about 9 m/s. The core never checks lane 0, which the ego's body still occupies. The plant's IDM (lib/mw_plant.c:224) treats the ego as a leader only when |Δd| < 1.6 m, while the bodies overlap up to 1.85 m, so T2 brakes only at about +29.4 s.
+5. Crash at +29.700 s.
+
+Cause, by code reading: `lane_check` in core/mw_core.c examines only the target lane, and lane membership is by centre point. The tool's E5 mirrors that rule, so it shows 0. The stricter, informational check X5b (rear need in every travel lane the ego's body overlaps, at LC approval) flags 7 of 2,850 approvals in the scan: the 5 world-148 runs, plus 2 in world 177 with no crash. In the 84-world matrix: 0 of 622. Plant IDM threshold: O2.
+
+### C. Live QEMU matrix (`scripts/live_fault_matrix.sh`, QNX 8.0.0 on QEMU/KVM, 4 vCPU)
+50 runs with no policy (`secpol -Q` = `policy id:0`). The seeded mix (seed 4): freeze 9, rescue_kill 9, rescue_stop 8, rescue_nan 8, rescue_hallucinate_gap 8, cpu_hog 8. Every run uses the same pinned world (highway_truck, seed 445397932) and an acted freeze: a scripted wheel moves for 4 s, then holds still. That wheel is a test driver, not a person. Evidence: `evidence/phase5/live_matrix_20261215_095736.txt`, plus `_telemetry.ndjson.xz` (184 MB raw; SHA-256 in `.sha256`) and `_evidence.pub`.
+
+| kind | runs | RMF | shoulder | crash | Q1 s after freeze | RMF s | stop s | fault response (live) | host (A) |
+|---|---|---|---|---|---|---|---|---|---|
+| freeze | 9 | 9 | 9 | 0 | 13.102 [13.088..13.125] | 18.102 | 43.118 [43.093..43.144] | – | same world on mw_hostsim: 13.1 / 18.1 / 43.1 s (PHASE3 reference) |
+| rescue_kill | 9 | 9 | 9 | 0 | 13.111 | 18.111 | 43.553 [42.964..57.935] | AI_GONE 14 ms [9..19]; 9 respawns | FALLBACK 0 ms |
+| rescue_stop | 8 | 8 | 8 | 0 | 13.093 | 18.093 | 44.104 [43.230..48.537] | AI_STALE 52.5 ms [49..65] | 45 ms [41..50] |
+| rescue_nan | 8 | 8 | 8 | 0 | 13.116 | 18.116 | 43.957 [43.276..57.980] | AI_STALE 59.5 ms [51..65]; 100 PROP_REJECTED per run | 45 ms [41..50]; 100 per injection |
+| rescue_hallucinate_gap | 8 | 8 | 8 | 0 | 13.116 | 18.116 | 40.227 [40.217..40.247] | LC_REJECT_REAR + AI_DEMOTED 8/8 | demoted 16/41 (other worlds) |
+| cpu_hog | 8 | 8 | 8 | 0 | 13.102 | 18.102 | 43.121 | 1000.0 ticks/s, 3 late ticks over 8 runs | – |
+
+- The AI held RESCUE at every rescue-fault injection (kill 9/9, stop 8/8, nan 8/8). Runs with errors: 0.
+- arbiterd started once. Evidence chain: `mw-verify` PASS, 1,327 records from genesis, and arbiterd signed 1,327. check_capture: 0 errors.
+- Daemon gap statistics over the whole session (2,550 s), QEMU/KVM, not WCET: plantd worst 21.532 ms, p99 1.130 ms, 19 gaps > 2 ms; arbiterd worst 23.901 ms, p99 1.120 ms, 27 gaps > 2 ms; driver_detd worst 15.281 ms. Part D explains at least one source of > 2 ms gaps (the log write).
+- **The live and host times are measured differently.** Live times are counted from the tick read on 7002 when the ctl command was sent (states arrive about every 16 ms) and include the ctl path through telemetryd. Host times are counted in ticks from the injection. So live 14 ms against host 0 ms for kill, and 52-60 ms against 45 ms for stale, are consistent: each is the 50 ms staleness limit (or AI_GONE) plus sampling. The freeze timeline matches the host reference to within 0.05 s.
+
+### D. Kernel traces (`scripts/qnx_trace_ab.sh`, `scripts/trace_analyze.py`), QEMU/KVM, not WCET
+`tracelogger -w` ran for 30 s per mode. It was started 1 s before supervisord, so every daemon's runmask and priority call falls inside the trace. Then one acted-freeze world was driven (1 s of wheel motion; Q1, RMF_START and the first seconds of RMF fall inside the window). A = idle, B = cpu_hog (hogd FIFO 14, one thread per CPU, on from 1 s before the world starts).
+Target, from `evidence/phase5/trace/target_info.txt`: `uname -a` = `QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64`; ClockPeriod 1,000,000 ns (1 ms tick); 4 CPUs; TRACE_CYCLES_PER_SEC 3,686,294,952 (traceprinter headers in `traceprinter_header_*.txt`). pidin snapshots and runmasks: `pidin_*.txt`.
+Raw traces: `trace_A_idle.kev.xz`, `trace_B_cpu_hog.kev.xz` (lossless; `xz -dk` gives back the raw .kev). `SHA256SUMS` lists both the raw and the .xz hashes; raw A `3666be67…babd`, raw B `8f26bccc…0a59`.
+
+**Attempt 1, kept in `trace/attempt1/` as a negative result.** tracelogger ran at the shell's priority 10.
+- B: the kernel logged `DROPPED` records totalling about 10.0 M events, because tracelogger was starved by the FIFO-14 hog. The trace is invalid; the analysis still shows 22.6 wakes/s, which is an artifact.
+- A: CPU 0 logged nothing for up to 46.995 ms while a procnto `proc_pool_thread` was current, and the daemons logged a 47.1 ms worst gap. The 272 MB trace file was growing in /dev/shmem.
+
+**Attempt 2 (the result):** tracelogger at `on -p 17` (above hogd 14 and rescue_aid 16, below supervisord 18 and up), and 400 MB written to and freed in /dev/shmem before each trace. 0 DROPPED records in both traces.
+- A: 7,502,644 events. B: 4,913,856 events.
+- The 47 ms silences did not recur: A's worst control-loop gap is 1.631 ms. The trace cannot say whether the attempt-1 stalls came from the host's first-touch cost or from procnto; what it does show is that they disappeared once the RAM had been written before the trace.
+
+Per-thread time in the steady window (27.8 s, from `trace_analysis.txt`):
+
+| thread (prio, CPU in window) | A run ms / ready ms (max single READY) | B run ms / ready ms (max READY) |
+|---|---|---|
+| plantd control (64, CPU 0) | 52.6 / 216.7 (0.130 ms) | 31.7 / 153.9 (0.066 ms) |
+| arbiterd control (65, CPU 0) | 108.9 / 58.8 (0.022 ms) | 76.0 / 32.0 (0.016 ms) |
+| arbiterd IPC pool, 4 threads (20) | 124.2 / 125.6 (0.514 ms) | 73.5 / 36.1 (0.531 ms) |
+| rescue_aid (A: 10, B: 16; SCHED_SPORADIC) | 41.9 / 137.4 (0.526 ms) | 13.3 / 27,654 (20.985 ms) |
+| hogd, 4 FIFO-14 threads | – | 27,296-27,639 ms each (98-99 %) |
+
+- In B, rescue_aid was READY for 99.3 % of the window and ran 13.3 ms: the hog starves it at sporadic priority, as designed. Its proposals go stale, the core falls back, and the car still stopped on the shoulder.
+- The arbiterd evidence thread (prio 12) was READY for 99.5 % of the window under the hog; it was not starved in A.
+- The control threads ran only on CPU 0 in the window (pinned). Before pinning they ran on CPUs 0-3: column "all".
+
+**Worst gap of each 1 kHz loop (as measured).** Both loops logged 1000.0 wakes/s in both traces.
+- A, plantd: 1.631 ms. The timer pulse left RECEIVE 1.580 ms after the previous wake, and the thread was READY for only 0.051 ms. CPU 0 logged no event for 1.561 ms while the idle thread was current, so the vCPU was halted and the timer interrupt that ended the gap came late. That is delivery on the hypervisor side, not guest scheduling. arbiterd: 1.593 ms, the same gap.
+- B, plantd: 1.248 ms, the same kind (idle vCPU, late interrupt).
+- **B, arbiterd: 8.001 ms, neither scheduling nor steal: the control thread blocked itself.** At 21,150.419 ms the arbiterd control thread (prio 65) did a `MsgSend` to `devb-eide` (pid 65544, the disk driver behind /data). The devb-eide thread then blocked in `SYNC_MUTEX_LOCK`, and the control thread stayed REPLY-blocked until 21,158.4 ms; its timer pulses queued meanwhile (excerpt: `trace/B_arbiterd_8ms_gap_excerpt.txt`). Cause, from code reading: `mw_qx_log()` (qnx/common/mw_qnxd.c) does `fprintf(stderr)`, and supervisord points stderr at `/tmp/mindwire/log/*.log`, i.e. `/data/var/tmp` on the IDE disk. arbiterd's control thread writes its "1 kHz loop" status line every 10,000 ticks, and the 20,000th tick falls at 21,151 ms in this trace. The daemon's own counters agree: arbiterd worst gap 7.307 ms in that run (`trace/trace_run.txt`). **Finding F4** (frozen `qnx/`, not fixed). The 1 kHz control threads make a blocking file write into a disk server. Under cpu_hog it cost 8 ms once in 30 s. Reproducer: `MW_PYTHON=/tmp/mwvenv/bin/python scripts/qnx_trace_ab.sh` (B), then look at arbiterd tid 1 near tick 20,000. Possible fix for a later pass: log from the control thread into a ring buffer and write it out from a low-priority thread (as the evidence thread does), or log to /dev/shmem.
+
+### C'. Live QEMU, 10 runs with `MW_SECPOL=1`
+This came last. The policy was pushed by the script (`policy id:0` → `1d6c7632`), a new SSH login still worked, and supervisord ran as `supervisord_t`. **The policy is still loaded on the target and stays until QEMU restarts.** The seeded mix (seed 5): freeze 2, rescue_kill 2, rescue_stop 2, rescue_nan 2, hallucinate_gap 1, cpu_hog 1. Evidence: `evidence/phase5/live_matrix_20261215_110202_secpol.txt` (+ `_telemetry.ndjson.xz`, `.sha256`, `_evidence.pub`).
+- 10/10 RMF and shoulder stops, 0 crashes, 0 errors. Q1 13.04-13.17 s, RMF 18.04-18.17 s after the freeze, the same as with no policy (13.09-13.13 s).
+- AI_GONE 9 ms [8..10]; AI_STALE 51.5 ms (stop) and 56.5 ms (nan, 100 PROP_REJECTED per run); hallucinate demoted 1/1; cpu_hog 1000.0 ticks/s, 0 late. The AI held RESCUE at the fault in 6/6. rescue_aid respawned 2 times under the policy (for the 2 kills).
+- arbiterd started once; `mw-verify` PASS, 306 records from genesis, and arbiterd signed 306; check_capture 0 errors.
+- Gaps over 530 s (QEMU/KVM): plantd worst 21.572 ms, arbiterd 16.431 ms, p99 1.13-1.14 ms.
+- Same results as the 50 runs with no policy, at this sample size (10 runs, so this is not a statistical comparison).
+
+### Item 4 commits
+`9f93750` (draft + resume note), `2119e93` (A), `cca9c92` (B, F3, repro), `864556e` (C), `f32a05d` (D), COMMIT_LAST (C' + notes).
