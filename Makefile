@@ -15,6 +15,8 @@
 #   make proofs           Phase 5: CBMC proofs of core/mw_core.c in the mw-verify-tools container
 #                         (docs/PROOFS.md; evidence/phase5/cbmc_*.txt); proofs-trace K=n, proofs-mutants,
 #                         proofs-selftest (host gcc, no container), repro-handback-slow (finding F2)
+#   make fuzz             Phase 5 item 3: libFuzzer + ASan/UBSan, 5 targets incl. the core property fuzzer
+#                         (fuzz/, evidence/phase5/fuzz/); fuzz-build, fuzz-post; make misra: cppcheck MISRA on core/
 #   make clean
 # Paths are relative on purpose: the checkout may live in a directory with spaces.
 
@@ -280,6 +282,32 @@ repro-lc-straddle: $(B)/host/fault_matrix
 adversarial: $(B)/host/fault_matrix
 	./$(B)/host/fault_matrix adversarial --jobs $(FM_JOBS) $(FM_ARGS) --csv evidence/phase5/adversarial.csv \
 	    --summary evidence/phase5/adversarial_summary.txt
+
+# Phase 5 item 3 (new targets): libFuzzer + ASan + UBSan (clang 18 in the mw-verify-tools image) on mw_nj_parse,
+# mw_nj_parse_evidence, the host replay loader, mw_nn_validate/forward and a core PROPERTY fuzzer (P1-P8, O1-O10,
+# H1-H4 + J), and cppcheck's MISRA C:2012 addon on core/ (docs/MISRA_REPORT.md). One container, nice -n 15, at most
+# two fuzz processes at a time (fuzz/run.sh). FZ_RUNS execs per target (default 20M), FZ_TIME cap in s (default 3600).
+# Results: evidence/phase5/fuzz/ (fuzz_summary.txt), evidence/phase5/misra/.
+.PHONY: fuzz fuzz-build fuzz-post misra
+FUZZ_MEM ?= 3500m
+FZ_RUNS  ?= 20000000
+FZ_TIME  ?= 3600
+ifeq ($(shell command -v clang 2>/dev/null),)
+FUZZ_RUN  = nice -n 15 $(PODMAN) run --rm --memory=$(FUZZ_MEM) -v "$(CURDIR)":/w:z -w /w -e FZ_RUNS=$(FZ_RUNS) \
+            -e FZ_TIME=$(FZ_TIME) $(PROOF_IMG) nice -n 15
+FUZZ_DEP  = proofs-image
+else
+FUZZ_RUN  = env FZ_RUNS=$(FZ_RUNS) FZ_TIME=$(FZ_TIME) nice -n 15
+FUZZ_DEP  =
+endif
+fuzz: $(FUZZ_DEP)
+	$(FUZZ_RUN) sh fuzz/run.sh all
+fuzz-build: $(FUZZ_DEP)
+	$(FUZZ_RUN) sh fuzz/run.sh build
+fuzz-post: $(FUZZ_DEP)
+	$(FUZZ_RUN) sh fuzz/run.sh post
+misra: $(FUZZ_DEP)
+	$(FUZZ_RUN) sh scripts/misra_core.sh
 
 proofs-selftest:
 	@mkdir -p $(B)/proofs
