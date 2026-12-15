@@ -376,8 +376,12 @@ static void apply_ctl(const mw_nj_ctl_t *c, int live)
     }
     if (strcmp(c->cmd, "scenario") == 0) {
         G.scenario = G.sim.scenario;
+        /* A new world HOLDS at tick 0 until the first wheel sample, exactly as at
+         * start-up: no DRIVER_STALE/Q1 from a world that ran before input arrived. */
+        G.started = 0u;
         if (G.synthetic_alert) {
             mw_drv_mode(&G.sim.drv, MW_SYN_ALERT, G.seed);
+            G.started = 1u;
         }
     }
     if (strcmp(c->cmd, "driver") == 0 && strcmp(c->arg, "live") != 0) {
