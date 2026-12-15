@@ -517,4 +517,4 @@ This came last. The policy was pushed by the script (`policy id:0` → `1d6c7632
 - Same results as the 50 runs with no policy, at this sample size (10 runs, so this is not a statistical comparison).
 
 ### Item 4 commits
-`9f93750` (draft + resume note), `2119e93` (A), `cca9c92` (B, F3, repro), `864556e` (C), `f32a05d` (D), COMMIT_LAST (C' + notes).
+`9f93750` (draft + resume note), `2119e93` (A), `cca9c92` (B, F3, repro), `864556e` (C), `f32a05d` (D), `8e82a3a` (C' + notes).
